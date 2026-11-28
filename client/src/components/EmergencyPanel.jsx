@@ -8,7 +8,7 @@ export default function EmergencyPanel({ lang, kind = 'emergency', onClose }) {
   const cyber = kind === 'cyber';
   return (
     <section className="emergency" role="alertdialog" aria-labelledby="emg-title" aria-describedby="emg-body">
-      <h2 id="emg-title">{t(lang, 'emergencyTitle')}</h2>
+      <h2 id="emg-title">{t(lang, cyber ? 'helplinesTitle' : 'emergencyTitle')}</h2>
       <p id="emg-body">{t(lang, cyber ? 'cyberStop' : 'emergency')}</p>
       <Helplines lang={lang} first={cyber ? '1930' : '112'} title={false} />
       <button type="button" className="btn btn-big" onClick={onClose}>
