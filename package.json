@@ -15,6 +15,7 @@
     "build": "npm run build --workspace client",
     "start": "node server/src/index.js",
     "test": "node --test \"shared/test/*.test.js\" \"client/test/*.test.js\" \"server/test/*.test.js\"",
+    "test:voice": "node scripts/voice-e2e.mjs",
     "review:telugu": "node scripts/telugu-review.mjs && node scripts/telugu-review-short.mjs",
     "review:telugu-short": "node scripts/telugu-review-short.mjs"
   },

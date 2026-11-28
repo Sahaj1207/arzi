@@ -160,7 +160,9 @@ async function listen({ lang, onInterim = () => {}, signal, finishSignal, silenc
       for (const s of samples) sum += s * s;
       const rms = Math.sqrt(sum / samples.length);
       const now = performance.now();
-      if (now - started < 300) noiseFloor = Math.max(noiseFloor, rms); // learn the room's noise
+      // Learn the room's noise in the first 300 ms, but never above a quiet-room level:
+      // with tap-to-answer people may already be talking, and their voice is not noise.
+      if (now - started < 300) noiseFloor = Math.min(0.012, Math.max(noiseFloor, rms));
       const loud = rms > Math.max(0.02, noiseFloor * 2.5);
       if (loud) {
         if (!heard && !previewText) onInterim('…');

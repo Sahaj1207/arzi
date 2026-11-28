@@ -1,8 +1,14 @@
 # Arzi — अर्ज़ी
 
-**Speak your legal problem, get a lawyer-verified document.**
+**Speak your legal problem. Get a document reviewed by an advocate.**
 
-A tenant whose landlord or PG owner has not returned the security deposit speaks their problem in **Hindi, Marathi, English or Telugu** (or a mix, like Hinglish). Arzi asks the follow-up questions by voice, drafts a formal English legal notice, and sends it to an advocate to check. Once the advocate approves, Arzi reads the notice back point by point in the person's own language and records their spoken consent. The person never has to type.
+A person speaks their problem in **Hindi, Marathi, English or Telugu** (or a mix, like Hinglish). Arzi sorts it into one of three lanes:
+
+1. **A notice Arzi can draft:** a **security deposit** a landlord or PG owner has not returned, or **money lent** to someone who has not paid it back. Arzi asks the follow-up questions by voice, drafts a formal English legal notice, and an advocate reviews it. Once it's approved, Arzi reads it back point by point in the person's own language and records their spoken consent.
+2. **A problem that needs a lawyer** (property, family, job or salary, cheque bounce, consumer, anything else): Arzi drafts nothing. It writes a short case summary in the person's language and in English, saves it as a **consultation request** for the advocate, and points to **15100** (NALSA free legal aid).
+3. **Violence, threats or online fraud:** Arzi stops at once and shows **112**, **1930** (cyber crime) and **15100**.
+
+The person never has to type. Arzi is a document tool: it does not give legal advice or recommend lawyers.
 
 > Prototype for Scaler x Wispr Flow "India Runs on Voice", Round 2. Theme: public infrastructure and civic services. **Prototype, not legal advice.**
 
@@ -24,9 +30,11 @@ Open **http://localhost:3000** in **Google Chrome** or **Microsoft Edge**. You d
 
 ## 2-minute tour for judges
 
-No microphone? Both of these work without one:
+The first visit shows a 3-step walkthrough (**Skip** works), then, if AI keys are set, a one-time **Before you start** sheet: **Accept & continue** or **Use without AI**. Both can be opened again from the footer (**How it works**, **Privacy & AI**).
 
-1. On the home page, press **Try a sample case**. The real voice interview runs, with the sample answers appearing on screen word by word as if someone were speaking them. Arzi asks each question, repeats each answer back and confirms it. The demo advocate then approves the notice, and the read-back and consent screen opens.
+No microphone? These all work without one:
+
+1. On the home page, press **Try a sample case** (a deposit) or **Try a money-lent sample**. The real voice interview runs, with the sample answers appearing on screen word by word as if someone were speaking them. Arzi asks each question, repeats each answer back and confirms it. The demo advocate then approves the notice, and the read-back and consent screen opens.
 2. Or press **Skip to an approved document** to go straight to that screen.
 
 On the read-back screen, try:
@@ -34,17 +42,20 @@ On the read-back screen, try:
 - **Pause / Continue**, **Repeat this point** and **Slower / Faster** (the speed is remembered on the device).
 - Saying "English" to hear the full English notice instead of the summary.
 - Giving consent, either by saying "yes, I understood and I agree" or with the button.
-- **Download PDF**, **Share on WhatsApp** and **History** (each consent recording can be played back there).
+- **Download PDF**, **Share on WhatsApp** and **My documents** (each consent recording can be played back there). **Delete my documents** erases everything from the server after a confirmation.
 
-With a microphone, press the big mic and tell the whole story in your own words, for example *"I left my PG in September, the owner still has my ₹25,000 deposit and says he will cut money for painting"*. Arzi keeps listening until you pause for about 3 seconds or tap the mic (up to 2 minutes). You can tap the mic while Arzi is talking to answer straight away.
+With a microphone, press the big mic and tell the whole story in your own words, for example *"I left my PG in September, the owner still has my ₹25,000 deposit and says he will cut money for painting"*, or *"I gave my friend ₹50,000 five months ago and he hasn't returned it"*, or *"my employer has not paid my salary"* (that one becomes a consultation request). Arzi keeps listening until you pause for about 3 seconds or tap the mic (up to 2 minutes). You can tap the mic while Arzi is talking to answer straight away.
 
-Then open **/advocate** (PIN `1234`). You can edit the notice and **Approve** it, or **Request changes** with a note. If you request changes, the citizen sees your note and a **Fix my details** button, corrects the details by voice, and the fixed notice comes back to you as version 2.
+Then open **/advocate** (PIN `1234`). You can edit the notice and **Approve** it, or **Request changes** with a note. If you request changes, the citizen sees your note and a **Fix my details** button, corrects the details by voice, and the fixed notice comes back to you as version 2. The **Consultation requests** tab shows the lane-2 case summaries.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-  A[Citizen speaks<br/>hi / mr / en] --> B[Voice interview<br/>7 questions, each read back + confirmed]
+  A[Citizen tells the story<br/>hi / mr / en / te] --> L{Which lane?}
+  L -- violence, threats, cyber fraud --> X[Stop: 112 · 1930 · 15100]
+  L -- needs a lawyer --> Y[Consultation request<br/>case summary in 2 languages · 15100]
+  L -- deposit / money lent --> B[Voice interview<br/>7 or 8 details, each read back + confirmed]
   B --> C[Draft<br/>English notice + summary in user's language]
   C --> D{Advocate<br/>/advocate}
   D -- Request changes + note --> E[Fix my details<br/>by voice] --> C
@@ -53,9 +64,9 @@ flowchart LR
   G --> H[PDF · History · WhatsApp]
 ```
 
-**The notice:** it is sent by the tenant in their own name. It gives the landlord **15 days** to pay, claims **the deposit only**, and reserves the right to claim interest and legal costs. The line "Reviewed by Advocate [name]" appears only after the advocate approves.
+**The notices:** each is sent by the person in their own name, gives the other side **15 days** to pay, claims **the amount only**, and reserves the right to claim interest and legal costs. The line "Reviewed by Advocate [name]" appears only after the advocate approves.
 
-**Details needed:** your name, your address (the rented place), the landlord's name, the landlord's address ("same as mine" works), the deposit amount, the date you moved out, and how long the deposit has been pending. In demo mode Arzi asks for each one. In AI mode Arzi first takes every detail already in the story, reads them back in one summary for a yes, and then asks only for what's missing. Other useful facts from the story (the landlord's excuse, deductions they want to make) go into the notice as their own paragraph, which the advocate checks.
+**Details needed.** *Deposit (7):* your name, your address (the rented place), the landlord's name, the landlord's address ("same as mine" works), the deposit amount, the date you moved out, and how long the deposit has been pending. *Money lent (8):* your name and address, the borrower's name and address, the amount, the date you gave it, the date they promised to return it ("no date was fixed" works), and how you paid (cash, UPI, bank transfer or cheque). In demo mode Arzi asks for each one. In AI mode Arzi first takes every detail already in the story, reads them back in one summary for a yes, and then asks only for what's missing. Other useful facts from the story (the landlord's excuse, deductions they want to make) go into the notice as their own paragraph, which the advocate checks.
 
 ## When things go wrong
 
@@ -66,8 +77,9 @@ flowchart LR
 | Amounts spoken as words | "bees hazaar", "saadhe atharah hazaar", "twenty thousand", "वीस हजार" and digits are all understood. If an amount can't be read, Arzi asks again instead of guessing. |
 | Mixed languages | Hinglish and Marathi-English are accepted. Saying "Speak in Marathi" switches the language. |
 | Silence | After 8 seconds Arzi repeats the question once, then pauses with a **Tap to continue** button. |
-| A problem that isn't about a deposit | Arzi explains that this prototype only drafts deposit notices and offers to note the problem for an advocate. |
-| Violence or an emergency | Arzi shows **112** right away and stops drafting. |
+| A problem Arzi can't draft for (property, family, job, cheque bounce, consumer, other) | No dead end: Arzi explains that it needs a lawyer's advice, offers to save a case summary as a consultation request, says what happens next, and shows **15100** (free legal aid). |
+| Violence, threats, or online fraud | Arzi stops at once and shows **112**, **1930** (cyber crime) and **15100**, the most relevant first. |
+| "yes" said at a name or address question | Not accepted as a name or address; the question is asked again. |
 | Browser without speech recognition | Arzi says so clearly and shows the keyboard. |
 | PDF engine fails | The app keeps running and opens a printable page with a big **Save as PDF** button instead. |
 | A paid AI service fails or runs out of credits | Speech falls back Sarvam → Groq → browser. Once only the browser is left, Arzi asks the question again. |
@@ -83,26 +95,73 @@ Everything works in **Demo mode** with no keys. Two optional keys in `.env` add 
 
 With a Sarvam key:
 
-| | Demo mode (default) | AI mode (Sarvam key set **and** the consent box ticked) |
+| | Demo mode (default) | AI mode (Sarvam key set **and** "Accept & continue" chosen) |
 |---|---|---|
 | Speech to text | Browser Web Speech API | Sarvam `saaras:v4`: the answer is recorded and uploaded; better with code-mixed speech and noise. Backup: Groq `whisper-large-v3`, then the browser |
 | Voice | Browser speech synthesis | Sarvam `bulbul:v3`, used only when the browser has no voice for the language (often the case for Telugu) |
-| Understanding answers | Built-in parsers and keywords, one question at a time | `sarvam-105b-conversations` reads the whole story for any of the 7 details plus extra facts, then fills gaps in single answers the parsers can't read. The AI only *suggests* values; Arzi reads them back and the citizen confirms them. |
+| Understanding answers | Built-in parsers and keywords, one question at a time | `sarvam-105b-conversations` sorts the problem into a lane, reads the whole story for every detail plus extra facts, then fills gaps in single answers the parsers can't read. The AI only *suggests* values; Arzi reads them back and the citizen confirms them. |
+| Consultation summary | The citizen's own words, dates and amounts found by the parsers, and a fixed list of documents to bring | The LLM writes the facts, dates, amounts and people in both languages; the documents list stays the fixed one |
 | Notice | Legal template | The same template, plus a numbered "I further state that…" paragraph with the extra facts from the story, and a matching point in the summary. Names and addresses spoken in Devanagari or Telugu script are transliterated into English letters for the English notice; the summary keeps the original script. |
 
-- **Consent first:** with any key set, the home screen shows a checkbox: *"I agree my voice and details are processed by Sarvam AI and Groq to create my document."* It's unticked by default and remembered on the device once ticked. Unticked, nothing is sent to an AI service: speech stays in the browser and drafting stays in demo mode. The spoken "I understood and I agree" at the end of the read-back is still recorded.
+- **Consent first:** with any key set, the first visit shows a **Before you start** sheet (a bottom sheet on phones, a dialog on computers) naming the services, with **Accept & continue** or **Use without AI**. The choice is remembered on the device and can be changed any time under **Privacy & AI** in the footer. Without AI, nothing is sent to an AI service: speech stays in the browser and drafting stays in demo mode. The spoken "I understood and I agree" at the end of the read-back is still recorded.
 - **Never stuck:** when every service has failed, the session goes back to browser speech. The footer line shows the order (for example "Sarvam → Groq → browser") and which one is in use, including "Groq (backup; Sarvam unavailable)".
 - With only a Groq key, Groq does speech-to-text while the voice and drafting stay in demo mode.
 - **Keys stay on the server.** The browser only learns *which* services are on, never the key. Paid calls are capped per anonymous user and per IP per day (`PAID_CALLS_PER_USER_PER_DAY`, `PAID_CALLS_PER_IP_PER_DAY`), so a public link can't use up all the credits.
 - Wispr Flow (access is by approval only) and Anthropic are planned but not built yet. Their keys are ignored.
 
-All settings are optional and listed in [`.env.example`](.env.example).
+All settings are optional and listed in [`.env.example`](.env.example):
+
+| Variable | Default | What it does |
+|---|---|---|
+| `SARVAM_API_KEY` | not set | Turns on AI mode: Sarvam speech-to-text, voice, story/lane understanding, transliteration, AI consultation summaries |
+| `SARVAM_TTS_SPEAKER` | `priya` | The Sarvam `bulbul:v3` voice |
+| `GROQ_API_KEY` | not set | Free backup speech-to-text (`whisper-large-v3`) |
+| `GROQ_REQUESTS_PER_MINUTE` / `GROQ_REQUESTS_PER_DAY` | `20` / `2000` | Arzi's own Groq limits (the free plan's) |
+| `WISPR_API_KEY`, `ANTHROPIC_API_KEY` | not set | Planned, not built yet: ignored |
+| `ADVOCATE_PIN` | `1234` | PIN for `/advocate` |
+| `ADVOCATE_NAME` | `R. Mehta (demo)` | The reviewing advocate's name (in "Reviewed by Advocate …") |
+| `ADVOCATE_ENROLMENT` | `MAH/0000/2026 (sample, demo only)` | Enrolment number shown with the advocate (clearly a sample by default) |
+| `ADVOCATE_PRACTICE` | `Civil law: tenancy and money recovery` | Area of practice shown with the advocate |
+| `PAID_CALLS_PER_USER_PER_DAY` / `PAID_CALLS_PER_IP_PER_DAY` | `150` / `500` | Daily caps on paid AI calls |
+| `PORT` | `3000` | Server port |
+| `DATA_DIR` | `./data` | SQLite database, consent recordings, PDFs |
+| `CHROMIUM_PATH` | auto | Chrome/Chromium for PDFs |
+| `PDF_ENGINE` | `auto` | `auto`, `chromium`, or `print` (browser Save as PDF; used on Render's free tier) |
+
+## Compliance: Bar Council of India Rule 36 and the DPDP Act, 2023
+
+- **No advertising of lawyers.** No ratings, reviews, rankings, "top lawyer" labels, success claims or paid placement anywhere. The UI says a document is "reviewed by an advocate"; it never says "hire a lawyer". The old animated "ADVOCATE VERIFIED" ring is now a plain static badge.
+- **Factual details only.** The reviewing advocate is shown with name, enrolment number and area of practice. In this prototype the enrolment number is a **sample, marked "demo only"**.
+- **Footer on every page:** "Arzi is a document tool. It does not give legal advice or recommend lawyers."
+- **Consent before AI** (see above), naming the services, with a one-tap way to use Arzi without AI and to change the choice later.
+- **Honest privacy card:** "No login or phone number. Your notice is seen only by you and the reviewing advocate. If you choose AI, your voice is processed by our speech services to create it."
+- **Erasure:** **Delete my documents** (in My documents) removes the person's notices, consultation requests, versions, consent recordings, PDFs and usage counters from the server, after a confirmation step.
+- **Data minimisation:** no login, no phone number; an anonymous ID on the device. API keys stay on the server.
+
+## Built and tested vs roadmap
+
+| Built and tested | How it was tested |
+|---|---|
+| Deposit notice and money-lent notice, end to end (interview → advocate → read-back → consent → PDF / WhatsApp) | 130+ automated tests (`npm test`); sample cases in all 4 languages |
+| Three lanes: notices, consultation requests, helplines | Unit and API tests; voice test scenarios |
+| Sarvam path by voice (fake microphone, real Sarvam): deposit, loan and out-of-scope stories in Hindi, English and Hinglish | `npm run test:voice` (needs `SARVAM_API_KEY` and Chrome; spends a few credits) |
+| Read-back without stalls (short chunks, pincodes read in groups, next point preloaded) | Measured in Chrome: no cut-offs, ~0.3 s gaps (browser voice), 0 ms gaps (Sarvam) |
+| Groq backup, usage caps, consent, delete my documents | API tests against fake Sarvam/Groq servers |
+
+| Not yet / roadmap | Notes |
+|---|---|
+| Browser-speech path by a real phone mic | Google's recognition can't run headless; tested by hand on phones |
+| Telugu lines added in round 3 | In `docs/telugu-review.md` under "NEW", waiting for the Telugu speaker's check |
+| Beta languages (other Sarvam languages) | Lowest priority; not built |
+| Sarvam streaming speech-to-text | Needs a server WebSocket relay; the browser's live words are shown as a preview instead (not on Android) |
+| Wispr Flow and Anthropic adapters | Not built; keys ignored |
+| Real advocate accounts, enrolment checks, sending notices | Out of scope for the prototype (one demo advocate) |
 
 ## Languages
 
 | Language | Status |
 |---|---|
-| Hindi, Marathi, English, Telugu | Fully supported without keys: questions, number and date words, yes/no, summaries, PDF fonts. Telugu was checked by our Telugu-speaking teammate ([review sheet](docs/telugu-review.md)). |
+| Hindi, Marathi, English, Telugu | Fully supported without keys: questions, number and date words, yes/no, summaries, PDF fonts. Telugu was checked by our Telugu-speaking teammate ([review sheet](docs/telugu-review.md)); the lines added in round 3 are marked "NEW" there and still need that check. |
 | Other Indian languages ("Beta") | Planned; they need a Sarvam key |
 
 ## Speed
@@ -137,7 +196,8 @@ You need Node.js 22 or newer.
 npm install
 npm run build        # build the React app into client/dist
 npm start            # API + app on http://localhost:3000
-npm test             # 116 tests: parsers, interview + story, API, advocate, PDF, Sarvam + Groq (fake servers)
+npm test             # 130+ tests: parsers, lanes, deposit + loan interviews, API, advocate, PDF, delete, Sarvam + Groq (fake servers)
+npm run test:voice   # voice end to end with a fake microphone and real Sarvam (needs SARVAM_API_KEY + Chrome)
 ```
 
 For live reload, run `npm run dev:server` and `npm run dev:client` in two terminals, then open http://localhost:5173.

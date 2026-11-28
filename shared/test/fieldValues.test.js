@@ -49,3 +49,10 @@ test('values are parsed, displayed and spoken per type', () => {
   assert.equal(displayFieldValue(due, p, 'en'), '3 months (27 August 2026)');
   assert.equal(parseFieldAnswer(due, 'pata nahi', { today }), null);
 });
+
+test('a bare yes/no is never taken as a name or an address (found by the voice test)', () => {
+  for (const id of ['tenantName', 'landlordAddress', 'borrowerName', 'lenderAddress']) {
+    for (const said of ['Yes.', 'हाँ, सही है।', 'Haan, sahi hai', 'no']) assert.equal(parseFieldAnswer(getField(id), said), null, `${id} ← "${said}"`);
+  }
+  assert.deepEqual(parseFieldAnswer(getField('tenantName'), 'my name is Yesha Patel'), { text: 'Yesha Patel' });
+});

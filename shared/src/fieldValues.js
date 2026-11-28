@@ -7,6 +7,7 @@ import { normalize, tokenize, hasAny } from './parse/normalize.js';
 import { extractName, extractAddress } from './parse/name.js';
 import { parseAmount } from './parse/amount.js';
 import { parseDate, parsePending } from './parse/date.js';
+import { parseYesNo } from './parse/yesno.js';
 import { SAME_ADDRESS_WORDS } from './fields.js';
 import { formatINR, formatDate, formatDuration, speakAmount, speakDate } from './format.js';
 
@@ -18,6 +19,7 @@ import { formatINR, formatDate, formatDuration, speakAmount, speakDate } from '.
 export function parseFieldAnswer(field, text, { today = new Date(), fields = {} } = {}) {
   switch (field.type) {
     case 'name': {
+      if (isJustYesNo(text)) return null; // "yes" is not a name (found by the voice test)
       const name = extractName(text);
       return name ? { text: name } : null;
     }
@@ -29,6 +31,7 @@ export function parseFieldAnswer(field, text, { today = new Date(), fields = {} 
           return { text: fields[field.sameAs].text, same: true };
         }
       }
+      if (isJustYesNo(text)) return null; // nor an address
       const address = extractAddress(text);
       return address ? { text: address } : null;
     }
@@ -55,6 +58,11 @@ export function parseFieldAnswer(field, text, { today = new Date(), fields = {} 
     default:
       return null;
   }
+}
+
+// A bare "yes" / "no" / "हाँ, सही है" said at a name or address question.
+function isJustYesNo(text) {
+  return tokenize(text).length <= 3 && parseYesNo(text) !== null;
 }
 
 // "No date was fixed" for the promised-return question.

@@ -5,6 +5,9 @@
 // Telugu (te) here is new and NOT yet reviewed: the review sheet marks it "new".
 export const R3 = {
   en: {
+    step1Body: 'Tell Arzi your problem in your own words. No typing.',
+    step2Title: 'An advocate reviews it',
+    step2Body: 'An advocate reads the notice and approves it or asks for a fix.',
     tagline: 'Speak your problem. Get a notice reviewed by an advocate.',
     trySampleLoan: 'Try a money-lent sample',
     // lanes
@@ -91,6 +94,7 @@ export const R3 = {
     tapToSpeak: 'Tap to speak',
   },
   hi: {
+    step1Body: 'अपनी समस्या अपने शब्दों में अर्ज़ी को बताइए। कुछ लिखना नहीं है।',
     trySampleLoan: 'उधार वाला नमूना केस आज़माइए',
     confirmLoan: 'आपने पैसे उधार दिए थे और वे वापस नहीं मिले। मैं पैसे वापस माँगने का लीगल नोटिस बनाऊँगी। क्या यह सही है? हाँ या ना बोलिए।',
     consultIntro:
@@ -168,6 +172,7 @@ export const R3 = {
     tapToSpeak: 'दबाकर बोलिए',
   },
   mr: {
+    step1Body: 'तुमची अडचण तुमच्या शब्दांत अर्ज़ीला सांगा. काहीही लिहायचे नाही.',
     trySampleLoan: 'उसन्या पैशांचा नमुना केस करून पाहा',
     confirmLoan: 'तुम्ही पैसे उसने दिले होते आणि ते परत मिळाले नाहीत. पैसे परत मागण्यासाठी मी कायदेशीर नोटीस तयार करेन. हे बरोबर आहे का? हो किंवा नाही म्हणा.',
     consultIntro:
@@ -245,6 +250,7 @@ export const R3 = {
     tapToSpeak: 'दाबून बोला',
   },
   te: {
+    step1Body: 'మీ సమస్యను మీ మాటల్లో అర్జీకి చెప్పండి. టైప్ చేయాల్సిన అవసరం లేదు.',
     trySampleLoan: 'అప్పు నమూనా కేసు ప్రయత్నించండి',
     confirmLoan: 'మీరు డబ్బు అప్పుగా ఇచ్చారు, అది తిరిగి రాలేదు. ఆ డబ్బు తిరిగి అడిగేందుకు నేను లీగల్ నోటీసు తయారు చేస్తాను. ఇది సరైనదేనా? అవును లేదా కాదు అని చెప్పండి.',
     consultIntro:

@@ -4,7 +4,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { t, FIELDS } from '../shared/src/index.js';
+import { t, FIELDS, LOAN_FIELDS, DOCS_TO_BRING } from '../shared/src/index.js';
+import { R3 } from '../shared/src/i18n-r3.js';
 import { TE } from '../shared/src/i18n-te.js';
 import { SAMPLE_SCRIPT } from '../client/src/demo/sampleScript.js';
 import { summaryPairs, cell } from './telugu-sample.mjs';
@@ -22,11 +23,57 @@ w();
 w('**Try it live:** open <https://arzi-2p1d.onrender.com/> in Chrome on your Android phone and choose **తెలుగు**. Telugu is available to everyone.');
 w();
 
-w('## 1. Screen and spoken text');
+// ---------- NEW lines (round 3, 2026-11-28): not reviewed yet ----------
+const { loanSummaryPoints } = await import('../server/src/drafting/loanNotice.js');
+const { LOAN_SAMPLE } = await import('../server/src/demo/sample.js');
+w('## 0. NEW — please check these first');
 w();
-w('| # | Key | English | Telugu (draft) | OK? / correction |');
+w('Added on 28 Nov 2026 for the money-lent notice, the consultation summary, the helplines, the privacy and consent screens and the first-visit walkthrough. **None of these has been checked yet.** Lines marked ⟳ replace an older line you already approved (the wording changed).');
+w();
+w('### 0a. New screen and spoken text');
+w();
+w('| # | Key | English | Telugu (NEW) | OK? / correction |');
 w('|---|---|---|---|---|');
-Object.keys(TE).forEach((key, i) => w(`| ${i + 1} | \`${key}\` | ${cell(t('en', key))} | ${cell(TE[key])} | |`));
+Object.keys(R3.te).forEach((key, i) =>
+  w(`| N${i + 1} | \`${key}\`${key in TE ? ' ⟳' : ''} | ${cell(R3.en[key] ?? t('en', key))} | ${cell(R3.te[key])} | |`),
+);
+w();
+w('### 0b. Money-lent notice: the eight questions');
+w();
+w('| Field | English label | Telugu label (NEW) | English question | Telugu question (NEW) | OK? / correction |');
+w('|---|---|---|---|---|---|');
+for (const f of LOAN_FIELDS) {
+  w(`| ${f.advocateLabel} | ${cell(f.label.en)} | ${cell(f.label.te)} | ${cell(f.question.en)} | ${cell(f.question.te)} | |`);
+}
+w();
+w('### 0c. Money-lent notice: the summary read aloud before consent');
+w();
+w('Shown with the money-lent sample (Amit lent Suresh ₹50,000 by UPI).');
+w();
+w('| Point | English | Telugu (NEW) | OK? / correction |');
+w('|---|---|---|---|');
+{
+  const enF = { ...LOAN_SAMPLE.te.fields, lenderName: { text: 'Amit Verma' }, borrowerName: { text: 'Suresh Patil' }, borrowerAddress: { text: '22 MG Road, Secunderabad 500003' } };
+  const en = loanSummaryPoints(enF, 'en');
+  loanSummaryPoints(LOAN_SAMPLE.te.fields, 'te').forEach((line, i) => w(`| ${i + 1} | ${cell(en[i])} | ${cell(line)} | |`));
+}
+w();
+w('### 0d. Documents to bring (consultation summary)');
+w();
+w('| Problem | English | Telugu (NEW) | OK? / correction |');
+w('|---|---|---|---|');
+for (const [cat, docs] of Object.entries(DOCS_TO_BRING)) {
+  docs.en.forEach((line, i) => w(`| ${i === 0 ? cat : ''} | ${cell(line)} | ${cell(docs.te[i])} | |`));
+}
+w();
+
+w('## 1. Screen and spoken text (reviewed)');
+w();
+w('| # | Key | English | Telugu | OK? / correction |');
+w('|---|---|---|---|---|');
+Object.keys(TE).forEach((key, i) =>
+  w(`| ${i + 1} | \`${key}\` | ${cell(t('en', key))} | ${key in R3.te ? `~~${cell(TE[key])}~~ ⟳ replaced, see 0a` : cell(TE[key])} | |`),
+);
 w();
 
 w('## 2. The seven questions');

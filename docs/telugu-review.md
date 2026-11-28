@@ -6,29 +6,168 @@ Generated from the code by `npm run review:telugu`. Please do not edit the Telug
 
 **Try it live:** open <https://arzi-2p1d.onrender.com/> in Chrome on your Android phone and choose **తెలుగు**. Telugu is available to everyone.
 
-## 1. Screen and spoken text
+## 0. NEW — please check these first
 
-| # | Key | English | Telugu (draft) | OK? / correction |
+Added on 28 Nov 2026 for the money-lent notice, the consultation summary, the helplines, the privacy and consent screens and the first-visit walkthrough. **None of these has been checked yet.** Lines marked ⟳ replace an older line you already approved (the wording changed).
+
+### 0a. New screen and spoken text
+
+| # | Key | English | Telugu (NEW) | OK? / correction |
 |---|---|---|---|---|
-| 1 | `tagline` | Speak your problem. Get a lawyer‑checked notice. | మీ సమస్య చెప్పండి. లాయర్ పరిశీలించిన నోటీసు పొందండి. | |
+| N1 | `step1Body` ⟳ | Tell Arzi your problem in your own words. No typing. | మీ సమస్యను మీ మాటల్లో అర్జీకి చెప్పండి. టైప్ చేయాల్సిన అవసరం లేదు. | |
+| N2 | `trySampleLoan` | Try a money-lent sample | అప్పు నమూనా కేసు ప్రయత్నించండి | |
+| N3 | `confirmLoan` | You lent money and it has not been returned. I will make a legal notice asking for it back. Is that right? Say yes or no. | మీరు డబ్బు అప్పుగా ఇచ్చారు, అది తిరిగి రాలేదు. ఆ డబ్బు తిరిగి అడిగేందుకు నేను లీగల్ నోటీసు తయారు చేస్తాను. ఇది సరైనదేనా? అవును లేదా కాదు అని చెప్పండి. | |
+| N4 | `consultIntro` | This problem needs a lawyer’s advice, so Arzi will not draft a document for it. I can write a short case summary that an advocate can read before a free consultation. | ఈ సమస్యకు లాయర్ సలహా అవసరం, కాబట్టి అర్జీ దీనికి పత్రం తయారు చేయదు. ఉచిత సలహాకు ముందు ఒక లాయర్ చదవగలిగేలా నేను చిన్న కేసు సారాంశం రాయగలను. | |
+| N5 | `consultAsk` | Shall I save this summary and send it to an advocate as a consultation request? Say yes or no. | ఈ సారాంశాన్ని సేవ్ చేసి, సలహా కోసం అభ్యర్థనగా లాయర్‌కు పంపమంటారా? అవును లేదా కాదు అని చెప్పండి. | |
+| N6 | `consultSaved` | Done. Your consultation request is saved. Here is what happens next. | అయింది. మీ సలహా అభ్యర్థన సేవ్ అయింది. తర్వాత ఏమి జరుగుతుందో వినండి. | |
+| N7 | `consultNotSaved` | Okay, nothing is saved. You can still get free legal help on 15100. | సరే, ఏదీ సేవ్ చేయలేదు. ఉచిత న్యాయ సహాయం కోసం మీరు 15100కి కాల్ చేయవచ్చు. | |
+| N8 | `emergency` ⟳ | This sounds like an emergency or a threat. Please call 112 right now. I have stopped making the notice. | ఇది అత్యవసర పరిస్థితి లేదా బెదిరింపులా ఉంది. దయచేసి ఇప్పుడే 112కి కాల్ చేయండి. నేను నోటీసు తయారు చేయడం ఆపేశాను. | |
+| N9 | `cyberStop` | This sounds like online fraud. Please call 1930, the cyber crime helpline, right away. I have stopped here. | ఇది ఆన్‌లైన్ మోసంలా ఉంది. దయచేసి వెంటనే 1930, సైబర్ క్రైమ్ హెల్ప్‌లైన్‌కు కాల్ చేయండి. నేను ఇక్కడే ఆపుతున్నాను. | |
+| N10 | `consultTitle` | Consultation request | సలహా అభ్యర్థన | |
+| N11 | `consultSavedNote` | Saved. An advocate will read this summary before your consultation. | సేవ్ అయింది. సలహాకు ముందు ఒక లాయర్ ఈ సారాంశాన్ని చదువుతారు. | |
+| N12 | `consultNotSavedNote` | Nothing was saved. You can still call for free legal help. | ఏదీ సేవ్ చేయలేదు. ఉచిత న్యాయ సహాయం కోసం మీరు ఇప్పటికీ కాల్ చేయవచ్చు. | |
+| N13 | `consultMaking` | Writing your case summary… | మీ కేసు సారాంశం రాస్తున్నాను… | |
+| N14 | `consultWhatNext` | What happens next | తర్వాత ఏమి జరుగుతుంది | |
+| N15 | `consultNext1` | An advocate reads your case summary. | ఒక లాయర్ మీ కేసు సారాంశాన్ని చదువుతారు. | |
+| N16 | `consultNext2` | Keep the documents listed below ready. | కింద ఉన్న పత్రాలను సిద్ధంగా ఉంచుకోండి. | |
+| N17 | `consultNext3` | For free legal help any time, call 15100 (NALSA, free legal aid). | ఉచిత న్యాయ సహాయం కోసం ఎప్పుడైనా 15100 (నల్సా, ఉచిత న్యాయ సహాయం)కి కాల్ చేయండి. | |
+| N18 | `consultYours` | Your case summary | మీ కేసు సారాంశం | |
+| N19 | `consultEnglish` | In English (for the advocate) | ఇంగ్లీషులో (లాయర్ కోసం) | |
+| N20 | `consultFacts` | What happened | ఏమి జరిగింది | |
+| N21 | `consultDates` | Dates | తేదీలు | |
+| N22 | `consultAmounts` | Amounts | మొత్తాలు | |
+| N23 | `consultPeople` | People involved | సంబంధిత వ్యక్తులు | |
+| N24 | `consultDocs` | Documents to bring | తీసుకురావాల్సిన పత్రాలు | |
+| N25 | `consultAsSaid` | In your words | మీ మాటల్లో | |
+| N26 | `cat_property` | Property or land | భూమి లేదా ఆస్తి | |
+| N27 | `cat_family` | Family matter | కుటుంబ విషయం | |
+| N28 | `cat_employment` | Job or salary | ఉద్యోగం లేదా జీతం | |
+| N29 | `cat_cheque` | Cheque bounce | చెక్ బౌన్స్ | |
+| N30 | `cat_consumer` | Consumer complaint | వినియోగదారు ఫిర్యాదు | |
+| N31 | `cat_other` | Other legal problem | ఇతర న్యాయ సమస్య | |
+| N32 | `kind_deposit` | Deposit notice | డిపాజిట్ నోటీసు | |
+| N33 | `kind_loan` | Money lent notice | అప్పు డబ్బు నోటీసు | |
+| N34 | `helplinesTitle` | Get help now | ఇప్పుడే సహాయం పొందండి | |
+| N35 | `help112` | Police, ambulance, any emergency | పోలీసు, అంబులెన్స్, ఏ అత్యవసరమైనా | |
+| N36 | `help1930` | Cyber crime and online fraud | సైబర్ క్రైమ్, ఆన్‌లైన్ మోసం | |
+| N37 | `help15100` | Free legal aid (NALSA) | ఉచిత న్యాయ సహాయం (నల్సా) | |
+| N38 | `callNow` ⟳ | Call {n} | {n}కి కాల్ చేయండి | |
+| N39 | `verifiedBadge` ⟳ | Reviewed by an advocate | లాయర్ పరిశీలించినది | |
+| N40 | `verifiedBody` ⟳ | Every notice is reviewed by an advocate before it is final. | ప్రతి నోటీసును ఖరారు చేసే ముందు ఒక లాయర్ పరిశీలిస్తారు. | |
+| N41 | `privateBadge` ⟳ | Your details stay private | మీ వివరాలు సురక్షితం | |
+| N42 | `privateBody` ⟳ | No login or phone number. Your notice is seen only by you and the reviewing advocate. If you choose AI, your voice is processed by our speech services to create it. | లాగిన్ లేదు, ఫోన్ నంబర్ లేదు. మీ నోటీసును మీరు, పరిశీలించే లాయర్ మాత్రమే చూస్తారు. మీరు AI ఎంచుకుంటే, నోటీసు తయారు చేయడానికి మీ గొంతును మా స్పీచ్ సేవలు ప్రాసెస్ చేస్తాయి. | |
+| N43 | `footerTool` | Arzi is a document tool. It does not give legal advice or recommend lawyers. | అర్జీ ఒక పత్రాలు తయారు చేసే సాధనం. ఇది న్యాయ సలహా ఇవ్వదు, లాయర్లను సిఫార్సు చేయదు. | |
+| N44 | `reviewingAdvocate` | Reviewing advocate | పరిశీలించే లాయర్ | |
+| N45 | `enrolment` | Enrolment no. | నమోదు సంఖ్య | |
+| N46 | `practiceArea` | Area of practice | ప్రాక్టీస్ రంగం | |
+| N47 | `deleteAll` | Delete my documents | నా పత్రాలను తొలగించండి | |
+| N48 | `deleteConfirm` | Delete all your documents, consent recordings and PDFs from Arzi? This cannot be undone. | అర్జీ నుండి మీ అన్ని పత్రాలు, అంగీకార రికార్డింగ్‌లు, PDFలను తొలగించాలా? దీన్ని తిరిగి తేలేరు. | |
+| N49 | `deleteYes` | Delete everything | అన్నీ తొలగించండి | |
+| N50 | `deleteNo` | Cancel | రద్దు చేయండి | |
+| N51 | `deleted` | Your documents have been deleted from Arzi. | మీ పత్రాలు అర్జీ నుండి తొలగించబడ్డాయి. | |
+| N52 | `deleteFailed` | Could not delete. Check your internet and try again. | తొలగించలేకపోయాను. ఇంటర్నెట్ చూసి మళ్ళీ ప్రయత్నించండి. | |
+| N53 | `consentSheetTitle` | Before you start | మొదలుపెట్టే ముందు | |
+| N54 | `consentSheetBody` | Arzi can use AI speech services ({providers}) to understand you better. Your voice and the details you give are processed by them only to create your document. | మిమ్మల్ని బాగా అర్థం చేసుకోవడానికి అర్జీ AI స్పీచ్ సేవలను ({providers}) ఉపయోగించగలదు. మీ గొంతు, వివరాలను అవి మీ పత్రం తయారు చేయడానికి మాత్రమే ప్రాసెస్ చేస్తాయి. | |
+| N55 | `consentSheetNo` | Without AI, Arzi uses your browser’s free speech recognition and simple drafting. | AI లేకుండా, అర్జీ మీ బ్రౌజర్ ఉచిత వాయిస్ గుర్తింపు, సాధారణ డ్రాఫ్ట్‌ను వాడుతుంది. | |
+| N56 | `consentSheetDpdp` | Your data is handled in line with India’s Digital Personal Data Protection Act, 2023. You can change this any time under “Privacy & AI”. | మీ డేటాను భారత డిజిటల్ వ్యక్తిగత డేటా రక్షణ చట్టం, 2023కి అనుగుణంగా నిర్వహిస్తాము. దీన్ని ఎప్పుడైనా “గోప్యత & AI”లో మార్చవచ్చు. | |
+| N57 | `consentAccept` | Accept & continue | అంగీకరించి కొనసాగండి | |
+| N58 | `consentDecline` | Use without AI | AI లేకుండా వాడండి | |
+| N59 | `privacyLink` | Privacy & AI | గోప్యత & AI | |
+| N60 | `walk1Title` | Speak your problem | మీ సమస్యను చెప్పండి | |
+| N61 | `walk1Body` | Tell Arzi what happened, in your own words and language. No typing. | ఏమి జరిగిందో మీ మాటల్లో, మీ భాషలో అర్జీకి చెప్పండి. టైప్ చేయనక్కర్లేదు. | |
+| N62 | `walk2Title` | An advocate reviews it | లాయర్ పరిశీలిస్తారు | |
+| N63 | `walk2Body` | Arzi drafts the notice, and an advocate reviews it before it is final. | అర్జీ నోటీసు తయారు చేస్తుంది, ఖరారుకు ముందు ఒక లాయర్ దాన్ని పరిశీలిస్తారు. | |
+| N64 | `walk3Title` | Hear it and agree | విని అంగీకరించండి | |
+| N65 | `walk3Body` | Arzi reads it back in simple words. You agree by voice, then download or share it. | అర్జీ సులభమైన మాటల్లో చదివి వినిపిస్తుంది. మీరు మాటతో అంగీకరించి, డౌన్‌లోడ్ లేదా షేర్ చేస్తారు. | |
+| N66 | `walkNext` | Next | తర్వాత | |
+| N67 | `walkSkip` | Skip | దాటవేయండి | |
+| N68 | `walkDone` | Get started | మొదలుపెట్టండి | |
+| N69 | `howItWorksLink` | How it works | ఇది ఎలా పనిచేస్తుంది | |
+| N70 | `micNoteTitle` | Arzi needs your microphone to hear you | మీ మాట వినడానికి అర్జీకి మైక్ కావాలి | |
+| N71 | `micNoteBody` | Your browser will ask for permission next. Please tap “Allow”. | ఇప్పుడు మీ బ్రౌజర్ అనుమతి అడుగుతుంది. దయచేసి “Allow” నొక్కండి. | |
+| N72 | `micNoteOk` | Continue | కొనసాగండి | |
+| N73 | `tapToSpeak` ⟳ | Tap to speak | నొక్కి మాట్లాడండి | |
+
+### 0b. Money-lent notice: the eight questions
+
+| Field | English label | Telugu label (NEW) | English question | Telugu question (NEW) | OK? / correction |
+|---|---|---|---|---|---|
+| Lender name | Your full name | మీ పూర్తి పేరు | What is your full name? | మీ పూర్తి పేరు ఏమిటి? | |
+| Lender address | Your address | మీ చిరునామా | What is your full address? | మీ పూర్తి చిరునామా ఏమిటి? | |
+| Borrower name | Borrower’s name | అప్పు తీసుకున్నవారి పేరు | What is the full name of the person you lent the money to? | మీరు ఎవరికి డబ్బు అప్పుగా ఇచ్చారు? వారి పూర్తి పేరు ఏమిటి? | |
+| Borrower address | Borrower’s address | అప్పు తీసుకున్నవారి చిరునామా | What is their address? If it is the same as yours, say “same”. | వారి చిరునామా ఏమిటి? మీ చిరునామాయే అయితే “అదే” అని చెప్పండి. | |
+| Amount lent | Amount lent | అప్పుగా ఇచ్చిన మొత్తం | How much money did you lend, in rupees? | మీరు ఎన్ని రూపాయలు అప్పుగా ఇచ్చారు? | |
+| Date given | Date you gave the money | డబ్బు ఇచ్చిన తేదీ | On what date did you give the money? | మీరు ఏ తేదీన డబ్బు ఇచ్చారు? | |
+| Promised return | Promised return date | తిరిగి ఇస్తానన్న తేదీ | By what date did they promise to return it? If no date was fixed, say “no date”. | వారు ఏ తేదీలోగా తిరిగి ఇస్తామని మాట ఇచ్చారు? తేదీ ఏదీ చెప్పకపోతే “తేదీ లేదు” అని చెప్పండి. | |
+| Paid by | How you gave the money | డబ్బు ఎలా ఇచ్చారు | How did you give the money: cash, UPI, or bank transfer? | మీరు డబ్బు ఎలా ఇచ్చారు: నగదుగా, యూపీఐ ద్వారా, లేదా బ్యాంక్ ట్రాన్స్‌ఫర్? | |
+
+### 0c. Money-lent notice: the summary read aloud before consent
+
+Shown with the money-lent sample (Amit lent Suresh ₹50,000 by UPI).
+
+| Point | English | Telugu (NEW) | OK? / correction |
+|---|---|---|---|
+| 1 | This is a legal notice from you, Amit Verma, to Suresh Patil, at 22 MG Road, Secunderabad 500003. | ఇది మీ నుండి, అమిత్ వర్మ నుండి, సురేష్ పాటిల్కు, 22 ఎంజీ రోడ్, సికింద్రాబాద్ 500003 చిరునామాకు పంపే లీగల్ నోటీసు. | |
+| 2 | It says that you lent ₹50,000 to them on 10 June 2026, through UPI, and they promised to return it by 10 August 2026, and that the money has not been returned. | మీరు 10 జూన్ 2026న యూపీఐ ద్వారా ₹50,000 అప్పుగా ఇచ్చారని, వారు 10 ఆగస్టు 2026లోగా తిరిగి ఇస్తామని మాట ఇచ్చారని, ఆ డబ్బు ఇంకా తిరిగి రాలేదని ఇందులో ఉంది. | |
+| 3 | It asks them to return ₹50,000. It does not ask for anything more now, but it keeps your right to ask for interest and legal costs later, if you go to court. | ఇందులో వారిని ₹50,000 తిరిగి ఇవ్వమని అడిగారు. ప్రస్తుతం ఇంతకంటే ఎక్కువ ఏమీ అడగలేదు, కానీ మీరు కోర్టుకు వెళ్తే తర్వాత వడ్డీ, న్యాయ ఖర్చులు అడిగే హక్కు మీకు ఉంటుంది. | |
+| 4 | They get 15 days from receiving the notice to pay you. | నోటీసు అందిన తర్వాత డబ్బు తిరిగి ఇవ్వడానికి వారికి 15 రోజుల సమయం ఉంది. | |
+| 5 | If they do not pay within 15 days, you can file a case to get your money back. An advocate checks this notice before it is final. | 15 రోజుల్లో డబ్బు తిరిగి ఇవ్వకపోతే, మీ డబ్బు తిరిగి పొందడానికి మీరు కేసు వేయవచ్చు. ఈ నోటీసు ఖరారు కావడానికి ముందు ఒక లాయర్ దీన్ని పరిశీలిస్తారు. | |
+
+### 0d. Documents to bring (consultation summary)
+
+| Problem | English | Telugu (NEW) | OK? / correction |
+|---|---|---|---|
+| property | Sale deed or title papers | అమ్మకపు దస్తావేజు లేదా హక్కు పత్రాలు | |
+|  | Property tax receipts | ఆస్తి పన్ను రసీదులు | |
+|  | Any agreement or letters about the property | ఆస్తికి సంబంధించిన ఒప్పందం లేదా లేఖలు | |
+|  | ID proof | గుర్తింపు కార్డు | |
+| family | Marriage certificate or photos | పెళ్లి సర్టిఫికెట్ లేదా ఫోటోలు | |
+|  | Children’s birth certificates | పిల్లల జనన ధృవీకరణ పత్రాలు | |
+|  | Proof of income and expenses | ఆదాయం, ఖర్చుల రుజువులు | |
+|  | Any messages or complaints already made | ఇప్పటికే చేసిన ఫిర్యాదులు లేదా మెసేజ్‌లు | |
+|  | ID proof | గుర్తింపు కార్డు | |
+| employment | Appointment letter or ID card | నియామక పత్రం లేదా ఐడీ కార్డు | |
+|  | Salary slips or bank statements | జీతం స్లిప్పులు లేదా బ్యాంక్ స్టేట్‌మెంట్లు | |
+|  | Attendance records | హాజరు రికార్డులు | |
+|  | Termination letter or messages from the employer | ఉద్యోగం నుండి తీసేసిన లేఖ లేదా యజమాని మెసేజ్‌లు | |
+|  | ID proof | గుర్తింపు కార్డు | |
+| cheque | The bounced cheque | బౌన్స్ అయిన చెక్ | |
+|  | Bank’s return memo | బ్యాంక్ రిటర్న్ మెమో | |
+|  | Proof of the debt (agreement, messages) | అప్పుకు రుజువు (ఒప్పందం, మెసేజ్‌లు) | |
+|  | Any notice already sent | ఇప్పటికే పంపిన నోటీసు | |
+|  | ID proof | గుర్తింపు కార్డు | |
+| consumer | Bill or invoice | బిల్లు లేదా ఇన్‌వాయిస్ | |
+|  | Warranty card | వారంటీ కార్డు | |
+|  | Photos of the problem | సమస్య ఫోటోలు | |
+|  | Complaint emails or messages to the seller | విక్రేతకు పంపిన ఫిర్యాదులు లేదా మెసేజ్‌లు | |
+|  | ID proof | గుర్తింపు కార్డు | |
+| other | Any papers, receipts or agreements about the problem | సమస్యకు సంబంధించిన పత్రాలు, రసీదులు లేదా ఒప్పందాలు | |
+|  | Messages or letters exchanged | పంపుకున్న మెసేజ్‌లు లేదా లేఖలు | |
+|  | ID proof | గుర్తింపు కార్డు | |
+
+## 1. Screen and spoken text (reviewed)
+
+| # | Key | English | Telugu | OK? / correction |
+|---|---|---|---|---|
+| 1 | `tagline` | Speak your problem. Get a notice reviewed by an advocate. | మీ సమస్య చెప్పండి. లాయర్ పరిశీలించిన నోటీసు పొందండి. | |
 | 2 | `taglineAccent` | notice | నోటీసు | |
 | 3 | `chooseLanguage` | Choose your language | మీ భాషను ఎంచుకోండి | |
-| 4 | `tapToSpeak` | Tap and speak | నొక్కి మాట్లాడండి | |
+| 4 | `tapToSpeak` | Tap to speak | ~~నొక్కి మాట్లాడండి~~ ⟳ replaced, see 0a | |
 | 5 | `greeting` | Namaste, I am Arzi. I help you make a legal notice by speaking. Please tell me your problem in your own words. | నమస్కారం, నేను అర్జీ. మాట్లాడి లీగల్ నోటీసు తయారు చేయడంలో నేను మీకు సహాయం చేస్తాను. దయచేసి మీ సమస్యను మీ మాటల్లో చెప్పండి. | |
 | 6 | `notLegalAdvice` | Prototype — not legal advice | ప్రోటోటైప్ — ఇది న్యాయ సలహా కాదు | |
 | 7 | `unsupportedBrowser` | Voice input does not work in this browser. Please open Arzi in Google Chrome or Microsoft Edge. | ఈ బ్రౌజర్‌లో మాటలతో పని చేయదు. దయచేసి అర్జీని Google Chrome లేదా Microsoft Edgeలో తెరవండి. | |
 | 8 | `history` | My documents | నా పత్రాలు | |
 | 9 | `howItWorks` | How it works | ఇది ఎలా పని చేస్తుంది | |
 | 10 | `step1Title` | Speak | మాట్లాడండి | |
-| 11 | `step1Body` | Tell Arzi about your deposit in your own words. No typing. | మీ డిపాజిట్ గురించి మీ మాటల్లో అర్జీకి చెప్పండి. టైప్ చేయాల్సిన అవసరం లేదు. | |
-| 12 | `step2Title` | An advocate checks it | లాయర్ పరిశీలిస్తారు | |
-| 13 | `step2Body` | A lawyer reads the notice and approves it or asks for a fix. | ఒక లాయర్ నోటీసును చదివి ఆమోదిస్తారు, లేదా సవరణ అడుగుతారు. | |
+| 11 | `step1Body` | Tell Arzi your problem in your own words. No typing. | ~~మీ డిపాజిట్ గురించి మీ మాటల్లో అర్జీకి చెప్పండి. టైప్ చేయాల్సిన అవసరం లేదు.~~ ⟳ replaced, see 0a | |
+| 12 | `step2Title` | An advocate reviews it | లాయర్ పరిశీలిస్తారు | |
+| 13 | `step2Body` | An advocate reads the notice and approves it or asks for a fix. | ఒక లాయర్ నోటీసును చదివి ఆమోదిస్తారు, లేదా సవరణ అడుగుతారు. | |
 | 14 | `step3Title` | Hear it and agree | విని, అంగీకరించండి | |
 | 15 | `step3Body` | Arzi reads it to you in simple words. You say yes, and get the PDF. | అర్జీ సులభమైన మాటల్లో చదివి వినిపిస్తుంది. మీరు అవును అని చెప్పి PDF పొందండి. | |
-| 16 | `verifiedBadge` | Advocate-verified | లాయర్ పరిశీలించినది | |
-| 17 | `verifiedBody` | Every notice is checked by an advocate before it is final. | ప్రతి నోటీసును ఖరారు చేసే ముందు ఒక లాయర్ పరిశీలిస్తారు. | |
-| 18 | `privateBadge` | Your details stay private | మీ వివరాలు గోప్యంగా ఉంటాయి | |
-| 19 | `privateBody` | No login, no phone number. Only you and the checking advocate see your notice. | లాగిన్ లేదు, ఫోన్ నంబర్ లేదు. మీ నోటీసును మీరు, పరిశీలించే లాయర్ మాత్రమే చూస్తారు. | |
+| 16 | `verifiedBadge` | Reviewed by an advocate | ~~లాయర్ పరిశీలించినది~~ ⟳ replaced, see 0a | |
+| 17 | `verifiedBody` | Every notice is reviewed by an advocate before it is final. | ~~ప్రతి నోటీసును ఖరారు చేసే ముందు ఒక లాయర్ పరిశీలిస్తారు.~~ ⟳ replaced, see 0a | |
+| 18 | `privateBadge` | Your details stay private | ~~మీ వివరాలు గోప్యంగా ఉంటాయి~~ ⟳ replaced, see 0a | |
+| 19 | `privateBody` | No login or phone number. Your notice is seen only by you and the reviewing advocate. If you choose AI, your voice is processed by our speech services to create it. | ~~లాగిన్ లేదు, ఫోన్ నంబర్ లేదు. మీ నోటీసును మీరు, పరిశీలించే లాయర్ మాత్రమే చూస్తారు.~~ ⟳ replaced, see 0a | |
 | 20 | `trySample` | Try a sample case | ఒక నమూనా కేసు చూడండి | |
 | 21 | `trySampleHelp` | Watch Arzi take a sample case by voice. No microphone needed. | అర్జీ మాటలతో ఒక నమూనా కేసును ఎలా తీసుకుంటుందో చూడండి. మైక్రోఫోన్ అవసరం లేదు. | |
 | 22 | `skipToApproved` | Skip to an approved document | నేరుగా ఆమోదించిన పత్రానికి వెళ్ళండి | |
@@ -54,10 +193,10 @@ Generated from the code by `npm run review:telugu`. Please do not edit the Telug
 | 42 | `offerNote` | Shall I note your problem so an advocate can look at it? Say yes or no. | ఒక లాయర్ చూడటానికి మీ సమస్యను నమోదు చేయమంటారా? అవును లేదా కాదు అని చెప్పండి. | |
 | 43 | `noted` | I have noted your problem. An advocate will look at it. Thank you. | మీ సమస్యను నమోదు చేశాను. ఒక లాయర్ దాన్ని చూస్తారు. ధన్యవాదాలు. | |
 | 44 | `notNoted` | Okay. Thank you for using Arzi. | సరే. అర్జీని ఉపయోగించినందుకు ధన్యవాదాలు. | |
-| 45 | `emergency` | This sounds like an emergency. Please call 112 right now. I have stopped making the notice. | ఇది అత్యవసర పరిస్థితిలా ఉంది. దయచేసి ఇప్పుడే 112కి కాల్ చేయండి. నేను నోటీసు తయారు చేయడం ఆపేశాను. | |
+| 45 | `emergency` | This sounds like an emergency or a threat. Please call 112 right now. I have stopped making the notice. | ~~ఇది అత్యవసర పరిస్థితిలా ఉంది. దయచేసి ఇప్పుడే 112కి కాల్ చేయండి. నేను నోటీసు తయారు చేయడం ఆపేశాను.~~ ⟳ replaced, see 0a | |
 | 46 | `emergencyTitle` | Emergency? Call 112 | అత్యవసరమా? 112కి కాల్ చేయండి | |
 | 47 | `emergencyBody` | If you are in danger or someone has hurt you, call 112 now. Arzi has stopped making the notice. | మీరు ప్రమాదంలో ఉంటే లేదా ఎవరైనా మిమ్మల్ని గాయపరిచి ఉంటే, ఇప్పుడే 112కి కాల్ చేయండి. అర్జీ నోటీసు తయారు చేయడం ఆపేసింది. | |
-| 48 | `callNow` | Call 112 | 112కి కాల్ చేయండి | |
+| 48 | `callNow` | Call {n} | ~~112కి కాల్ చేయండి~~ ⟳ replaced, see 0a | |
 | 49 | `confirmHeard` | I heard: {value}. Is that right? Say yes or no. | నేను విన్నది: {value}. ఇది సరైనదేనా? అవును లేదా కాదు అని చెప్పండి. | |
 | 50 | `sayAgain` | Okay, please say it again. | సరే, దయచేసి మళ్ళీ చెప్పండి. | |
 | 51 | `pleaseType` | Please type it, so I get it exactly right. | సరిగ్గా రాయడానికి, దయచేసి దీన్ని టైప్ చేయండి. | |
@@ -176,7 +315,16 @@ Arzi understands Telugu answers by looking for these words. Please add words peo
 |---|---|---|---|
 | Yes / no | `YES` | అవును, ఔను, అవునండి, సరే, సరి, సరైనది, సరిగ్గా, కరెక్ట్, ఓకే, హా | |
 | Yes / no | `NO` | కాదు, కాదండి, లేదు, లేదండి, వద్దు, తప్పు, సరికాదు, సరి కాదు | |
-| Problem type, emergency, language switch, consent, corrections | `EMERGENCY` | కాపాడండి, కొట్టాడు, కొట్టారు, కొట్టింది, కొడుతున్నాడు, దాడి, చంపుతా, చంపేస్తా, చంపుతాను, కత్తి, రక్తం, గాయం, హింస, ప్రమాదంలో | |
+| Problem type, emergency, language switch, consent, corrections | `EMERGENCY` | కాపాడండి, కొట్టాడు, కొట్టారు, కొట్టింది, కొడుతున్నాడు, దాడి, చంపుతా, చంపేస్తా, చంపుతాను, కత్తి, రక్తం, గాయం, హింస, ప్రమాదంలో, బెదిరింపు, బెదిరిస్తున్నాడు, బెదిరించాడు | |
+| Problem type, emergency, language switch, consent, corrections | `CYBER` | సైబర్, ఓటీపీ, ఆన్‌లైన్ మోసం, హ్యాక్ | |
+| Problem type, emergency, language switch, consent, corrections | `LOAN` | అప్పు, అప్పుగా, లోన్, చేబదులు | |
+| Problem type, emergency, language switch, consent, corrections | `PERSON` | స్నేహితుడు, స్నేహితుడికి, ఫ్రెండ్, బంధువు, అన్న, తమ్ముడు, పక్కింటి | |
+| Problem type, emergency, language switch, consent, corrections | `GAVE` | ఇచ్చాను, ఇచ్చా, ఇచ్చిన | |
+| Problem type, emergency, language switch, consent, corrections | `cheque` | చెక్ బౌన్స్ | |
+| Problem type, emergency, language switch, consent, corrections | `property` | భూమి, ఆస్తి, స్థలం, ప్లాట్, బిల్డర్, కబ్జా | |
+| Problem type, emergency, language switch, consent, corrections | `family` | విడాకులు, భర్త, భార్య, కట్నం, పెళ్లి, అత్తగారు | |
+| Problem type, emergency, language switch, consent, corrections | `employment` | జీతం, ఉద్యోగం, కంపెనీ, బాస్ | |
+| Problem type, emergency, language switch, consent, corrections | `consumer` | వినియోగదారు, వారంటీ, ఆర్డర్, డెలివరీ, షాప్, దుకాణం | |
 | Problem type, emergency, language switch, consent, corrections | `DEPOSIT` | డిపాజిట్, డిపాజిట్టు, అడ్వాన్స్, అడ్వాన్సు, సెక్యూరిటీ, సెక్యూరిటీ డిపాజిట్ | |
 | Problem type, emergency, language switch, consent, corrections | `LANDLORD` | యజమాని, ఇంటి యజమాని, ఓనర్, ఇంటి ఓనర్, అద్దె, పీజీ, హాస్టల్, రూమ్ | |
 | Problem type, emergency, language switch, consent, corrections | `MONEY_BACK` | తిరిగి, ఇవ్వలేదు, ఇవ్వడం లేదు, డబ్బులు, డబ్బు | |
@@ -193,6 +341,10 @@ Arzi understands Telugu answers by looking for these words. Please add words peo
 | Problem type, emergency, language switch, consent, corrections | `amount` | మొత్తం, డబ్బు, రూపాయలు, డిపాజిట్ | |
 | Problem type, emergency, language switch, consent, corrections | `movedOut` | ఖాళీ, వదిలిన, వదిలేసిన | |
 | Problem type, emergency, language switch, consent, corrections | `due` | బాకీ, పెండింగ్, ఎప్పటి నుంచి | |
+| Problem type, emergency, language switch, consent, corrections | `other` | వారి, అతని, ఆమె, స్నేహితుడు | |
+| Problem type, emergency, language switch, consent, corrections | `given` | ఇచ్చిన, ఇచ్చాను | |
+| Problem type, emergency, language switch, consent, corrections | `promise` | మాట, హామీ | |
+| Problem type, emergency, language switch, consent, corrections | `payment` | నగదు, యూపీఐ, ఎలా | |
 | Numbers | `1` | ఒకటి, ఒక, రెండు, మూడు, నాలుగు, ఐదు, అయిదు | |
 | Numbers | `6` | ఆరు, ఏడు, ఎనిమిది, తొమ్మిది, పది | |
 | Numbers | `11` | పదకొండు, పన్నెండు, పదమూడు, పద్నాలుగు, పదిహేను | |
@@ -215,7 +367,8 @@ Arzi understands Telugu answers by looking for these words. Please add words peo
 | Days, weeks, months, years (word starts) | `week` | వారం, వారాల, వారాలు | |
 | Days, weeks, months, years (word starts) | `month` | నెల | |
 | Days, weeks, months, years (word starts) | `year` | సంవత్సర, ఏడాది, ఏళ్ల | |
-| "Same address" | `FIELDS` | మీ పూర్తి పేరు, మీ పూర్తి పేరు ఏమిటి?, అద్దె ఇంటి చిరునామా, మీరు అద్దెకు ఉన్న ఇల్లు లేదా పీజీ పూర్తి చిరునామా చెప్పండి., ఇంటి యజమాని పేరు, మీ ఇంటి యజమాని లేదా పీజీ యజమాని పూర్తి పేరు ఏమిటి?, యజమాని చిరునామా, మీ ఇంటి యజమాని చిరునామా ఏమిటి? అదే భవనం అయితే “అదే” అని చెప్పండి., డిపాజిట్ మొత్తం, మీరు ఎన్ని రూపాయలు సెక్యూరిటీ డిపాజిట్ కట్టారు?, ఇల్లు ఖాళీ చేసిన తేదీ, మీరు ఏ తేదీన ఇల్లు ఖాళీ చేశారు?, డిపాజిట్ ఎప్పటి నుంచి బాకీ, డిపాజిట్ ఎప్పుడు తిరిగి ఇవ్వాల్సి ఉంది? లేదా ఎంత కాలంగా బాకీ ఉంది? | |
+| "Same address" | `DEPOSIT_FIELDS` | మీ పూర్తి పేరు, మీ పూర్తి పేరు ఏమిటి?, అద్దె ఇంటి చిరునామా, మీరు అద్దెకు ఉన్న ఇల్లు లేదా పీజీ పూర్తి చిరునామా చెప్పండి., ఇంటి యజమాని పేరు, మీ ఇంటి యజమాని లేదా పీజీ యజమాని పూర్తి పేరు ఏమిటి?, యజమాని చిరునామా, మీ ఇంటి యజమాని చిరునామా ఏమిటి? అదే భవనం అయితే “అదే” అని చెప్పండి., డిపాజిట్ మొత్తం, మీరు ఎన్ని రూపాయలు సెక్యూరిటీ డిపాజిట్ కట్టారు?, ఇల్లు ఖాళీ చేసిన తేదీ, మీరు ఏ తేదీన ఇల్లు ఖాళీ చేశారు?, డిపాజిట్ ఎప్పటి నుంచి బాకీ, డిపాజిట్ ఎప్పుడు తిరిగి ఇవ్వాల్సి ఉంది? లేదా ఎంత కాలంగా బాకీ ఉంది? | |
+| "Same address" | `LOAN_FIELDS` | మీ పూర్తి పేరు, మీ పూర్తి పేరు ఏమిటి?, మీ చిరునామా, మీ పూర్తి చిరునామా ఏమిటి?, అప్పు తీసుకున్నవారి పేరు, మీరు ఎవరికి డబ్బు అప్పుగా ఇచ్చారు? వారి పూర్తి పేరు ఏమిటి?, అప్పు తీసుకున్నవారి చిరునామా, వారి చిరునామా ఏమిటి? మీ చిరునామాయే అయితే “అదే” అని చెప్పండి., అప్పుగా ఇచ్చిన మొత్తం, మీరు ఎన్ని రూపాయలు అప్పుగా ఇచ్చారు?, డబ్బు ఇచ్చిన తేదీ, మీరు ఏ తేదీన డబ్బు ఇచ్చారు?, తిరిగి ఇస్తానన్న తేదీ, వారు ఏ తేదీలోగా తిరిగి ఇస్తామని మాట ఇచ్చారు? తేదీ ఏదీ చెప్పకపోతే “తేదీ లేదు” అని చెప్పండి., డబ్బు ఎలా ఇచ్చారు, మీరు డబ్బు ఎలా ఇచ్చారు: నగదుగా, యూపీఐ ద్వారా, లేదా బ్యాంక్ ట్రాన్స్‌ఫర్? | |
 | "Same address" | `SAME_ADDRESS_WORDS` | అదే, అదే చిరునామా, సేమ్ | |
 
 ## 5. Sample case (what "Try a sample case" types in Telugu)
