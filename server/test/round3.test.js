@@ -111,3 +111,12 @@ test('the reviewing advocate is shown with factual details only (demo enrolment 
   assert.match(cfg.advocate.enrolment, /sample, demo only/);
   assert.doesNotMatch(JSON.stringify(cfg), /rating|top|best|success/i);
 });
+
+test('consultation summary lists are plain text, even when the AI returns objects', async () => {
+  const { list } = await import('../src/routes/consultations.js');
+  assert.deepEqual(list([{ date: 'March 2025', event: 'started work' }, 'plain line', null, { amount: '₹36,000', for: { what: 'salary' } }]), [
+    'March 2025 — started work',
+    'plain line',
+    '₹36,000 — salary',
+  ]);
+});

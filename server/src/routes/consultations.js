@@ -30,9 +30,17 @@ const insertDoc = db.prepare(`
   INSERT INTO documents (id, user_id, kind, language, status, transcript, fields_json, is_sample)
   VALUES (@id, @userId, 'consultation', @lang, 'requested', @transcript, @summary, @isSample)`);
 
-const list = (x, max = 8) =>
+// One list item as plain text. The model sometimes returns small objects
+// ({ "date": "March 2025", "event": "started work" }) instead of sentences:
+// join their values ("March 2025 — started work"), never "[object Object]".
+const itemText = (x) => {
+  if (x === null || x === undefined) return '';
+  if (typeof x === 'object') return Object.values(x).map(itemText).filter(Boolean).join(' — ');
+  return String(x);
+};
+export const list = (x, max = 8) =>
   (Array.isArray(x) ? x : [])
-    .map((s) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, 300))
+    .map((s) => itemText(s).replace(/\s+/g, ' ').trim().slice(0, 300))
     .filter(Boolean)
     .slice(0, max);
 
@@ -84,8 +92,10 @@ async function aiSummary({ lang, category, problem }) {
           'You prepare a short, neutral case summary for an advocate, from what an Indian citizen said (any Indian language or a mix). ' +
           'Do not give legal advice, do not judge the case, do not invent anything. Reply with JSON only:\n' +
           '{"en": {"facts": [...], "dates": [...], "amounts": [...], "people": [...]}, "local": {same keys}}\n' +
-          `"en" is in English; "local" is the same content in ${LANG_NAME[lang]}. ` +
-          'facts: 2 to 6 short sentences about what happened, in order. dates: each date or time mentioned, with what happened then. ' +
+          `"en" is in English, about the citizen in the third person ("The citizen worked…"); "local" is the same content in ${LANG_NAME[lang]}, ` +
+          'speaking to the citizen politely in the second person ("you", e.g. आप / तुम्ही / మీరు), never "the speaker". ' +
+          'Every list item is ONE plain sentence or phrase (a string), never an object. ' +
+          'facts: 2 to 6 short sentences about what happened, in order. dates: each date or time mentioned, with what happened then ("March 2025 — started work"). ' +
           'amounts: each sum of money with what it is for. people: each person or organisation involved and their role (no phone numbers). ' +
           'Use empty lists when nothing was said.',
       },

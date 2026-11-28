@@ -222,6 +222,8 @@ async function run(kind, variant, server) {
     const c = desk[0];
     detail = `consultation request: ${c?.category}, ${c?.summary?.mode} summary`;
     if (!exp.consult) problems.push('expected a notice, got a consultation request');
+    if (/\[object/.test(JSON.stringify(c?.summary ?? {}))) problems.push('summary has "[object Object]"');
+    if (!c?.summary?.local?.facts?.length || !c?.summary?.en?.facts?.length) problems.push('summary has no facts');
     else if (c?.category !== exp.consult) problems.push(`category ${c?.category} ≠ ${exp.consult}`);
   } else {
     problems.push(outcome.timeout ? 'did not finish within 4 minutes' : `stopped at ${outcome.stuck}: "${outcome.text ?? ''}"`);

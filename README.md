@@ -144,7 +144,7 @@ All settings are optional and listed in [`.env.example`](.env.example):
 |---|---|
 | Deposit notice and money-lent notice, end to end (interview → advocate → read-back → consent → PDF / WhatsApp) | 130+ automated tests (`npm test`); sample cases in all 4 languages |
 | Three lanes: notices, consultation requests, helplines | Unit and API tests; voice test scenarios |
-| Sarvam path by voice (fake microphone, real Sarvam): deposit, loan and out-of-scope stories in Hindi, English and Hinglish | `npm run test:voice` (needs `SARVAM_API_KEY` and Chrome; spends a few credits) |
+| Sarvam path by voice (fake microphone, real Sarvam): deposit, loan and out-of-scope stories in Hindi, English and Hinglish | `npm run test:voice`: 9/9 passed on 28 Nov 2026, 55–144 s each (needs `SARVAM_API_KEY` and Chrome; spends a few credits) |
 | Read-back without stalls (short chunks, pincodes read in groups, next point preloaded) | Measured in Chrome: no cut-offs, ~0.3 s gaps (browser voice), 0 ms gaps (Sarvam) |
 | Groq backup, usage caps, consent, delete my documents | API tests against fake Sarvam/Groq servers |
 
