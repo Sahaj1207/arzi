@@ -2,7 +2,7 @@
   "name": "arzi",
   "version": "0.1.0",
   "private": true,
-  "description": "Arzi: speak your legal problem, get a lawyer-verified document.",
+  "description": "Arzi: speak your legal problem, get a notice reviewed by an advocate.",
   "type": "module",
   "workspaces": [
     "shared",

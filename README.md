@@ -138,6 +138,23 @@ All settings are optional and listed in [`.env.example`](.env.example):
 - **Erasure:** **Delete my documents** (in My documents) removes the person's notices, consultation requests, versions, consent recordings, PDFs and usage counters from the server, after a confirmation step.
 - **Data minimisation:** no login, no phone number; an anonymous ID on the device. API keys stay on the server.
 
+## Security headers
+
+Every response is sent with [helmet](https://helmetjs.github.io/) headers: a Content Security Policy that allows only Arzi's own origin (fonts are bundled; Sarvam and Groq are called from the server, and are also listed in `connect-src`), no inline scripts except the printable notice page's one script, which carries a per-request nonce; `frame-ancestors 'none'` and `X-Frame-Options: DENY`; HSTS (one year); `X-Content-Type-Options: nosniff`; and `Referrer-Policy: strict-origin-when-cross-origin`. `upgrade-insecure-requests` is left out so `docker compose up` on plain `http://localhost` keeps working.
+
+## How we built it
+
+Built hands-free: we dictated the brief, the decisions and every change to Claude Code with Wispr Flow. In the app, the Wispr Flow API speech adapter is **not active**: API access is by approval only and we don't have it, so `WISPR_API_KEY` is ignored and speech uses Sarvam → Groq → browser speech.
+
+## Production gaps
+
+What a real launch would still need:
+
+- **Demo PIN.** The advocate desk is protected only by a shared demo PIN (`1234` by default, `ADVOCATE_PIN`).
+- **No real advocate accounts.** One demo advocate from config; no sign-in, no enrolment check against the Bar Council roll, no assignment of cases to advocates.
+- **Free-tier storage.** The live link has no disk: documents, recordings and PDFs are wiped on every restart or redeploy (sample cases are re-created).
+- **Print-PDF on the live link.** Render's free tier is too slow for server PDFs, so the live link uses the browser's Save as PDF page; `docker compose up` makes real Chromium PDFs.
+
 ## Built and tested vs roadmap
 
 | Built and tested | How it was tested |
@@ -154,7 +171,7 @@ All settings are optional and listed in [`.env.example`](.env.example):
 | Telugu lines added in round 3 | In `docs/telugu-review.md` under "NEW", waiting for the Telugu speaker's check |
 | Beta languages (other Sarvam languages) | Lowest priority; not built |
 | Sarvam streaming speech-to-text | Needs a server WebSocket relay; the browser's live words are shown as a preview instead (not on Android) |
-| Wispr Flow and Anthropic adapters | Not built; keys ignored |
+| Wispr Flow and Anthropic adapters | Not built; keys ignored (Wispr API access is by approval only) |
 | Real advocate accounts, enrolment checks, sending notices | Out of scope for the prototype (one demo advocate) |
 
 ## Languages

@@ -51,7 +51,7 @@ function noticeHtml(text) {
 // print: add the "Save as PDF" toolbar (browser print-to-PDF fallback).
 // autoPrint: also open the print dialog by itself, but only on a computer;
 // phones often block print() without a tap, so there the big button does it.
-export function documentHtml(doc, { print = false, autoPrint = print } = {}) {
+export function documentHtml(doc, { print = false, autoPrint = print, nonce = '' } = {}) {
   const lang = doc.language;
   const h = HEADINGS[lang] ?? HEADINGS.en;
   const langLabel = LANGUAGES.find((l) => l.code === lang)?.englishLabel ?? lang;
@@ -63,7 +63,7 @@ export function documentHtml(doc, { print = false, autoPrint = print } = {}) {
   const save = SAVE[lang] ?? SAVE.en;
   const toolbar = print
     ? `<div class="toolbar no-print" lang="${esc(lang)}">
-  <button type="button" onclick="window.print()">${esc(save.button)}</button>
+  <button type="button" id="save-pdf">${esc(save.button)}</button>
   <p>${esc(save.hint)}${lang === 'en' ? '' : `<br><span lang="en">${esc(SAVE.en.hint)}</span>`}</p>
 </div>`
     : '';
@@ -136,12 +136,17 @@ ${consent}
 <footer>Document ${esc(doc.id)} · Version ${doc.version.no} · Made with Arzi (prototype — not legal advice).</footer>
 </div>
 ${
-  autoPrint
-    ? `<script>
+  print
+    ? `<script${nonce ? ` nonce="${esc(nonce)}"` : ''}>
+  document.getElementById('save-pdf').addEventListener('click', () => window.print());${
+    autoPrint
+      ? `
   // Computers: open the print dialog by itself once fonts are ready.
   // Touch phones: wait for a tap on "Save as PDF" (auto print is often blocked).
   if (!matchMedia('(pointer: coarse)').matches) {
     window.addEventListener('load', () => document.fonts.ready.then(() => setTimeout(() => window.print(), 300)));
+  }`
+      : ''
   }
 </script>`
     : ''

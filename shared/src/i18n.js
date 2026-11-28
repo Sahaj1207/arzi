@@ -5,8 +5,7 @@ export { DOCS_TO_BRING } from './i18n-r3.js';
 // Step 1 holds the home screen lines; later steps add the interview lines here.
 const STRINGS = {
   en: {
-    // U+2011 non-breaking hyphen: "lawyer‑checked" never splits across lines.
-    tagline: 'Speak your problem. Get a lawyer‑checked notice.',
+    tagline: 'Speak your problem. Get a notice reviewed by an advocate.',
     chooseLanguage: 'Choose your language',
     tapToSpeak: 'Tap and speak',
     greeting:
@@ -407,7 +406,7 @@ const DESIGN = {
     step1Title: 'Speak',
     step1Body: 'Tell Arzi about your deposit in your own words. No typing.',
     step2Title: 'An advocate checks it',
-    step2Body: 'A lawyer reads the notice and approves it or asks for a fix.',
+    step2Body: 'An advocate reads the notice and approves it or asks for a fix.',
     step3Title: 'Hear it and agree',
     step3Body: 'Arzi reads it to you in simple words. You say yes, and get the PDF.',
     verifiedBadge: 'Advocate-verified',

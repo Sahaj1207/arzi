@@ -40,7 +40,7 @@ async function sendPdfOrPrintable(res, row, { autoPrint = true } = {}) {
     res.type('application/pdf').set('Content-Disposition', `inline; filename="${name}"`).send(pdf);
   } catch (err) {
     console.warn('[pdf] falling back to printable page:', err.message);
-    res.set('X-Arzi-Fallback', 'print').type('html').send(documentHtml(doc, { print: true, autoPrint }));
+    res.set('X-Arzi-Fallback', 'print').type('html').send(documentHtml(doc, { print: true, autoPrint, nonce: res.locals.cspNonce }));
   }
 }
 
@@ -55,7 +55,7 @@ filesRouter.get('/:id/pdf', async (req, res, next) => {
 
 filesRouter.get('/:id/print', (req, res) => {
   const row = ownedFinal(req, res);
-  if (row) res.type('html').send(documentHtml(serializeDocument(row), { print: true }));
+  if (row) res.type('html').send(documentHtml(serializeDocument(row), { print: true, nonce: res.locals.cspNonce }));
 });
 
 filesRouter.post('/:id/share', (req, res) => {

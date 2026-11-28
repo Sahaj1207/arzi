@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import express from 'express';
 import compression from 'compression';
+import helmet from 'helmet';
+import crypto from 'node:crypto';
 import { publicConfig, REPO_ROOT } from './config.js';
 import { db } from './db.js';
 import { pdfRouter } from './routes/pdf.js';
@@ -20,6 +22,7 @@ export function createApp() {
   app.set('trust proxy', true); // correct client IPs behind Render's proxy (used by usage limits)
   // gzip text responses (HTML, JS, CSS, JSON). Audio and PDFs are skipped as already compressed.
   app.use(compression({ filter: (req, res) => !/^(audio|application\/pdf)/.test(String(res.getHeader('Content-Type') ?? '')) && compression.filter(req, res) }));
+  app.use(securityHeaders());
   app.use(express.json({ limit: '1mb' }));
 
   app.get('/api/health', (_req, res) => {
@@ -73,4 +76,41 @@ export function createApp() {
   });
 
   return app;
+}
+
+// Security headers (helmet). The CSP allows only this origin: fonts are bundled, the
+// React app is built JS and CSS files, Sarvam / Groq are called from the server
+// (listed in connect-src anyway, so moving a call to the browser can't break silently).
+// Inline <style> is allowed (the print page and React style props); inline scripts
+// need a per-request nonce (only the printable notice page has one).
+// upgrade-insecure-requests is off so `docker compose up` on plain http keeps working.
+function securityHeaders() {
+  const csp = helmet({
+    contentSecurityPolicy: {
+      useDefaults: true,
+      directives: {
+        'default-src': ["'self'"],
+        'script-src': ["'self'", (_req, res) => `'nonce-${res.locals.cspNonce}'`],
+        'script-src-attr': ["'none'"],
+        'style-src': ["'self'", "'unsafe-inline'"],
+        'font-src': ["'self'", 'data:'],
+        'img-src': ["'self'", 'data:', 'blob:'],
+        'media-src': ["'self'", 'data:', 'blob:'],
+        'connect-src': ["'self'", 'https://api.sarvam.ai', 'https://api.groq.com'],
+        'frame-ancestors': ["'none'"],
+        'object-src': ["'none'"],
+        'base-uri': ["'self'"],
+        'form-action': ["'self'"],
+        'upgrade-insecure-requests': null,
+      },
+    },
+    strictTransportSecurity: { maxAge: 31536000, includeSubDomains: true },
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+    frameguard: { action: 'deny' },
+    crossOriginEmbedderPolicy: false,
+  });
+  return (req, res, next) => {
+    res.locals.cspNonce = crypto.randomBytes(16).toString('base64');
+    csp(req, res, next);
+  };
 }

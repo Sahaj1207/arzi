@@ -7,7 +7,7 @@ Read this whole file before writing any code. It is the source of truth for what
 Arzi lets ordinary Indians create a legal document by **speaking**, gets it checked by an advocate, then reads it back so the person understands exactly what they are agreeing to.
 
 - Theme: **Public infrastructure and civic services**
-- One-liner: "Speak your legal problem, get a lawyer-verified document."
+- One-liner: "Speak your legal problem, get a notice reviewed by an advocate." (changed 2026-11-29 to match Rule 36 wording)
 - Round 2 scope: **one narrow use case, working end to end.** Not a full product.
 
 ### What the prototype handles (round 3: three lanes)
@@ -103,6 +103,7 @@ Arzi lets ordinary Indians create a legal document by **speaking**, gets it chec
   - The user keeps it awake with an uptime ping to `/api/health`.
 - Include `.env.example` (all keys optional, documented) and a clear `README.md`: what Arzi is, how to run (`docker compose up`, open http://localhost:3000 in Chrome), demo mode vs AI mode, browser support notes.
 - Show a small "Prototype — not legal advice" note in the UI.
+- **Security headers (helmet):** CSP `default-src 'self'` (fonts bundled; Sarvam/Groq in `connect-src`; inline styles allowed; inline scripts only with a per-request nonce, used by the printable notice page), `frame-ancestors 'none'`, HSTS, nosniff, `Referrer-Policy: strict-origin-when-cross-origin`. No `upgrade-insecure-requests` (plain-http `docker compose up`).
 
 ## 7. Definition of done
 - [x] Fresh clone → `docker compose up` → main screen loads at localhost:3000 with no `.env`.
@@ -165,3 +166,4 @@ Arzi lets ordinary Indians create a legal document by **speaking**, gets it chec
 - 2026-11-28: (approved and deployed) Restyle in the spirit of Apple's HIG, no Apple assets. Warm cream background kept (#f8f4ec, user preference) with white grouped cards, hairline separators, no borders, almost no shadows; purple only for primary actions, the mic and selected or verified states. System font for English; Mukta (400/600) and Noto Sans Telugu via :lang() for Indic text. Phone type: title 28 semibold, headline 20, body 17, secondary 15, note 13 (grey). Mic 124 px with a soft halo; segmented language control 38 px; consent box 15/13 px with an 18 px checkbox. Same scale on interview, status, read-back, history and advocate.
 - 2026-11-28: Read-back stalls fixed. Cause measured in Chrome: each point was one utterance with a fixed limit of 85 ms per character; a pincode read as one number runs past it, so speech was cancelled mid-pincode and the next point began. Longer points also hit the 10 s pause()/resume() keep-alive (stalls Google voices) and Chrome's ~15 s utterance limit. Now: short chunks (≤140 chars), no keep-alive, the safety timer only acts after 2 s of silence; pincodes read as "4 1 1, 0 3 8"; Sarvam preloads the next point (gaps 2–5 s → 0).
 - 2026-11-28: Round 3 (approved and deployed 2026-11-29): money-lent notice (8 fields, new types promise/payment, templates in 4 languages, sample case); three lanes with consultation requests (`/api/consultations`, advocate "Consultation requests" tab) and helplines 112/1930/15100; Bar Council Rule 36 / DPDP compliance changes; consent sheet replaces the checkbox; first-visit walkthrough and mic note; mic icon-only with caption; language buttons 44 px. Bugs found by the new voice test and fixed: "yes" was accepted as a name/address; the noise floor could learn the speaker's own voice when they talk right after tapping. Voice test: `npm run test:voice` (fake Chromium mic + real Sarvam; Hindi, English, Hinglish × deposit, loan, out-of-scope).
+- 2026-11-29: Final pre-submission fixes. Consent and walkthrough sheets: solid white card, darker backdrop (62%), no opacity fade on the card. All "lawyer-verified" / "lawyer-checked" wording replaced by "a notice reviewed by an advocate" (meta description, package.json, one-liner, stale English strings). helmet security headers (see section 6); the print page's `onclick` replaced by a nonce'd script. README: "Security headers", "How we built it" (dictated to Claude Code with Wispr Flow; the Wispr API adapter is not active/not built without access), "Production gaps" (demo PIN, no real advocate accounts, free-tier storage, print-PDF on the live link).
