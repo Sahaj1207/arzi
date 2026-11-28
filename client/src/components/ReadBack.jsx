@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 import { t, parseConsent, isEmergency } from '@arzi/shared';
 import { ask as voiceAsk } from '../voice/ask.js';
 import { getSpeechProvider } from '../voice/speechProvider.js';
-import { speak, stopSpeaking } from '../voice/tts.js';
+import { speak, stopSpeaking, prefetchSpeech } from '../voice/tts.js';
 import { startRecording } from '../voice/recorder.js';
 import { getUserId } from '../lib/userId.js';
 import { getRate, setRate, RATE_MIN, RATE_MAX } from '../lib/prefs.js';
@@ -66,6 +66,7 @@ export default function ReadBack({ doc, onDone, onClose }) {
       await waitWhilePaused();
       if (signal()?.aborted) return;
       if (highlight) setCurrent(i);
+      prefetchSpeech(items[i + 1]?.text ?? items[i].next, l); // Sarvam voice: what comes next loads while this plays
       await say(items[i].text, l);
       if (signal()?.aborted) return;
       if (ctrl.current.paused || ctrl.current.repeat) {
@@ -78,8 +79,11 @@ export default function ReadBack({ doc, onDone, onClose }) {
 
   async function readPoints() {
     setPhase('reading');
+    const points = lines.map((line, i) => ({ text: `${t(lang, 'point', { n: i + 1 })} ${line}` }));
+    prefetchSpeech(points[0]?.text, lang);
     await say(t(lang, 'readbackIntro'));
-    await readList(lines.map((line, i) => ({ text: `${t(lang, 'point', { n: i + 1 })} ${line}` })), { highlight: true });
+    // After the last point comes the consent question: load it too, so it follows without a gap.
+    await readList([...points.slice(0, -1), { ...points.at(-1), next: `${t(lang, 'consentAsk')} ${t(lang, 'consentHelp')}` }], { highlight: true });
   }
 
   async function readEnglish() {
