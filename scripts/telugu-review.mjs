@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { t, FIELDS, LOAN_FIELDS, DOCS_TO_BRING } from '../shared/src/index.js';
 import { R3 } from '../shared/src/i18n-r3.js';
+import { UX } from '../shared/src/i18n-ux.js';
 import { TE } from '../shared/src/i18n-te.js';
 import { SAMPLE_SCRIPT } from '../client/src/demo/sampleScript.js';
 import { summaryPairs, cell } from './telugu-sample.mjs';
@@ -37,6 +38,12 @@ w('|---|---|---|---|---|');
 Object.keys(R3.te).forEach((key, i) =>
   w(`| N${i + 1} | \`${key}\`${key in TE ? ' ⟳' : ''} | ${cell(R3.en[key] ?? t('en', key))} | ${cell(R3.te[key])} | |`),
 );
+w();
+w('### 0a+. My documents, sharing and the step tracker (added 29 Nov 2026)');
+w();
+w('| # | Key | English | Telugu (NEW) | OK? / correction |');
+w('|---|---|---|---|---|');
+Object.keys(UX.te).forEach((key, i) => w(`| U${i + 1} | \`${key}\` | ${cell(UX.en[key])} | ${cell(UX.te[key])} | |`));
 w();
 w('### 0b. Money-lent notice: the eight questions');
 w();

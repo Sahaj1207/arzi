@@ -1,11 +1,12 @@
 // App shell: header, routes, first-visit onboarding (walkthrough → consent sheet)
 // and the footer ("not legal advice", document-tool line, How it works, Privacy & AI).
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
-import { Routes, Route, Link, useLocation } from 'react-router-dom';
+import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
 import { LANGUAGES, t } from '@arzi/shared';
 import { api } from './lib/api.js';
 import { getUserId, getSavedLanguage, saveLanguage, detectLanguage } from './lib/userId.js';
 import ModeBadges from './components/ModeBadges.jsx';
+import { ToastProvider } from './components/Toast.jsx';
 import { Walkthrough, ConsentSheet } from './components/Onboarding.jsx';
 import { setRuntimeConfig } from './lib/ai.js';
 import { getAiChoice, setAiConsent, walkthroughSeen, markWalkthroughSeen } from './lib/prefs.js';
@@ -29,7 +30,9 @@ export default function App() {
   const [consentRequired, setConsentRequired] = useState(false);
 
   const aiProviders = config?.aiProviders ?? [];
-  const wide = useLocation().pathname.startsWith('/advocate'); // advocate desk: laptop layout, no onboarding
+  const { pathname } = useLocation();
+  const wide = pathname.startsWith('/advocate'); // advocate desk: laptop layout, no onboarding
+  const inner = !wide && pathname !== '/';
 
   useEffect(() => {
     getUserId(); // make sure this device has an anonymous ID
@@ -73,14 +76,19 @@ export default function App() {
   };
 
   return (
+    <ToastProvider>
     <div className={`app ${wide ? 'app-wide' : ''}`}>
       <header className="topbar">
-        {/* translate="no": browser page-translation must not turn the logo into words */}
-        <Link to="/" className="brand" aria-label="Arzi home" translate="no">
-          <span className="brand-mark notranslate" aria-hidden="true">अ</span>
-          <span className="brand-name notranslate">arzi</span>
-        </Link>
-        {!wide && (
+        {inner ? (
+          <BackButton lang={lang} />
+        ) : (
+          /* translate="no": browser page-translation must not turn the logo into words */
+          <Link to="/" className="brand" aria-label="Arzi home" translate="no">
+            <span className="brand-mark notranslate" aria-hidden="true">अ</span>
+            <span className="brand-name notranslate">arzi</span>
+          </Link>
+        )}
+        {!wide && pathname !== '/history' && (
           <Link to="/history" className="nav-link">
             {t(lang, 'history')}
           </Link>
@@ -128,5 +136,26 @@ export default function App() {
         />
       )}
     </div>
+    </ToastProvider>
+  );
+}
+
+// Inner pages: "‹ Back" in place of the logo. Goes back in the app's own history when
+// there is one (a page opened from a share link or a bookmark has none), else up a level.
+function BackButton({ lang }) {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const up = pathname.startsWith('/documents/') ? '/history' : '/';
+  return (
+    <button
+      type="button"
+      className="back-btn"
+      onClick={() => (window.history.state?.idx > 0 ? navigate(-1) : navigate(up))}
+    >
+      <svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true">
+        <path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      {t(lang, 'back')}
+    </button>
   );
 }

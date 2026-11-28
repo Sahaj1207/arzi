@@ -89,6 +89,50 @@ Added on 28 Nov 2026 for the money-lent notice, the consultation summary, the he
 | N73 | `micNoteOk` | Continue | కొనసాగండి | |
 | N74 | `tapToSpeak` ⟳ | Tap to speak | నొక్కి మాట్లాడండి | |
 
+### 0a+. My documents, sharing and the step tracker (added 29 Nov 2026)
+
+| # | Key | English | Telugu (NEW) | OK? / correction |
+|---|---|---|---|---|
+| U1 | `copyFailed` | Could not copy. Press and hold the link above to copy it. | కాపీ కాలేదు. పైన ఉన్న లింక్‌ను నొక్కి పట్టి కాపీ చేయండి. | |
+| U2 | `chip_pending_review` | Waiting for review | పరిశీలన కోసం | |
+| U3 | `chip_changes_requested` | Changes needed | మార్పులు కావాలి | |
+| U4 | `chip_approved` | Approved | ఆమోదించబడింది | |
+| U5 | `chip_consented` | Ready | సిద్ధం | |
+| U6 | `filterAll` | All | అన్నీ | |
+| U7 | `filterAction` | Needs action | మీరు చేయాల్సినవి | |
+| U8 | `filterReady` | Ready | సిద్ధం | |
+| U9 | `emptyTitle` | No documents yet | ఇంకా పత్రాలు లేవు | |
+| U10 | `emptyBody` | Speak your problem and Arzi will make a notice for an advocate to review. | మీ సమస్య చెప్పండి, అర్జీ ఒక నోటీసు తయారు చేస్తుంది, దాన్ని ఒక న్యాయవాది పరిశీలిస్తారు. | |
+| U11 | `emptyFiltered` | Nothing here right now. | ప్రస్తుతం ఇక్కడ ఏమీ లేదు. | |
+| U12 | `moreActions` | More actions | మరిన్ని ఎంపికలు | |
+| U13 | `share` | Share | షేర్ చేయండి | |
+| U14 | `copyLink` | Copy link | లింక్ కాపీ చేయండి | |
+| U15 | `linkCopied` | Link copied | లింక్ కాపీ అయింది | |
+| U16 | `shareTitle` | Share the notice | నోటీసును షేర్ చేయండి | |
+| U17 | `deleteOne` | Delete | తొలగించండి | |
+| U18 | `select` | Select | ఎంచుకోండి | |
+| U19 | `selectedCount` | {n} selected | {n} ఎంచుకున్నారు | |
+| U20 | `deleteSelected` | Delete ({n}) | తొలగించండి ({n}) | |
+| U21 | `deleteOneTitle` | Delete this document? | ఈ పత్రాన్ని తొలగించాలా? | |
+| U22 | `deleteManyTitle` | Delete {n} documents? | {n} పత్రాలను తొలగించాలా? | |
+| U23 | `deleteSomeBody` | They are removed from Arzi with their recordings and PDFs. You can undo for 5 seconds. | రికార్డింగ్‌లు, PDFలతో సహా ఇవి అర్జీ నుండి తొలగించబడతాయి. 5 సెకన్ల వరకు మీరు దీన్ని వెనక్కి తీసుకోవచ్చు. | |
+| U24 | `toastDeleted` | Deleted | తొలగించబడింది | |
+| U25 | `toastDeletedN` | {n} deleted | {n} తొలగించబడ్డాయి | |
+| U26 | `undo` | Undo | వెనక్కి | |
+| U27 | `pdfReady` | PDF ready | PDF సిద్ధంగా ఉంది | |
+| U28 | `back` | Back | వెనక్కి | |
+| U29 | `lockedHint` | Listen and agree first to unlock your PDF | మీ PDF కోసం ముందు విని అంగీకరించండి | |
+| U30 | `step_drafted` | Drafted | నోటీసు తయారైంది | |
+| U31 | `step_reviewed` | Reviewed by advocate | న్యాయవాది పరిశీలించారు | |
+| U32 | `step_agreed` | You agreed | మీరు అంగీకరించారు | |
+| U33 | `step_ready` | Ready to send | పంపడానికి సిద్ధం | |
+| U34 | `stepsLabel` | Progress | పురోగతి | |
+| U35 | `stepDone` | done | పూర్తయింది | |
+| U36 | `stepNow` | current step | ప్రస్తుత దశ | |
+| U37 | `deleteAllLink` | Delete all my documents | నా అన్ని పత్రాలను తొలగించండి | |
+| U38 | `listenAgain` | Listen again | మళ్ళీ వినండి | |
+| U39 | `waitingAdvocate` | An advocate is checking your notice. This page updates by itself. | ఒక న్యాయవాది మీ నోటీసును పరిశీలిస్తున్నారు. ఈ పేజీ దానంతట అదే మారుతుంది. | |
+
 ### 0b. Money-lent notice: the eight questions
 
 | Field | English label | Telugu label (NEW) | English question | Telugu question (NEW) | OK? / correction |

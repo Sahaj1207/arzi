@@ -42,7 +42,8 @@ On the read-back screen, try:
 - **Pause / Continue**, **Repeat this point** and **Slower / Faster** (the speed is remembered on the device).
 - Saying "English" to hear the full English notice instead of the summary.
 - Giving consent, either by saying "yes, I understood and I agree" or with the button.
-- **Download PDF**, **Share on WhatsApp** and **My documents** (each consent recording can be played back there). **Delete my documents** erases everything from the server after a confirmation.
+- Each document page shows a **step tracker** (Drafted → Reviewed by advocate → You agreed → Ready to send) and one main action for its state. **Download PDF** and **Share** stay locked until the person has listened and agreed by voice. **Share** opens the phone's own share menu (Web Share API), falling back to WhatsApp and **Copy link**.
+- **My documents:** tap a row to open it; **⋯** has Download PDF, Share and Delete; **Select** deletes several at once. Every delete asks first, then waits 5 seconds for **Undo** before anything leaves the server. Status chips (Waiting for review, Changes needed, Approved, Ready), filters (All, Needs action, Ready), newest first. **Delete all my documents** (a small link at the bottom) erases everything from the server after a confirmation.
 
 With a microphone, press the big mic and tell the whole story in your own words, for example *"I left my PG in September, the owner still has my ₹25,000 deposit and says he will cut money for painting"*, or *"I gave my friend ₹50,000 five months ago and he hasn't returned it"*, or *"my employer has not paid my salary"* (that one becomes a consultation request). Arzi keeps listening until you pause for about 3 seconds or tap the mic (up to 2 minutes). You can tap the mic while Arzi is talking to answer straight away.
 
@@ -61,7 +62,7 @@ flowchart LR
   D -- Request changes + note --> E[Fix my details<br/>by voice] --> C
   D -- Approve --> F[Read-back<br/>point by point]
   F --> G[Spoken consent<br/>recorded]
-  G --> H[PDF · History · WhatsApp]
+  G --> H[PDF · My documents · Share]
 ```
 
 **The notices:** each is sent by the person in their own name, gives the other side **15 days** to pay, claims **the amount only**, and reserves the right to claim interest and legal costs. The line "Reviewed by Advocate [name]" appears only after the advocate approves.
@@ -159,7 +160,8 @@ What a real launch would still need:
 
 | Built and tested | How it was tested |
 |---|---|
-| Deposit notice and money-lent notice, end to end (interview → advocate → read-back → consent → PDF / WhatsApp) | 130+ automated tests (`npm test`); sample cases in all 4 languages |
+| Deposit notice and money-lent notice, end to end (interview → advocate → read-back → consent → PDF / share) | 130+ automated tests (`npm test`); sample cases in all 4 languages |
+| My documents (open, ⋯ menu, select and delete with Undo, filters), step tracker, locked PDF/Share, share menu with WhatsApp / Copy link fallback | API tests for single delete; `node scripts/ux-screens.mjs` screenshots at 375 px and 1280 px; delete-after-Undo-time and Copy link checked by hand in Chrome |
 | Three lanes: notices, consultation requests, helplines | Unit and API tests; voice test scenarios |
 | Sarvam path by voice (fake microphone, real Sarvam): deposit, loan and out-of-scope stories in Hindi, English and Hinglish | `npm run test:voice`: 9/9 passed on 28 Nov 2026, 55–144 s each (needs `SARVAM_API_KEY` and Chrome; spends a few credits) |
 | Read-back without stalls (short chunks, pincodes read in groups, next point preloaded) | Measured in Chrome: no cut-offs, ~0.3 s gaps (browser voice), 0 ms gaps (Sarvam) |

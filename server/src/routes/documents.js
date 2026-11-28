@@ -199,13 +199,12 @@ const eraseStatements = [
 const eraseUsage = db.prepare("DELETE FROM usage WHERE subject = ?");
 const eraseUser = db.prepare('DELETE FROM users WHERE id = ?');
 
-export function deleteUserData(userId) {
-  const ids = docIdsForUser.all(userId).map((r) => r.id);
+// Erases documents with their versions, reviews, consent recordings and PDFs.
+function eraseDocuments(ids, extra = () => {}) {
   const files = ids.flatMap((id) => consentFilesFor.all(id).map((c) => c.audio_path).filter(Boolean));
   db.transaction(() => {
     for (const id of ids) for (const stmt of eraseStatements) stmt.run(id);
-    eraseUsage.run(`user:${userId}`);
-    eraseUser.run(userId);
+    extra();
   })();
   const pdfDir = path.join(config.dataDir, 'pdfs');
   const pdfs = fs.existsSync(pdfDir) ? fs.readdirSync(pdfDir).filter((f) => ids.some((id) => f.startsWith(id))) : [];
@@ -218,6 +217,24 @@ export function deleteUserData(userId) {
   }
   return { documents: ids.length, files: files.length + pdfs.length };
 }
+
+export function deleteUserData(userId) {
+  const ids = docIdsForUser.all(userId).map((r) => r.id);
+  return eraseDocuments(ids, () => {
+    eraseUsage.run(`user:${userId}`);
+    eraseUser.run(userId);
+  });
+}
+
+// One document (My documents: the "⋯" menu, or Select mode, which sends one
+// request per document). Same 404 for "not found" and "not yours".
+documentsRouter.delete('/:id', (req, res) => {
+  const { userId } = req.query;
+  if (!USER_ID.test(userId ?? '')) return bad(res, 'invalid_user');
+  const row = getDoc.get(req.params.id);
+  if (!row || row.user_id !== userId) return bad(res, 'not_found', 404);
+  res.json({ deleted: eraseDocuments([row.id]) });
+});
 
 documentsRouter.delete('/', (req, res) => {
   const { userId } = req.query;

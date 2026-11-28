@@ -12,9 +12,46 @@ import Stamp from '../components/Stamp.jsx';
 import FixDetails from '../components/FixDetails.jsx';
 import ReadBack from '../components/ReadBack.jsx';
 import ConsentRecord from '../components/ConsentRecord.jsx';
-import DocumentActions from '../components/DocumentActions.jsx';
+import { useToast } from '../components/Toast.jsx';
+import { useShare } from '../components/ShareSheet.jsx';
+import LockIcon from '../components/LockIcon.jsx';
+import { pdfUrl } from '../lib/share.js';
 
 const POLL_MS = 5000;
+const STEPS = ['step_drafted', 'step_reviewed', 'step_agreed', 'step_ready'];
+// How many steps are done for each status (the next one is the current step).
+const DONE = { pending_review: 1, changes_requested: 1, approved: 2, consented: 4 };
+
+// Drafted → Reviewed by advocate → You agreed → Ready to send.
+function StepTracker({ lang, status }) {
+  const done = DONE[status] ?? 0;
+  return (
+    <ol className="steps" aria-label={t(lang, 'stepsLabel')}>
+      {STEPS.map((key, i) => {
+        const state = i < done ? 'done' : i === done ? (status === 'changes_requested' ? 'attention' : 'now') : 'todo';
+        return (
+          <li key={key} className={`step step-${state}`} aria-current={state === 'now' || state === 'attention' ? 'step' : undefined}>
+            <span className="step-dot" aria-hidden="true">
+              {state === 'done' ? (
+                <svg width="12" height="12" viewBox="0 0 12 12">
+                  <path d="m2.5 6.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              ) : state === 'attention' ? (
+                '!'
+              ) : (
+                i + 1
+              )}
+            </span>
+            <span className="step-label">
+              {t(lang, key)}
+              {state !== 'todo' && <span className="sr-only"> ({t(lang, state === 'done' ? 'stepDone' : 'stepNow')})</span>}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 const SPOKEN = { pending_review: 'sentSpoken', approved: 'approvedSpoken', changes_requested: 'changesSpoken' };
 
 // The reviewing advocate, with factual details only (Bar Council of India Rule 36:
@@ -47,6 +84,8 @@ export default function DocumentStatus({ lang, config }) {
   const [fixing, setFixing] = useState(false);
   const [reading, setReading] = useState(false);
   const lastStatus = useRef(null);
+  const toast = useToast();
+  const { share, sheet: shareSheet } = useShare(doc, doc?.status === 'consented');
   const demo = useLocation().state ?? {}; // { sample } or { autoReadBack } from the home screen
   const demoDone = useRef(false);
   const demoTimer = useRef(null);
@@ -118,26 +157,26 @@ export default function DocumentStatus({ lang, config }) {
   const dl = doc.language;
   const lastNote = [...doc.reviews].reverse().find((r) => r.action === 'request_changes' && r.note);
 
+  const ready = doc.status === 'consented';
+  const older = (doc.versions ?? []).slice(0, -1).reverse();
+
   return (
     <main className="doc">
+      <StepTracker lang={dl} status={doc.status} />
+
       <div className={`status status-${doc.status}`} role="status" aria-live="polite">
-        {doc.status === 'approved' || doc.status === 'consented' ? (
+        {doc.status === 'approved' || ready ? (
           <Stamp size={44} className="status-stamp" />
         ) : (
           <span className="status-dot" aria-hidden="true" />
         )}
         <span>
           {t(dl, `status_${doc.status}`)}
-          {(doc.status === 'approved' || doc.status === 'consented') && (
-            <small className="status-verified">{t(dl, 'verifiedBadge')}</small>
-          )}
+          {(doc.status === 'approved' || ready) && <small className="status-verified">{t(dl, 'verifiedBadge')}</small>}
         </span>
       </div>
-      {(doc.status === 'approved' || doc.status === 'consented') && config?.advocate && (
-        <AdvocateCard lang={dl} advocate={config.advocate} />
-      )}
       {doc.status === 'pending_review' && (
-        <p className="muted">{t(dl, demo.sample ? 'demoAdvocateChecking' : 'autoUpdate')}</p>
+        <p className="muted">{t(dl, demo.sample ? 'demoAdvocateChecking' : 'waitingAdvocate')}</p>
       )}
       {error === 'offline' && <p className="muted">{t(dl, 'offline')}</p>}
 
@@ -148,11 +187,47 @@ export default function DocumentStatus({ lang, config }) {
         </section>
       )}
 
-      {doc.status === 'approved' && !reading && (
-        <button type="button" className="btn btn-primary btn-big" onClick={() => setReading(true)}>
-          {t(dl, 'listenAndAgree')}
-        </button>
+      {/* One primary action per state; secondary actions are small text buttons. */}
+      {!reading && !fixing && (
+        <div className="primary-actions">
+          {doc.status === 'changes_requested' && (
+            <button type="button" className="btn btn-primary btn-big" onClick={() => setFixing(true)}>
+              {t(dl, 'fixDetails')}
+            </button>
+          )}
+          {doc.status === 'approved' && (
+            <>
+              <button type="button" className="btn btn-primary btn-big" onClick={() => setReading(true)}>
+                {t(dl, 'listenAndAgree')}
+              </button>
+              <p className="locked-note">
+                <LockIcon /> {t(dl, 'lockedHint')}
+              </p>
+              <div className="text-actions">
+                <button type="button" className="btn btn-link" disabled>
+                  <LockIcon /> {t(dl, 'downloadPdf')}
+                </button>
+                <button type="button" className="btn btn-link" disabled>
+                  <LockIcon /> {t(dl, 'share')}
+                </button>
+              </div>
+            </>
+          )}
+          {ready && (
+            <>
+              <a className="btn btn-primary btn-big" href={pdfUrl(doc)} target="_blank" rel="noopener">
+                {t(dl, 'downloadPdf')}
+              </a>
+              <div className="text-actions">
+                <button type="button" className="btn btn-link" onClick={share}>
+                  {t(dl, 'share')}
+                </button>
+              </div>
+            </>
+          )}
+        </div>
       )}
+      {shareSheet}
 
       {reading && doc.status === 'approved' && (
         <ReadBack
@@ -162,17 +237,9 @@ export default function DocumentStatus({ lang, config }) {
             lastStatus.current = updated.status;
             setDoc(updated);
             setReading(false);
+            if (updated.status === 'consented') toast(t(dl, 'pdfReady'));
           }}
         />
-      )}
-
-      <ConsentRecord doc={doc} />
-      {!reading && <DocumentActions doc={doc} />}
-
-      {doc.status === 'changes_requested' && !fixing && (
-        <button type="button" className="btn btn-primary btn-big" onClick={() => setFixing(true)}>
-          {t(dl, 'fixDetails')}
-        </button>
       )}
 
       {fixing && (
@@ -187,6 +254,11 @@ export default function DocumentStatus({ lang, config }) {
           }}
         />
       )}
+
+      {(doc.status === 'approved' || ready) && config?.advocate && !reading && (
+        <AdvocateCard lang={dl} advocate={config.advocate} />
+      )}
+      {!reading && <ConsentRecord doc={doc} />}
 
       {doc.version && !fixing && !reading && (
         <>
@@ -215,8 +287,25 @@ export default function DocumentStatus({ lang, config }) {
         </section>
       )}
 
-      <Link className="btn btn-big" to="/history">{t(dl, 'history')}</Link>
-      <Link className="btn btn-big" to="/">{t(dl, 'newNotice')}</Link>
+      {older.length > 0 && !fixing && !reading && (
+        <details className="versions-log">
+          <summary>
+            {t(dl, 'earlierVersions')} ({older.length})
+          </summary>
+          {older.map((v) => (
+            <details key={v.no} className="version-item">
+              <summary>
+                {t(dl, 'version', { n: v.no })} · {t(dl, `author_${v.author}`)}
+              </summary>
+              <pre className="notice-text" lang="en">{v.notice}</pre>
+            </details>
+          ))}
+        </details>
+      )}
+
+      <Link className="btn btn-link new-notice-link" to="/">
+        {t(dl, 'newNotice')}
+      </Link>
     </main>
   );
 }
