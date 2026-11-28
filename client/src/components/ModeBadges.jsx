@@ -34,12 +34,12 @@ export default function ModeBadges({ config }) {
     const consent = getAiConsent();
     const current = lastSpeechService();
     if (aiServiceFailed('stt')) voice = `browser speech (${names.join(' and ')} unavailable, switched automatically)`;
-    else if (consent !== 'yes') voice = `browser speech (tick the consent box to use ${names.join(' and ')})`;
+    else if (consent !== 'yes') voice = `browser speech (AI not chosen: Privacy & AI to use ${names.join(' and ')})`;
     else if (current && current !== chain[0]) voice = `${NAME[current]} (backup; ${names[0]} unavailable), then browser`;
     else voice = order;
   }
   const ticked = getAiConsent() === 'yes';
-  const mode = config.mode === 'ai' ? (ticked ? 'AI' : 'demo (consent box not ticked)') : chain.length ? 'demo drafting' : 'demo (no AI keys)';
+  const mode = config.mode === 'ai' ? (ticked ? 'AI' : 'demo (AI not chosen)') : chain.length ? 'demo drafting' : 'demo (no AI keys)';
 
   return (
     <p className="status-line" lang="en">

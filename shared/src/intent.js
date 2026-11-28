@@ -13,7 +13,60 @@ const EMERGENCY = [
   'वाचवा', 'मारले', 'मारहाण', 'मारझोड', 'जीवे मारण्याची', 'सुरा', 'हल्ला', 'जखमी', 'रक्त',
   'కాపాడండి', 'కొట్టాడు', 'కొట్టారు', 'కొట్టింది', 'కొడుతున్నాడు', 'దాడి', 'చంపుతా', 'చంపేస్తా', 'చంపుతాను',
   'కత్తి', 'రక్తం', 'గాయం', 'హింస', 'ప్రమాదంలో',
+  // Threats (lane 3 as well: stop and show the helplines)
+  'threat', 'threatened', 'threatening', 'threatens', 'dhamki', 'dhamkee', 'धमकी', 'धमकाया', 'धमका', 'धमकावले', 'धमकी दिली',
+  'బెదిరింపు', 'బెదిరిస్తున్నాడు', 'బెదిరించాడు',
 ];
+
+// Online / cyber fraud: lane 3 with the cyber-crime helpline 1930.
+const CYBER = [
+  'cyber', 'otp', 'hacked', 'hack', 'phishing', 'scam', 'scammer', 'online fraud', 'upi fraud', 'fraud call', 'fake call',
+  'fake link', 'kyc fraud', 'sextortion',
+  'साइबर', 'ओटीपी', 'ऑनलाइन फ्रॉड', 'ऑनलाइन धोखा', 'फ्रॉड कॉल', 'ठगी', 'हैक',
+  'सायबर', 'ऑनलाईन फसवणूक', 'फसवणूक',
+  'సైబర్', 'ఓటీపీ', 'ఆన్‌లైన్ మోసం', 'హ్యాక్',
+];
+
+// Money lent and not returned (lane 1: the loan notice).
+const LOAN = [
+  'lent', 'lend', 'loan', 'borrowed', 'borrow', 'udhaar', 'udhar', 'udhari', 'udhaari', 'karz', 'karza', 'karja', 'qarz',
+  'उधार', 'उधारी', 'कर्ज', 'कर्ज़', 'क़र्ज़', 'कर्जा',
+  'उसने पैसे', 'उसनवार', 'हातउसने', 'हात उसने', 'उसनी',
+  'అప్పు', 'అప్పుగా', 'లోన్', 'చేబదులు',
+];
+const PERSON = [
+  'friend', 'relative', 'cousin', 'brother', 'sister', 'colleague', 'neighbour', 'neighbor', 'uncle', 'dost', 'yaar', 'rishtedar',
+  'दोस्त', 'मित्र', 'रिश्तेदार', 'भाई', 'बहन', 'पड़ोसी', 'सहकर्मी', 'मित्राला', 'नातेवाईक', 'शेजारी',
+  'స్నేహితుడు', 'స్నేహితుడికి', 'ఫ్రెండ్', 'బంధువు', 'అన్న', 'తమ్ముడు', 'పక్కింటి',
+];
+const GAVE = ['gave', 'given', 'diye', 'diya', 'दिए', 'दिये', 'दिया', 'दिले', 'दिली', 'ఇచ్చాను', 'ఇచ్చా', 'ఇచ్చిన'];
+
+// Lane 2: problems that need a lawyer (no draft; a consultation summary instead).
+const CATEGORIES = {
+  cheque: ['cheque bounce', 'check bounce', 'cheque bounced', 'cheque dishonour', 'चेक बाउंस', 'चेक बाऊन्स', 'धनादेश अनादर', 'చెక్ బౌన్స్'],
+  property: [
+    'land', 'plot', 'property', 'zameen', 'jameen', 'encroach', 'encroachment', 'possession', 'kabza', 'registry', 'builder',
+    'जमीन', 'ज़मीन', 'प्लॉट', 'संपत्ति', 'जायदाद', 'कब्जा', 'कब्ज़ा', 'रजिस्ट्री', 'बिल्डर', 'जागा', 'मालमत्ता', 'भूखंड',
+    'భూమి', 'ఆస్తి', 'స్థలం', 'ప్లాట్', 'బిల్డర్', 'కబ్జా',
+  ],
+  family: [
+    'divorce', 'talaq', 'marriage', 'husband', 'wife', 'dowry', 'maintenance', 'custody', 'alimony', 'sasural', 'pati', 'patni',
+    'तलाक', 'शादी', 'पति', 'पत्नी', 'दहेज', 'गुज़ारा', 'गुजारा', 'ससुराल', 'घटस्फोट', 'नवरा', 'बायको', 'हुंडा', 'सासर', 'पोटगी',
+    'విడాకులు', 'భర్త', 'భార్య', 'కట్నం', 'పెళ్లి', 'అత్తగారు',
+  ],
+  employment: [
+    'salary', 'wages', 'job', 'employer', 'company', 'fired', 'terminated', 'boss', 'pf', 'gratuity', 'office', 'overtime', 'tankhwah',
+    'तनख्वाह', 'वेतन', 'सैलरी', 'नौकरी', 'कंपनी', 'पगार', 'नोकरी', 'कामावरून',
+    'జీతం', 'ఉద్యోగం', 'కంపెనీ', 'బాస్',
+  ],
+  consumer: [
+    'consumer', 'product', 'defective', 'warranty', 'guarantee', 'order', 'delivery', 'seller', 'shop', 'shopkeeper', 'amazon',
+    'flipkart', 'service centre', 'service center', 'dukaan', 'dukan', 'kharab',
+    'ग्राहक', 'खराब', 'वारंटी', 'गारंटी', 'ऑर्डर', 'डिलीवरी', 'दुकानदार', 'दुकान', 'विक्रेता', 'वॉरंटी',
+    'వినియోగదారు', 'వారంటీ', 'ఆర్డర్', 'డెలివరీ', 'షాప్', 'దుకాణం',
+  ],
+};
+export const CONSULT_CATEGORIES = [...Object.keys(CATEGORIES), 'other'];
 
 const DEPOSIT = [
   'deposit', 'security', 'advance', 'security money', 'caution money',
@@ -33,19 +86,34 @@ const MONEY_BACK = [
   'తిరిగి', 'ఇవ్వలేదు', 'ఇవ్వడం లేదు', 'డబ్బులు', 'డబ్బు',
 ];
 
-// Returns { intent: 'emergency' | 'deposit' | 'other' | 'empty' }.
+// Sorts what the citizen said into one of three lanes:
+//   lane 1 (Arzi drafts):     'deposit' | 'loan'
+//   lane 2 (needs a lawyer):  'other' + category property | family | employment | cheque | consumer | other
+//   lane 3 (stop, helplines): 'emergency' (violence, threats) | 'cyber' (online fraud)
+// Returns { intent, category? }; 'empty' when nothing was said.
 export function detectIntent(text) {
   const norm = normalize(text);
   const tokens = tokenize(text);
   if (tokens.length === 0) return { intent: 'empty' };
-  if (hasAny(tokens, norm, EMERGENCY)) return { intent: 'emergency' };
-  if (hasAny(tokens, norm, DEPOSIT)) return { intent: 'deposit' };
-  if (hasAny(tokens, norm, LANDLORD) && hasAny(tokens, norm, MONEY_BACK)) return { intent: 'deposit' };
-  return { intent: 'other' };
+  const has = (list) => hasAny(tokens, norm, list);
+  if (has(EMERGENCY)) return { intent: 'emergency' };
+  if (has(CYBER)) return { intent: 'cyber' };
+  if (has(CATEGORIES.cheque)) return { intent: 'other', category: 'cheque' };
+  if (has(DEPOSIT)) return { intent: 'deposit' };
+  if (has(LOAN)) return { intent: 'loan' };
+  if (has(LANDLORD) && has(MONEY_BACK)) return { intent: 'deposit' };
+  if (has(PERSON) && has(GAVE) && has(MONEY_BACK)) return { intent: 'loan' };
+  const category = Object.keys(CATEGORIES).find((c) => has(CATEGORIES[c])) ?? 'other';
+  return { intent: 'other', category };
 }
 
+export const LANE = { deposit: 1, loan: 1, other: 2, emergency: 3, cyber: 3 };
+export const laneOf = (intent) => LANE[intent] ?? 2;
+
+// Violence or threats in any answer: stop and show the helplines.
 export function isEmergency(text) {
-  return detectIntent(text).intent === 'emergency';
+  const tokens = tokenize(text);
+  return tokens.length > 0 && hasAny(tokens, normalize(text), EMERGENCY);
 }
 
 // "Speak in Marathi", "हिंदी में बोलो", "मराठीत बोला", "English please" → 'mr' | 'hi' | 'en' | null.
@@ -123,12 +191,32 @@ const FIELD_WORDS = {
     'सोडलं', 'ఖాళీ', 'వదిలిన', 'వదిలేసిన',
   ],
   due: ['due', 'pending', 'kab se', 'baaki', 'baki', 'बाकी', 'कब से', 'पासून', 'थकीत', 'బాకీ', 'పెండింగ్', 'ఎప్పటి నుంచి'],
+  // loan notice
+  other: [
+    'borrower', 'friend', 'relative', 'his', 'her', 'their', 'him', 'uska', 'uske', 'unka', 'unke', 'dost',
+    'उसका', 'उसके', 'उनका', 'उनके', 'दोस्त', 'मित्र', 'रिश्तेदार', 'त्याचा', 'त्याचे', 'त्यांचा', 'त्यांचे',
+    'వారి', 'అతని', 'ఆమె', 'స్నేహితుడు',
+  ],
+  given: ['gave', 'given', 'lent', 'diye', 'diya', 'दिए', 'दिया', 'दिले', 'दिल्याची', 'ఇచ్చిన', 'ఇచ్చాను'],
+  promise: ['promise', 'promised', 'wada', 'vaada', 'वादा', 'वायदा', 'वचन', 'ठरलेली', 'మాట', 'హామీ'],
+  payment: ['cash', 'upi', 'bank', 'cheque', 'paid', 'mode', 'नकद', 'यूपीआई', 'बैंक', 'कैसे', 'रोख', 'कसे', 'నగదు', 'యూపీఐ', 'ఎలా'],
 };
 
-export function detectFieldToChange(text) {
+// kind: 'deposit' (default) | 'loan'.
+export function detectFieldToChange(text, kind = 'deposit') {
   const norm = normalize(text);
   const tokens = tokenize(text);
   const has = (k) => hasAny(tokens, norm, FIELD_WORDS[k]);
+  if (kind === 'loan') {
+    const other = has('other') || has('landlord');
+    if (has('payment') && !has('amount')) return 'paymentMode';
+    if (has('amount')) return 'loanAmount';
+    if (has('promise') || has('due')) return 'promisedDate';
+    if (has('given')) return 'loanDate';
+    if (has('address')) return other ? 'borrowerAddress' : 'lenderAddress';
+    if (has('name')) return other ? 'borrowerName' : 'lenderName';
+    return null;
+  }
   const landlord = has('landlord');
 
   if (has('amount')) return 'depositAmount';

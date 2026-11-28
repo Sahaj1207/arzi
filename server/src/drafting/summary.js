@@ -3,6 +3,7 @@
 // claimed, the deadline, and what happens next.
 import { getField, displayFieldValue, formatINR } from '@arzi/shared';
 import { DAYS_TO_PAY } from './notice.js';
+import { loanSummaryPoints } from './loanNotice.js';
 
 const show = (id, fields, lang) => displayFieldValue(getField(id), fields[id], lang);
 
@@ -47,18 +48,20 @@ const FACTS_POINT = {
   te: (x) => `మీరు చెప్పిన ఈ విషయాలు కూడా ఇందులో ఉన్నాయి: ${x}.`,
 };
 
-// facts: [{ en, local }] (optional)
-export function buildSummary(fields, lang, facts = []) {
+// facts: [{ en, local }] (optional). kind: 'deposit' (default) | 'loan'.
+export function buildSummary(fields, lang, facts = [], kind = 'deposit') {
   const l = TEMPLATES[lang] ? lang : 'en';
-  const f = {
-    tenant: fields.tenantName.text,
-    premises: fields.tenantAddress.text,
-    landlord: fields.landlordName.text,
-    landlordAddress: fields.landlordAddress.text,
-    amount: formatINR(fields.depositAmount.amount),
-    movedOut: show('movedOutDate', fields, l),
-  };
-  const points = TEMPLATES[l](f);
+  const points =
+    kind === 'loan'
+      ? loanSummaryPoints(fields, l)
+      : TEMPLATES[l]({
+          tenant: fields.tenantName.text,
+          premises: fields.tenantAddress.text,
+          landlord: fields.landlordName.text,
+          landlordAddress: fields.landlordAddress.text,
+          amount: formatINR(fields.depositAmount.amount),
+          movedOut: show('movedOutDate', fields, l),
+        });
   if (facts.length) {
     const said = facts.map((x) => (l === 'en' ? x.en : x.local).replace(/[.।\s]+$/u, '')).join('; ');
     points.splice(2, 0, FACTS_POINT[l](said));

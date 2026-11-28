@@ -3,7 +3,7 @@
 //   live words → the value being confirmed (very large) → fallbacks → answers so far.
 // `sample` = the scripted "Try a sample case": never shows a red mic or
 // "speak now", because nobody is expected to speak.
-import { FIELDS, t } from '@arzi/shared';
+import { fieldsFor, t } from '@arzi/shared';
 import MicButton from './MicButton.jsx';
 import LiveTranscript from './LiveTranscript.jsx';
 import KeyboardFallback from './KeyboardFallback.jsx';
@@ -15,6 +15,7 @@ import AnswerList from './AnswerList.jsx';
 //   listening      → tap = "I'm done", use what was heard
 //   paused / keyboard → tap = listen again
 export default function InterviewView({ lang, view, respond, interrupt, finishListening, sample = false, showAnswers = true }) {
+  const FIELDS = fieldsFor(view.kind ?? 'deposit');
   const fieldIndex = FIELDS.findIndex((f) => f.id === view.current);
   const filled = Object.keys(view.fields ?? {}).length;
   const step = fieldIndex === -1 ? filled : fieldIndex;
@@ -105,7 +106,7 @@ export default function InterviewView({ lang, view, respond, interrupt, finishLi
         />
       )}
 
-      {showAnswers && filled > 0 && <AnswerList lang={lang} fields={view.fields} current={view.current} onlyFilled />}
+      {showAnswers && filled > 0 && <AnswerList lang={lang} fields={view.fields} current={view.current} kind={view.kind} onlyFilled />}
     </div>
   );
 }

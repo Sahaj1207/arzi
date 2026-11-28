@@ -10,15 +10,20 @@ const USER = 'demo-visitor-0001';
 
 test('startup seed puts sample cases on the advocate desk, only once', async () => {
   const { seedDemoData } = await import('../src/demo/sample.js');
-  assert.equal(await seedDemoData(), 3);
+  assert.equal(await seedDemoData(), 4); // deposit pending, deposit approved, money lent, consultation
   assert.equal(await seedDemoData(), 0); // already there: nothing added
 
   const pending = await fetch(`${s.base}/advocate/documents?status=pending_review`, { headers: PIN }).then((r) => r.json());
-  assert.ok(pending.some((d) => d.id === 'sample-seed-pending-hi' && d.tenant === 'प्रिया शर्मा'));
+  assert.ok(pending.some((d) => d.id === 'sample-seed-pending-hi' && d.from === 'प्रिया शर्मा'));
   const approved = await fetch(`${s.base}/advocate/documents?status=approved`, { headers: PIN }).then((r) => r.json());
   assert.ok(approved.some((d) => d.id === 'sample-seed-approved-mr'));
-  const notes = await fetch(`${s.base}/advocate/notes`, { headers: PIN }).then((r) => r.json());
-  assert.ok(notes.some((n) => /salary/.test(n.problem)));
+  assert.ok(pending.some((d) => d.id === 'sample-seed-loan-en' && d.noticeKind === 'loan' && d.from === 'Amit Verma' && d.amount === 50000));
+  const consults = await fetch(`${s.base}/advocate/consultations`, { headers: PIN }).then((r) => r.json());
+  const c = consults.find((x) => x.id === 'sample-seed-consult-en');
+  assert.equal(c.category, 'employment');
+  assert.match(c.summary.en.facts[0], /salary/);
+  assert.deepEqual(c.summary.en.amounts, ['₹36,000']);
+  assert.ok(c.summary.en.documents.some((d) => /Salary slips/.test(d)));
 });
 
 test('"Skip to an approved document" makes an approved sample in the visitor’s history', async () => {

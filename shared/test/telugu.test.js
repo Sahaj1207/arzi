@@ -18,7 +18,8 @@ test('Telugu is a fully supported language, shown to everyone', () => {
 
 test('every screen and spoken line has a Telugu version (except English-only footer lines)', () => {
   const ENGLISH_ONLY = new Set(['statusLine', 'modeDemo', 'modeAi', 'speechBrowser']);
-  const missing = stringKeys('en').filter((k) => !ENGLISH_ONLY.has(k) && !(k in TE));
+  // Every English key has a Telugu line (the reviewed file, or the new round-3 lines).
+  const missing = stringKeys('en').filter((k) => !ENGLISH_ONLY.has(k) && !stringKeys('te').includes(k));
   assert.deepEqual(missing, []);
   for (const key of Object.keys(TE)) assert.notEqual(t('te', key), t('en', key), `te.${key} is still English`);
   for (const f of FIELDS) assert.ok(f.label.te && f.question.te, `field ${f.id} has Telugu label and question`);

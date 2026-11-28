@@ -1,11 +1,14 @@
-// App shell: header with badges, routes, and the "not legal advice" footer.
+// App shell: header, routes, first-visit onboarding (walkthrough → consent sheet)
+// and the footer ("not legal advice", document-tool line, How it works, Privacy & AI).
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import { LANGUAGES, t } from '@arzi/shared';
 import { api } from './lib/api.js';
 import { getUserId, getSavedLanguage, saveLanguage, detectLanguage } from './lib/userId.js';
 import ModeBadges from './components/ModeBadges.jsx';
+import { Walkthrough, ConsentSheet } from './components/Onboarding.jsx';
 import { setRuntimeConfig } from './lib/ai.js';
+import { getAiChoice, setAiConsent, walkthroughSeen, markWalkthroughSeen } from './lib/prefs.js';
 import Home from './pages/Home.jsx';
 // Other screens load only when opened, so the home screen starts faster.
 const DocumentStatus = lazy(() => import('./pages/DocumentStatus.jsx'));
@@ -21,6 +24,12 @@ export default function App() {
     const detected = detectLanguage();
     return visible(detected) ? detected : 'en';
   });
+  // null | 'walk' | 'consent' — which onboarding panel is open
+  const [panel, setPanel] = useState(null);
+  const [consentRequired, setConsentRequired] = useState(false);
+
+  const aiProviders = config?.aiProviders ?? [];
+  const wide = useLocation().pathname.startsWith('/advocate'); // advocate desk: laptop layout, no onboarding
 
   useEffect(() => {
     getUserId(); // make sure this device has an anonymous ID
@@ -31,6 +40,16 @@ export default function App() {
     });
   }, []);
 
+  // First visit: walkthrough, then (only with AI keys) the consent choice.
+  useEffect(() => {
+    if (!config || wide) return;
+    if (!walkthroughSeen()) setPanel('walk');
+    else if (config.aiProviders?.length && getAiChoice() === null) {
+      setConsentRequired(true);
+      setPanel('consent');
+    }
+  }, [config, wide]);
+
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
@@ -40,8 +59,18 @@ export default function App() {
     setLangState(code);
   }, []);
 
-  // The advocate desk uses a wider layout (laptop); citizen screens stay phone-width.
-  const wide = useLocation().pathname.startsWith('/advocate');
+  const walkDone = () => {
+    markWalkthroughSeen();
+    if (aiProviders.length && getAiChoice() === null) {
+      setConsentRequired(true);
+      setPanel('consent');
+    } else setPanel(null);
+  };
+  const choose = (yes) => {
+    setAiConsent(yes);
+    setConsentRequired(false);
+    setPanel(null);
+  };
 
   return (
     <div className={`app ${wide ? 'app-wide' : ''}`}>
@@ -59,20 +88,45 @@ export default function App() {
       </header>
 
       <Suspense fallback={<p className="muted page-loading">…</p>}>
-      <Routes>
-        <Route path="/" element={<Home lang={lang} setLang={setLang} config={config} />} />
-        <Route path="/documents/:id" element={<DocumentStatus lang={lang} />} />
-        <Route path="/history" element={<History lang={lang} />} />
-        <Route path="/advocate" element={<Advocate config={config} />} />
-        <Route path="/advocate/:id" element={<Advocate config={config} />} />
-        <Route path="*" element={<Home lang={lang} setLang={setLang} config={config} />} />
-      </Routes>
+        <Routes>
+          <Route path="/" element={<Home lang={lang} setLang={setLang} config={config} />} />
+          <Route path="/documents/:id" element={<DocumentStatus lang={lang} config={config} />} />
+          <Route path="/history" element={<History lang={lang} />} />
+          <Route path="/advocate" element={<Advocate config={config} />} />
+          <Route path="/advocate/:id" element={<Advocate config={config} />} />
+          <Route path="*" element={<Home lang={lang} setLang={setLang} config={config} />} />
+        </Routes>
       </Suspense>
 
       <footer className="footer">
-        <p>{t(lang, 'notLegalAdvice')}</p>
+        {!wide && (
+          <nav className="footer-links" aria-label="Arzi">
+            <button type="button" className="footer-link" onClick={() => setPanel('walk')}>
+              {t(lang, 'howItWorksLink')}
+            </button>
+            {aiProviders.length > 0 && (
+              <button type="button" className="footer-link" onClick={() => setPanel('consent')}>
+                {t(lang, 'privacyLink')}
+              </button>
+            )}
+          </nav>
+        )}
+        <p>{t(wide ? 'en' : lang, 'footerTool')}</p>
+        <p>{t(wide ? 'en' : lang, 'notLegalAdvice')}</p>
         <ModeBadges config={config} />
       </footer>
+
+      {panel === 'walk' && <Walkthrough lang={lang} onDone={walkDone} />}
+      {panel === 'consent' && (
+        <ConsentSheet
+          lang={lang}
+          providers={aiProviders}
+          current={getAiChoice()}
+          required={consentRequired}
+          onChoose={choose}
+          onClose={() => setPanel(null)}
+        />
+      )}
     </div>
   );
 }

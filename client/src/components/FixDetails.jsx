@@ -19,7 +19,7 @@ export default function FixDetails({ doc, note, onDone, onCancel }) {
 
   // Started by the "Fix my details" tap, so the browser allows speech.
   useEffect(() => {
-    start((io) => runCorrection(io, { fields: doc.fields, note, aiExtract }));
+    start((io) => runCorrection(io, { fields: doc.fields, kind: doc.noticeKind, note, aiExtract }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

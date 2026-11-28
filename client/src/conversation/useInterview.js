@@ -10,7 +10,8 @@ import { speak, stopSpeaking } from '../voice/tts.js';
 
 const INITIAL = {
   running: false,
-  current: null, // 'describe' | field id | 'summary' | 'done' | 'other'
+  current: null, // 'describe' | field id | 'story' | 'summary' | 'done' | 'consult'
+  kind: 'deposit', // which notice: 'deposit' | 'loan'
   phase: 'idle', // 'speaking' | 'listening' | 'thinking' | 'paused' | 'keyboard' | 'idle'
   text: '', // what Arzi is saying
   interim: '',

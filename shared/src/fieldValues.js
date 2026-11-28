@@ -22,10 +22,11 @@ export function parseFieldAnswer(field, text, { today = new Date(), fields = {} 
       return name ? { text: name } : null;
     }
     case 'address': {
-      if (field.id === 'landlordAddress' && fields.tenantAddress?.text) {
+      // "same" → the other party's address (landlord → tenant, borrower → lender)
+      if (field.sameAs && fields[field.sameAs]?.text) {
         const tokens = tokenize(text);
         if (tokens.length <= 3 && hasAny(tokens, normalize(text), SAME_ADDRESS_WORDS)) {
-          return { text: fields.tenantAddress.text, same: true };
+          return { text: fields[field.sameAs].text, same: true };
         }
       }
       const address = extractAddress(text);
@@ -39,10 +40,48 @@ export function parseFieldAnswer(field, text, { today = new Date(), fields = {} 
       return parseDate(text, { today });
     case 'pending':
       return parsePending(text, { today });
+    case 'promise': {
+      const tokens = tokenize(text);
+      if (hasAny(tokens, normalize(text), NO_DATE_WORDS)) return { kind: 'none' };
+      const d = parseDate(text, { today });
+      return d ? { kind: 'date', ...d } : null;
+    }
+    case 'payment': {
+      const tokens = tokenize(text);
+      const norm = normalize(text);
+      const found = Object.keys(PAYMENT_WORDS).filter((mode) => hasAny(tokens, norm, PAYMENT_WORDS[mode]));
+      return found.length === 1 ? { mode: found[0] } : null; // "cash or UPI?" → ask again
+    }
     default:
       return null;
   }
 }
+
+// "No date was fixed" for the promised-return question.
+const NO_DATE_WORDS = [
+  'no date', 'not fixed', 'no fixed date', 'never said', 'did not say', 'didnt say', 'no time', 'whenever',
+  'koi date nahi', 'koi tarikh nahi', 'tarikh nahi', 'date nahi', 'tay nahi',
+  'कोई तारीख नहीं', 'तारीख नहीं', 'तय नहीं', 'डेट नहीं', 'कोई डेट नहीं',
+  'तारीख नाही', 'ठरली नाही', 'ठरली नव्हती', 'तारीख ठरली नाही',
+  'తేదీ లేదు', 'తేదీ చెప్పలేదు', 'తేదీ నిర్ణయించలేదు', 'డేట్ లేదు',
+];
+
+// How the money was given.
+export const PAYMENT_MODES = ['cash', 'upi', 'bank', 'cheque'];
+const PAYMENT_WORDS = {
+  cash: ['cash', 'nakad', 'naqad', 'nagad', 'in hand', 'haath mein', 'नकद', 'नक़द', 'नगद', 'कैश', 'कॅश', 'हाथ में', 'रोख', 'रोकड', 'हातात', 'నగదు', 'నగదుగా', 'క్యాష్', 'చేతికి'],
+  upi: ['upi', 'gpay', 'google pay', 'phonepe', 'phone pe', 'paytm', 'bhim', 'online', 'यूपीआई', 'यूपीआय', 'गूगल पे', 'फोनपे', 'पेटीएम', 'ऑनलाइन', 'ऑनलाईन', 'యూపీఐ', 'గూగుల్ పే', 'ఫోన్ పే', 'ఆన్‌లైన్'],
+  bank: ['bank', 'transfer', 'neft', 'imps', 'rtgs', 'account', 'बैंक', 'ट्रांसफर', 'ट्रांसफ़र', 'खाते', 'खाता', 'बँक', 'ट्रान्सफर', 'బ్యాంక్', 'ట్రాన్స్‌ఫర్', 'ఖాతా', 'అకౌంట్'],
+  cheque: ['cheque', 'check', 'chek', 'चेक', 'धनादेश', 'చెక్', 'చెక్కు'],
+};
+const PAYMENT_LABEL = {
+  cash: { en: 'Cash', hi: 'नकद', mr: 'रोख', te: 'నగదు' },
+  upi: { en: 'UPI', hi: 'यूपीआई', mr: 'यूपीआय', te: 'యూపీఐ' },
+  bank: { en: 'Bank transfer', hi: 'बैंक ट्रांसफ़र', mr: 'बँक ट्रान्सफर', te: 'బ్యాంక్ ట్రాన్స్‌ఫర్' },
+  cheque: { en: 'Cheque', hi: 'चेक', mr: 'चेक', te: 'చెక్' },
+};
+const NO_DATE_LABEL = { en: 'No date was fixed', hi: 'कोई तारीख तय नहीं हुई', mr: 'तारीख ठरली नव्हती', te: 'తేదీ నిర్ణయించలేదు' };
+export const paymentLabel = (mode, lang) => PAYMENT_LABEL[mode]?.[lang] ?? PAYMENT_LABEL[mode]?.en ?? mode;
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const PRECISION = new Set(['day', 'month']);
@@ -61,6 +100,10 @@ export function isValidFieldValue(field, v) {
     case 'pending':
       if (v.kind === 'date') return ISO.test(v.iso) && PRECISION.has(v.precision);
       return v.kind === 'duration' && v.value > 0 && ['day', 'week', 'month', 'year'].includes(v.unit) && ISO.test(v.sinceIso);
+    case 'promise':
+      return v.kind === 'none' || (v.kind === 'date' && ISO.test(v.iso) && PRECISION.has(v.precision));
+    case 'payment':
+      return PAYMENT_MODES.includes(v.mode);
     default:
       return false;
   }
@@ -77,6 +120,10 @@ export function displayFieldValue(field, value, lang) {
       return value.kind === 'duration'
         ? `${formatDuration(value, lang)} (${formatDate(value.sinceIso, lang, 'day')})`
         : formatDate(value.iso, lang, value.precision);
+    case 'promise':
+      return value.kind === 'none' ? NO_DATE_LABEL[lang] ?? NO_DATE_LABEL.en : formatDate(value.iso, lang, value.precision);
+    case 'payment':
+      return paymentLabel(value.mode, lang);
     default:
       return value.text;
   }
@@ -94,6 +141,12 @@ export function speakFieldValue(field, value, lang) {
       return value.kind === 'duration'
         ? formatDuration(value, lang)
         : `${formatDate(value.iso, lang, value.precision)}. ${speakDate(value.iso, lang, value.precision)}.`;
+    case 'promise':
+      return value.kind === 'none'
+        ? NO_DATE_LABEL[lang] ?? NO_DATE_LABEL.en
+        : `${formatDate(value.iso, lang, value.precision)}. ${speakDate(value.iso, lang, value.precision)}.`;
+    case 'payment':
+      return paymentLabel(value.mode, lang);
     default:
       return value.text;
   }

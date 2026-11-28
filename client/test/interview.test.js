@@ -127,12 +127,55 @@ test('emergency in the first description', async () => {
   assert.equal(r.outcome, 'emergency');
 });
 
-test('not a deposit problem: offers to note it for an advocate', async () => {
+test('lane 2: a problem that needs a lawyer becomes a consultation request (no draft)', async () => {
   const io = fakeIo(['My employer has not paid my salary', 'yes']);
   const r = await runInterview(io, { today });
-  assert.equal(r.outcome, 'other');
-  assert.equal(r.noted, true);
-  assert.match(io.said[0], /only make a legal notice for a security deposit/);
+  assert.equal(r.outcome, 'consult');
+  assert.equal(r.category, 'employment');
+  assert.equal(r.send, true);
+  assert.match(io.said[0], /needs a lawyer’s advice, so Arzi will not draft a document/);
+  assert.deepEqual(r.fields, {});
+});
+
+test('lane 2: saying no to the consultation saves nothing', async () => {
+  const r = await runInterview(fakeIo(['my uncle took over our land', 'no']), { today });
+  assert.deepEqual([r.outcome, r.category, r.send], ['consult', 'property', false]);
+});
+
+test('lane 3: threats stop at once (helplines); cyber fraud too', async () => {
+  const io = fakeIo(['my neighbour is threatening to hurt me']);
+  const r = await runInterview(io, { today });
+  assert.equal(r.outcome, 'emergency');
+  assert.ok(io.updates.some((u) => u.emergency === 'emergency'));
+  const io2 = fakeIo(['someone took 20000 from my account with an OTP fraud']);
+  const r2 = await runInterview(io2, { today });
+  assert.equal(r2.outcome, 'cyber');
+  assert.match(io2.said[0], /1930/);
+});
+
+test('lane 1: money lent and not returned asks the 8 loan questions', async () => {
+  const answers = [
+    'I lent my friend Suresh 50000 rupees', 'yes',
+    'my name is Amit Verma', 'yes',
+    'Flat 7, Green Park Society, Pune', 'yes',
+    'Suresh Patil', 'yes',
+    'same', 'yes',
+    '50000', 'yes',
+    '10 June 2026', 'yes',
+    'no date', 'yes',
+    'cash', 'yes',
+    'change his name', 'Suresh Patil', 'yes',
+    'yes',
+  ];
+  const io = fakeIo(answers);
+  const r = await runInterview(io, { today });
+  assert.equal(r.outcome, 'ready');
+  assert.equal(r.kind, 'loan');
+  assert.deepEqual(r.fields.promisedDate, { kind: 'none' });
+  assert.deepEqual(r.fields.paymentMode, { mode: 'cash' });
+  assert.equal(r.fields.borrowerAddress.same, true);
+  assert.ok(io.asked.some((q) => q.prompt === 'How did you give the money: cash, UPI, or bank transfer?'));
+  assert.ok(io.asked.some((q) => /^What is the full name of the person you lent the money to\?/.test(q.prompt)));
 });
 
 test('"no" to the deposit confirmation lets the user describe again', async () => {

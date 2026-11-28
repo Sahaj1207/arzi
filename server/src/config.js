@@ -36,6 +36,10 @@ export const config = {
   advocatePin: env('ADVOCATE_PIN') ?? '1234',
   // Fictional demo advocate; the notice reads "Reviewed by Advocate R. Mehta (demo)".
   advocateName: env('ADVOCATE_NAME') ?? 'R. Mehta (demo)',
+  // Factual details only (Bar Council of India Rule 36: no ratings, rankings or claims).
+  // The default enrolment number is a clearly marked SAMPLE for the prototype.
+  advocateEnrolment: env('ADVOCATE_ENROLMENT') ?? 'MAH/0000/2026 (sample, demo only)',
+  advocatePractice: env('ADVOCATE_PRACTICE') ?? 'Civil law: tenancy and money recovery',
   keys: {
     sarvam: env('SARVAM_API_KEY'),
     groq: env('GROQ_API_KEY'),
@@ -80,6 +84,7 @@ export function publicConfig(extra = {}) {
     mode: p.drafting === 'demo' ? 'demo' : 'ai',
     aiProviders,
     advocateName: config.advocateName,
+    advocate: { name: config.advocateName, enrolment: config.advocateEnrolment, practice: config.advocatePractice },
     // Shown on the advocate login only while the documented default is in use.
     demoPin: env('ADVOCATE_PIN') ? null : '1234',
     ...extra,

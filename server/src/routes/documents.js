@@ -12,7 +12,7 @@ import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import express, { Router } from 'express';
-import { FIELDS, LANGUAGES, isValidFieldValue } from '@arzi/shared';
+import { LANGUAGES, KIND_IDS, fieldsFor, docKindFor, kindFromDocKind, isValidFieldValue } from '@arzi/shared';
 import { db } from '../db.js';
 import { config } from '../config.js';
 import { draftDocument } from '../drafting/index.js';
@@ -59,7 +59,7 @@ const latestVersion = db.prepare(
 );
 const reviewsFor = db.prepare('SELECT action, note, created_at FROM reviews WHERE document_id = ? ORDER BY id');
 const docsForUser = db.prepare(
-  "SELECT * FROM documents WHERE user_id = ? AND kind = 'deposit_notice' ORDER BY created_at DESC, rowid DESC LIMIT 100",
+  "SELECT * FROM documents WHERE user_id = ? AND kind IN ('deposit_notice', 'loan_notice') ORDER BY created_at DESC, rowid DESC LIMIT 100",
 );
 const allVersions = db.prepare(
   'SELECT version_no, notice_text, summary_text, author, created_at FROM versions WHERE document_id = ? ORDER BY version_no',
@@ -97,6 +97,7 @@ export function serializeDocument(row, { withVersion = true, raw = false, versio
   const out = {
     id: row.id,
     kind: row.kind,
+    noticeKind: kindFromDocKind(row.kind), // 'deposit' | 'loan'
     status: row.status,
     language: row.language,
     problem: stored.problem ?? '',
@@ -130,16 +131,17 @@ export const getDocumentRow = (id) => getDoc.get(id);
 // ai: { userId, ip } when the citizen agreed to AI services (enables name transliteration).
 // facts: extra facts from the story (AI mode only); kept with the transcript so a
 // redraft after "Request changes" keeps them.
-export async function createDocument({ id = randomUUID(), userId, lang, problem = '', transcript = [], fields, facts = [], isSample = false, meta = {}, ai = null }) {
-  const clean = Object.fromEntries(FIELDS.map((f) => [f.id, fields[f.id]]));
+// kind: 'deposit' (default) | 'loan'.
+export async function createDocument({ id = randomUUID(), userId, lang, kind = 'deposit', problem = '', transcript = [], fields, facts = [], isSample = false, meta = {}, ai = null }) {
+  const clean = Object.fromEntries(fieldsFor(kind).map((f) => [f.id, fields[f.id]]));
   const storyFacts = cleanFacts(facts);
-  const draft = await draftDocument({ fields: clean, lang, ai, facts: storyFacts });
+  const draft = await draftDocument({ fields: clean, lang, kind, ai, facts: storyFacts });
   db.transaction(() => {
     ensureUser.run(userId);
     insertDoc.run({
       id,
       userId,
-      kind: 'deposit_notice',
+      kind: docKindFor(kind),
       lang,
       status: 'pending_review',
       transcript: JSON.stringify({ problem: String(problem).slice(0, 4000), entries: cleanTranscript(transcript), storyFacts, ...meta }),
@@ -154,16 +156,18 @@ export async function createDocument({ id = randomUUID(), userId, lang, problem 
 // ---------- routes ----------
 documentsRouter.post('/', async (req, res, next) => {
   try {
-    const { userId, lang, problem = '', transcript, fields, facts = [], sample = false, aiConsent = null } = req.body ?? {};
+    const { userId, lang, kind = 'deposit', problem = '', transcript, fields, facts = [], sample = false, aiConsent = null } = req.body ?? {};
     if (!USER_ID.test(userId ?? '')) return bad(res, 'invalid_user');
     if (!LANG_CODES.has(lang)) return bad(res, 'invalid_language');
+    if (!KIND_IDS.includes(kind)) return bad(res, 'invalid_kind');
     if (!fields || typeof fields !== 'object') return bad(res, 'missing_fields');
-    for (const f of FIELDS) {
+    for (const f of fieldsFor(kind)) {
       if (!isValidFieldValue(f, fields[f.id])) return bad(res, `invalid_field:${f.id}`);
     }
     const row = await createDocument({
       userId,
       lang,
+      kind,
       problem,
       transcript,
       fields,
@@ -178,6 +182,47 @@ documentsRouter.post('/', async (req, res, next) => {
   } catch (err) {
     next(err);
   }
+});
+
+// "Delete my documents" (DPDP Act: the citizen can erase their data). Removes every
+// document of this anonymous user (notices, consultation requests), their versions,
+// reviews and consent records, the consent recordings and PDFs on disk, and the
+// user's usage counters. Cannot be undone; the app asks for confirmation first.
+const docIdsForUser = db.prepare('SELECT id FROM documents WHERE user_id = ?');
+const consentFilesFor = db.prepare('SELECT audio_path FROM consents WHERE document_id = ?');
+const eraseStatements = [
+  'DELETE FROM consents WHERE document_id = ?',
+  'DELETE FROM reviews WHERE document_id = ?',
+  'DELETE FROM versions WHERE document_id = ?',
+  'DELETE FROM documents WHERE id = ?',
+].map((sql) => db.prepare(sql));
+const eraseUsage = db.prepare("DELETE FROM usage WHERE subject = ?");
+const eraseUser = db.prepare('DELETE FROM users WHERE id = ?');
+
+export function deleteUserData(userId) {
+  const ids = docIdsForUser.all(userId).map((r) => r.id);
+  const files = ids.flatMap((id) => consentFilesFor.all(id).map((c) => c.audio_path).filter(Boolean));
+  db.transaction(() => {
+    for (const id of ids) for (const stmt of eraseStatements) stmt.run(id);
+    eraseUsage.run(`user:${userId}`);
+    eraseUser.run(userId);
+  })();
+  const pdfDir = path.join(config.dataDir, 'pdfs');
+  const pdfs = fs.existsSync(pdfDir) ? fs.readdirSync(pdfDir).filter((f) => ids.some((id) => f.startsWith(id))) : [];
+  for (const rel of [...files, ...pdfs.map((f) => path.join('pdfs', f))]) {
+    try {
+      fs.rmSync(path.join(config.dataDir, rel), { force: true });
+    } catch (err) {
+      console.warn('[delete] could not remove', rel, err.message);
+    }
+  }
+  return { documents: ids.length, files: files.length + pdfs.length };
+}
+
+documentsRouter.delete('/', (req, res) => {
+  const { userId } = req.query;
+  if (!USER_ID.test(userId ?? '')) return bad(res, 'invalid_user');
+  res.json({ deleted: deleteUserData(userId) });
 });
 
 documentsRouter.get('/', (req, res) => {
@@ -203,13 +248,14 @@ documentsRouter.post('/:id/revise', async (req, res, next) => {
     if (!row || row.user_id !== userId) return bad(res, 'not_found', 404);
     if (row.status !== 'changes_requested') return bad(res, 'not_editable', 409);
     if (!fields || typeof fields !== 'object') return bad(res, 'missing_fields');
-    for (const f of FIELDS) {
+    const kind = kindFromDocKind(row.kind);
+    for (const f of fieldsFor(kind)) {
       if (!isValidFieldValue(f, fields[f.id])) return bad(res, `invalid_field:${f.id}`);
     }
-    const clean = Object.fromEntries(FIELDS.map((f) => [f.id, fields[f.id]]));
+    const clean = Object.fromEntries(fieldsFor(kind).map((f) => [f.id, fields[f.id]]));
     const stored = JSON.parse(row.transcript || '{}');
     const ai = stored.aiConsent === true ? { userId, ip: req.ip } : null;
-    const draft = await draftDocument({ fields: clean, lang: row.language, ai, facts: stored.storyFacts ?? [] });
+    const draft = await draftDocument({ fields: clean, lang: row.language, kind, ai, facts: stored.storyFacts ?? [] });
 
     stored.entries = [...(stored.entries ?? []), ...cleanTranscript(transcript)].slice(-400);
     const nextNo = (latestVersion.get(row.id)?.version_no ?? 0) + 1;

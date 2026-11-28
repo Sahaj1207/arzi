@@ -1,5 +1,7 @@
 // Every sentence Arzi shows or speaks, per language.
 import { TE } from './i18n-te.js';
+import { R3 } from './i18n-r3.js';
+export { DOCS_TO_BRING } from './i18n-r3.js';
 // Step 1 holds the home screen lines; later steps add the interview lines here.
 const STRINGS = {
   en: {
@@ -512,7 +514,11 @@ const FLOW = {
 for (const lang of Object.keys(FLOW)) Object.assign(STRINGS[lang], FLOW[lang]);
 
 // Telugu lives in its own file (checked by a Telugu speaker).
-STRINGS.te = TE;
+STRINGS.te = { ...TE };
+
+// Round 3 (loan notice, lanes, compliance, consent sheet, walkthrough): added and
+// replaced keys for every language; the Telugu part is new and awaits review.
+for (const lang of Object.keys(R3)) Object.assign(STRINGS[lang], R3[lang]);
 
 // t('hi', 'confirmHeard', { value: '₹20,000' }) fills {value}.
 export function t(lang, key, vars) {

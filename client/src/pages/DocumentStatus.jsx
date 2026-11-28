@@ -17,7 +17,30 @@ import DocumentActions from '../components/DocumentActions.jsx';
 const POLL_MS = 5000;
 const SPOKEN = { pending_review: 'sentSpoken', approved: 'approvedSpoken', changes_requested: 'changesSpoken' };
 
-export default function DocumentStatus({ lang }) {
+// The reviewing advocate, with factual details only (Bar Council of India Rule 36:
+// no ratings, rankings, success claims or "top lawyer" labels).
+function AdvocateCard({ lang, advocate }) {
+  return (
+    <section className="card advocate-card" aria-labelledby="adv-card-title">
+      <h2 id="adv-card-title" className="card-title">
+        {t(lang, 'reviewingAdvocate')}
+      </h2>
+      <p className="advocate-name">{advocate.name}</p>
+      <dl className="advocate-facts" lang="en">
+        <div>
+          <dt>{t(lang, 'enrolment')}</dt>
+          <dd>{advocate.enrolment}</dd>
+        </div>
+        <div>
+          <dt>{t(lang, 'practiceArea')}</dt>
+          <dd>{advocate.practice}</dd>
+        </div>
+      </dl>
+    </section>
+  );
+}
+
+export default function DocumentStatus({ lang, config }) {
   const { id } = useParams();
   const [doc, setDoc] = useState(null);
   const [error, setError] = useState(null); // 'notFound' | 'offline'
@@ -99,7 +122,7 @@ export default function DocumentStatus({ lang }) {
     <main className="doc">
       <div className={`status status-${doc.status}`} role="status" aria-live="polite">
         {doc.status === 'approved' || doc.status === 'consented' ? (
-          <Stamp size={64} className="status-stamp" />
+          <Stamp size={44} className="status-stamp" />
         ) : (
           <span className="status-dot" aria-hidden="true" />
         )}
@@ -110,6 +133,9 @@ export default function DocumentStatus({ lang }) {
           )}
         </span>
       </div>
+      {(doc.status === 'approved' || doc.status === 'consented') && config?.advocate && (
+        <AdvocateCard lang={dl} advocate={config.advocate} />
+      )}
       {doc.status === 'pending_review' && (
         <p className="muted">{t(dl, demo.sample ? 'demoAdvocateChecking' : 'autoUpdate')}</p>
       )}
@@ -185,7 +211,7 @@ export default function DocumentStatus({ lang }) {
       {!fixing && (
         <section>
           <h2>{t(dl, 'detailsHeading')}</h2>
-          <AnswerList lang={dl} fields={doc.fields} current={null} title={false} />
+          <AnswerList lang={dl} fields={doc.fields} kind={doc.noticeKind} current={null} title={false} />
         </section>
       )}
 

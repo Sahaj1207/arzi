@@ -60,7 +60,7 @@ test('approve without edits: status approved, review line only for approved', as
   assert.doesNotMatch(doc.version.notice, /Reviewed by Advocate/);
 
   const list = await json(req('GET', '/advocate/documents?status=pending_review', null, PIN));
-  assert.ok(list.some((d) => d.id === doc.id && d.tenant === 'Ramesh Kumar' && d.amount === 150000));
+  assert.ok(list.some((d) => d.id === doc.id && d.from === 'Ramesh Kumar' && d.to === 'Suresh Sharma' && d.noticeKind === 'deposit' && d.amount === 150000));
 
   const detail = await json(req('GET', `/advocate/documents/${doc.id}`, null, PIN));
   assert.equal(detail.problem, 'deposit not returned');

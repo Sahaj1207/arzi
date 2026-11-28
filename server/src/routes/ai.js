@@ -10,7 +10,7 @@
 //   POST /api/ai/intent   { userId, lang, text, aiConsent }        → { intent }
 //   POST /api/ai/story    { userId, lang, text, aiConsent }        → { fields, facts }
 import express, { Router } from 'express';
-import { FIELDS, getField, isValidFieldValue, LANGUAGES, SAME_ADDRESS_WORDS } from '@arzi/shared';
+import { fieldsFor, KIND_IDS, CONSULT_CATEGORIES, getField, isValidFieldValue, LANGUAGES, SAME_ADDRESS_WORDS } from '@arzi/shared';
 import { synthesize, chat, sarvamConfigured } from '../providers/sarvam.js';
 import { ProviderError } from '../providers/errors.js';
 import { transcribeWithFallback, sttChain } from '../providers/speech.js';
@@ -72,6 +72,8 @@ const SHAPES = {
   date: '{"iso": "YYYY-MM-DD", "precision": "day" or "month"}',
   pending:
     '{"kind": "date", "iso": "YYYY-MM-DD", "precision": "day" or "month"}  OR  {"kind": "duration", "value": <number>, "unit": "day"|"week"|"month"|"year"}',
+  promise: '{"kind": "date", "iso": "YYYY-MM-DD", "precision": "day" or "month"}  OR  {"kind": "none"} if they clearly said no date was fixed',
+  payment: '{"mode": "cash" | "upi" | "bank" | "cheque"}',
 };
 const DAYS = { day: 1, week: 7, month: 30, year: 365 };
 
@@ -144,14 +146,22 @@ aiRouter.post('/intent', async (req, res) => {
         {
           role: 'system',
           content:
-            'Classify what an Indian citizen said (any Indian language or mix). Reply JSON only: {"intent": "deposit"} if it is about a landlord, PG or hostel owner not returning a security deposit or advance; {"intent": "emergency"} if it mentions violence, threats to safety or an emergency; otherwise {"intent": "other"}.',
+            'Classify what an Indian citizen said (any Indian language or mix). Reply JSON only, one of:\n' +
+            '{"intent": "deposit"} — a landlord, PG or hostel owner is not returning a security deposit or advance;\n' +
+            '{"intent": "loan"} — they lent money to a person (friend, relative, colleague…) who has not returned it;\n' +
+            '{"intent": "emergency"} — violence, threats to safety, or any emergency;\n' +
+            '{"intent": "cyber"} — online or phone fraud, OTP/UPI scams, hacking;\n' +
+            '{"intent": "other", "category": "property" | "family" | "employment" | "cheque" | "consumer" | "other"} — anything else ' +
+            '(land or property disputes; marriage, divorce, maintenance; salary or job; a bounced cheque; a faulty product or service).',
         },
         { role: 'user', content: String(text ?? '').slice(0, 800) },
       ],
-      { maxTokens: 30 },
+      { maxTokens: 40 },
     );
-    const intent = parseJsonReply(reply)?.intent;
-    res.json({ intent: ['deposit', 'emergency', 'other'].includes(intent) ? intent : null });
+    const data = parseJsonReply(reply) ?? {};
+    const intent = ['deposit', 'loan', 'emergency', 'cyber', 'other'].includes(data.intent) ? data.intent : null;
+    const category = intent === 'other' && CONSULT_CATEGORIES.includes(data.category) ? data.category : intent === 'other' ? 'other' : undefined;
+    res.json({ intent, category });
   } catch (err) {
     fail(res, err);
   }
@@ -167,31 +177,45 @@ const LANG_NAME = { hi: 'Hindi', mr: 'Marathi', en: 'English', te: 'Telugu' };
 // "same", "unknown", "N/A"… are not a name or an address: ask the question instead.
 const PLACEHOLDER = new Set(['unknown', 'not known', 'n/a', 'na', 'none', 'nil', '-', ...SAME_ADDRESS_WORDS.map((w) => w.toLowerCase())]);
 const isPlaceholder = (v) => typeof v.text === 'string' && PLACEHOLDER.has(v.text.trim().toLowerCase().replace(/[.।]+$/u, ''));
+// What the story is about, per notice kind.
+const STORY = {
+  deposit: {
+    who: 'an Indian tenant whose landlord or PG owner has not returned the security deposit',
+    about: 'the deposit',
+    facts: "the landlord's reason or excuse for not paying, deductions claimed, damage alleged, promises to pay, when the person asked for the money",
+  },
+  loan: {
+    who: 'an Indian who lent money to someone (a friend, relative, colleague…) who has not returned it',
+    about: 'the money lent',
+    facts: "why the money was lent, the borrower's excuses, part payments made, promises to repay, when and how the person asked for it back, any written proof or messages",
+  },
+};
 const factText = (s) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, 240);
 
 aiRouter.post('/story', async (req, res) => {
   try {
-    const { userId, lang, text, aiConsent } = req.body ?? {};
+    const { userId, lang, text, aiConsent, kind = 'deposit' } = req.body ?? {};
     guard(req, { userId, lang, aiConsent });
     if (!text || typeof text !== 'string') throw new ProviderError('bad_request', 'no text');
+    if (!KIND_IDS.includes(kind)) throw new ProviderError('bad_request', 'bad kind');
     const today = new Date().toISOString().slice(0, 10);
-    const shapes = FIELDS.map((f) => `"${f.id}": ${SHAPES[f.type]}  // ${f.question.en}`).join('\n');
+    const story = STORY[kind];
+    const shapes = fieldsFor(kind).map((f) => `"${f.id}": ${SHAPES[f.type]}  // ${f.question.en}`).join('\n');
 
     const reply = await chat(
       [
         {
           role: 'system',
           content:
-            'You read the story of an Indian tenant whose landlord or PG owner has not returned the security deposit ' +
+            `You read the story of ${story.who} ` +
             '(Hindi, Marathi, Telugu, English or a mix). ' +
             `Today is ${today}. Dates are in the past. Indian numbering: hazaar/వేలు = thousand, lakh = 100,000.\n` +
             'Reply with JSON only: {"fields": {...}, "facts": [...]}.\n' +
             `"fields": include ONLY the details the person clearly said, with these shapes:\n${shapes}\n` +
             'Names and addresses exactly as said, in the same script. Leave out anything not clearly said. Never guess. ' +
             'Never use placeholders such as "same", "unknown" or "N/A": leave the detail out instead.\n' +
-            '"facts": up to 4 other facts from the story that matter for a legal notice about the deposit ' +
-            "(the landlord's reason or excuse for not paying, deductions claimed, damage alleged, promises to pay, " +
-            'when the person asked for the money). Do NOT repeat the 7 details above. Each fact: ' +
+            `"facts": up to 4 other facts from the story that matter for a legal notice about ${story.about} ` +
+            `(${story.facts}). Do NOT repeat the details above. Each fact: ` +
             `{"en": "<one short sentence in English, first person (I/my), neutral, no legal claims>", "local": "<the same in ${LANG_NAME[lang] ?? 'English'}>"}. ` +
             'If there are no such facts, "facts": [].',
         },
@@ -201,7 +225,7 @@ aiRouter.post('/story', async (req, res) => {
     );
     const data = parseJsonReply(reply) ?? {};
     const fields = {};
-    for (const f of FIELDS) {
+    for (const f of fieldsFor(kind)) {
       const v = normalizeValue(f, data.fields?.[f.id], today);
       if (v && !isPlaceholder(v)) fields[f.id] = v;
     }

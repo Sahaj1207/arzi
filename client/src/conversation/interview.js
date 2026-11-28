@@ -1,17 +1,20 @@
 // The citizen interview (core flow steps 2–3), as one readable async script.
 //
 //   1. Listen to the whole problem (until a ~3 s pause or the "done" tap, up to
-//      2 minutes) → deposit? → "Is that right? Say yes or no."
-//      Not a deposit problem → say so, offer to note it for an advocate.
+//      2 minutes), then sort it into a lane:
+//        lane 1 — a notice Arzi drafts: deposit or money lent → "Is that right?"
+//        lane 2 — needs a lawyer (property, family, job, cheque bounce, consumer,
+//                 other): no draft; a consultation summary for an advocate
+//        lane 3 — violence, threats, cyber fraud: stop and show the helplines
 //   1b. AI mode only (opts.aiStory): read every detail already in the story, plus
 //      extra facts (the landlord's excuse, deductions…), confirm them in ONE summary,
 //      and ask only for what is missing. Demo mode asks every field.
-//   2. Ask the 7 fields one by one. Every answer is read back ("I heard: …
+//   2. Ask the notice's fields (7 deposit / 8 loan) one by one. Every answer is read back ("I heard: …
 //      Is that right?"); after 2 "no"s for one field, ask the user to type it.
 //   3. Read a summary → "Is everything correct?" → fix any single field by
 //      voice ("change the amount") → repeat until yes.
 //
-//   On EVERY answer: violence/emergency words stop everything and show 112;
+//   On EVERY answer: violence/threat words stop everything and show the helplines;
 //   "Speak in Marathi" switches language and repeats the question.
 //
 // It talks to the screen only through `io`, so tests can drive it with a fake:
@@ -21,7 +24,7 @@
 //   io.update(patch)    update what the screen shows
 //   io.getLang() / io.setLang(code)
 import {
-  FIELDS,
+  fieldsFor,
   getField,
   t,
   detectIntent,
@@ -51,9 +54,9 @@ export async function runInterview(io, opts = {}) {
   const s = createSession(io, opts);
   return s.guard(async () => {
     await s.askProblem();
-    if (s.ctx.outcome) return s.ctx.outcome; // not a deposit problem
+    if (s.ctx.outcome) return s.ctx.outcome; // lane 2 (consultation) — lane 3 stops with an emergency
     const fromStory = await s.fromStory();
-    const missing = FIELDS.filter((f) => !s.ctx.fields[f.id]);
+    const missing = fieldsFor(s.ctx.kind).filter((f) => !s.ctx.fields[f.id]);
     if (fromStory && missing.length) await s.io.say(t(s.L(), 'storyRest'));
     for (const field of missing) await s.askField(field);
     // Everything came from the story → its summary was the full check already.
@@ -66,8 +69,9 @@ export async function runInterview(io, opts = {}) {
 
 // After the advocate asks for changes: read the advocate's note, then the
 // same "Is everything correct? / change the amount" loop as the summary.
-export async function runCorrection(io, { fields, note = '', ...opts }) {
+export async function runCorrection(io, { fields, kind = 'deposit', note = '', ...opts }) {
   const s = createSession(io, opts);
+  s.ctx.kind = kind;
   s.ctx.fields = { ...fields };
   io.update({ fields: { ...fields } });
   return s.guard(async () => {
@@ -83,11 +87,14 @@ export async function runCorrection(io, { fields, note = '', ...opts }) {
 // AI helpers, only passed in when the citizen agreed to AI. They may return null.
 //   aiStory → { fields: { <fieldId>: value }, facts: [{ en, local }] }
 function createSession(io, { today = new Date(), aiExtract = null, aiIntent = null, aiStory = null } = {}) {
-  const ctx = { problem: '', fields: {}, facts: [], transcript: [], outcome: null };
+  // kind: which notice ('deposit' | 'loan'); category: lane-2 problem type.
+  const ctx = { problem: '', kind: 'deposit', category: null, fields: {}, facts: [], transcript: [], outcome: null };
   const L = () => io.getLang();
   const result = (outcome, extra = {}) => ({
     outcome,
     lang: L(),
+    kind: ctx.kind,
+    category: ctx.category,
     problem: ctx.problem,
     facts: [...ctx.facts],
     fields: { ...ctx.fields },
@@ -116,7 +123,7 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
       ctx.transcript.push({ q: prompt, a: r.text, via: r.via ?? 'voice' });
 
       if (r.value.emergency) {
-        io.update({ emergency: true });
+        io.update({ emergency: 'emergency' });
         await io.say(t(L(), 'emergency'));
         throw new Stop(result('emergency'));
       }
@@ -161,13 +168,16 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
     }
   }
 
-  async function notDeposit() {
-    io.update({ current: 'other' });
-    await io.say(t(L(), 'wrongRequest'));
-    const { value } = await q((lang) => t(lang, 'offerNote'), parseYesNo);
-    const noted = value === 'yes';
-    await io.say(t(L(), noted ? 'noted' : 'notNoted'));
-    return result('other', { noted });
+  // Lane 2: a problem that needs a lawyer. Nothing is drafted; the story becomes a
+  // consultation summary (made on the server) if the citizen agrees to send it.
+  async function consultation(category = 'other') {
+    ctx.category = category;
+    io.update({ current: 'consult', category });
+    await io.say(t(L(), 'consultIntro'));
+    const { value } = await q((lang) => t(lang, 'consultAsk'), parseYesNo);
+    const send = value === 'yes';
+    await io.say(t(L(), send ? 'consultSaved' : 'consultNotSaved'));
+    return result('consult', { category, send });
   }
 
   // ---- 1. The problem ----
@@ -183,23 +193,31 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
       ctx.problem = ctx.problem ? `${ctx.problem} ${text}` : text;
       io.update({ problem: ctx.problem });
 
-      let intent = detectIntent(text).intent;
-      // Keywords missed it? With AI allowed, ask the AI before saying "not a deposit problem".
-      if (intent === 'other' && aiIntent) intent = (await aiIntent(text, L())) ?? intent;
-      if (intent === 'emergency') {
-        io.update({ emergency: true });
-        await io.say(t(L(), 'emergency'));
-        throw new Stop(result('emergency'));
+      let { intent, category } = detectIntent(text);
+      // Keywords did not find a notice? With AI allowed, ask the AI to sort it.
+      if (intent === 'other' && aiIntent) {
+        const ai = await aiIntent(text, L());
+        if (ai?.intent) ({ intent, category = category } = ai);
       }
-      if (intent !== 'deposit') {
-        ctx.outcome = await notDeposit();
+      // Lane 3: stop and show the helplines (112, 1930 for cyber fraud, 15100).
+      if (intent === 'emergency' || intent === 'cyber') {
+        io.update({ emergency: intent });
+        await io.say(t(L(), intent === 'cyber' ? 'cyberStop' : 'emergency'));
+        throw new Stop(result(intent));
+      }
+      // Lane 2: needs a lawyer.
+      if (intent !== 'deposit' && intent !== 'loan') {
+        ctx.outcome = await consultation(category);
         return;
       }
-      const { value } = await q((lang) => t(lang, 'confirmDeposit'), parseYesNo);
+      // Lane 1: a notice Arzi drafts.
+      ctx.kind = intent;
+      io.update({ kind: intent });
+      const { value } = await q((lang) => t(lang, intent === 'loan' ? 'confirmLoan' : 'confirmDeposit'), parseYesNo);
       if (value === 'yes') return;
       tries += 1;
       if (tries >= MAX_DESCRIBE_TRIES) {
-        ctx.outcome = await notDeposit();
+        ctx.outcome = await consultation('other');
         return;
       }
     }
@@ -210,8 +228,8 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
   async function fromStory() {
     if (!aiStory || !ctx.problem) return false;
     io.update({ current: 'story', phase: 'thinking' });
-    const story = await aiStory(ctx.problem, L());
-    const found = FIELDS.filter((f) => story?.fields?.[f.id] && isValidFieldValue(f, story.fields[f.id]));
+    const story = await aiStory(ctx.problem, L(), ctx.kind);
+    const found = fieldsFor(ctx.kind).filter((f) => story?.fields?.[f.id] && isValidFieldValue(f, story.fields[f.id]));
     ctx.facts = (story?.facts ?? []).filter((x) => x?.en && x?.local).slice(0, 4);
     if (!found.length) return false;
     for (const f of found) ctx.fields[f.id] = story.fields[f.id];
@@ -219,12 +237,12 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
 
     for (;;) {
       io.update({ current: 'story' });
-      const lines = FIELDS.filter((f) => ctx.fields[f.id]).map((f) => `${f.label[L()]}: ${displayFieldValue(f, ctx.fields[f.id], L())}`);
+      const lines = fieldsFor(ctx.kind).filter((f) => ctx.fields[f.id]).map((f) => `${f.label[L()]}: ${displayFieldValue(f, ctx.fields[f.id], L())}`);
       const facts = ctx.facts.length ? ` ${t(L(), 'storyFacts', { facts: ctx.facts.map((x) => x.local.replace(/[.।\s]+$/u, '')).join('; ') })}.` : '';
       await io.say(`${t(L(), 'storyNoted')} ${lines.join('. ')}.${facts}`);
       const { value: answer } = await q((lang) => t(lang, 'storyAsk'), summaryAnswer);
       if (answer.done) return true;
-      const fieldId = answer.field ?? (await q((lang) => t(lang, 'whichField'), detectFieldToChange)).value;
+      const fieldId = answer.field ?? (await q((lang) => t(lang, 'whichField'), (x) => detectFieldToChange(x, ctx.kind))).value;
       await askField(getField(fieldId));
     }
   }
@@ -232,7 +250,7 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
   // "Yes" → done; "change the amount" → that field; plain "no" → ask which one.
   function summaryAnswer(s) {
     const yn = parseYesNo(s);
-    const field = detectFieldToChange(s);
+    const field = detectFieldToChange(s, ctx.kind);
     if (yn === 'yes' && !field) return { done: true };
     if (field) return { field };
     if (yn === 'yes') return { done: true };
@@ -244,13 +262,13 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
   async function confirmAll() {
     for (;;) {
       io.update({ current: 'summary' });
-      const lines = FIELDS.map((f) => `${f.label[L()]}: ${displayFieldValue(f, ctx.fields[f.id], L())}`);
+      const lines = fieldsFor(ctx.kind).map((f) => `${f.label[L()]}: ${displayFieldValue(f, ctx.fields[f.id], L())}`);
       await io.say(`${t(L(), 'summaryIntro')} ${lines.join('. ')}.`);
 
       const { value: answer } = await q((lang) => t(lang, 'summaryAsk'), summaryAnswer);
       if (answer.done) break;
 
-      const fieldId = answer.field ?? (await q((lang) => t(lang, 'whichField'), detectFieldToChange)).value;
+      const fieldId = answer.field ?? (await q((lang) => t(lang, 'whichField'), (x) => detectFieldToChange(x, ctx.kind))).value;
       await askField(getField(fieldId));
     }
   }

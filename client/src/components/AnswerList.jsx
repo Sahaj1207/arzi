@@ -1,9 +1,9 @@
-// The 7 answers as one compact list (label on the left, value on the right on
+// The notice's answers (7 deposit / 8 loan) as one compact list (label on the left, value on the right on
 // wide screens; stacked on phones). The one being asked is marked.
-import { FIELDS, displayFieldValue, t } from '@arzi/shared';
+import { fieldsFor, displayFieldValue, t } from '@arzi/shared';
 
-export default function AnswerList({ lang, fields, current, title = true, onlyFilled = false }) {
-  const rows = FIELDS.filter((f) => !onlyFilled || fields[f.id]);
+export default function AnswerList({ lang, fields, current, kind = 'deposit', title = true, onlyFilled = false }) {
+  const rows = fieldsFor(kind).filter((f) => !onlyFilled || fields[f.id]);
   if (rows.length === 0) return null;
   return (
     <section className="answers" aria-label={t(lang, 'yourAnswers')}>

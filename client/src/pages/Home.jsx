@@ -10,13 +10,15 @@ import { getUserId } from '../lib/userId.js';
 import MicButton from '../components/MicButton.jsx';
 import InterviewView from '../components/InterviewView.jsx';
 import EmergencyPanel from '../components/EmergencyPanel.jsx';
+import ConsultationView from '../components/ConsultationView.jsx';
+import { MicNote } from '../components/Onboarding.jsx';
 import HowItWorks from '../components/HowItWorks.jsx';
 import TrustCues from '../components/TrustCues.jsx';
 import { useInterview } from '../conversation/useInterview.js';
 import { runInterview } from '../conversation/interview.js';
 import { createScriptedProvider } from '../demo/scriptedProvider.js';
-import { SAMPLE_SCRIPT } from '../demo/sampleScript.js';
-import { getAiConsent, setAiConsent } from '../lib/prefs.js';
+import { SAMPLE_SCRIPT, LOAN_SCRIPT } from '../demo/sampleScript.js';
+import { getAiConsent, micNoteSeen, markMicNoteSeen } from '../lib/prefs.js';
 import { aiExtract, aiIntent, aiStory } from '../lib/ai.js';
 import { hasSpeechRecognition, isSecureForMic } from '../voice/support.js';
 
@@ -38,31 +40,49 @@ function Accented({ text, accent }) {
   );
 }
 
-// "Sarvam AI and Groq", "A, B and C"
-const joinNames = (names, and) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} ${and} ${names.at(-1)}`);
+// Is the microphone already allowed? (Then the "Arzi needs your microphone" note is skipped.)
+async function micAlreadyAllowed() {
+  try {
+    const p = await navigator.permissions?.query({ name: 'microphone' });
+    return p?.state === 'granted';
+  } catch {
+    return false; // Firefox / Safari: no microphone permission query
+  }
+}
 
 export default function Home({ lang, setLang, config }) {
   const { view, start, respond, reset, interrupt, finishListening } = useInterview({ lang, setLang });
   const aiNames = config?.aiProviders ?? [];
-  const [aiOk, setAiOk] = useState(() => getAiConsent() === 'yes');
   const started = view.running || view.outcome;
   const navigate = useNavigate();
   const [save, setSave] = useState(null); // null | 'saving' | 'failed'
   const [sample, setSample] = useState(false); // running "Try a sample case"
   const [skip, setSkip] = useState(null); // null | 'busy' | 'failed'
+  const [micNote, setMicNote] = useState(false);
+  // Lane 2 result: { status: 'saving' | 'saved' | 'notsaved' | 'failed', summary? }
+  const [consult, setConsult] = useState(null);
 
-  // Real interview. The AI helpers check the consent box themselves: unticked,
-  // they do nothing and the session stays on browser speech and demo drafting.
+  // Real interview. The AI helpers check the consent choice themselves: without
+  // it they do nothing and the session stays on browser speech and demo drafting.
   const startInterview = () => {
     setSample(false);
+    setConsult(null);
     start((io) => runInterview(io, { aiExtract, aiIntent, aiStory }));
   };
 
+  // First tap: a short note before the browser's own microphone prompt.
+  const onMicTap = async () => {
+    if (micNoteSeen() || (await micAlreadyAllowed())) return startInterview();
+    setMicNote(true);
+  };
+
   // "Try a sample case": the real interview, answered by a script (no mic, no keys).
-  const startSample = () => {
-    setSample(true);
+  const startSample = (kind = 'deposit') => {
+    setSample(kind);
+    setConsult(null);
+    const script = kind === 'loan' ? LOAN_SCRIPT : SAMPLE_SCRIPT;
     start(runInterview, {
-      provider: createScriptedProvider(SAMPLE_SCRIPT[lang] ?? SAMPLE_SCRIPT.en, { wordMs: 55, thinkMs: 250 }),
+      provider: createScriptedProvider(script[lang] ?? script.en, { wordMs: 55, thinkMs: 250 }),
       speakWith: sampleSpeak,
     });
   };
@@ -73,7 +93,7 @@ export default function Home({ lang, setLang, config }) {
     setSkip('busy');
     try {
       reset();
-      const r = await api('/demo/sample', { method: 'POST', body: { userId: getUserId(), lang } });
+      const r = await api('/demo/sample', { method: 'POST', body: { userId: getUserId(), lang, kind: sample === 'loan' ? 'loan' : 'deposit' } });
       if (!r.ok) throw new Error(r.error);
       setSkip(null);
       navigate(`/documents/${r.data.id}`, { state: { autoReadBack: true } });
@@ -83,34 +103,38 @@ export default function Home({ lang, setLang, config }) {
     }
   };
 
-  // When the interview finishes, save it: a notice goes to the advocate; a
-  // non-deposit problem is noted only if the user said yes.
+  // When the interview finishes, save it: a notice goes to the advocate (lane 1);
+  // a problem that needs a lawyer becomes a consultation request if the citizen
+  // agreed (lane 2).
   const submit = useCallback(async () => {
     const o = view.outcome;
     if (!o) return;
     const base = { userId: getUserId(), lang: o.lang, problem: o.problem, transcript: o.transcript };
-    if (o.outcome === 'other' && !o.noted) return;
+    const consent = aiNames.length ? getAiConsent() === 'yes' : null;
+    if (o.outcome === 'consult') {
+      if (!o.send) return setConsult({ status: 'notsaved' });
+      setConsult({ status: 'saving' });
+      const r = await api('/consultations', { method: 'POST', body: { ...base, category: o.category, aiConsent: consent === true } });
+      return setConsult(r.ok ? { status: 'saved', summary: r.data.summary } : { status: 'failed' });
+    }
     setSave('saving');
-    const consent = aiNames.length ? getAiConsent() : null;
-    const r =
-      o.outcome === 'ready'
-        ? await api('/documents', {
-            method: 'POST',
-            body: { ...base, fields: o.fields, facts: o.facts ?? [], sample, aiConsent: consent === null ? null : consent === 'yes' },
-          })
-        : await api('/notes', { method: 'POST', body: base });
+    const r = await api('/documents', {
+      method: 'POST',
+      body: { ...base, kind: o.kind, fields: o.fields, facts: o.facts ?? [], sample: Boolean(sample), aiConsent: consent },
+    });
     if (!r.ok) return setSave('failed');
     setSave(null);
     // A sample case goes on to the demo advocate's approval and then the read-back.
-    if (o.outcome === 'ready') navigate(`/documents/${r.data.id}`, { state: sample ? { sample: true } : undefined });
+    navigate(`/documents/${r.data.id}`, { state: sample ? { sample: true } : undefined });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view.outcome, navigate, sample]);
 
   useEffect(() => {
-    if (view.outcome?.outcome === 'ready' || view.outcome?.outcome === 'other') submit();
+    if (view.outcome?.outcome === 'ready' || view.outcome?.outcome === 'consult') submit();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view.outcome]);
 
-  if (view.emergency) return <EmergencyPanel lang={lang} onClose={reset} />;
+  if (view.emergency) return <EmergencyPanel lang={lang} kind={view.emergency === 'cyber' ? 'cyber' : 'emergency'} onClose={reset} />;
 
   if (!started) {
     return (
@@ -150,31 +174,27 @@ export default function Home({ lang, setLang, config }) {
 
           <div className="hero-action">
             <div className="mic-rings">
-              <MicButton label={t(lang, 'tapToSpeak')} onClick={startInterview} />
+              <MicButton label={t(lang, 'tapToSpeak')} onClick={onMicTap} />
             </div>
             {!(hasSpeechRecognition() && isSecureForMic()) && (
               <p className="warning" role="alert">
                 {t(lang, 'unsupportedBrowser')}
               </p>
             )}
-            {aiNames.length > 0 && (
-              <label className="consent-check">
-                <input
-                  type="checkbox"
-                  checked={aiOk}
-                  onChange={(e) => {
-                    setAiOk(e.target.checked);
-                    setAiConsent(e.target.checked);
-                  }}
-                />
-                <span>
-                  {t(lang, 'aiConsentCheck', { providers: joinNames(aiNames, t(lang, 'and')) })}
-                  <small>{t(lang, 'aiConsentHelp')}</small>
-                </span>
-              </label>
-            )}
           </div>
         </section>
+
+        {micNote && (
+          <MicNote
+            lang={lang}
+            onClose={() => setMicNote(false)}
+            onOk={() => {
+              markMicNoteSeen();
+              setMicNote(false);
+              startInterview(); // this tap is the gesture the browser's prompt needs
+            }}
+          />
+        )}
 
         <HowItWorks lang={lang} />
         <TrustCues lang={lang} />
@@ -182,8 +202,11 @@ export default function Home({ lang, setLang, config }) {
         <section className="sample-box">
           <p>{t(lang, 'trySampleHelp')}</p>
           <div className="sample-actions">
-            <button type="button" className="btn btn-primary btn-big" onClick={startSample}>
+            <button type="button" className="btn btn-primary btn-big" onClick={() => startSample('deposit')}>
               {t(lang, 'trySample')}
+            </button>
+            <button type="button" className="btn btn-big" onClick={() => startSample('loan')}>
+              {t(lang, 'trySampleLoan')}
             </button>
             <button type="button" className="btn btn-big" onClick={skipToApproved} disabled={skip === 'busy'} aria-busy={skip === 'busy'}>
               {skip === 'busy' ? t(lang, 'opening') : t(lang, 'skipToApproved')}
@@ -235,11 +258,8 @@ export default function Home({ lang, setLang, config }) {
           )}
         </div>
       )}
-      {view.outcome?.outcome === 'other' && (
-        <div className="outcome">
-          <h2 className="outcome-title">{t(lang, 'otherTitle')}</h2>
-          <p>{t(lang, view.outcome.noted ? 'noted' : 'notNoted')}</p>
-        </div>
+      {view.outcome?.outcome === 'consult' && consult && (
+        <ConsultationView lang={lang} category={view.outcome.category} status={consult.status} summary={consult.summary} onRetry={submit} />
       )}
 
       <button
@@ -249,6 +269,7 @@ export default function Home({ lang, setLang, config }) {
           setSave(null);
           setSkip(null);
           setSample(false);
+          setConsult(null);
           reset();
         }}
       >

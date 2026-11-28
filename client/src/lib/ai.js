@@ -39,9 +39,9 @@ export async function aiExtract(field, text, lang) {
 // AI mode: everything already in the problem story. Returns
 // { fields: { <fieldId>: value }, facts: [{ en, local }] } or null. Values are
 // still read back to the citizen in one summary and confirmed.
-export async function aiStory(text, lang) {
+export async function aiStory(text, lang, kind = 'deposit') {
   if (!llmUp()) return null;
-  const r = await api('/ai/story', { method: 'POST', body: { userId: getUserId(), lang, text, aiConsent: 'yes' } });
+  const r = await api('/ai/story', { method: 'POST', body: { userId: getUserId(), lang, text, kind, aiConsent: 'yes' } });
   if (!r.ok) {
     if (r.status !== 400) markAiFailed('llm', r.error);
     return null;
@@ -49,7 +49,8 @@ export async function aiStory(text, lang) {
   return r.data ?? null;
 }
 
-// LLM help when keywords did not recognise the problem. 'deposit' | 'emergency' | 'other' | null.
+// LLM help when keywords did not find a notice: { intent, category? } or null.
+//   intent 'deposit' | 'loan' | 'emergency' | 'cyber' | 'other' (+ category for lane 2)
 export async function aiIntent(text, lang) {
   if (!llmUp()) return null;
   const r = await api('/ai/intent', { method: 'POST', body: { userId: getUserId(), lang, text, aiConsent: 'yes' } });
@@ -57,5 +58,5 @@ export async function aiIntent(text, lang) {
     if (r.status !== 400) markAiFailed('llm', r.error);
     return null;
   }
-  return r.data.intent ?? null;
+  return r.data.intent ? { intent: r.data.intent, category: r.data.category } : null;
 }

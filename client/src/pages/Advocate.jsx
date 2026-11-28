@@ -1,10 +1,12 @@
 // /advocate — the demo advocate's review desk (English UI, laptop or phone).
 //   PIN gate (default 1234) → list of drafts by status → open one to see what the
-//   citizen said, the 7 details, every version, and edit the notice. Then
-//   Approve, or Request changes with a short note (the citizen fixes by voice).
+//   citizen said, the details (deposit or money-lent notice), every version, and
+//   edit the notice. Then Approve, or Request changes with a short note (the
+//   citizen fixes by voice). "Consultation requests" lists lane-2 problems
+//   (no draft): the case summary in English and in the citizen's language.
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { FIELDS, LANGUAGES, displayFieldValue, formatINR } from '@arzi/shared';
+import { fieldsFor, noticeParties, LANGUAGES, displayFieldValue, formatINR } from '@arzi/shared';
 import { advocateApi, clearPin, getPin, setPin } from '../lib/advocateApi.js';
 
 const STATUS_LABEL = {
@@ -18,8 +20,70 @@ const TABS = [
   ['changes_requested', 'Changes requested'],
   ['approved', 'Approved'],
   ['', 'All'],
-  ['notes', 'Other problems'],
+  ['consult', 'Consultation requests'],
 ];
+const KIND_LABEL = { deposit: 'Deposit', loan: 'Money lent' };
+const CATEGORY_LABEL = {
+  property: 'Property or land',
+  family: 'Family matter',
+  employment: 'Job or salary',
+  cheque: 'Cheque bounce',
+  consumer: 'Consumer complaint',
+  other: 'Other legal problem',
+};
+
+// One consultation request: the case summary in English (for the advocate), and
+// in the citizen's language below it.
+function SummaryLists({ side }) {
+  const rows = [
+    ['What happened', side.facts],
+    ['Dates', side.dates],
+    ['Amounts', side.amounts],
+    ['People involved', side.people],
+    ['Documents to bring', side.documents],
+  ].filter(([, items]) => items?.length);
+  return rows.map(([title, items]) => (
+    <div key={title} className="consult-section">
+      <h3>{title}</h3>
+      <ul>
+        {items.map((x, i) => (
+          <li key={i}>{x}</li>
+        ))}
+      </ul>
+    </div>
+  ));
+}
+
+function ConsultItem({ c }) {
+  return (
+    <li>
+      <details className="adv-consult">
+        <summary className="adv-item">
+          <span className="adv-item-main">{c.summary?.en?.facts?.[0] ?? c.problem}</span>
+          <span className="muted">
+            <span className="chip chip-consult">{CATEGORY_LABEL[c.category] ?? c.category}</span> {langName(c.language)} · {when(c.createdAt)}
+            {c.summary?.mode === 'ai' ? ' · AI summary' : ''}
+          </span>
+        </summary>
+        {c.summary ? (
+          <div className="consult-body">
+            <SummaryLists side={c.summary.en} />
+            {c.language !== 'en' && (
+              <details>
+                <summary>In the citizen’s language ({langName(c.language)})</summary>
+                <div lang={c.language}>
+                  <SummaryLists side={c.summary.local} />
+                </div>
+              </details>
+            )}
+          </div>
+        ) : (
+          <p className="consult-body">{c.problem}</p>
+        )}
+      </details>
+    </li>
+  );
+}
 const langName = (code) => LANGUAGES.find((l) => l.code === code)?.englishLabel ?? code;
 const when = (sqlTime) => new Date(`${sqlTime.replace(' ', 'T')}Z`).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
 
@@ -41,6 +105,11 @@ export default function Advocate({ config }) {
           Lock
         </button>
       </div>
+      {config?.advocate && (
+        <p className="muted adv-identity">
+          Reviewing advocate: {config.advocate.name} · Enrolment no. {config.advocate.enrolment} · Practice: {config.advocate.practice}
+        </p>
+      )}
       {id ? <Review id={id} onAuthFail={logout} /> : <DraftList onAuthFail={logout} />}
     </main>
   );
@@ -98,7 +167,7 @@ function DraftList({ onAuthFail }) {
     let stopped = false;
     let timer;
     const load = async () => {
-      const r = await advocateApi(tab === 'notes' ? '/notes' : `/documents${tab ? `?status=${tab}` : ''}`);
+      const r = await advocateApi(tab === 'consult' ? '/consultations' : `/documents${tab ? `?status=${tab}` : ''}`);
       if (stopped) return;
       if (r.status === 401 || r.status === 429) return onAuthFail();
       if (r.ok) setItems(r.data);
@@ -132,15 +201,10 @@ function DraftList({ onAuthFail }) {
       {items === null && <p className="muted">Loading…</p>}
       {items?.length === 0 && <p className="muted">Nothing here.</p>}
 
-      {tab === 'notes' ? (
+      {tab === 'consult' ? (
         <ul className="adv-list">
-          {items?.map((n) => (
-            <li key={n.id} className="adv-item">
-              <span className="adv-item-main">{n.problem}</span>
-              <span className="muted">
-                {langName(n.language)} · {when(n.createdAt)}
-              </span>
-            </li>
+          {items?.map((c) => (
+            <ConsultItem key={c.id} c={c} />
           ))}
         </ul>
       ) : (
@@ -149,10 +213,11 @@ function DraftList({ onAuthFail }) {
             <li key={d.id}>
               <Link className="adv-item" to={`/advocate/${d.id}`}>
                 <span className="adv-item-main">
-                  {d.tenant} → {d.landlord}
+                  {d.from} → {d.to}
                 </span>
                 <span className="adv-item-amount">{d.amount ? formatINR(d.amount) : ''}</span>
                 <span className="muted">
+                  <span className="chip">{KIND_LABEL[d.noticeKind]}</span>
                   <span className={`chip chip-${d.status}`}>{STATUS_LABEL[d.status] ?? d.status}</span> v{d.version} ·{' '}
                   {langName(d.language)} · {when(d.updatedAt)}
                 </span>
@@ -215,9 +280,10 @@ function Review({ id, onAuthFail }) {
       </Link>
       <header>
         <h2>
-          {doc.fields.tenantName?.text} → {doc.fields.landlordName?.text}
+          {noticeParties(doc.noticeKind, doc.fields).fromName} → {noticeParties(doc.noticeKind, doc.fields).toName}
         </h2>
         <p className="muted">
+          <span className="chip">{KIND_LABEL[doc.noticeKind]}</span>
           <span className={`chip chip-${doc.status}`}>{STATUS_LABEL[doc.status]}</span> Version {doc.version.no} ·
           Citizen language: {langName(doc.language)} · Received {when(doc.createdAt)}
         </p>
@@ -231,7 +297,7 @@ function Review({ id, onAuthFail }) {
       <section>
         <h3>Details (confirmed by the citizen)</h3>
         <dl className="facts">
-          {FIELDS.map((f) => (
+          {fieldsFor(doc.noticeKind).map((f) => (
             <div key={f.id}>
               <dt>{f.advocateLabel}</dt>
               <dd lang={doc.language}>{displayFieldValue(f, doc.fields[f.id], 'en') || '—'}</dd>

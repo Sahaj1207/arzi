@@ -11,6 +11,7 @@ import { advocateRouter } from './routes/advocate.js';
 import { filesRouter, sharedRouter } from './routes/files.js';
 import { demoRouter, demoApproveHandler } from './demo/sample.js';
 import { aiRouter } from './routes/ai.js';
+import { consultRouter } from './routes/consultations.js';
 import { findChromium } from './pdf/render.js';
 
 export function createApp() {
@@ -37,6 +38,7 @@ export function createApp() {
   app.use('/api/ai', aiRouter);
   app.use('/api/shared', sharedRouter);
   app.use('/api/notes', notesRouter);
+  app.use('/api/consultations', consultRouter);
   app.use('/api/advocate', advocateRouter);
   app.use('/api/pdf', pdfRouter);
 
