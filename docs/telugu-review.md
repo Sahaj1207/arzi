@@ -14,79 +14,80 @@ Added on 28 Nov 2026 for the money-lent notice, the consultation summary, the he
 
 | # | Key | English | Telugu (NEW) | OK? / correction |
 |---|---|---|---|---|
-| N1 | `step1Body` ⟳ | Tell Arzi your problem in your own words. No typing. | మీ సమస్యను మీ మాటల్లో అర్జీకి చెప్పండి. టైప్ చేయాల్సిన అవసరం లేదు. | |
-| N2 | `trySampleLoan` | Try a money-lent sample | అప్పు నమూనా కేసు ప్రయత్నించండి | |
-| N3 | `confirmLoan` | You lent money and it has not been returned. I will make a legal notice asking for it back. Is that right? Say yes or no. | మీరు డబ్బు అప్పుగా ఇచ్చారు, అది తిరిగి రాలేదు. ఆ డబ్బు తిరిగి అడిగేందుకు నేను లీగల్ నోటీసు తయారు చేస్తాను. ఇది సరైనదేనా? అవును లేదా కాదు అని చెప్పండి. | |
-| N4 | `consultIntro` | This problem needs a lawyer’s advice, so Arzi will not draft a document for it. I can write a short case summary that an advocate can read before a free consultation. | ఈ సమస్యకు లాయర్ సలహా అవసరం, కాబట్టి అర్జీ దీనికి పత్రం తయారు చేయదు. ఉచిత సలహాకు ముందు ఒక లాయర్ చదవగలిగేలా నేను చిన్న కేసు సారాంశం రాయగలను. | |
-| N5 | `consultAsk` | Shall I save this summary and send it to an advocate as a consultation request? Say yes or no. | ఈ సారాంశాన్ని సేవ్ చేసి, సలహా కోసం అభ్యర్థనగా లాయర్‌కు పంపమంటారా? అవును లేదా కాదు అని చెప్పండి. | |
-| N6 | `consultSaved` | Done. Your consultation request is saved. Here is what happens next. | అయింది. మీ సలహా అభ్యర్థన సేవ్ అయింది. తర్వాత ఏమి జరుగుతుందో వినండి. | |
-| N7 | `consultNotSaved` | Okay, nothing is saved. You can still get free legal help on 15100. | సరే, ఏదీ సేవ్ చేయలేదు. ఉచిత న్యాయ సహాయం కోసం మీరు 15100కి కాల్ చేయవచ్చు. | |
-| N8 | `emergency` ⟳ | This sounds like an emergency or a threat. Please call 112 right now. I have stopped making the notice. | ఇది అత్యవసర పరిస్థితి లేదా బెదిరింపులా ఉంది. దయచేసి ఇప్పుడే 112కి కాల్ చేయండి. నేను నోటీసు తయారు చేయడం ఆపేశాను. | |
-| N9 | `cyberStop` | This sounds like online fraud. Please call 1930, the cyber crime helpline, right away. I have stopped here. | ఇది ఆన్‌లైన్ మోసంలా ఉంది. దయచేసి వెంటనే 1930, సైబర్ క్రైమ్ హెల్ప్‌లైన్‌కు కాల్ చేయండి. నేను ఇక్కడే ఆపుతున్నాను. | |
-| N10 | `consultTitle` | Consultation request | సలహా అభ్యర్థన | |
-| N11 | `consultSavedNote` | Saved. An advocate will read this summary before your consultation. | సేవ్ అయింది. సలహాకు ముందు ఒక లాయర్ ఈ సారాంశాన్ని చదువుతారు. | |
-| N12 | `consultNotSavedNote` | Nothing was saved. You can still call for free legal help. | ఏదీ సేవ్ చేయలేదు. ఉచిత న్యాయ సహాయం కోసం మీరు ఇప్పటికీ కాల్ చేయవచ్చు. | |
-| N13 | `consultMaking` | Writing your case summary… | మీ కేసు సారాంశం రాస్తున్నాను… | |
-| N14 | `consultWhatNext` | What happens next | తర్వాత ఏమి జరుగుతుంది | |
-| N15 | `consultNext1` | An advocate reads your case summary. | ఒక లాయర్ మీ కేసు సారాంశాన్ని చదువుతారు. | |
-| N16 | `consultNext2` | Keep the documents listed in your summary ready. | మీ సారాంశంలో ఉన్న పత్రాలను సిద్ధంగా ఉంచుకోండి. | |
-| N17 | `consultNext3` | For free legal help any time, call 15100 (NALSA, free legal aid). | ఉచిత న్యాయ సహాయం కోసం ఎప్పుడైనా 15100 (నల్సా, ఉచిత న్యాయ సహాయం)కి కాల్ చేయండి. | |
-| N18 | `consultYours` | Your case summary | మీ కేసు సారాంశం | |
-| N19 | `consultEnglish` | In English (for the advocate) | ఇంగ్లీషులో (లాయర్ కోసం) | |
-| N20 | `consultFacts` | What happened | ఏమి జరిగింది | |
-| N21 | `consultDates` | Dates | తేదీలు | |
-| N22 | `consultAmounts` | Amounts | మొత్తాలు | |
-| N23 | `consultPeople` | People involved | సంబంధిత వ్యక్తులు | |
-| N24 | `consultDocs` | Documents to bring | తీసుకురావాల్సిన పత్రాలు | |
-| N25 | `consultAsSaid` | In your words | మీ మాటల్లో | |
-| N26 | `cat_property` | Property or land | భూమి లేదా ఆస్తి | |
-| N27 | `cat_family` | Family matter | కుటుంబ విషయం | |
-| N28 | `cat_employment` | Job or salary | ఉద్యోగం లేదా జీతం | |
-| N29 | `cat_cheque` | Cheque bounce | చెక్ బౌన్స్ | |
-| N30 | `cat_consumer` | Consumer complaint | వినియోగదారు ఫిర్యాదు | |
-| N31 | `cat_other` | Other legal problem | ఇతర న్యాయ సమస్య | |
-| N32 | `kind_deposit` | Deposit notice | డిపాజిట్ నోటీసు | |
-| N33 | `kind_loan` | Money lent notice | అప్పు డబ్బు నోటీసు | |
-| N34 | `helplinesTitle` | Get help now | ఇప్పుడే సహాయం పొందండి | |
-| N35 | `help112` | Police, ambulance, any emergency | పోలీసు, అంబులెన్స్, ఏ అత్యవసరమైనా | |
-| N36 | `help1930` | Cyber crime and online fraud | సైబర్ క్రైమ్, ఆన్‌లైన్ మోసం | |
-| N37 | `help15100` | Free legal aid (NALSA) | ఉచిత న్యాయ సహాయం (నల్సా) | |
-| N38 | `callNow` ⟳ | Call {n} | {n}కి కాల్ చేయండి | |
-| N39 | `verifiedBadge` ⟳ | Reviewed by an advocate | లాయర్ పరిశీలించినది | |
-| N40 | `verifiedBody` ⟳ | Every notice is reviewed by an advocate before it is final. | ప్రతి నోటీసును ఖరారు చేసే ముందు ఒక లాయర్ పరిశీలిస్తారు. | |
-| N41 | `privateBadge` ⟳ | Your details stay private | మీ వివరాలు సురక్షితం | |
-| N42 | `privateBody` ⟳ | No login or phone number. Your notice is seen only by you and the reviewing advocate. If you choose AI, your voice is processed by our speech services to create it. | లాగిన్ లేదు, ఫోన్ నంబర్ లేదు. మీ నోటీసును మీరు, పరిశీలించే లాయర్ మాత్రమే చూస్తారు. మీరు AI ఎంచుకుంటే, నోటీసు తయారు చేయడానికి మీ గొంతును మా స్పీచ్ సేవలు ప్రాసెస్ చేస్తాయి. | |
-| N43 | `footerTool` | Arzi is a document tool. It does not give legal advice or recommend lawyers. | అర్జీ ఒక పత్రాలు తయారు చేసే సాధనం. ఇది న్యాయ సలహా ఇవ్వదు, లాయర్లను సిఫార్సు చేయదు. | |
-| N44 | `reviewingAdvocate` | Reviewing advocate | పరిశీలించే లాయర్ | |
-| N45 | `enrolment` | Enrolment no. | నమోదు సంఖ్య | |
-| N46 | `practiceArea` | Area of practice | ప్రాక్టీస్ రంగం | |
-| N47 | `deleteAll` | Delete my documents | నా పత్రాలను తొలగించండి | |
-| N48 | `deleteConfirm` | Delete all your documents, consent recordings and PDFs from Arzi? This cannot be undone. | అర్జీ నుండి మీ అన్ని పత్రాలు, అంగీకార రికార్డింగ్‌లు, PDFలను తొలగించాలా? దీన్ని తిరిగి తేలేరు. | |
-| N49 | `deleteYes` | Delete everything | అన్నీ తొలగించండి | |
-| N50 | `deleteNo` | Cancel | రద్దు చేయండి | |
-| N51 | `deleted` | Your documents have been deleted from Arzi. | మీ పత్రాలు అర్జీ నుండి తొలగించబడ్డాయి. | |
-| N52 | `deleteFailed` | Could not delete. Check your internet and try again. | తొలగించలేకపోయాను. ఇంటర్నెట్ చూసి మళ్ళీ ప్రయత్నించండి. | |
-| N53 | `consentSheetTitle` | Before you start | మొదలుపెట్టే ముందు | |
-| N54 | `consentSheetBody` | Arzi can use AI speech services ({providers}) to understand you better. Your voice and the details you give are processed by them only to create your document. | మిమ్మల్ని బాగా అర్థం చేసుకోవడానికి అర్జీ AI స్పీచ్ సేవలను ({providers}) ఉపయోగించగలదు. మీ గొంతు, వివరాలను అవి మీ పత్రం తయారు చేయడానికి మాత్రమే ప్రాసెస్ చేస్తాయి. | |
-| N55 | `consentSheetNo` | Without AI, Arzi uses your browser’s free speech recognition and simple drafting. | AI లేకుండా, అర్జీ మీ బ్రౌజర్ ఉచిత వాయిస్ గుర్తింపు, సాధారణ డ్రాఫ్ట్‌ను వాడుతుంది. | |
-| N56 | `consentSheetDpdp` | Your data is handled in line with India’s Digital Personal Data Protection Act, 2023. You can change this any time under “Privacy & AI”. | మీ డేటాను భారత డిజిటల్ వ్యక్తిగత డేటా రక్షణ చట్టం, 2023కి అనుగుణంగా నిర్వహిస్తాము. దీన్ని ఎప్పుడైనా “గోప్యత & AI”లో మార్చవచ్చు. | |
-| N57 | `consentAccept` | Accept & continue | అంగీకరించి కొనసాగండి | |
-| N58 | `consentDecline` | Use without AI | AI లేకుండా వాడండి | |
-| N59 | `privacyLink` | Privacy & AI | గోప్యత & AI | |
-| N60 | `walk1Title` | Speak your problem | మీ సమస్యను చెప్పండి | |
-| N61 | `walk1Body` | Tell Arzi what happened, in your own words and language. No typing. | ఏమి జరిగిందో మీ మాటల్లో, మీ భాషలో అర్జీకి చెప్పండి. టైప్ చేయనక్కర్లేదు. | |
-| N62 | `walk2Title` | An advocate reviews it | లాయర్ పరిశీలిస్తారు | |
-| N63 | `walk2Body` | Arzi drafts the notice, and an advocate reviews it before it is final. | అర్జీ నోటీసు తయారు చేస్తుంది, ఖరారుకు ముందు ఒక లాయర్ దాన్ని పరిశీలిస్తారు. | |
-| N64 | `walk3Title` | Hear it and agree | విని అంగీకరించండి | |
-| N65 | `walk3Body` | Arzi reads it back in simple words. You agree by voice, then download or share it. | అర్జీ సులభమైన మాటల్లో చదివి వినిపిస్తుంది. మీరు మాటతో అంగీకరించి, డౌన్‌లోడ్ లేదా షేర్ చేస్తారు. | |
-| N66 | `walkNext` | Next | తర్వాత | |
-| N67 | `walkSkip` | Skip | దాటవేయండి | |
-| N68 | `walkDone` | Get started | మొదలుపెట్టండి | |
-| N69 | `howItWorksLink` | How it works | ఇది ఎలా పనిచేస్తుంది | |
-| N70 | `micNoteTitle` | Arzi needs your microphone to hear you | మీ మాట వినడానికి అర్జీకి మైక్ కావాలి | |
-| N71 | `micNoteBody` | Your browser will ask for permission next. Please tap “Allow”. | ఇప్పుడు మీ బ్రౌజర్ అనుమతి అడుగుతుంది. దయచేసి “Allow” నొక్కండి. | |
-| N72 | `micNoteOk` | Continue | కొనసాగండి | |
-| N73 | `tapToSpeak` ⟳ | Tap to speak | నొక్కి మాట్లాడండి | |
+| N1 | `shareMessage` ⟳ | My legal notice, reviewed by an advocate (made with Arzi): {url} | నా లీగల్ నోటీసు, లాయర్ పరిశీలించినది (అర్జీతో తయారైంది): {url} | |
+| N2 | `step1Body` ⟳ | Tell Arzi your problem in your own words. No typing. | మీ సమస్యను మీ మాటల్లో అర్జీకి చెప్పండి. టైప్ చేయాల్సిన అవసరం లేదు. | |
+| N3 | `trySampleLoan` | Try a money-lent sample | అప్పు నమూనా కేసు ప్రయత్నించండి | |
+| N4 | `confirmLoan` | You lent money and it has not been returned. I will make a legal notice asking for it back. Is that right? Say yes or no. | మీరు డబ్బు అప్పుగా ఇచ్చారు, అది తిరిగి రాలేదు. ఆ డబ్బు తిరిగి అడిగేందుకు నేను లీగల్ నోటీసు తయారు చేస్తాను. ఇది సరైనదేనా? అవును లేదా కాదు అని చెప్పండి. | |
+| N5 | `consultIntro` | This problem needs a lawyer’s advice, so Arzi will not draft a document for it. I can write a short case summary that an advocate can read before a free consultation. | ఈ సమస్యకు లాయర్ సలహా అవసరం, కాబట్టి అర్జీ దీనికి పత్రం తయారు చేయదు. ఉచిత సలహాకు ముందు ఒక లాయర్ చదవగలిగేలా నేను చిన్న కేసు సారాంశం రాయగలను. | |
+| N6 | `consultAsk` | Shall I save this summary and send it to an advocate as a consultation request? Say yes or no. | ఈ సారాంశాన్ని సేవ్ చేసి, సలహా కోసం అభ్యర్థనగా లాయర్‌కు పంపమంటారా? అవును లేదా కాదు అని చెప్పండి. | |
+| N7 | `consultSaved` | Done. Your consultation request is saved. Here is what happens next. | అయింది. మీ సలహా అభ్యర్థన సేవ్ అయింది. తర్వాత ఏమి జరుగుతుందో వినండి. | |
+| N8 | `consultNotSaved` | Okay, nothing is saved. You can still get free legal help on 15100. | సరే, ఏదీ సేవ్ చేయలేదు. ఉచిత న్యాయ సహాయం కోసం మీరు 15100కి కాల్ చేయవచ్చు. | |
+| N9 | `emergency` ⟳ | This sounds like an emergency or a threat. Please call 112 right now. I have stopped making the notice. | ఇది అత్యవసర పరిస్థితి లేదా బెదిరింపులా ఉంది. దయచేసి ఇప్పుడే 112కి కాల్ చేయండి. నేను నోటీసు తయారు చేయడం ఆపేశాను. | |
+| N10 | `cyberStop` | This sounds like online fraud. Please call 1930, the cyber crime helpline, right away. I have stopped here. | ఇది ఆన్‌లైన్ మోసంలా ఉంది. దయచేసి వెంటనే 1930, సైబర్ క్రైమ్ హెల్ప్‌లైన్‌కు కాల్ చేయండి. నేను ఇక్కడే ఆపుతున్నాను. | |
+| N11 | `consultTitle` | Consultation request | సలహా అభ్యర్థన | |
+| N12 | `consultSavedNote` | Saved. An advocate will read this summary before your consultation. | సేవ్ అయింది. సలహాకు ముందు ఒక లాయర్ ఈ సారాంశాన్ని చదువుతారు. | |
+| N13 | `consultNotSavedNote` | Nothing was saved. You can still call for free legal help. | ఏదీ సేవ్ చేయలేదు. ఉచిత న్యాయ సహాయం కోసం మీరు ఇప్పటికీ కాల్ చేయవచ్చు. | |
+| N14 | `consultMaking` | Writing your case summary… | మీ కేసు సారాంశం రాస్తున్నాను… | |
+| N15 | `consultWhatNext` | What happens next | తర్వాత ఏమి జరుగుతుంది | |
+| N16 | `consultNext1` | An advocate reads your case summary. | ఒక లాయర్ మీ కేసు సారాంశాన్ని చదువుతారు. | |
+| N17 | `consultNext2` | Keep the documents listed in your summary ready. | మీ సారాంశంలో ఉన్న పత్రాలను సిద్ధంగా ఉంచుకోండి. | |
+| N18 | `consultNext3` | For free legal help any time, call 15100 (NALSA, free legal aid). | ఉచిత న్యాయ సహాయం కోసం ఎప్పుడైనా 15100 (నల్సా, ఉచిత న్యాయ సహాయం)కి కాల్ చేయండి. | |
+| N19 | `consultYours` | Your case summary | మీ కేసు సారాంశం | |
+| N20 | `consultEnglish` | In English (for the advocate) | ఇంగ్లీషులో (లాయర్ కోసం) | |
+| N21 | `consultFacts` | What happened | ఏమి జరిగింది | |
+| N22 | `consultDates` | Dates | తేదీలు | |
+| N23 | `consultAmounts` | Amounts | మొత్తాలు | |
+| N24 | `consultPeople` | People involved | సంబంధిత వ్యక్తులు | |
+| N25 | `consultDocs` | Documents to bring | తీసుకురావాల్సిన పత్రాలు | |
+| N26 | `consultAsSaid` | In your words | మీ మాటల్లో | |
+| N27 | `cat_property` | Property or land | భూమి లేదా ఆస్తి | |
+| N28 | `cat_family` | Family matter | కుటుంబ విషయం | |
+| N29 | `cat_employment` | Job or salary | ఉద్యోగం లేదా జీతం | |
+| N30 | `cat_cheque` | Cheque bounce | చెక్ బౌన్స్ | |
+| N31 | `cat_consumer` | Consumer complaint | వినియోగదారు ఫిర్యాదు | |
+| N32 | `cat_other` | Other legal problem | ఇతర న్యాయ సమస్య | |
+| N33 | `kind_deposit` | Deposit notice | డిపాజిట్ నోటీసు | |
+| N34 | `kind_loan` | Money lent notice | అప్పు డబ్బు నోటీసు | |
+| N35 | `helplinesTitle` | Get help now | ఇప్పుడే సహాయం పొందండి | |
+| N36 | `help112` | Police, ambulance, any emergency | పోలీసు, అంబులెన్స్, ఏ అత్యవసరమైనా | |
+| N37 | `help1930` | Cyber crime and online fraud | సైబర్ క్రైమ్, ఆన్‌లైన్ మోసం | |
+| N38 | `help15100` | Free legal aid (NALSA) | ఉచిత న్యాయ సహాయం (నల్సా) | |
+| N39 | `callNow` ⟳ | Call {n} | {n}కి కాల్ చేయండి | |
+| N40 | `verifiedBadge` ⟳ | Reviewed by an advocate | లాయర్ పరిశీలించినది | |
+| N41 | `verifiedBody` ⟳ | Every notice is reviewed by an advocate before it is final. | ప్రతి నోటీసును ఖరారు చేసే ముందు ఒక లాయర్ పరిశీలిస్తారు. | |
+| N42 | `privateBadge` ⟳ | Your details stay private | మీ వివరాలు సురక్షితం | |
+| N43 | `privateBody` ⟳ | No login or phone number. Your notice is seen only by you and the reviewing advocate. If you choose AI, your voice is processed by our speech services to create it. | లాగిన్ లేదు, ఫోన్ నంబర్ లేదు. మీ నోటీసును మీరు, పరిశీలించే లాయర్ మాత్రమే చూస్తారు. మీరు AI ఎంచుకుంటే, నోటీసు తయారు చేయడానికి మీ గొంతును మా స్పీచ్ సేవలు ప్రాసెస్ చేస్తాయి. | |
+| N44 | `footerTool` | Arzi is a document tool. It does not give legal advice or recommend lawyers. | అర్జీ ఒక పత్రాలు తయారు చేసే సాధనం. ఇది న్యాయ సలహా ఇవ్వదు, లాయర్లను సిఫార్సు చేయదు. | |
+| N45 | `reviewingAdvocate` | Reviewing advocate | పరిశీలించే లాయర్ | |
+| N46 | `enrolment` | Enrolment no. | నమోదు సంఖ్య | |
+| N47 | `practiceArea` | Area of practice | ప్రాక్టీస్ రంగం | |
+| N48 | `deleteAll` | Delete my documents | నా పత్రాలను తొలగించండి | |
+| N49 | `deleteConfirm` | Delete all your documents, consent recordings and PDFs from Arzi? This cannot be undone. | అర్జీ నుండి మీ అన్ని పత్రాలు, అంగీకార రికార్డింగ్‌లు, PDFలను తొలగించాలా? దీన్ని తిరిగి తేలేరు. | |
+| N50 | `deleteYes` | Delete everything | అన్నీ తొలగించండి | |
+| N51 | `deleteNo` | Cancel | రద్దు చేయండి | |
+| N52 | `deleted` | Your documents have been deleted from Arzi. | మీ పత్రాలు అర్జీ నుండి తొలగించబడ్డాయి. | |
+| N53 | `deleteFailed` | Could not delete. Check your internet and try again. | తొలగించలేకపోయాను. ఇంటర్నెట్ చూసి మళ్ళీ ప్రయత్నించండి. | |
+| N54 | `consentSheetTitle` | Before you start | మొదలుపెట్టే ముందు | |
+| N55 | `consentSheetBody` | Arzi can use AI speech services ({providers}) to understand you better. Your voice and the details you give are processed by them only to create your document. | మిమ్మల్ని బాగా అర్థం చేసుకోవడానికి అర్జీ AI స్పీచ్ సేవలను ({providers}) ఉపయోగించగలదు. మీ గొంతు, వివరాలను అవి మీ పత్రం తయారు చేయడానికి మాత్రమే ప్రాసెస్ చేస్తాయి. | |
+| N56 | `consentSheetNo` | Without AI, Arzi uses your browser’s free speech recognition and simple drafting. | AI లేకుండా, అర్జీ మీ బ్రౌజర్ ఉచిత వాయిస్ గుర్తింపు, సాధారణ డ్రాఫ్ట్‌ను వాడుతుంది. | |
+| N57 | `consentSheetDpdp` | Your data is handled in line with India’s Digital Personal Data Protection Act, 2023. You can change this any time under “Privacy & AI”. | మీ డేటాను భారత డిజిటల్ వ్యక్తిగత డేటా రక్షణ చట్టం, 2023కి అనుగుణంగా నిర్వహిస్తాము. దీన్ని ఎప్పుడైనా “గోప్యత & AI”లో మార్చవచ్చు. | |
+| N58 | `consentAccept` | Accept & continue | అంగీకరించి కొనసాగండి | |
+| N59 | `consentDecline` | Use without AI | AI లేకుండా వాడండి | |
+| N60 | `privacyLink` | Privacy & AI | గోప్యత & AI | |
+| N61 | `walk1Title` | Speak your problem | మీ సమస్యను చెప్పండి | |
+| N62 | `walk1Body` | Tell Arzi what happened, in your own words and language. No typing. | ఏమి జరిగిందో మీ మాటల్లో, మీ భాషలో అర్జీకి చెప్పండి. టైప్ చేయనక్కర్లేదు. | |
+| N63 | `walk2Title` | An advocate reviews it | లాయర్ పరిశీలిస్తారు | |
+| N64 | `walk2Body` | Arzi drafts the notice, and an advocate reviews it before it is final. | అర్జీ నోటీసు తయారు చేస్తుంది, ఖరారుకు ముందు ఒక లాయర్ దాన్ని పరిశీలిస్తారు. | |
+| N65 | `walk3Title` | Hear it and agree | విని అంగీకరించండి | |
+| N66 | `walk3Body` | Arzi reads it back in simple words. You agree by voice, then download or share it. | అర్జీ సులభమైన మాటల్లో చదివి వినిపిస్తుంది. మీరు మాటతో అంగీకరించి, డౌన్‌లోడ్ లేదా షేర్ చేస్తారు. | |
+| N67 | `walkNext` | Next | తర్వాత | |
+| N68 | `walkSkip` | Skip | దాటవేయండి | |
+| N69 | `walkDone` | Get started | మొదలుపెట్టండి | |
+| N70 | `howItWorksLink` | How it works | ఇది ఎలా పనిచేస్తుంది | |
+| N71 | `micNoteTitle` | Arzi needs your microphone to hear you | మీ మాట వినడానికి అర్జీకి మైక్ కావాలి | |
+| N72 | `micNoteBody` | Your browser will ask for permission next. Please tap “Allow”. | ఇప్పుడు మీ బ్రౌజర్ అనుమతి అడుగుతుంది. దయచేసి “Allow” నొక్కండి. | |
+| N73 | `micNoteOk` | Continue | కొనసాగండి | |
+| N74 | `tapToSpeak` ⟳ | Tap to speak | నొక్కి మాట్లాడండి | |
 
 ### 0b. Money-lent notice: the eight questions
 
@@ -273,7 +274,7 @@ Shown with the money-lent sample (Amit lent Suresh ₹50,000 by UPI).
 | 122 | `speed` | Speed {n}× | వేగం {n}× | |
 | 123 | `downloadPdf` | Download PDF | PDF డౌన్‌లోడ్ చేయండి | |
 | 124 | `shareWhatsApp` | Share on WhatsApp | WhatsAppలో పంపండి | |
-| 125 | `shareMessage` | My legal notice for the security deposit, checked by an advocate (made with Arzi): {url} | సెక్యూరిటీ డిపాజిట్ కోసం నా లీగల్ నోటీసు, లాయర్ పరిశీలించినది (అర్జీతో తయారైంది): {url} | |
+| 125 | `shareMessage` | My legal notice, reviewed by an advocate (made with Arzi): {url} | ~~సెక్యూరిటీ డిపాజిట్ కోసం నా లీగల్ నోటీసు, లాయర్ పరిశీలించినది (అర్జీతో తయారైంది): {url}~~ ⟳ replaced, see 0a | |
 | 126 | `noDocuments` | You have no documents on this phone yet. | ఈ ఫోన్‌లో ఇంకా పత్రాలు ఏవీ లేవు. | |
 | 127 | `earlierVersions` | Earlier versions | పాత వెర్షన్లు | |
 | 128 | `author_system` | First draft | మొదటి డ్రాఫ్ట్ | |
