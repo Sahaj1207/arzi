@@ -43,6 +43,8 @@ const sarvamServer = http.createServer((req, res) => {
           facts: [
             { en: 'The owner says he will cut ₹3,000 for cleaning.', local: 'मालिक कहते हैं सफ़ाई के ₹3,000 काटेंगे।' },
             { en: 'ok', local: 'ok' },
+            // only repeats the basics: dropped
+            { en: 'I left the room in September and the deposit has not been returned yet.', local: 'मैंने सितंबर में कमरा छोड़ा और डिपॉज़िट अभी तक नहीं मिला।' },
           ],
         };
         return send(200, { choices: [{ message: { role: 'assistant', content: '```json\n' + JSON.stringify(story) + '\n```' } }] });

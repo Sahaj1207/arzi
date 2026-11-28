@@ -190,6 +190,13 @@ const STORY = {
     facts: "why the money was lent, the borrower's excuses, part payments made, promises to repay, when and how the person asked for it back, any written proof or messages",
   },
 };
+// The model sometimes repeats the basics as an "extra fact" ("I vacated on 15 Sept
+// and the deposit has not been returned"): the notice already says that. Keep a fact
+// only if it adds something (an excuse, a deduction, a promise, a call, a reason…).
+const RESTATES = /not (yet )?(been )?(returned|refunded|repaid|paid back|given back)|has(n't| not) (returned|repaid|paid)|still not|till date|so far/i;
+const ADDS = /deduct|cut|paint|damage|clean|repair|promis|said|says|told|excuse|call|phone|asked|message|whatsapp|part|partial|reason|because|refus|threat|written|receipt|proof|witness/i;
+export const isRestatement = (en) => RESTATES.test(en) && !ADDS.test(en);
+
 const factText = (s) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, 240);
 
 aiRouter.post('/story', async (req, res) => {
@@ -231,7 +238,7 @@ aiRouter.post('/story', async (req, res) => {
     }
     const facts = (Array.isArray(data.facts) ? data.facts : [])
       .map((x) => ({ en: factText(x?.en), local: factText(x?.local) }))
-      .filter((x) => x.en.length >= 8 && x.local.length >= 4)
+      .filter((x) => x.en.length >= 8 && x.local.length >= 4 && !isRestatement(x.en))
       .slice(0, 4);
     res.json({ fields, facts });
   } catch (err) {
