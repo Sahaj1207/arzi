@@ -41,7 +41,14 @@ function demoSummary({ lang, category, problem }) {
   const pieces = String(problem).split(/[.?!।\n]+|,\s+/u).map((s) => s.trim()).filter(Boolean);
   // Only phrases that talk about money: "March 2025" or "room 12" are not amounts.
   const MONEY = /₹|\brs\.?\s|rupee|rupay|rupaye|हज़ार|हजार|रुपय|रुपए|रुपये|लाख|thousand|lakh|hazaar|hazar|రూపాయ|వేల|లక్ష/iu;
-  const amounts = [...new Set(pieces.filter((p) => MONEY.test(p)).map((p) => parseAmount(p)?.value).filter((v) => v >= 100))];
+  // A number right next to ₹ / rupees first ("36000 rupees since March 2026"), else
+  // the parser for amounts in words ("pachaas hazaar").
+  const NEXT_TO_MONEY = /(?:₹|rs\.?)\s*([\d,]+)|([\d,]+)\s*(?:rupees?|rupaye|rs\b|रुपये|रुपए|रुपया|रुपये|రూపాయ)/giu;
+  const amountsIn = (p) => {
+    const direct = [...p.matchAll(NEXT_TO_MONEY)].map((m) => Number((m[1] ?? m[2]).replace(/,/g, '')));
+    return direct.length ? direct : [parseAmount(p)?.value];
+  };
+  const amounts = [...new Set(pieces.filter((p) => MONEY.test(p)).flatMap(amountsIn).filter((v) => v >= 100))];
   const dates = [];
   for (const p of pieces) {
     const d = parseDate(p);

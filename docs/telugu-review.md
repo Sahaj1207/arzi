@@ -29,7 +29,7 @@ Added on 28 Nov 2026 for the money-lent notice, the consultation summary, the he
 | N13 | `consultMaking` | Writing your case summary… | మీ కేసు సారాంశం రాస్తున్నాను… | |
 | N14 | `consultWhatNext` | What happens next | తర్వాత ఏమి జరుగుతుంది | |
 | N15 | `consultNext1` | An advocate reads your case summary. | ఒక లాయర్ మీ కేసు సారాంశాన్ని చదువుతారు. | |
-| N16 | `consultNext2` | Keep the documents listed below ready. | కింద ఉన్న పత్రాలను సిద్ధంగా ఉంచుకోండి. | |
+| N16 | `consultNext2` | Keep the documents listed in your summary ready. | మీ సారాంశంలో ఉన్న పత్రాలను సిద్ధంగా ఉంచుకోండి. | |
 | N17 | `consultNext3` | For free legal help any time, call 15100 (NALSA, free legal aid). | ఉచిత న్యాయ సహాయం కోసం ఎప్పుడైనా 15100 (నల్సా, ఉచిత న్యాయ సహాయం)కి కాల్ చేయండి. | |
 | N18 | `consultYours` | Your case summary | మీ కేసు సారాంశం | |
 | N19 | `consultEnglish` | In English (for the advocate) | ఇంగ్లీషులో (లాయర్ కోసం) | |
