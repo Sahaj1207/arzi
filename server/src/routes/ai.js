@@ -236,7 +236,10 @@ aiRouter.post('/story', async (req, res) => {
             'Names and addresses exactly as said, in the same script. Leave out anything not clearly said. Never guess. ' +
             'Never use placeholders such as "same", "unknown" or "N/A": leave the detail out instead.\n' +
             `"facts": up to 4 other facts from the story that matter for a legal notice about ${story.about} ` +
-            `(${story.facts}). Do NOT repeat the details above. Each fact: ` +
+            `(${story.facts}). Do NOT repeat the details above (amount, dates, payment, the promise or rule). ` +
+            'Keep the order in which things happened, exactly as told; one event per fact; never join two events into one sentence ' +
+            'and never change what came first. Give an event a date only if the person said that date for that same event ' +
+            '(never move a date from one event to another). Each fact: ' +
             `{"en": "<one short sentence in English, first person (I/my), neutral, only what the person said: no laws, sections, legal claims or legal words>", "local": "<the same in ${LANG_NAME[lang] ?? 'English'}>"}. ` +
             'If there are no such facts, "facts": [].',
         },

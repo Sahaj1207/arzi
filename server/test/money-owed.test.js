@@ -157,3 +157,24 @@ test('AI mode: a reason spoken in Hindi without an English version is translated
   assert.match(data.version.notice, /towards refund of my fee after leaving the course\./);
   assert.match(data.version.summary, /कोर्स छोड़ने के बाद फीस का रिफंड/);
 });
+
+test('wording found in the live run: no capital mid-sentence, no promise said twice, names keep "of"', async () => {
+  const { buildFamilyNotice } = await import('../src/drafting/family.js');
+  const fields = {
+    ...owed.sample.en.fields,
+    owedReason: { text: 'फीस लौटाना', en: 'Refund of my college fee' },
+    owedPromise: { kind: 'text', text: '30 दिन में', en: 'They promised in writing to return the fee within 30 days' },
+  };
+  const facts = [
+    { en: 'The college gave a written assurance that they would return the fee within 30 days.', local: 'x' },
+    { en: 'I asked the accounts office three times about the refund.', local: 'y' },
+  ];
+  const n = buildFamilyNotice(owed, fields, { today: new Date('2026-11-29'), facts });
+  assert.match(n, /towards refund of my college fee\./);
+  assert.match(n, /the following: they promised in writing/);
+  assert.match(n, /The facts in brief are as follows: I asked the accounts office three times about the refund\.\n/);
+  assert.doesNotMatch(n, /written assurance/);
+  // A reason that starts with a name keeps its capitals.
+  const named = buildFamilyNotice(owed, { ...fields, owedReason: { text: 'x', en: 'Sunrise College fee refund' } }, { facts: [] });
+  assert.match(named, /towards Sunrise College fee refund\./);
+});

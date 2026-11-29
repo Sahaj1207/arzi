@@ -19,7 +19,10 @@ import { takeQuota } from '../usage.js';
 const DEVANAGARI = /[ऀ-ॿ]/;
 const TELUGU = /[ఀ-౿]/;
 
-const titleCase = (s) => s.replace(/(^|[\s,(/-])([a-z])/g, (m, p, c) => p + c.toUpperCase());
+// Small words stay lower case inside a name ("Sunrise College of Engineering").
+const SMALL = new Set(['of', 'and', 'the', 'for', 'in', 'at']);
+const titleCase = (s) =>
+  s.replace(/(^|[\s,(/-])([a-z][a-z']*)/g, (m, p, w, i) => (i > 0 && p === ' ' && SMALL.has(w) ? m : p + w[0].toUpperCase() + w.slice(1)));
 
 function sourceLang(text, lang) {
   if (TELUGU.test(text)) return 'te-IN';

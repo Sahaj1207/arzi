@@ -10,6 +10,32 @@ export const DAYS_TO_PAY = 15;
 const fill = (template, values) => template.replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
 const sentence = (s) => String(s).trim().replace(/[.।\s]*$/u, '');
 const sentenceEnd = (s) => `${sentence(s)}.`;
+// An answer placed mid-sentence ("towards {owedReason}") starts lower case, unless
+// it starts with a name ("Sunrise College refused…") or "I".
+function midSentence(s) {
+  const [first = '', second = ''] = s.split(/\s+/);
+  if (first === 'I' || first.startsWith("I'") || !/^[A-Z][a-z]/.test(first) || /^[A-Z]/.test(second)) return s;
+  return first[0].toLowerCase() + s.slice(1);
+}
+// Content words of a sentence (any script; no filler words, no numbers), for
+// spotting a story fact that only repeats an answer.
+const FILLER = new Set(
+  'the and that they them their this with within from for was were would will have has had not you your our said into about after before when then there'.split(' '),
+);
+const contentWords = (s) =>
+  new Set(
+    (String(s).toLowerCase().match(/[\p{L}\p{M}]+/gu) ?? []).filter((w) => w.length > 2 && !FILLER.has(w) && !/^(january|february|march|april|may|june|july|august|september|october|november|december)$/.test(w)),
+  );
+// How much of `answer` is found inside `fact` (0–1). Measured on the answer, so a
+// long fact that merely mentions the same college or month is not a repeat.
+const covered = (answer, fact) => {
+  const A = contentWords(answer);
+  if (A.size < 2) return 0;
+  const F = contentWords(fact);
+  let n = 0;
+  for (const w of A) if (F.has(w)) n += 1;
+  return n / A.size;
+};
 
 // A field's value in English words for the notice.
 function englishValue(field, v) {
@@ -20,9 +46,9 @@ function englishValue(field, v) {
     case 'date':
       return formatDate(v.iso, 'en', v.precision);
     case 'text':
-      return sentence(v.en ?? v.text);
+      return midSentence(sentence(v.en ?? v.text));
     case 'note':
-      return v.kind === 'none' ? '' : sentence(v.en ?? v.text);
+      return v.kind === 'none' ? '' : midSentence(sentence(v.en ?? v.text));
     default:
       return v.text ?? '';
   }
@@ -37,7 +63,20 @@ function conditionMet(when, fields, facts) {
   return Boolean(v) && v.kind !== 'none';
 }
 
-export function buildFamilyNotice(family, fields, { today = new Date(), facts = [] } = {}) {
+// Story facts that only repeat a free answer already in the notice (the reason, the
+// promise) are left out of the facts paragraph, so nothing is said twice.
+function newFacts(family, fields, facts) {
+  const answers = family.fields
+    .filter((f) => f.type === 'text' || f.type === 'note')
+    .map((f) => fields[f.id])
+    .filter((v) => v && v.kind !== 'none');
+  // A repeat in English, or in the citizen's own words (the original script).
+  const repeats = (x, v) => (v.en && covered(v.en, x.en) >= 0.6) || covered(v.text, x.local) >= 0.8 || covered(v.text, x.en) >= 0.6;
+  return facts.filter((x) => !answers.some((v) => repeats(x, v)));
+}
+
+export function buildFamilyNotice(family, fields, { today = new Date(), facts: allFacts = [] } = {}) {
+  const facts = newFacts(family, fields, allFacts);
   const r = family.roles;
   const amount = fields[r.amount].amount;
   const values = {
