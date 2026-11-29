@@ -48,6 +48,8 @@ const CONFIRM_NOW = new Set(['name', 'amount', 'date', 'pending']);
 // which in a summary leads to "Which detail do you want to change?".
 const YES_NO = [{ key: 'yes', say: 'yes' }, { key: 'no', say: 'no' }];
 const YES_NO_CHANGE = [...YES_NO, { key: 'change', say: 'no' }];
+const OPTIONAL = new Set(['note', 'promise']);
+const SKIP_NO = [{ key: 'no', say: 'no' }, { key: 'skip', say: 'no' }];
 
 class Stop extends Error {
   constructor(result) {
@@ -171,7 +173,8 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
         async (text) =>
           parseFieldAnswer(field, text, { today, fields: ctx.fields }) ??
           (aiExtract ? await aiExtract(field, text, L()) : null),
-        { keyboard: typing, switchLanguage: field.type !== 'language' },
+        // Optional questions (a promise, a rule, other spellings): "No" and "Skip" buttons.
+        { keyboard: typing, switchLanguage: field.type !== 'language', buttons: OPTIONAL.has(field.type) ? SKIP_NO : undefined },
       );
 
       // Names, amounts and dates are checked right away (easy to mishear); the other

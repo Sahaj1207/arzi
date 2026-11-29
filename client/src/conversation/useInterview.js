@@ -158,10 +158,9 @@ export function useInterview({ lang, setLang }) {
               signal,
               listenOptions: long
                 ? { long: true, endPauseMs: 3000 }
-                : buttons
-                  ? { acceptEarly: (heard) => heard.split(/\s+/).length <= 4 && parseYesNo(heard) !== null }
-                  : {},
-              oneTry: Boolean(buttons), // a yes/no question: one voice try, then the buttons
+                : // One-word answers ("yes", "no", "nahi", "ho"…) count at once, on every question.
+                  { acceptEarly: (heard) => heard.split(/\s+/).length <= 2 && parseYesNo(heard) !== null },
+              oneTry: Boolean(buttons?.some((b) => b.key === 'yes')), // a yes/no question: one voice try, then the buttons
               onState: (s) => !signal.aborted && patch(s),
             });
             if (r.status === 'answer') {

@@ -51,10 +51,10 @@ test('heard but not understood counts as a failed attempt (never guess)', async 
   assert.match(spoken[1], /did not understand/);
 });
 
-test('silence: repeat the question once, then pause', async () => {
+test('silence: repeat the question once, then the text box (never a 3rd try)', async () => {
   const { opts, spoken } = setup([{ status: 'silence' }, { status: 'silence' }]);
   const r = await ask(opts);
-  assert.deepEqual(r, { status: 'paused' });
+  assert.deepEqual(r, { status: 'keyboard', reason: 'keyboardHelp' });
   assert.equal(spoken.length, 2);
   assert.match(spoken[1], /did not hear anything.*How much deposit\?/);
 });

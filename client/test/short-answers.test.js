@@ -94,3 +94,38 @@ test('the affidavit asks only the essential questions', () => {
   const asked = familyFor('nameAffidavit').fields.filter((f) => !f.auto).map((f) => f.id);
   assert.deepEqual(asked, ['fullName', 'correctDocument', 'variantName', 'variantDocument', 'relative', 'age', 'address', 'purpose']);
 });
+
+// Every question of every family, with one-word answers (browser speech, Android).
+const KINDS = ['deposit', 'loan', 'owed', 'nameAffidavit'];
+const ONE_WORDS = ['yes', 'no', 'nahi', 'ho', 'అవును', 'Priya', '5000', 'cash', 'Pune', 'hmm'];
+
+test('every question, every family: one-word or no answers never loop past 2 voice tries', async () => {
+  const { fieldsFor } = await import('@arzi/shared');
+  for (const kind of KINDS) {
+    for (const field of fieldsFor(kind)) {
+      for (const heard of [{ status: 'silence', text: '' }, ...ONE_WORDS.map((w) => ({ status: 'ok', text: w }))]) {
+        let listens = 0;
+        const spoken = [];
+        const r = await ask({
+          prompt: field.question.en,
+          lang: 'en',
+          provider: { listen: async () => (listens++, heard) },
+          speak: async (x) => spoken.push(x),
+          parse: (x) => parseFieldAnswer(field, x),
+        });
+        assert.ok(listens <= 2, `${kind}.${field.id} "${heard.text}" listened ${listens}×`);
+        assert.ok(r.status === 'answer' || (r.status === 'keyboard' && r.reason), `${kind}.${field.id}: ${r.status}`);
+      }
+    }
+  }
+});
+
+test('optional questions accept a plain "no" / "nahi" (spoken, tapped or typed), in every family', async () => {
+  const { fieldsFor } = await import('@arzi/shared');
+  const optional = KINDS.flatMap((k) => fieldsFor(k)).filter((f) => ['note', 'promise'].includes(f.type));
+  assert.ok(optional.length >= 3);
+  for (const f of optional) for (const w of ['no', 'nahi', 'नहीं', 'नाही', 'లేదు', 'No.']) assert.equal(parseFieldAnswer(f, w)?.kind, 'none', `${f.id} "${w}"`);
+  // Android: "no" arriving only as an interim result on the promise question is captured.
+  const r = await withRecognition([[[40, 'no', false]]], () => createBrowserStt().listen({ lang: 'en', silenceMs: 2000, acceptEarly }));
+  assert.equal(r.text, 'no');
+});

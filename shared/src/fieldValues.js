@@ -53,7 +53,7 @@ export function parseFieldAnswer(field, text, { today = new Date(), fields = {} 
       return parsePending(text, { today });
     case 'promise': {
       const tokens = tokenize(text);
-      if (hasAny(tokens, normalize(text), NO_DATE_WORDS)) return { kind: 'none' };
+      if (hasAny(tokens, normalize(text), NO_DATE_WORDS) || parseYesNo(text) === 'no') return { kind: 'none' };
       const d = parseDate(text, { today });
       return d ? { kind: 'date', ...d } : null;
     }
@@ -107,7 +107,7 @@ export function parseFieldAnswer(field, text, { today = new Date(), fields = {} 
       const clean = String(text).replace(/\s+/g, ' ').trim();
       const tokens = tokenize(clean);
       if (tokens.length === 0) return null;
-      if (parseYesNo(clean) === false || (tokens.length <= 4 && hasAny(tokens, normalize(clean), NOTHING_WORDS))) return { kind: 'none' };
+      if (parseYesNo(clean) === 'no' || (tokens.length <= 4 && hasAny(tokens, normalize(clean), NOTHING_WORDS))) return { kind: 'none' };
       if (tokens.length < 3) return null; // "yes" alone: ask what it says
       return { kind: 'text', text: clean.slice(0, 300) };
     }

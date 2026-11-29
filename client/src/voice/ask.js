@@ -92,10 +92,12 @@ export async function ask({
         onState({ phase: 'keyboard', messageKey: 'tapButtons' });
         return { status: 'keyboard', reason: 'tapButtons' };
       }
+      // Silence counts as a failed attempt too: after 2, the text box (never a 3rd loop).
       silences += 1;
-      if (silences >= 2) {
-        onState({ phase: 'paused', messageKey: 'pausedPrompt' });
-        return { status: 'paused' };
+      failures += 1;
+      if (failures >= MAX_FAILURES) {
+        onState({ phase: 'keyboard', messageKey: 'keyboardHelp' });
+        return { status: 'keyboard', reason: 'keyboardHelp' };
       }
       say = `${t(lang, 'silenceRepeat')} ${prompt}`;
       continue;
