@@ -128,6 +128,7 @@ advocateRouter.get('/documents/:id', (req, res) => {
     fieldOrder: fieldsFor(kindFromDocKind(row.kind)).map((f) => f.id),
     advocateName: config.advocateName,
     advocate: { name: config.advocateName, enrolment: config.advocateEnrolment, practice: config.advocatePractice },
+    notary: { name: config.notaryName, registration: config.notaryRegistration, area: config.notaryArea },
   });
 });
 

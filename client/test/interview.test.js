@@ -219,6 +219,36 @@ test('money owed: "no" to the promise question, and "for my work" as the payment
   assert.equal(r.fields.owedReason.text, 'my unpaid salary for August and September 2026');
 });
 
+test('affidavit (beta): the name affidavit runs from its data file in all four languages', async () => {
+  const { familyFor } = await import('@arzi/shared');
+  const fam = familyFor('nameAffidavit');
+  for (const lang of ['en', 'hi', 'mr', 'te']) {
+    const io = fakeIo(fam.script[lang], lang);
+    const r = await runInterview(io, { today, lang });
+    assert.equal(r.outcome, 'ready', lang);
+    assert.equal(r.kind, 'nameAffidavit', lang);
+    assert.deepEqual(r.fields.affidavitLanguage, { code: lang }, lang);
+    assert.deepEqual(r.fields.correctDocument, { doc: 'aadhaar' }, lang);
+    assert.deepEqual(r.fields.variantDocument, { doc: 'marksheet' }, lang);
+    assert.deepEqual(r.fields.moreVariants, { kind: 'none' }, lang);
+    assert.equal(r.fields.relative.relation, 'father', lang);
+    assert.deepEqual(r.fields.age, { years: 19 }, lang);
+    assert.ok(r.fields.place.text.length >= 3, lang);
+  }
+});
+
+test('affidavit: an ID number said aloud is never kept; a Hindi affidavit can be chosen from English', async () => {
+  const { familyFor } = await import('@arzi/shared');
+  const script = [...familyFor('nameAffidavit').script.en];
+  script[2] = 'Hindi';
+  const i = script.indexOf('passport application');
+  script[i] = 'passport application, my Aadhaar number is 1234 5678 9012';
+  const r = await runInterview(fakeIo(script), { today });
+  assert.equal(r.outcome, 'ready');
+  assert.deepEqual(r.fields.affidavitLanguage, { code: 'hi' });
+  assert.doesNotMatch(r.fields.purpose.text, /\d{4}/);
+});
+
 test('"no" to the deposit confirmation lets the user describe again', async () => {
   const answers = ['my deposit', 'no', 'landlord kept my security deposit', 'yes', ...HAPPY_EN.slice(2)];
   const r = await runInterview(fakeIo(answers), { today });

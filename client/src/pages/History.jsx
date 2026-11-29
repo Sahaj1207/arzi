@@ -248,6 +248,9 @@ export default function History({ lang }) {
   );
 }
 
+// "Priya → Rajesh" for a notice; just the name for an affidavit (no other party).
+const partiesTitle = (p) => (p.toName ? `${p.fromName} → ${p.toName}` : p.fromName);
+
 // One row. The whole row is a link to the document; in Select mode it is a checkbox.
 // "⋯" sits beside the link (a button inside a link is not allowed).
 function DocRow({ doc, selecting, checked, onToggle, onMenu }) {
@@ -257,9 +260,9 @@ function DocRow({ doc, selecting, checked, onToggle, onMenu }) {
     <>
       <span className="doc-row-top">
         <span className="doc-row-names">
-          {p.fromName} → {p.toName}
+          {partiesTitle(p)}
         </span>
-        <span className="doc-row-amount">{formatINR(p.amount ?? 0)}</span>
+        {p.amount != null && <span className="doc-row-amount">{formatINR(p.amount)}</span>}
       </span>
       <span className="doc-row-meta">
         <span className={`chip chip-${doc.status}`}>{t(dl, `chip_${doc.status}`)}</span>
@@ -281,7 +284,7 @@ function DocRow({ doc, selecting, checked, onToggle, onMenu }) {
           <Link className="doc-row-main" to={`/documents/${doc.id}`}>
             <span className="doc-row-text">{body}</span>
           </Link>
-          <button type="button" className="doc-row-more" aria-label={`${t(dl, 'moreActions')}: ${p.fromName} → ${p.toName}`} onClick={onMenu}>
+          <button type="button" className="doc-row-more" aria-label={`${t(dl, 'moreActions')}: ${partiesTitle(p)}`} onClick={onMenu}>
             <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
               <circle cx="4" cy="10" r="1.8" fill="currentColor" />
               <circle cx="10" cy="10" r="1.8" fill="currentColor" />
@@ -304,7 +307,7 @@ function DocMenu({ doc, onOpen, onDelete, onClose }) {
   return (
     <Sheet labelledBy="menu-title" onClose={onClose}>
       <h2 id="menu-title" className="sheet-title" lang={dl}>
-        {p.fromName} → {p.toName}
+        {partiesTitle(p)}
       </h2>
       {!ready && (
         <p className="sheet-note locked-note" lang={dl}>

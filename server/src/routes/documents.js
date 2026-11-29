@@ -12,7 +12,7 @@ import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import express, { Router } from 'express';
-import { LANGUAGES, KIND_IDS, fieldsFor, docKindFor, kindFromDocKind, isValidFieldValue, NOTICE_DOC_KINDS } from '@arzi/shared';
+import { LANGUAGES, KIND_IDS, fieldsFor, docKindFor, kindFromDocKind, isValidFieldValue, NOTICE_DOC_KINDS, familyFor } from '@arzi/shared';
 import { db } from '../db.js';
 import { config } from '../config.js';
 import { draftDocument } from '../drafting/index.js';
@@ -99,7 +99,9 @@ export function serializeDocument(row, { withVersion = true, raw = false, versio
   const out = {
     id: row.id,
     kind: row.kind,
-    noticeKind: kindFromDocKind(row.kind), // 'deposit' | 'loan'
+    noticeKind: kindFromDocKind(row.kind), // 'deposit' | 'loan' | a family id ('owed', 'nameAffidavit')
+    // 'notice' or 'affidavit'; an affidavit is written in the language the citizen chose.
+    docType: familyFor(kindFromDocKind(row.kind))?.type ?? 'notice',
     status: row.status,
     language: row.language,
     problem: stored.problem ?? '',
@@ -109,11 +111,13 @@ export function serializeDocument(row, { withVersion = true, raw = false, versio
     updatedAt: row.updated_at,
     isSample: row.is_sample === 1,
   };
+  out.documentLanguage = out.docType === 'affidavit' ? out.fields.affidavitLanguage?.code ?? 'en' : 'en';
   if (withVersion) {
     const v = latestVersion.get(row.id);
     out.version = v ? shapeVersion(v) : null;
     // Only an approved notice carries "Reviewed by Advocate …".
-    if (out.version && !raw && APPROVED.has(row.status)) {
+    // (An affidavit carries no such line: the notary seals the printed copy in person.)
+    if (out.version && !raw && APPROVED.has(row.status) && out.docType === 'notice') {
       out.version.notice = withReviewLine(out.version.notice, config.advocateName);
     }
     out.reviews = reviewsFor.all(row.id).map((r) => ({ action: r.action, note: r.note, createdAt: r.created_at }));

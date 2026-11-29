@@ -77,9 +77,16 @@ const SHAPES = {
   text: '{"text": "<the answer exactly as said, in the same script, short>", "en": "<the same in plain English, faithful, no legal words>"}',
   note: '{"kind": "text", "text": "<what was promised or the rule, exactly as said>", "en": "<the same in plain English, faithful>"}  OR  {"kind": "none"} if they clearly said there was none',
 };
-// A payment field may allow more modes than the four above (e.g. "card", "work").
-const shapeFor = (field) =>
-  field.type === 'payment' && field.modes ? `{"mode": ${field.modes.map((m) => `"${m}"`).join(' | ')}}` : SHAPES[field.type];
+const oneOf = (keys) => keys.map((k) => `"${k}"`).join(' | ');
+// Shapes that depend on the field: payment modes, document types, relations.
+const shapeFor = (field) => {
+  if (field.type === 'payment' && field.modes) return `{"mode": ${oneOf(field.modes)}}`;
+  if (field.type === 'document') return `{"doc": ${oneOf(Object.keys(field.options))}}  (the TYPE of document only, never its number)`;
+  if (field.type === 'relative') return `{"relation": ${oneOf(Object.keys(field.options))}, "text": "<the name exactly as said, same script>"}`;
+  if (field.type === 'age') return '{"years": <integer>}';
+  if (field.type === 'language') return '{"code": "en" | "hi" | "mr" | "te"}  (only if they said which language the document should be in)';
+  return SHAPES[field.type];
+};
 const DAYS = { day: 1, week: 7, month: 30, year: 365 };
 
 export function parseJsonReply(text) {
@@ -114,6 +121,8 @@ function normalizeValue(field, v, today) {
   }
   if (field.type === 'amount') v = { amount: Math.round(Number(v.amount)) };
   if ((field.type === 'name' || field.type === 'address') && typeof v.text === 'string') v = { text: v.text.trim().slice(0, 300) };
+  if (field.type === 'relative' && typeof v.text === 'string') v = { relation: v.relation, text: v.text.trim().slice(0, 120) };
+  if (field.type === 'age') v = { years: Math.round(Number(v.years)) };
   if ((field.type === 'text' || (field.type === 'note' && v.kind === 'text')) && typeof v.text === 'string') {
     const en = typeof v.en === 'string' && v.en.trim() && !isLegalClaim(v.en) ? v.en.trim().slice(0, 400) : undefined;
     v = { ...(field.type === 'note' ? { kind: 'text' } : {}), text: v.text.trim().slice(0, 300), ...(en ? { en } : {}) };
@@ -158,6 +167,7 @@ aiRouter.post('/intent', async (req, res) => {
             'Classify what an Indian citizen said (any Indian language or mix). Reply JSON only, one of:\n' +
             '{"intent": "deposit"} — a landlord, PG or hostel owner is not returning a security deposit or advance;\n' +
             '{"intent": "loan"} — they lent money to a person (friend, relative, colleague…) who has not returned it;\n' +
+            '{"intent": "nameAffidavit"} — their name is written differently on their documents (spelling, missing middle name or surname) and they need a name affidavit;\n' +
             '{"intent": "owed"} — any other money a person or organisation owes them and has not paid: a fee refund from a college or coaching, unpaid salary or wages, a freelance or work payment, an advance or booking refund (NOT land or property, NOT family matters);\n' +
             '{"intent": "emergency"} — violence, threats to safety, or any emergency;\n' +
             '{"intent": "cyber"} — online or phone fraud, OTP/UPI scams, hacking;\n' +
@@ -235,6 +245,7 @@ aiRouter.post('/story', async (req, res) => {
             `"fields": include ONLY the details the person clearly said, with these shapes:\n${shapes}\n` +
             'Names and addresses exactly as said, in the same script. Leave out anything not clearly said. Never guess. ' +
             'Never use placeholders such as "same", "unknown" or "N/A": leave the detail out instead.\n' +
+            (story.rules ? `${story.rules}\n` : '') +
             `"facts": up to 4 other facts from the story that matter for a legal notice about ${story.about} ` +
             `(${story.facts}). Do NOT repeat the details above (amount, dates, payment, the promise or rule). ` +
             'Keep the order in which things happened, exactly as told; one event per fact; never join two events into one sentence ' +

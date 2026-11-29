@@ -122,14 +122,19 @@ export default function Advocate({ config }) {
   return (
     <main className="adv">
       <div className="adv-top">
-        <h1>Advocate review</h1>
+        <h1>Review desk</h1>
         <button type="button" className="btn btn-link" onClick={logout}>
           Lock
         </button>
       </div>
       {config?.advocate && (
         <p className="muted adv-identity">
-          Reviewing advocate: {config.advocate.name} · Enrolment no. {config.advocate.enrolment} · Practice: {config.advocate.practice}
+          Notices: Advocate {config.advocate.name} · Enrolment no. {config.advocate.enrolment} · Practice: {config.advocate.practice}
+        </p>
+      )}
+      {config?.notary && (
+        <p className="muted adv-identity">
+          Affidavits (beta): Notary (demo) {config.notary.name} · {config.notary.registration} · Area: {config.notary.area}
         </p>
       )}
       {id ? <Review id={id} onAuthFail={logout} /> : <DraftList onAuthFail={logout} />}
@@ -154,7 +159,7 @@ function PinGate({ onOk, demoPin }) {
 
   return (
     <main className="adv adv-gate">
-      <h1>Advocate review</h1>
+      <h1>Review desk</h1>
       <form onSubmit={submit} className="pin-form">
         {demoPin && (
           <p className="pin-hint">
@@ -254,9 +259,7 @@ function DraftList({ onAuthFail }) {
             {items.map((d) => (
               <li key={d.id}>
                 <Link className="adv-item" to={`/advocate/${d.id}`}>
-                  <span className="adv-item-main">
-                    {d.from} → {d.to}
-                  </span>
+                  <span className="adv-item-main">{d.to ? `${d.from} → ${d.to}` : d.from}</span>
                   <span className="adv-item-amount">{d.amount ? formatINR(d.amount) : ''}</span>
                   <span className="adv-item-meta">
                     {tab === '' && <span className={`chip chip-${d.status}`}>{STATUS_LABEL[d.status] ?? d.status}</span>}
@@ -330,6 +333,7 @@ function Review({ id, onAuthFail }) {
   const parties = noticeParties(doc.noticeKind, doc.fields);
   // The citizen's own words: the story, then every answer they gave (not Arzi's questions).
   const answers = doc.transcript.filter((e) => e.a && e.a.trim());
+  const affidavit = doc.docType === 'affidavit';
 
   return (
     <article className="review">
@@ -337,15 +341,29 @@ function Review({ id, onAuthFail }) {
         ‹ All drafts
       </Link>
       <header>
-        <h2>
-          {parties.fromName} → {parties.toName}
-        </h2>
+        <h2>{parties.toName ? `${parties.fromName} → ${parties.toName}` : parties.fromName}</h2>
+        {affidavit && (
+          <p className="role-label">
+            Reviewing as <strong>Notary (demo)</strong>: {doc.notary?.name} · {doc.notary?.registration}. Beta template, pending review by a
+            notary or advocate. Approving checks the draft only; the citizen still signs in front of a notary.
+          </p>
+        )}
         <p className="adv-item-meta">
           <span className={`chip chip-${doc.status}`}>{STATUS_LABEL[doc.status]}</span>
           <span>{KIND_LABEL[doc.noticeKind]}</span>
           <span aria-hidden="true">·</span>
-          <span>{parties.amount ? formatINR(parties.amount) : '—'}</span>
-          <span aria-hidden="true">·</span>
+          {!affidavit && (
+            <>
+              <span>{parties.amount ? formatINR(parties.amount) : '—'}</span>
+              <span aria-hidden="true">·</span>
+            </>
+          )}
+          {affidavit && (
+            <>
+              <span>Affidavit in {langName(doc.documentLanguage)}</span>
+              <span aria-hidden="true">·</span>
+            </>
+          )}
           <span>{langName(doc.language)}</span>
           <span aria-hidden="true">·</span>
           <span>Version {doc.version.no}</span>
@@ -431,7 +449,9 @@ function Review({ id, onAuthFail }) {
           ) : (
             <>
               <div className="field-head">
-                <h3 id="draft-title">Legal notice {pending ? '(you can edit)' : ''}</h3>
+                <h3 id="draft-title">
+                  {affidavit ? `Affidavit, ${langName(doc.documentLanguage)}` : 'Legal notice'} {pending ? '(you can edit)' : ''}
+                </h3>
                 {pending && <DictateButton target={noticeRef} />}
               </div>
               <textarea
@@ -446,7 +466,11 @@ function Review({ id, onAuthFail }) {
                 autoCorrect="on"
                 autoCapitalize="sentences"
               />
-              <p className="muted field-note">“Reviewed by Advocate {doc.advocateName}” is added automatically when you approve.</p>
+              <p className="muted field-note">
+                {affidavit
+                  ? 'Check that the names, documents and purpose match what the citizen said. No line is added: the notary seals the printed copy in person.'
+                  : `“Reviewed by Advocate ${doc.advocateName}” is added automatically when you approve.`}
+              </p>
 
               <div className="field-head">
                 <h3 id="summary-title">Plain-language summary for the citizen ({langName(doc.language)})</h3>

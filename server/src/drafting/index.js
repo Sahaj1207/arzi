@@ -9,7 +9,7 @@
 // stays the reviewed template: an LLM never rewrites the notice.
 // Any AI failure falls back silently to the original script.
 import { fieldsFor, familyFor } from '@arzi/shared';
-import { buildFamilyNotice } from './family.js';
+import { buildFamilyNotice, buildAffidavit, documentLanguage } from './family.js';
 import { buildNotice } from './notice.js';
 import { buildLoanNotice } from './loanNotice.js';
 import { buildSummary } from './summary.js';
@@ -78,7 +78,11 @@ async function englishTexts(fields, kind, ai) {
 export async function draftDocument({ fields, lang, kind = 'deposit', today = new Date(), ai = null, facts = [] }) {
   let noticeFields = fields;
   let mode = 'demo';
-  if (ai && sarvamConfigured()) {
+  const family = familyFor(kind);
+  // A document in English needs names and free answers in English letters and words;
+  // an affidavit in Hindi, Marathi or Telugu keeps them as the citizen said them.
+  const englishDocument = family?.type !== 'affidavit' || documentLanguage(fields) === 'en';
+  if (ai && sarvamConfigured() && englishDocument) {
     try {
       const latin = await latinFields(fields, lang, ai, kind);
       if (latin) {
@@ -100,8 +104,9 @@ export async function draftDocument({ fields, lang, kind = 'deposit', today = ne
       }
     }
   }
-  const family = familyFor(kind);
-  const notice = family
+  const notice = family?.type === 'affidavit'
+    ? buildAffidavit(family, noticeFields)
+    : family
     ? buildFamilyNotice(family, noticeFields, { today, facts })
     : kind === 'loan'
       ? buildLoanNotice(noticeFields, { today, facts })

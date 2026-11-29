@@ -3,7 +3,7 @@
 // fields. Nothing here invents wording: the only text not from the data file is
 // the citizen's own answers and, in AI mode, the {facts} sentences taken from
 // their story (filtered for legal citations and claims in routes/ai.js).
-import { formatINR, formatDate, amountInWordsEn } from '@arzi/shared';
+import { formatINR, formatDate, amountInWordsEn, languageName } from '@arzi/shared';
 
 export const DAYS_TO_PAY = 15;
 
@@ -144,4 +144,95 @@ export function familySummaryPoints(family, fields, lang) {
     days: String(DAYS_TO_PAY),
   };
   return family.summary[l].map((t) => fill(t, values));
+}
+
+// ---------- affidavits (family.type === 'affidavit') ----------
+
+// The affidavit's own language (the citizen chooses it); English if not set.
+export const documentLanguage = (fields) => fields?.affidavitLanguage?.code ?? 'en';
+
+// Every answer as it is written in the affidavit (or summary) in language `l`.
+// `english` true: free answers use their English translation when there is one.
+function affidavitValues(family, fields, l, { english = l === 'en' } = {}) {
+  const values = {};
+  for (const f of family.fields) {
+    const v = fields[f.id];
+    if (!v) continue;
+    switch (f.type) {
+      case 'document':
+        values[f.id] = f.options[v.doc]?.label[l] ?? f.options[v.doc]?.label.en ?? v.doc;
+        break;
+      case 'relative':
+        values.relativeName = v.text;
+        values.relativeLabel = f.options[v.relation]?.intro[l] ?? f.options[v.relation]?.intro.en ?? '';
+        break;
+      case 'age':
+        values[f.id] = String(v.years);
+        break;
+      case 'language':
+        break;
+      case 'note':
+        values[f.id] = v.kind === 'none' ? '' : sentence(english ? v.en ?? v.text : v.text);
+        break;
+      case 'text':
+        values[f.id] = sentence(english ? v.en ?? v.text : v.text);
+        break;
+      default:
+        values[f.id] = v.text ?? '';
+    }
+  }
+  return values;
+}
+
+// The affidavit as plain text, in its own language. Layout (blank-line blocks):
+// title, subtitle, intro, numbered declarations, DEPONENT, verification title,
+// verification, place, date, DEPONENT. The PDF and Word files are drawn from it.
+export function buildAffidavit(family, fields) {
+  const l = documentLanguage(fields);
+  const a = family.affidavit[l] ?? family.affidavit.en;
+  const values = affidavitValues(family, fields, l);
+  const hasMore = conditionMet('moreVariants', fields, []);
+  values.andOthers = hasMore ? a.andOthers : '';
+  const declarations = a.declarations.filter((d) => conditionMet(d.when, fields, [])).map((d) => fill(d.text, values));
+  return [
+    a.title,
+    a.subtitle,
+    '',
+    fill(a.intro, values),
+    '',
+    ...declarations.flatMap((d, i) => [`${i + 1}. ${d}`, '']),
+    a.deponent,
+    '',
+    a.verificationTitle,
+    a.verification,
+    '',
+    fill(a.place, values),
+    a.date,
+    '',
+    a.deponent,
+  ].join('\n');
+}
+
+// Read-back points in language `l` (the citizen's) for an affidavit.
+function affidavitPoints(family, fields, l) {
+  const values = affidavitValues(family, fields, l, { english: l === 'en' });
+  values.docLanguage = languageName(documentLanguage(fields), l);
+  const more = fields.moreVariants && fields.moreVariants.kind !== 'none' ? values.moreVariants : '';
+  values.more = more ? fill(family.phrases.more[l], { x: more }) : '';
+  return family.summary[l].map((t) => fill(t, values));
+}
+
+// Separator between the two languages of one read-back point ("हिंदी ‖ English").
+export const BILINGUAL = ' ‖ ';
+
+// Bilingual read-back: each point in the citizen's language, then the same point
+// in the affidavit's language (or in English when those are the same).
+export function affidavitSummaryPoints(family, fields, lang) {
+  const l = family.summary[lang] ? lang : 'en';
+  const doc = documentLanguage(fields);
+  const other = doc !== l ? doc : l !== 'en' ? 'en' : null;
+  const main = affidavitPoints(family, fields, l);
+  if (!other) return main;
+  const alt = affidavitPoints(family, fields, other);
+  return main.map((p, i) => `${p}${BILINGUAL}${alt[i]}`);
 }

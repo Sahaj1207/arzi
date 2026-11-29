@@ -727,3 +727,18 @@ body.has-sheet { overflow: hidden; }
 @keyframes dictate-pulse { 50% { opacity: 0.75; } }
 @media (prefers-reduced-motion: reduce) { .dictate-btn.is-on { animation: none; } }
 .dictate-error { font-size: var(--t-note); color: var(--red); }
+
+/* ---------- Affidavits (beta) ---------- */
+.beta-note { margin: 0; padding: 10px 14px; border-radius: var(--r-md); background: var(--marigold-tint); color: #7a4f0e; font-size: var(--t-sub); }
+.alt-line { display: block; margin-top: 4px; font-size: var(--t-sub); color: var(--muted); }
+.readback-points .alt-line { font-size: var(--t-sub); }
+.next-steps { display: grid; gap: 12px; padding: 16px 18px; border-radius: var(--r-lg); background: var(--surface); }
+.doc .next-steps h2 { margin: 0; font-size: var(--t-headline); font-weight: 600; color: var(--ink); }
+.next-steps h3 { margin: 0 0 6px; font-size: var(--t-body); font-weight: 600; }
+.next-stamp { margin: 0; padding: 10px 12px; border-radius: var(--r-md); background: var(--stamp-tint); font-size: var(--t-sub); }
+.next-paths { display: grid; gap: 12px; }
+@media (min-width: 760px) { .next-paths { grid-template-columns: 1fr 1fr; } }
+.next-path { padding: 12px 14px; border-radius: var(--r-md); background: var(--fill); }
+.next-path ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: var(--t-sub); }
+.next-demo { margin: 0; font-size: var(--t-note); }
+.role-label { margin: 6px 0 0; padding: 8px 12px; border-radius: var(--r-md); background: var(--marigold-tint); font-size: var(--t-sub); }

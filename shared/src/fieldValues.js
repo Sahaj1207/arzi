@@ -6,6 +6,7 @@
 import { normalize, tokenize, hasAny } from './parse/normalize.js';
 import { extractName, extractAddress } from './parse/name.js';
 import { parseAmount } from './parse/amount.js';
+import { extractNumbers } from './parse/numbers.js';
 import { parseDate, parsePending } from './parse/date.js';
 import { parseYesNo } from './parse/yesno.js';
 import { SAME_ADDRESS_WORDS } from './fields.js';
@@ -17,6 +18,9 @@ import { formatINR, formatDate, formatDuration, speakAmount, speakDate } from '.
 //   date:           { iso, precision }
 //   pending:        { kind: 'date', iso, precision } | { kind: 'duration', value, unit, days, sinceIso }
 export function parseFieldAnswer(field, text, { today = new Date(), fields = {} } = {}) {
+  // Families that must never hold ID numbers (affidavits): drop anything that
+  // looks like an Aadhaar, PAN, passport or long account number before parsing.
+  if (field.noIdNumbers) text = stripIdNumbers(text);
   switch (field.type) {
     case 'name': {
       if (isJustYesNo(text)) return null; // "yes" is not a name (found by the voice test)
@@ -59,8 +63,40 @@ export function parseFieldAnswer(field, text, { today = new Date(), fields = {} 
     case 'text': {
       // A short free answer ("the refund of my college fee"). A bare yes/no is not one.
       const clean = String(text).replace(/\s+/g, ' ').trim();
-      if (isJustYesNo(clean) || tokenize(clean).length < 2) return null;
+      if (isJustYesNo(clean) || tokenize(clean).length < (field.minWords ?? 2)) return null;
       return { text: clean.slice(0, 300) };
+    }
+    case 'language': {
+      const norm = normalize(text);
+      const tokens = tokenize(text);
+      const found = Object.keys(LANGUAGE_WORDS).filter((code) => hasAny(tokens, norm, LANGUAGE_WORDS[code]));
+      return found.length === 1 ? { code: found[0] } : null;
+    }
+    case 'document': {
+      const norm = normalize(text);
+      const tokens = tokenize(text);
+      const found = Object.keys(field.options).filter((k) => hasAny(tokens, norm, field.options[k].words));
+      return found.length === 1 ? { doc: found[0] } : null; // two documents named: ask again
+    }
+    case 'relative': {
+      const norm = normalize(text);
+      const tokens = tokenize(text);
+      const found = Object.keys(field.options).filter((k) => hasAny(tokens, norm, field.options[k].words));
+      if (found.length !== 1) return null; // "father" or "husband" must be said
+      // The name is what is left after the relation word ("father, Ramesh Sharma").
+      const drop = new Set([...field.options[found[0]].words, ...RELATIVE_FILLER].map((w) => w.toLowerCase()));
+      const rest = String(text)
+        .split(/[\s,.:;'’"-]+/u)
+        .filter((w) => w && !drop.has(w.toLowerCase()))
+        .join(' ');
+      const name = extractName(rest);
+      return name ? { relation: found[0], text: name } : null;
+    }
+    case 'age': {
+      // Exactly one number, said in digits or words ("19", "unnees", "उन्नीस").
+      const numbers = [...new Set(extractNumbers(text).filter((n) => n > 0))];
+      const years = numbers.length === 1 ? numbers[0] : null;
+      return Number.isInteger(years) && years >= 18 && years <= 110 ? { years } : null;
     }
     case 'note': {
       // Optional free answer: "no" / "nothing" → none.
@@ -80,6 +116,31 @@ export function parseFieldAnswer(field, text, { today = new Date(), fields = {} 
 function isJustYesNo(text) {
   return tokenize(text).length <= 3 && parseYesNo(text) !== null;
 }
+
+// Aadhaar (12 digits, often 4-4-4), PAN (ABCDE1234F), passport (A1234567),
+// or any run of 8+ digits (account or phone numbers). A 6-digit pincode is fine.
+const ID_NUMBER = /\d{4}[\s-]?\d{4}[\s-]?\d{4}|\b[a-z]{5}\d{4}[a-z]\b|\b[a-z]\d{7}\b|\d{8,}/giu;
+export const looksLikeIdNumber = (s) => new RegExp(ID_NUMBER.source, 'iu').test(String(s ?? ''));
+export const stripIdNumbers = (s) => String(s ?? '').replace(ID_NUMBER, ' ').replace(/\s+/g, ' ').trim();
+// Words around a relative's name: "my father's name is …", "पिता का नाम …".
+const RELATIVE_FILLER = ['my', 'name', 'is', "father's", "husband's", 'naam', 'ka', 'ki', 'mere', 'mera', 'मेरे', 'मेरा', 'का', 'की', 'नाम', 'है', 'माझे', 'माझ्या', 'नाव', 'आहे', 'वडिलांचे', 'పేరు', 'నా', 'గారి'];
+
+// The languages an affidavit can be written in.
+const LANGUAGE_WORDS = {
+  en: ['english', 'angrezi', 'angreji', 'अंग्रेज़ी', 'अंग्रेजी', 'इंग्लिश', 'इंग्रजी', 'इंग्रजीत', 'ఇంగ్లీష్', 'ఇంగ్లీషు', 'ఆంగ్లం'],
+  hi: ['hindi', 'हिंदी', 'हिन्दी', 'హిందీ'],
+  mr: ['marathi', 'मराठी', 'मराठीत', 'మరాఠీ'],
+  te: ['telugu', 'तेलुगु', 'तेलगू', 'తెలుగు', 'తెలుగులో'],
+};
+const LANGUAGE_NAME = {
+  en: { en: 'English', hi: 'अंग्रेज़ी', mr: 'इंग्रजी', te: 'ఇంగ్లీష్' },
+  hi: { en: 'Hindi', hi: 'हिंदी', mr: 'हिंदी', te: 'హిందీ' },
+  mr: { en: 'Marathi', hi: 'मराठी', mr: 'मराठी', te: 'మరాఠీ' },
+  te: { en: 'Telugu', hi: 'तेलुगु', mr: 'तेलुगु', te: 'తెలుగు' },
+};
+// "Hindi" in the given language ("हिंदी" in Hindi, "Hindi" in English).
+export const languageName = (code, lang = 'en') => LANGUAGE_NAME[code]?.[lang] ?? LANGUAGE_NAME[code]?.en ?? code;
+const AGE_WORDS = { en: 'years', hi: 'साल', mr: 'वर्षे', te: 'సంవత్సరాలు' };
 
 // "No date was fixed" for the promised-return question.
 const NO_DATE_WORDS = [
@@ -127,6 +188,8 @@ const PRECISION = new Set(['day', 'month']);
 // Server-side check that a submitted value has the right shape for its field.
 export function isValidFieldValue(field, v) {
   if (!v || typeof v !== 'object') return false;
+  // No ID numbers anywhere in such a family (an address keeps its 6-digit pincode).
+  if (field.noIdNumbers && [v.text, v.en].some((x) => typeof x === 'string' && looksLikeIdNumber(x))) return false;
   switch (field.type) {
     case 'name':
     case 'address':
@@ -144,6 +207,14 @@ export function isValidFieldValue(field, v) {
       return (field.modes ?? PAYMENT_MODES).includes(v.mode);
     case 'text':
       return typeof v.text === 'string' && v.text.trim().length >= 3 && v.text.length <= 300 && (v.en === undefined || (typeof v.en === 'string' && v.en.length <= 400));
+    case 'language':
+      return ['en', 'hi', 'mr', 'te'].includes(v.code);
+    case 'document':
+      return Boolean(field.options?.[v.doc]);
+    case 'relative':
+      return Boolean(field.options?.[v.relation]) && typeof v.text === 'string' && v.text.trim().length >= 2 && v.text.length <= 120;
+    case 'age':
+      return Number.isInteger(v.years) && v.years >= 18 && v.years <= 110;
     case 'note':
       if (v.kind === 'none') return true;
       return v.kind === 'text' && typeof v.text === 'string' && v.text.trim().length >= 3 && v.text.length <= 300 && (v.en === undefined || (typeof v.en === 'string' && v.en.length <= 400));
@@ -169,6 +240,14 @@ export function displayFieldValue(field, value, lang) {
       return paymentLabel(value.mode, lang);
     case 'note':
       return value.kind === 'none' ? NONE_LABEL[lang] ?? NONE_LABEL.en : value.text;
+    case 'language':
+      return languageName(value.code, lang);
+    case 'document':
+      return field.options?.[value.doc]?.label[lang] ?? field.options?.[value.doc]?.label.en ?? value.doc;
+    case 'relative':
+      return `${field.options?.[value.relation]?.label[lang] ?? value.relation}: ${value.text}`;
+    case 'age':
+      return `${value.years} ${AGE_WORDS[lang] ?? AGE_WORDS.en}`;
     default:
       return value.text;
   }
@@ -194,6 +273,14 @@ export function speakFieldValue(field, value, lang) {
       return paymentLabel(value.mode, lang);
     case 'note':
       return value.kind === 'none' ? NONE_LABEL[lang] ?? NONE_LABEL.en : value.text;
+    case 'language':
+      return languageName(value.code, lang);
+    case 'document':
+      return field.options?.[value.doc]?.label[lang] ?? field.options?.[value.doc]?.label.en ?? value.doc;
+    case 'relative':
+      return `${field.options?.[value.relation]?.label[lang] ?? value.relation}: ${value.text}`;
+    case 'age':
+      return `${value.years} ${AGE_WORDS[lang] ?? AGE_WORDS.en}`;
     default:
       return value.text;
   }

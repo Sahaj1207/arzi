@@ -4,6 +4,7 @@
 // citizen's language, and the consent record.
 import { LANGUAGES } from '@arzi/shared';
 import { fontFaceCss } from './fonts.js';
+import { affidavitHtml } from './affidavitHtml.js';
 
 const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -52,6 +53,7 @@ function noticeHtml(text) {
 // autoPrint: also open the print dialog by itself, but only on a computer;
 // phones often block print() without a tap, so there the big button does it.
 export function documentHtml(doc, { print = false, autoPrint = print, nonce = '' } = {}) {
+  if (doc.docType === 'affidavit') return affidavitHtml(doc, { print, nonce }); // stamp-paper layout
   const lang = doc.language;
   const h = HEADINGS[lang] ?? HEADINGS.en;
   const langLabel = LANGUAGES.find((l) => l.code === lang)?.englishLabel ?? lang;

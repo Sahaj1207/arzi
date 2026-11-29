@@ -105,7 +105,9 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
 
   // Ask one question. Every answer is first checked for an emergency and for
   // a language switch, then given to `parse` (null = not understood).
-  async function q(promptFor, parse, { keyboard = false, long = false } = {}) {
+  // switchLanguage false: a language name is an answer, not a request to switch
+  // (the affidavit's language question).
+  async function q(promptFor, parse, { keyboard = false, long = false, switchLanguage = true } = {}) {
     for (;;) {
       const prompt = promptFor(L());
       const r = await io.ask({
@@ -114,7 +116,7 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
         long,
         parse: async (text) => {
           if (isEmergency(text)) return { emergency: true };
-          const lang = detectLanguageSwitch(text);
+          const lang = switchLanguage ? detectLanguageSwitch(text) : null;
           if (lang && lang !== L()) return { switchTo: lang };
           const v = await parse(text);
           return v === null || v === undefined ? null : { value: v };
@@ -150,7 +152,7 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
         async (text) =>
           parseFieldAnswer(field, text, { today, fields: ctx.fields }) ??
           (aiExtract ? await aiExtract(field, text, L()) : null),
-        { keyboard: typing },
+        { keyboard: typing, switchLanguage: field.type !== 'language' },
       );
 
       // Show it big on screen and read it back (numbers and dates digit by digit).

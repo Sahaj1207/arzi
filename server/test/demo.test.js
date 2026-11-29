@@ -10,7 +10,7 @@ const USER = 'demo-visitor-0001';
 
 test('startup seed puts sample cases on the advocate desk, only once', async () => {
   const { seedDemoData } = await import('../src/demo/sample.js');
-  assert.equal(await seedDemoData(), 5); // deposit pending, deposit approved, money lent, money owed, consultation
+  assert.equal(await seedDemoData(), 6); // deposit pending, deposit approved, money lent, money owed, affidavit, consultation
   assert.equal(await seedDemoData(), 0); // already there: nothing added
 
   const pending = await fetch(`${s.base}/advocate/documents?status=pending_review`, { headers: PIN }).then((r) => r.json());

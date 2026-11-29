@@ -2,7 +2,7 @@
 // Step 7 reads these points aloud one by one: who it is sent to, the amount
 // claimed, the deadline, and what happens next.
 import { getField, displayFieldValue, formatINR, familyFor } from '@arzi/shared';
-import { familySummaryPoints } from './family.js';
+import { familySummaryPoints, affidavitSummaryPoints } from './family.js';
 import { DAYS_TO_PAY } from './notice.js';
 import { loanSummaryPoints } from './loanNotice.js';
 
@@ -53,6 +53,8 @@ const FACTS_POINT = {
 export function buildSummary(fields, lang, facts = [], kind = 'deposit') {
   const l = TEMPLATES[lang] ? lang : 'en';
   const family = familyFor(kind);
+  // An affidavit's read-back is bilingual and has no story facts (only confirmed details).
+  if (family?.type === 'affidavit') return affidavitSummaryPoints(family, fields, l).join('\n');
   const points = family
     ? familySummaryPoints(family, fields, l)
     : kind === 'loan'

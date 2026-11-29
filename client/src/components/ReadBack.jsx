@@ -9,7 +9,7 @@
 //   Backup (CLAUDE.md §6): if voice fails or the mic is busy, the recording keeps
 //   running and a big "I understood and I agree" button confirms instead.
 import { useEffect, useRef, useState } from 'react';
-import { t, parseConsent, isEmergency } from '@arzi/shared';
+import { t, parseConsent, isEmergency, languageName } from '@arzi/shared';
 import { ask as voiceAsk } from '../voice/ask.js';
 import { getSpeechProvider } from '../voice/speechProvider.js';
 import { speak, stopSpeaking, prefetchSpeech } from '../voice/tts.js';
@@ -23,6 +23,11 @@ import EmergencyPanel from './EmergencyPanel.jsx';
 export default function ReadBack({ doc, onDone, onClose }) {
   const lang = doc.language;
   const lines = doc.version.summary.split('\n').filter(Boolean);
+  // Affidavits (beta) have a bilingual read-back: "citizen's language ‖ other language".
+  // Arzi speaks the citizen's line; both are shown. The full document is in its own language.
+  const spoken = lines.map((line) => line.split(' ‖ ')[0]);
+  const docLang = doc.docType === 'affidavit' ? doc.documentLanguage ?? 'en' : 'en';
+  const altLang = docLang !== lang ? docLang : 'en';
 
   // phase: reading | asking | fallback | saving | declined | failed | emergency
   const [phase, setPhase] = useState('reading');
@@ -79,7 +84,7 @@ export default function ReadBack({ doc, onDone, onClose }) {
 
   async function readPoints() {
     setPhase('reading');
-    const points = lines.map((line, i) => ({ text: `${t(lang, 'point', { n: i + 1 })} ${line}` }));
+    const points = spoken.map((line, i) => ({ text: `${t(lang, 'point', { n: i + 1 })} ${line}` }));
     prefetchSpeech(points[0]?.text, lang);
     await say(t(lang, 'readbackIntro'));
     // After the last point comes the consent question: load it too, so it follows without a gap.
@@ -89,9 +94,12 @@ export default function ReadBack({ doc, onDone, onClose }) {
   async function readEnglish() {
     cancelRecording();
     setPhase('reading');
-    await say(t(lang, 'englishIntro'));
-    const paragraphs = doc.version.notice.split(/\n{2,}/).map((p) => ({ text: p.replace(/\n/g, '. ') }));
-    await readList(paragraphs, { l: 'en' });
+    await say(doc.docType === 'affidavit' ? t(lang, 'affidavitIntro', { lang: languageName(docLang, lang) }) : t(lang, 'englishIntro'));
+    const paragraphs = doc.version.notice
+      .split(/\n{2,}/)
+      .map((p) => ({ text: p.replace(/\n/g, '. ').replace(/_{2,}/g, ' ') })) // "Date: ____" is filled in by hand
+      .filter((p) => p.text.trim());
+    await readList(paragraphs, { l: docLang });
   }
 
   const pause = () => {
@@ -224,11 +232,19 @@ export default function ReadBack({ doc, onDone, onClose }) {
   return (
     <section className="readback" lang={lang}>
       <ol className="readback-points">
-        {lines.map((line, i) => (
-          <li key={i} className={i === current ? 'is-current' : ''} aria-current={i === current ? 'step' : undefined}>
-            {line}
-          </li>
-        ))}
+        {lines.map((line, i) => {
+          const [main, alt] = line.split(' ‖ ');
+          return (
+            <li key={i} className={i === current ? 'is-current' : ''} aria-current={i === current ? 'step' : undefined}>
+              {main}
+              {alt && (
+                <span className="alt-line" lang={altLang}>
+                  {alt}
+                </span>
+              )}
+            </li>
+          );
+        })}
       </ol>
 
       {phase === 'reading' && (
@@ -273,7 +289,7 @@ export default function ReadBack({ doc, onDone, onClose }) {
             {t(lang, 'readAgain')}
           </button>
           <button type="button" className="btn btn-big" onClick={() => run('english')}>
-            {t(lang, 'hearEnglish')}
+            {doc.docType === 'affidavit' ? t(lang, 'hearAffidavit', { lang: languageName(docLang, lang) }) : t(lang, 'hearEnglish')}
           </button>
         </div>
       )}

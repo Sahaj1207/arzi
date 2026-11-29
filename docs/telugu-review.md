@@ -93,45 +93,64 @@ Added on 28 Nov 2026 for the money-lent notice, the consultation summary, the he
 
 | # | Key | English | Telugu (NEW) | OK? / correction |
 |---|---|---|---|---|
-| U1 | `copyFailed` | Could not copy. Press and hold the link above to copy it. | కాపీ కాలేదు. పైన ఉన్న లింక్‌ను నొక్కి పట్టి కాపీ చేయండి. | |
-| U2 | `chip_pending_review` | Waiting for review | పరిశీలన కోసం | |
-| U3 | `chip_changes_requested` | Changes needed | మార్పులు కావాలి | |
-| U4 | `chip_approved` | Approved | ఆమోదించబడింది | |
-| U5 | `chip_consented` | Ready | సిద్ధం | |
-| U6 | `filterAll` | All | అన్నీ | |
-| U7 | `filterAction` | Needs action | మీరు చేయాల్సినవి | |
-| U8 | `filterReady` | Ready | సిద్ధం | |
-| U9 | `emptyTitle` | No documents yet | ఇంకా పత్రాలు లేవు | |
-| U10 | `emptyBody` | Speak your problem and Arzi will make a notice for an advocate to review. | మీ సమస్య చెప్పండి, అర్జీ ఒక నోటీసు తయారు చేస్తుంది, దాన్ని ఒక న్యాయవాది పరిశీలిస్తారు. | |
-| U11 | `emptyFiltered` | Nothing here right now. | ప్రస్తుతం ఇక్కడ ఏమీ లేదు. | |
-| U12 | `moreActions` | More actions | మరిన్ని ఎంపికలు | |
-| U13 | `share` | Share | షేర్ చేయండి | |
-| U14 | `copyLink` | Copy link | లింక్ కాపీ చేయండి | |
-| U15 | `linkCopied` | Link copied | లింక్ కాపీ అయింది | |
-| U16 | `shareTitle` | Share the notice | నోటీసును షేర్ చేయండి | |
-| U17 | `deleteOne` | Delete | తొలగించండి | |
-| U18 | `select` | Select | ఎంచుకోండి | |
-| U19 | `selectedCount` | {n} selected | {n} ఎంచుకున్నారు | |
-| U20 | `deleteSelected` | Delete ({n}) | తొలగించండి ({n}) | |
-| U21 | `deleteOneTitle` | Delete this document? | ఈ పత్రాన్ని తొలగించాలా? | |
-| U22 | `deleteManyTitle` | Delete {n} documents? | {n} పత్రాలను తొలగించాలా? | |
-| U23 | `deleteSomeBody` | They are removed from Arzi with their recordings and PDFs. You can undo for 5 seconds. | రికార్డింగ్‌లు, PDFలతో సహా ఇవి అర్జీ నుండి తొలగించబడతాయి. 5 సెకన్ల వరకు మీరు దీన్ని వెనక్కి తీసుకోవచ్చు. | |
-| U24 | `toastDeleted` | Deleted | తొలగించబడింది | |
-| U25 | `toastDeletedN` | {n} deleted | {n} తొలగించబడ్డాయి | |
-| U26 | `undo` | Undo | వెనక్కి | |
-| U27 | `pdfReady` | PDF ready | PDF సిద్ధంగా ఉంది | |
-| U28 | `back` | Back | వెనక్కి | |
-| U29 | `lockedHint` | Listen and agree first to unlock your PDF | మీ PDF కోసం ముందు విని అంగీకరించండి | |
-| U30 | `step_drafted` | Drafted | నోటీసు తయారైంది | |
-| U31 | `step_reviewed` | Reviewed by advocate | న్యాయవాది పరిశీలించారు | |
-| U32 | `step_agreed` | You agreed | మీరు అంగీకరించారు | |
-| U33 | `step_ready` | Ready to send | పంపడానికి సిద్ధం | |
-| U34 | `stepsLabel` | Progress | పురోగతి | |
-| U35 | `stepDone` | done | పూర్తయింది | |
-| U36 | `stepNow` | current step | ప్రస్తుత దశ | |
-| U37 | `deleteAllLink` | Delete all my documents | నా అన్ని పత్రాలను తొలగించండి | |
-| U38 | `listenAgain` | Listen again | మళ్ళీ వినండి | |
-| U39 | `waitingAdvocate` | An advocate is checking your notice. This page updates by itself. | ఒక న్యాయవాది మీ నోటీసును పరిశీలిస్తున్నారు. ఈ పేజీ దానంతట అదే మారుతుంది. | |
+| U1 | `step_drafted_affidavit` | Drafted | అఫిడవిట్ తయారైంది | |
+| U2 | `status_pending_review_notary` | Sent to the notary (demo) for checking | పరిశీలన కోసం నోటరీకి పంపారు (డెమో) | |
+| U3 | `status_changes_requested_notary` | The notary asked for changes | నోటరీ మార్పులు అడిగారు | |
+| U4 | `status_approved_notary` | Checked by the notary (demo) | నోటరీ పరిశీలించారు (డెమో) | |
+| U5 | `status_consented_notary` | Checked and agreed | పరిశీలించారు, మీరు అంగీకరించారు | |
+| U6 | `sentSpokenNotary` | Your affidavit has been sent to a notary for checking. This page will update by itself. | మీ అఫిడవిట్‌ను పరిశీలన కోసం నోటరీకి పంపారు. ఈ పేజీ దానంతట అదే మారుతుంది. | |
+| U7 | `approvedSpokenNotary` | Good news. The notary has checked your affidavit. Tap the big button to hear it and give your consent. | శుభవార్త. నోటరీ మీ అఫిడవిట్‌ను పరిశీలించారు. దాన్ని విని అంగీకారం ఇవ్వడానికి పెద్ద బటన్ నొక్కండి. | |
+| U8 | `changesSpokenNotary` | The notary has asked for some changes. Please see the note on the screen. | నోటరీ కొన్ని మార్పులు అడిగారు. దయచేసి స్క్రీన్‌పై ఉన్న నోట్ చూడండి. | |
+| U9 | `step_reviewed_notary` | Checked by notary (demo) | నోటరీ పరిశీలించారు (డెమో) | |
+| U10 | `step_ready_print` | Ready to print | ప్రింట్‌కు సిద్ధం | |
+| U11 | `betaNote` | Beta template, pending review by a notary or advocate. | బీటా నమూనా, ఇంకా నోటరీ లేదా న్యాయవాది పరిశీలించాల్సి ఉంది. | |
+| U12 | `downloadWord` | Word file (.docx) | Word ఫైల్ (.docx) | |
+| U13 | `reviewingNotary` | Checking notary | పరిశీలించే నోటరీ | |
+| U14 | `notaryReg` | Registration | నమోదు | |
+| U15 | `notaryArea` | Area | ప్రాంతం | |
+| U16 | `notaryBadge` | Checked by a notary (demo) | నోటరీ పరిశీలించారు (డెమో) | |
+| U17 | `affidavitHeading` | Affidavit ({lang}) | అఫిడవిట్ ({lang}) | |
+| U18 | `affidavitIntro` | Here is the full affidavit, in {lang}. | ఇదిగో పూర్తి అఫిడవిట్, {lang}లో. | |
+| U19 | `hearAffidavit` | Hear the affidavit in {lang} | అఫిడవిట్‌ను {lang}లో వినండి | |
+| U20 | `copyFailed` | Could not copy. Press and hold the link above to copy it. | కాపీ కాలేదు. పైన ఉన్న లింక్‌ను నొక్కి పట్టి కాపీ చేయండి. | |
+| U21 | `chip_pending_review` | Waiting for review | పరిశీలన కోసం | |
+| U22 | `chip_changes_requested` | Changes needed | మార్పులు కావాలి | |
+| U23 | `chip_approved` | Approved | ఆమోదించబడింది | |
+| U24 | `chip_consented` | Ready | సిద్ధం | |
+| U25 | `filterAll` | All | అన్నీ | |
+| U26 | `filterAction` | Needs action | మీరు చేయాల్సినవి | |
+| U27 | `filterReady` | Ready | సిద్ధం | |
+| U28 | `emptyTitle` | No documents yet | ఇంకా పత్రాలు లేవు | |
+| U29 | `emptyBody` | Speak your problem and Arzi will make a notice for an advocate to review. | మీ సమస్య చెప్పండి, అర్జీ ఒక నోటీసు తయారు చేస్తుంది, దాన్ని ఒక న్యాయవాది పరిశీలిస్తారు. | |
+| U30 | `emptyFiltered` | Nothing here right now. | ప్రస్తుతం ఇక్కడ ఏమీ లేదు. | |
+| U31 | `moreActions` | More actions | మరిన్ని ఎంపికలు | |
+| U32 | `share` | Share | షేర్ చేయండి | |
+| U33 | `copyLink` | Copy link | లింక్ కాపీ చేయండి | |
+| U34 | `linkCopied` | Link copied | లింక్ కాపీ అయింది | |
+| U35 | `shareTitle` | Share the notice | నోటీసును షేర్ చేయండి | |
+| U36 | `deleteOne` | Delete | తొలగించండి | |
+| U37 | `select` | Select | ఎంచుకోండి | |
+| U38 | `selectedCount` | {n} selected | {n} ఎంచుకున్నారు | |
+| U39 | `deleteSelected` | Delete ({n}) | తొలగించండి ({n}) | |
+| U40 | `deleteOneTitle` | Delete this document? | ఈ పత్రాన్ని తొలగించాలా? | |
+| U41 | `deleteManyTitle` | Delete {n} documents? | {n} పత్రాలను తొలగించాలా? | |
+| U42 | `deleteSomeBody` | They are removed from Arzi with their recordings and PDFs. You can undo for 5 seconds. | రికార్డింగ్‌లు, PDFలతో సహా ఇవి అర్జీ నుండి తొలగించబడతాయి. 5 సెకన్ల వరకు మీరు దీన్ని వెనక్కి తీసుకోవచ్చు. | |
+| U43 | `toastDeleted` | Deleted | తొలగించబడింది | |
+| U44 | `toastDeletedN` | {n} deleted | {n} తొలగించబడ్డాయి | |
+| U45 | `undo` | Undo | వెనక్కి | |
+| U46 | `pdfReady` | PDF ready | PDF సిద్ధంగా ఉంది | |
+| U47 | `back` | Back | వెనక్కి | |
+| U48 | `lockedHint` | Listen and agree first to unlock your PDF | మీ PDF కోసం ముందు విని అంగీకరించండి | |
+| U49 | `step_drafted` | Drafted | నోటీసు తయారైంది | |
+| U50 | `step_reviewed` | Reviewed by advocate | న్యాయవాది పరిశీలించారు | |
+| U51 | `step_agreed` | You agreed | మీరు అంగీకరించారు | |
+| U52 | `step_ready` | Ready to send | పంపడానికి సిద్ధం | |
+| U53 | `stepsLabel` | Progress | పురోగతి | |
+| U54 | `stepDone` | done | పూర్తయింది | |
+| U55 | `stepNow` | current step | ప్రస్తుత దశ | |
+| U56 | `deleteAllLink` | Delete all my documents | నా అన్ని పత్రాలను తొలగించండి | |
+| U57 | `listenAgain` | Listen again | మళ్ళీ వినండి | |
+| U58 | `waitingAdvocate` | An advocate is checking your notice. This page updates by itself. | ఒక న్యాయవాది మీ నోటీసును పరిశీలిస్తున్నారు. ఈ పేజీ దానంతట అదే మారుతుంది. | |
 
 ### 0a++. Money owed notice: questions, labels and summary (data file `shared/src/families/`, added 29 Nov 2026)
 
@@ -164,6 +183,42 @@ Added on 28 Nov 2026 for the money-lent notice, the consultation summary, the he
 | Summary point 4 | They get {days} days from receiving the notice to pay you. | నోటీసు అందిన తర్వాత డబ్బు చెల్లించడానికి వారికి {days} రోజుల సమయం ఉంది. | |
 | Summary point 5 | If they do not pay within {days} days, you can file a case to get your money. An advocate checks this notice before it is final. | {days} రోజుల్లో డబ్బు చెల్లించకపోతే, మీ డబ్బు పొందడానికి మీరు కేసు వేయవచ్చు. ఈ నోటీసు ఖరారు కావడానికి ముందు ఒక లాయర్ దీన్ని పరిశీలిస్తారు. | |
 | Sample story | I withdrew from my engineering college after the first year and asked for my fee refund of one lakh rupees, but the college has not paid me anything | మొదటి సంవత్సరం తర్వాత నేను ఇంజనీరింగ్ కాలేజీ మానేసి లక్ష రూపాయల ఫీజు తిరిగి అడిగాను, కానీ కాలేజీ ఇంకా ఏమీ ఇవ్వలేదు | |
+
+### 0a++. Name affidavit (beta): questions, labels and summary (data file `shared/src/families/`, added 29 Nov 2026)
+
+| Item | English | Telugu (NEW) | OK? / correction |
+|---|---|---|---|
+| Notice name | Name affidavit (beta) | పేరు అఫిడవిట్ (బీటా) | |
+| Confirmation | Your name is written differently on your documents. I will make a name affidavit saying that both names are of the same person, you. It is a beta template, checked by a notary. Is that right? Say yes or no. | మీ పత్రాల్లో మీ పేరు వేర్వేరుగా ఉంది. రెండు పేర్లూ ఒకే వ్యక్తివి, అంటే మీవే అని చెప్పే పేరు అఫిడవిట్ తయారు చేస్తాను. ఇది బీటా నమూనా, ఒక నోటరీ దీన్ని పరిశీలిస్తారు. ఇది సరైనదేనా? అవును లేదా కాదు అని చెప్పండి. | |
+| Sample button | Try a name-affidavit sample (beta) | పేరు అఫిడవిట్ నమూనా కేసు ప్రయత్నించండి (బీటా) | |
+| Label `affidavitLanguage` | Affidavit language | అఫిడవిట్ భాష | |
+| Question `affidavitLanguage` | In which language should the affidavit be written: English, Hindi, Marathi or Telugu? | అఫిడవిట్ ఏ భాషలో రాయాలి: ఇంగ్లీష్, హిందీ, మరాఠీ లేదా తెలుగు? | |
+| Label `fullName` | Your correct full name | మీ సరైన పూర్తి పేరు | |
+| Question `fullName` | What is your correct full name, the one you want to use? | మీరు వాడాలనుకునే మీ సరైన పూర్తి పేరు ఏమిటి? | |
+| Label `correctDocument` | Correct name is in | సరైన పేరు ఏ పత్రంలో ఉంది | |
+| Question `correctDocument` | In which document is your name written correctly? For example: Aadhaar card, passport, marksheet. Say only the type of document, not its number. | ఏ పత్రంలో మీ పేరు సరిగ్గా ఉంది? ఉదాహరణకు: ఆధార్ కార్డ్, పాస్‌పోర్ట్, మార్కుల జాబితా. పత్రం రకం మాత్రమే చెప్పండి, దాని నంబర్ కాదు. | |
+| Label `variantName` | Other way it is written | వేరుగా రాసిన పేరు | |
+| Question `variantName` | How is your name written in the other document? Say it exactly as it is written there. | మరో పత్రంలో మీ పేరు ఎలా రాసి ఉంది? అక్కడ ఉన్నట్లే చెప్పండి. | |
+| Label `variantDocument` | Written that way in | అలా ఏ పత్రంలో ఉంది | |
+| Question `variantDocument` | In which document is your name written that way? Say only the type of document. | ఏ పత్రంలో మీ పేరు అలా రాసి ఉంది? పత్రం రకం మాత్రమే చెప్పండి. | |
+| Label `moreVariants` | Any other differences | ఇంకా ఏమైనా తేడాలు | |
+| Question `moreVariants` | Is your name written differently in any other document? Say the name and the document, or say no. | ఇంకా ఏదైనా పత్రంలో మీ పేరు వేరుగా ఉందా? పేరు, పత్రం చెప్పండి, లేదా కాదు అనండి. | |
+| Label `relative` | Father's or husband's name | తండ్రి లేదా భర్త పేరు | |
+| Question `relative` | What is your father's or husband's full name? Start with father or husband, for example: father, Suresh Kulkarni. | మీ తండ్రి లేదా భర్త పూర్తి పేరు ఏమిటి? తండ్రి లేదా భర్త అని మొదలుపెట్టండి, ఉదాహరణకు: తండ్రి, సురేష్ కులకర్ణి. | |
+| Label `age` | Your age | మీ వయస్సు | |
+| Question `age` | How old are you, in years? | మీ వయస్సు ఎన్ని సంవత్సరాలు? | |
+| Label `address` | Your address | మీ చిరునామా | |
+| Question `address` | What is your full address, with the pincode? | పిన్‌కోడ్‌తో సహా మీ పూర్తి చిరునామా ఏమిటి? | |
+| Label `purpose` | What it is for | దేని కోసం | |
+| Question `purpose` | What do you need this affidavit for? For example: passport, college admission, bank account. | ఈ అఫిడవిట్ మీకు దేని కోసం కావాలి? ఉదాహరణకు: పాస్‌పోర్ట్, కాలేజీ అడ్మిషన్, బ్యాంక్ ఖాతా. | |
+| Label `place` | Place of signing | సంతకం చేసే ఊరు | |
+| Question `place` | In which city or town will you sign it in front of the notary? | ఏ నగరం లేదా ఊరిలో నోటరీ ముందు దీనిపై సంతకం చేస్తారు? | |
+| Summary point 1 | This is a name affidavit in {docLanguage}. In it, you, {fullName}, aged {age}, declare these facts on oath. | ఇది {docLanguage}లో పేరు అఫిడవిట్. ఇందులో మీరు, {fullName}, వయస్సు {age}, ప్రమాణపూర్వకంగా ఈ విషయాలు చెబుతారు. | |
+| Summary point 2 | It says your correct name is {fullName}, as written in your {correctDocument}. | మీ సరైన పేరు {fullName} అని, మీ {correctDocument}లో రాసి ఉన్నట్లు ఇందులో ఉంది. | |
+| Summary point 3 | It says that in your {variantDocument} your name is written as {variantName}{more}, and that these names are of one and the same person: you. | మీ {variantDocument}లో మీ పేరు {variantName} అని రాసి ఉందని{more}, ఈ పేర్లన్నీ ఒకే వ్యక్తివి, అంటే మీవే అని ఇందులో ఉంది. | |
+| Summary point 4 | You need it for {purpose}. Everything in it must be true. | ఇది మీకు {purpose} కోసం కావాలి. ఇందులోని ప్రతి విషయం నిజమై ఉండాలి. | |
+| Summary point 5 | Next step: print this on stamp paper of the value your state requires, then sign it in front of a notary with your original documents. Arzi cannot notarise documents. | తదుపరి దశ: మీ రాష్ట్రంలో అవసరమైన విలువ గల స్టాంప్ పేపర్‌పై దీన్ని ప్రింట్ చేయించండి, తర్వాత మీ అసలు పత్రాలతో నోటరీ ముందు దీనిపై సంతకం చేయండి. అర్జీ పత్రాలను నోటరీ చేయలేదు. | |
+| Sample story | My name is different on my documents. On my Aadhaar card it is Priya Ramesh Sharma but on my 10th marksheet it is only Priya Sharma | నా పత్రాల్లో నా పేరు వేర్వేరుగా ఉంది. ఆధార్ కార్డ్‌లో ప్రియా రమేష్ శర్మ అని ఉంది కానీ పదో తరగతి మార్కుల జాబితాలో ప్రియా శర్మ అని మాత్రమే ఉంది | |
 
 ### 0b. Money-lent notice: the eight questions
 

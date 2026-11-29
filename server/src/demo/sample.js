@@ -150,6 +150,12 @@ export async function seedDemoData() {
     await createDocument({ id: 'sample-seed-owed-en', userId: SEED_USER, lang: 'en', kind: 'owed', isSample: true, ...owed });
     added++;
   }
+  if (!getDocumentRow('sample-seed-affidavit-hi')) {
+    // Affidavit (beta): a name affidavit in Hindi, waiting for the demo notary.
+    const aff = familyFor('nameAffidavit').sample.hi;
+    await createDocument({ id: 'sample-seed-affidavit-hi', userId: SEED_USER, lang: 'hi', kind: 'nameAffidavit', isSample: true, ...aff });
+    added++;
+  }
   if (!getDocumentRow('sample-seed-consult-en')) {
     // Unpaid salary is now a money-owed notice (lane 1); this one needs a lawyer.
     const problem = 'I was dismissed from Sai Packaging in Bhosari without any notice or reason after working there since March 2025. I want my job back.';

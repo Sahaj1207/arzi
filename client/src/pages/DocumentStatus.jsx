@@ -3,7 +3,7 @@
 // when the advocate approves or asks for changes, and says the news aloud.
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
-import { t } from '@arzi/shared';
+import { t, familyFor, languageName } from '@arzi/shared';
 import { api } from '../lib/api.js';
 import { getUserId } from '../lib/userId.js';
 import { speak } from '../voice/tts.js';
@@ -19,15 +19,17 @@ import { pdfUrl } from '../lib/share.js';
 
 const POLL_MS = 5000;
 const STEPS = ['step_drafted', 'step_reviewed', 'step_agreed', 'step_ready'];
+const AFFIDAVIT_STEPS = ['step_drafted_affidavit', 'step_reviewed_notary', 'step_agreed', 'step_ready_print'];
 // How many steps are done for each status (the next one is the current step).
 const DONE = { pending_review: 1, changes_requested: 1, approved: 2, consented: 4 };
 
 // Drafted → Reviewed by advocate → You agreed → Ready to send.
-function StepTracker({ lang, status }) {
+function StepTracker({ lang, status, affidavit = false }) {
   const done = DONE[status] ?? 0;
+  const steps = affidavit ? AFFIDAVIT_STEPS : STEPS;
   return (
     <ol className="steps" aria-label={t(lang, 'stepsLabel')}>
-      {STEPS.map((key, i) => {
+      {steps.map((key, i) => {
         const state = i < done ? 'done' : i === done ? (status === 'changes_requested' ? 'attention' : 'now') : 'todo';
         return (
           <li key={key} className={`step step-${state}`} aria-current={state === 'now' || state === 'attention' ? 'step' : undefined}>
@@ -74,6 +76,73 @@ function AdvocateCard({ lang, advocate }) {
         </div>
       </dl>
     </section>
+  );
+}
+
+// The checking notary (affidavits, beta): factual details only, like the advocate.
+function NotaryCard({ lang, notary }) {
+  return (
+    <section className="card advocate-card" aria-labelledby="notary-card-title">
+      <h2 id="notary-card-title" className="card-title">
+        {t(lang, 'reviewingNotary')}
+      </h2>
+      <p className="advocate-name">{notary.name}</p>
+      <dl className="advocate-facts" lang="en">
+        <div>
+          <dt>{t(lang, 'notaryReg')}</dt>
+          <dd>{notary.registration}</dd>
+        </div>
+        <div>
+          <dt>{t(lang, 'notaryArea')}</dt>
+          <dd>{notary.area}</dd>
+        </div>
+      </dl>
+    </section>
+  );
+}
+
+// After an affidavit is checked: stamp paper guidance and two ways to get it notarised.
+function NextSteps({ lang, family }) {
+  const n = family.nextSteps[lang] ?? family.nextSteps.en;
+  return (
+    <section className="next-steps" aria-labelledby="next-title">
+      <h2 id="next-title">{n.title}</h2>
+      <p className="next-stamp">{n.stamp}</p>
+      <div className="next-paths">
+        <div className="next-path">
+          <h3>{n.partnerTitle}</h3>
+          <ol>
+            {n.partner.map((x, i) => (
+              <li key={i}>{x}</li>
+            ))}
+          </ol>
+        </div>
+        <div className="next-path">
+          <h3>{n.selfTitle}</h3>
+          <ol>
+            {n.self.map((x, i) => (
+              <li key={i}>{x}</li>
+            ))}
+          </ol>
+        </div>
+      </div>
+      <p className="muted next-demo">{n.demoNote}</p>
+    </section>
+  );
+}
+
+// A read-back point "हिंदी ‖ English": the main line and, below it, the other language.
+export function BilingualLine({ line, altLang }) {
+  const [main, alt] = line.split(' ‖ ');
+  return (
+    <>
+      {main}
+      {alt && (
+        <span className="alt-line" lang={altLang}>
+          {alt}
+        </span>
+      )}
+    </>
   );
 }
 
@@ -126,7 +195,7 @@ export default function DocumentStatus({ lang, config }) {
         // Announce the status when it first loads and whenever it changes.
         if (r.data.status !== lastStatus.current) {
           lastStatus.current = r.data.status;
-          const key = SPOKEN[r.data.status];
+          const key = SPOKEN[r.data.status] && `${SPOKEN[r.data.status]}${r.data.docType === 'affidavit' ? 'Notary' : ''}`;
           if (key && !demo.autoReadBack) speak(t(r.data.language, key), r.data.language);
         }
       } else {
@@ -158,11 +227,15 @@ export default function DocumentStatus({ lang, config }) {
   const lastNote = [...doc.reviews].reverse().find((r) => r.action === 'request_changes' && r.note);
 
   const ready = doc.status === 'consented';
+  const family = familyFor(doc.noticeKind);
+  const affidavit = doc.docType === 'affidavit';
+  const docLangName = languageName(doc.documentLanguage, dl);
+  const altLang = doc.documentLanguage !== dl ? doc.documentLanguage : 'en';
   const older = (doc.versions ?? []).slice(0, -1).reverse();
 
   return (
     <main className="doc">
-      <StepTracker lang={dl} status={doc.status} />
+      <StepTracker lang={dl} status={doc.status} affidavit={affidavit} />
 
       <div className={`status status-${doc.status}`} role="status" aria-live="polite">
         {doc.status === 'approved' || ready ? (
@@ -171,10 +244,11 @@ export default function DocumentStatus({ lang, config }) {
           <span className="status-dot" aria-hidden="true" />
         )}
         <span>
-          {t(dl, `status_${doc.status}`)}
-          {(doc.status === 'approved' || ready) && <small className="status-verified">{t(dl, 'verifiedBadge')}</small>}
+          {t(dl, `status_${doc.status}${affidavit ? '_notary' : ''}`)}
+          {(doc.status === 'approved' || ready) && <small className="status-verified">{t(dl, affidavit ? 'notaryBadge' : 'verifiedBadge')}</small>}
         </span>
       </div>
+      {affidavit && <p className="beta-note">{t(dl, 'betaNote')}</p>}
       {doc.status === 'pending_review' && (
         <p className="muted">{t(dl, demo.sample ? 'demoAdvocateChecking' : 'waitingAdvocate')}</p>
       )}
@@ -219,6 +293,11 @@ export default function DocumentStatus({ lang, config }) {
                 {t(dl, 'downloadPdf')}
               </a>
               <div className="text-actions">
+                {affidavit && (
+                  <a className="btn btn-link" href={`/api/documents/${doc.id}/docx?userId=${encodeURIComponent(getUserId())}`} download>
+                    {t(dl, 'downloadWord')}
+                  </a>
+                )}
                 <button type="button" className="btn btn-link" onClick={share}>
                   {t(dl, 'share')}
                 </button>
@@ -255,9 +334,11 @@ export default function DocumentStatus({ lang, config }) {
         />
       )}
 
-      {(doc.status === 'approved' || ready) && config?.advocate && !reading && (
-        <AdvocateCard lang={dl} advocate={config.advocate} />
-      )}
+      {affidavit && (doc.status === 'approved' || ready) && !reading && !fixing && <NextSteps lang={dl} family={family} />}
+      {(doc.status === 'approved' || ready) && !reading &&
+        (affidavit
+          ? config?.notary && <NotaryCard lang={dl} notary={config.notary} />
+          : config?.advocate && <AdvocateCard lang={dl} advocate={config.advocate} />)}
       {!reading && <ConsentRecord doc={doc} />}
 
       {doc.version && !fixing && !reading && (
@@ -266,16 +347,19 @@ export default function DocumentStatus({ lang, config }) {
             <h2>{t(dl, 'summaryHeading')}</h2>
             <ol>
               {doc.version.summary.split('\n').map((line, i) => (
-                <li key={i}>{line}</li>
+                <li key={i}>
+                  <BilingualLine line={line} altLang={altLang} />
+                </li>
               ))}
             </ol>
           </section>
 
           <section className="notice">
             <h2>
-              {t(dl, 'noticeHeading')} <small className="muted">· {t(dl, 'version', { n: doc.version.no })}</small>
+              {affidavit ? t(dl, 'affidavitHeading', { lang: docLangName }) : t(dl, 'noticeHeading')}{' '}
+              <small className="muted">· {t(dl, 'version', { n: doc.version.no })}</small>
             </h2>
-            <pre className="notice-text" lang="en">{doc.version.notice}</pre>
+            <pre className="notice-text" lang={doc.documentLanguage ?? 'en'}>{doc.version.notice}</pre>
           </section>
         </>
       )}

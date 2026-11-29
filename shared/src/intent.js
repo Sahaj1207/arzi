@@ -102,8 +102,14 @@ export function detectIntent(text) {
   if (has(EMERGENCY)) return { intent: 'emergency' };
   if (has(CYBER)) return { intent: 'cyber' };
   if (has(CATEGORIES.cheque)) return { intent: 'other', category: 'cheque' };
-  // A family whose routing words match: a money-owed story (fee refund, unpaid salary…).
-  const family = FAMILIES.find((f) => has(f.routing.context) && has(f.routing.unpaid));
+  // Families from data files. `routing.all`: a word from each list; money owed: a
+  // `context` word and an `unpaid` word.
+  const matches = (f) => (f.routing.all ?? [f.routing.context, f.routing.unpaid]).every((list) => has(list));
+  // An affidavit story ("my name is different on my documents") is not about money:
+  // it is checked before deposits and loans.
+  const affidavit = FAMILIES.find((f) => f.type === 'affidavit' && matches(f));
+  if (affidavit) return { intent: affidavit.id };
+  const family = FAMILIES.find((f) => f.type !== 'affidavit' && matches(f));
   // Deposit words ("advance", "jama") stay a deposit, unless the story also names
   // something else that is owed (a booking, a fee, a salary…) and no landlord or PG.
   const otherOwed = family && has(family.routing.context.filter((w) => !DEPOSIT.includes(w) && !DEPOSIT_LIKE.has(w)));
@@ -219,6 +225,21 @@ export function detectFieldToChange(text, kind = 'deposit') {
   const tokens = tokenize(text);
   const has = (k) => hasAny(tokens, norm, FIELD_WORDS[k]);
   const family = FAMILIES.find((f) => f.id === kind);
+  if (family?.type === 'affidavit') {
+    const w = family.changeWords;
+    const fam = (k) => hasAny(tokens, norm, w[k] ?? []);
+    const byType = (type) => family.fields.filter((f) => f.type === type);
+    if (fam('language')) return byType('language')[0]?.id ?? null;
+    if (fam('relative')) return byType('relative')[0]?.id ?? null;
+    if (fam('age')) return byType('age')[0]?.id ?? null;
+    if (fam('purpose')) return 'purpose';
+    if (fam('place')) return 'place';
+    if (fam('variant')) return 'variantName';
+    if (fam('document')) return null; // which document? Arzi asks
+    if (has('address')) return family.roles.fromAddress;
+    if (has('name')) return family.roles.fromName;
+    return null;
+  }
   if (family) {
     // Field words come from the family's data file; names and addresses use the shared words.
     const w = family.changeWords;
