@@ -32,7 +32,7 @@ Open **http://localhost:3000** in **Google Chrome** or **Microsoft Edge**. You d
 
 The first visit shows a 3-step walkthrough (**Skip** works), then, if AI keys are set, a one-time **Before you start** sheet: **Accept & continue** or **Use without AI**. Both can be opened again from the footer (**How it works**, **Privacy & AI**).
 
-With a microphone, first pick what to make: **Draft a legal notice** (deposit, money lent, fees or refund, other money owed), **Draft an affidavit (for notary)** (the name affidavit), or **Not sure? Just speak** (Arzi works it out from your words). Every amount is read back in figures and words ("3,00,000, three lakh rupees"); large amounts are checked twice.
+With a microphone, first pick what to make: **Draft a legal notice** (deposit, money lent, fees or refund, other money owed), **Draft an affidavit (for notary)** (the name affidavit), or **Not sure? Just speak** (Arzi works it out from your words). Every yes/no question has big **Yes** / **No** buttons beside the mic (tap or speak). Names, amounts and dates are confirmed at once; the rest in one final summary. Every amount is read back in figures and words ("3,00,000, three lakh rupees"); large amounts are checked twice.
 
 No microphone? These all work without one:
 

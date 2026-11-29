@@ -90,8 +90,8 @@ test('story (AI): details from the story are confirmed in one summary; only miss
     movedOut: '15 September 2026',
     due: '30 September 2026',
   };
-  // problem → yes (deposit) → yes (story summary) → missing fields with yes after each → yes (final summary)
-  const script = [problem, 'yes', 'yes', byQuestion.address, 'yes', byQuestion.landlordAddress, 'yes', byQuestion.movedOut, 'yes', byQuestion.due, 'yes', 'yes'];
+  // problem → yes (deposit) → yes (story summary) → missing fields (addresses unconfirmed, dates confirmed) → yes (final summary)
+  const script = [problem, 'yes', 'yes', byQuestion.address, byQuestion.landlordAddress, byQuestion.movedOut, 'yes', byQuestion.due, 'yes', 'yes'];
   const io = scriptedIo('en', script);
   let storyText = null;
   const r = await runInterview(io, {

@@ -200,15 +200,16 @@ test('money owed: "no" to the promise question, and "for my work" as the payment
   const answers = [
     'My employer has not paid my salary for two months', 'yes',
     'my name is Ravi Kumar', 'yes',
-    '12 Shivaji Nagar, Pune 411005', 'yes',
+    '12 Shivaji Nagar, Pune 411005',
     'Sai Packaging Private Limited', 'yes',
-    'Plot 9, MIDC Bhosari, Pune 411026', 'yes',
+    'Plot 9, MIDC Bhosari, Pune 411026',
     '36000', 'yes',
-    'my salary for August and September', 'yes',
+    'my salary for August and September',
     '30 September 2026', 'yes',
-    'no', 'yes',
-    'for my work', 'yes',
-    'change the reason', 'my unpaid salary for August and September 2026', 'yes',
+    'no',
+    'for my work',
+    // Only names, amounts and dates are checked at once; the reason is fixed in the summary.
+    'change the reason', 'my unpaid salary for August and September 2026',
     'yes',
   ];
   const r = await runInterview(fakeIo(answers), { today });

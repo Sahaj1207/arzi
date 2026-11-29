@@ -51,7 +51,7 @@ async function micAlreadyAllowed() {
 }
 
 export default function Home({ lang, setLang, config }) {
-  const { view, start, respond, reset, interrupt, finishListening } = useInterview({ lang, setLang });
+  const { view, start, respond, reset, interrupt, finishListening, tapAnswer } = useInterview({ lang, setLang });
   const aiNames = config?.aiProviders ?? [];
   const started = view.running || view.outcome;
   const navigate = useNavigate();
@@ -268,6 +268,7 @@ export default function Home({ lang, setLang, config }) {
         respond={respond}
         interrupt={interrupt}
         finishListening={finishListening}
+        tapAnswer={tapAnswer}
         sample={sample}
       />
 

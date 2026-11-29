@@ -42,6 +42,13 @@ import {
   LARGE_AMOUNT,
 } from '@arzi/shared';
 
+// Answers confirmed the moment they are given; everything else waits for the summary.
+const CONFIRM_NOW = new Set(['name', 'amount', 'date', 'pending']);
+// Tap answers: { key (label: btn_<key>), say (what the tap counts as) }. "Change" = "no",
+// which in a summary leads to "Which detail do you want to change?".
+const YES_NO = [{ key: 'yes', say: 'yes' }, { key: 'no', say: 'no' }];
+const YES_NO_CHANGE = [...YES_NO, { key: 'change', say: 'no' }];
+
 class Stop extends Error {
   constructor(result) {
     super(result.outcome);
@@ -113,13 +120,17 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
   // a language switch, then given to `parse` (null = not understood).
   // switchLanguage false: a language name is an answer, not a request to switch
   // (the affidavit's language question).
-  async function q(promptFor, parse, { keyboard = false, long = false, switchLanguage = true } = {}) {
+  // buttons: tap answers shown next to the mic. Every yes/no question gets Yes / No;
+  // the summaries also get Change. Tapping answers exactly as saying the word would.
+  async function q(promptFor, parse, { keyboard = false, long = false, switchLanguage = true, buttons } = {}) {
+    if (!buttons && parse === parseYesNo) buttons = YES_NO;
     for (;;) {
       const prompt = promptFor(L());
       const r = await io.ask({
         prompt,
         keyboard,
         long,
+        buttons,
         parse: async (text) => {
           if (isEmergency(text)) return { emergency: true };
           const lang = switchLanguage ? detectLanguageSwitch(text) : null;
@@ -161,6 +172,13 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
         { keyboard: typing, switchLanguage: field.type !== 'language' },
       );
 
+      // Names, amounts and dates are checked right away (easy to mishear); the other
+      // answers are checked together in the final summary.
+      if (!CONFIRM_NOW.has(field.type)) {
+        ctx.fields[field.id] = value;
+        io.update({ fields: { ...ctx.fields } });
+        return;
+      }
       // Show it big on screen and read it back (numbers and dates digit by digit).
       io.update({ pending: { fieldId: field.id, value } });
       const { value: yes } = await q(
@@ -283,7 +301,7 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
       const lines = fieldsFor(ctx.kind).filter((f) => ctx.fields[f.id]).map((f) => `${f.label[L()]}: ${displayFieldValue(f, ctx.fields[f.id], L())}`);
       const facts = ctx.facts.length ? ` ${t(L(), 'storyFacts', { facts: ctx.facts.map((x) => x.local.replace(/[.।\s]+$/u, '')).join('; ') })}.` : '';
       await io.say(`${t(L(), 'storyNoted')} ${lines.join('. ')}.${facts}`);
-      const { value: answer } = await q((lang) => t(lang, 'storyAsk'), summaryAnswer);
+      const { value: answer } = await q((lang) => t(lang, 'storyAsk'), summaryAnswer, { buttons: YES_NO_CHANGE });
       if (answer.done) return true;
       const fieldId = answer.field ?? (await q((lang) => t(lang, 'whichField'), (x) => detectFieldToChange(x, ctx.kind))).value;
       await askField(getField(fieldId));
@@ -308,7 +326,7 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
       const lines = fieldsFor(ctx.kind).map((f) => `${f.label[L()]}: ${displayFieldValue(f, ctx.fields[f.id], L())}`);
       await io.say(`${t(L(), 'summaryIntro')} ${lines.join('. ')}.`);
 
-      const { value: answer } = await q((lang) => t(lang, 'summaryAsk'), summaryAnswer);
+      const { value: answer } = await q((lang) => t(lang, 'summaryAsk'), summaryAnswer, { buttons: YES_NO_CHANGE });
       if (answer.done) break;
 
       const fieldId = answer.field ?? (await q((lang) => t(lang, 'whichField'), (x) => detectFieldToChange(x, ctx.kind))).value;

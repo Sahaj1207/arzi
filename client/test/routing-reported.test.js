@@ -151,12 +151,25 @@ test('home choice "Draft a legal notice": unclear words become money owed, depos
 
 test('a large amount is confirmed twice, in figures and words; "no" asks again', async () => {
   const script = familyFor('owed').script.en.slice(2);
-  const amountAt = familyFor('owed').fields.findIndex((f) => f.id === 'owedAmount');
+  const amountAt = script.indexOf('one lakh rupees');
   const answers = [...script];
-  answers.splice(amountAt * 2, 2, 'thirty lakh', 'yes', 'no', '3 lakh', 'yes');
+  answers.splice(amountAt, 2, 'thirty lakh', 'yes', 'no', '3 lakh', 'yes');
   const io = fakeIo(['fee refund', 'yes', ...answers]);
   const r = await runInterview(io, { today });
   assert.ok(io.asked.some((p) => /large amount: ₹30,00,000, thirty lakh rupees/.test(p)), io.asked.join('\n'));
   assert.ok(io.asked.some((p) => /3,00,000, three lakh rupees/.test(p)));
   assert.equal(r.fields.owedAmount.amount, 300000);
+});
+
+test('yes/no questions carry Yes / No buttons (summaries also Change); only names, amounts, dates are confirmed at once', async () => {
+  const io = fakeIo(['fee refund', 'yes', ...familyFor('owed').script.en.slice(2)]);
+  const seen = [];
+  const ask = io.ask;
+  io.ask = (o) => (seen.push({ prompt: o.prompt, buttons: o.buttons?.map((b) => b.key) }), ask(o));
+  const r = await runInterview(io, { today });
+  assert.equal(r.outcome, 'ready');
+  const confirms = seen.filter((s) => /^I heard:/.test(s.prompt));
+  assert.ok(confirms.length > 0 && confirms.every((s) => s.buttons?.join() === 'yes,no'));
+  assert.ok(!confirms.some((s) => /Saraswati Nagar|refund of my fee|bank/.test(s.prompt)), 'addresses / reasons / payment wait for the summary');
+  assert.deepEqual(seen.find((s) => /Is everything correct/.test(s.prompt)).buttons, ['yes', 'no', 'change']);
 });

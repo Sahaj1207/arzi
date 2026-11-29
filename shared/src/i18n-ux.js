@@ -3,6 +3,9 @@
 // marked NEW in docs/telugu-review.md until the Telugu speaker checks them.
 export const UX = {
   en: {
+    btn_yes: 'Yes',
+    btn_no: 'No',
+    btn_change: 'Change',
     choiceLabel: 'What do you want to make?',
     choiceNotice: 'Draft a legal notice',
     choiceNoticeSub: 'Deposit, money lent, fees or refund, other money owed',
@@ -80,6 +83,9 @@ export const UX = {
     waitingAdvocate: 'An advocate is checking your notice. This page updates by itself.',
   },
   hi: {
+    btn_yes: 'हाँ',
+    btn_no: 'नहीं',
+    btn_change: 'बदलें',
     choiceLabel: 'आप क्या बनाना चाहते हैं?',
     choiceNotice: 'कानूनी नोटिस बनाइए',
     choiceNoticeSub: 'डिपॉज़िट, उधार दिया पैसा, फीस या रिफंड, कोई और बकाया',
@@ -156,6 +162,9 @@ export const UX = {
     waitingAdvocate: 'एक वकील आपका नोटिस जाँच रहे हैं। यह पेज अपने-आप बदलेगा।',
   },
   mr: {
+    btn_yes: 'हो',
+    btn_no: 'नाही',
+    btn_change: 'बदला',
     choiceLabel: 'तुम्हाला काय तयार करायचे आहे?',
     choiceNotice: 'कायदेशीर नोटीस तयार करा',
     choiceNoticeSub: 'डिपॉझिट, उसने दिलेले पैसे, फी किंवा परतावा, इतर थकबाकी',
@@ -232,6 +241,9 @@ export const UX = {
     waitingAdvocate: 'एक वकील तुमची नोटीस तपासत आहेत. हे पान आपोआप बदलेल.',
   },
   te: {
+    btn_yes: 'అవును',
+    btn_no: 'కాదు',
+    btn_change: 'మార్చండి',
     choiceLabel: 'మీరు ఏమి తయారు చేయాలనుకుంటున్నారు?',
     choiceNotice: 'లీగల్ నోటీసు తయారు చేయండి',
     choiceNoticeSub: 'డిపాజిట్, అప్పుగా ఇచ్చిన డబ్బు, ఫీజు లేదా రీఫండ్, ఇతర బాకీ',

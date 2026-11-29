@@ -14,7 +14,7 @@ import AnswerList from './AnswerList.jsx';
 //   Arzi speaking  → tap = stop talking and listen now
 //   listening      → tap = "I'm done", use what was heard
 //   paused / keyboard → tap = listen again
-export default function InterviewView({ lang, view, respond, interrupt, finishListening, sample = false, showAnswers = true }) {
+export default function InterviewView({ lang, view, respond, interrupt, finishListening, tapAnswer, sample = false, showAnswers = true }) {
   const FIELDS = fieldsFor(view.kind ?? 'deposit');
   const fieldIndex = FIELDS.findIndex((f) => f.id === view.current);
   const filled = Object.keys(view.fields ?? {}).length;
@@ -82,7 +82,22 @@ export default function InterviewView({ lang, view, respond, interrupt, finishLi
             disabled={!micEnabled}
           />
         )}
-        {view.phase === 'listening' && (
+        {/* Yes / No / Change: tap instead of speaking (both work). */}
+        {view.running && view.buttons?.length > 0 && tapAnswer && !sample && (
+          <div className="answer-buttons" role="group">
+            {view.buttons.map((b) => (
+              <button
+                key={b.key}
+                type="button"
+                className={`answer-btn answer-${b.key}`}
+                onClick={() => tapAnswer(b.say)}
+              >
+                {t(lang, `btn_${b.key}`)}
+              </button>
+            ))}
+          </div>
+        )}
+        {view.phase === 'listening' && !(view.buttons?.length > 0 && !sample) && (
           <LiveTranscript lang={lang} text={view.interim} listening label={sample ? t(lang, 'sampleAnswer') : null} />
         )}
       </div>

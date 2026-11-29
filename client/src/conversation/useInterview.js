@@ -54,6 +54,9 @@ export function useInterview({ lang, setLang }) {
   const interrupt = useCallback(() => stopSpeaking(), []);
   // Mic tap while listening: the answer is complete, use what was heard.
   const finishListening = useCallback(() => finishRef.current?.abort(), []);
+  // Yes / No / Change button tap (only while a question with buttons is open).
+  const tapRef = useRef(null);
+  const tapAnswer = useCallback((say) => tapRef.current?.(say), []);
 
   const stop = useCallback(() => {
     abortRef.current?.abort();
@@ -109,7 +112,35 @@ export function useInterview({ lang, setLang }) {
         if (!signal.aborted) patch({ phase: 'idle' });
       },
       // long: the problem story; listen until a ~3 s pause or the "done" tap, up to 2 minutes.
-      ask: async ({ prompt, parse, keyboard, long = false }) => {
+      ask: async ({ prompt, parse, keyboard, long = false, buttons = null }) => {
+        // Tap answers (Yes / No / Change): a tap stops Arzi's voice or the listening
+        // and counts as that word, spoken.
+        const askCtl = new AbortController();
+        const onOuterAbort = () => askCtl.abort();
+        signal.addEventListener('abort', onOuterAbort, { once: true });
+        let tapped = null;
+        tapRef.current = (say) => {
+          tapped = say;
+          stopSpeaking();
+          askCtl.abort();
+          respond({ typed: say, tap: true }); // also ends a paused / keyboard wait
+        };
+        patch({ buttons });
+        try {
+          const r = await askInner(askCtl.signal);
+          if (tapped !== null && !signal.aborted) {
+            patch({ phase: 'idle', interim: '' });
+            const value = await parse(tapped);
+            if (value !== null && value !== undefined) return { status: 'answer', text: tapped, value, via: 'tap' };
+          }
+          return r;
+        } finally {
+          tapRef.current = null;
+          signal.removeEventListener('abort', onOuterAbort);
+          if (!signal.aborted) patch({ buttons: null });
+        }
+
+        async function askInner(signal) {
         let useKeyboard = keyboard || !providerFor().isSupported();
         let reason = keyboard ? null : 'unsupportedBrowser';
         let promptSpoken = false;
@@ -166,6 +197,7 @@ export function useInterview({ lang, setLang }) {
             patch({ kbError: t(langRef.current, 'notUnderstood') });
           }
         }
+        }
       },
     };
 
@@ -180,5 +212,5 @@ export function useInterview({ lang, setLang }) {
     setView(INITIAL);
   }, [stop]);
 
-  return { view, start, respond, reset, interrupt, finishListening };
+  return { view, start, respond, reset, interrupt, finishListening, tapAnswer };
 }
