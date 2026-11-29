@@ -93,64 +93,68 @@ Added on 28 Nov 2026 for the money-lent notice, the consultation summary, the he
 
 | # | Key | English | Telugu (NEW) | OK? / correction |
 |---|---|---|---|---|
-| U1 | `step_drafted_affidavit` | Drafted | అఫిడవిట్ తయారైంది | |
-| U2 | `status_pending_review_notary` | Sent to the notary (demo) for checking | పరిశీలన కోసం నోటరీకి పంపారు (డెమో) | |
-| U3 | `status_changes_requested_notary` | The notary asked for changes | నోటరీ మార్పులు అడిగారు | |
-| U4 | `status_approved_notary` | Checked by the notary (demo) | నోటరీ పరిశీలించారు (డెమో) | |
-| U5 | `status_consented_notary` | Checked and agreed | పరిశీలించారు, మీరు అంగీకరించారు | |
-| U6 | `sentSpokenNotary` | Your affidavit has been sent to a notary for checking. This page will update by itself. | మీ అఫిడవిట్‌ను పరిశీలన కోసం నోటరీకి పంపారు. ఈ పేజీ దానంతట అదే మారుతుంది. | |
-| U7 | `approvedSpokenNotary` | Good news. The notary has checked your affidavit. Tap the big button to hear it and give your consent. | శుభవార్త. నోటరీ మీ అఫిడవిట్‌ను పరిశీలించారు. దాన్ని విని అంగీకారం ఇవ్వడానికి పెద్ద బటన్ నొక్కండి. | |
-| U8 | `changesSpokenNotary` | The notary has asked for some changes. Please see the note on the screen. | నోటరీ కొన్ని మార్పులు అడిగారు. దయచేసి స్క్రీన్‌పై ఉన్న నోట్ చూడండి. | |
-| U9 | `step_reviewed_notary` | Checked by notary (demo) | నోటరీ పరిశీలించారు (డెమో) | |
-| U10 | `step_ready_print` | Ready to print | ప్రింట్‌కు సిద్ధం | |
-| U11 | `betaNote` | Beta template, pending review by a notary or advocate. | బీటా నమూనా, ఇంకా నోటరీ లేదా న్యాయవాది పరిశీలించాల్సి ఉంది. | |
-| U12 | `downloadWord` | Word file (.docx) | Word ఫైల్ (.docx) | |
-| U13 | `reviewingNotary` | Checking notary | పరిశీలించే నోటరీ | |
-| U14 | `notaryReg` | Registration | నమోదు | |
-| U15 | `notaryArea` | Area | ప్రాంతం | |
-| U16 | `notaryBadge` | Checked by a notary (demo) | నోటరీ పరిశీలించారు (డెమో) | |
-| U17 | `affidavitHeading` | Affidavit ({lang}) | అఫిడవిట్ ({lang}) | |
-| U18 | `affidavitIntro` | Here is the full affidavit, in {lang}. | ఇదిగో పూర్తి అఫిడవిట్, {lang}లో. | |
-| U19 | `hearAffidavit` | Hear the affidavit in {lang} | అఫిడవిట్‌ను {lang}లో వినండి | |
-| U20 | `copyFailed` | Could not copy. Press and hold the link above to copy it. | కాపీ కాలేదు. పైన ఉన్న లింక్‌ను నొక్కి పట్టి కాపీ చేయండి. | |
-| U21 | `chip_pending_review` | Waiting for review | పరిశీలన కోసం | |
-| U22 | `chip_changes_requested` | Changes needed | మార్పులు కావాలి | |
-| U23 | `chip_approved` | Approved | ఆమోదించబడింది | |
-| U24 | `chip_consented` | Ready | సిద్ధం | |
-| U25 | `filterAll` | All | అన్నీ | |
-| U26 | `filterAction` | Needs action | మీరు చేయాల్సినవి | |
-| U27 | `filterReady` | Ready | సిద్ధం | |
-| U28 | `emptyTitle` | No documents yet | ఇంకా పత్రాలు లేవు | |
-| U29 | `emptyBody` | Speak your problem and Arzi will make a notice for an advocate to review. | మీ సమస్య చెప్పండి, అర్జీ ఒక నోటీసు తయారు చేస్తుంది, దాన్ని ఒక న్యాయవాది పరిశీలిస్తారు. | |
-| U30 | `emptyFiltered` | Nothing here right now. | ప్రస్తుతం ఇక్కడ ఏమీ లేదు. | |
-| U31 | `moreActions` | More actions | మరిన్ని ఎంపికలు | |
-| U32 | `share` | Share | షేర్ చేయండి | |
-| U33 | `copyLink` | Copy link | లింక్ కాపీ చేయండి | |
-| U34 | `linkCopied` | Link copied | లింక్ కాపీ అయింది | |
-| U35 | `shareTitle` | Share the notice | నోటీసును షేర్ చేయండి | |
-| U36 | `deleteOne` | Delete | తొలగించండి | |
-| U37 | `select` | Select | ఎంచుకోండి | |
-| U38 | `selectedCount` | {n} selected | {n} ఎంచుకున్నారు | |
-| U39 | `deleteSelected` | Delete ({n}) | తొలగించండి ({n}) | |
-| U40 | `deleteOneTitle` | Delete this document? | ఈ పత్రాన్ని తొలగించాలా? | |
-| U41 | `deleteManyTitle` | Delete {n} documents? | {n} పత్రాలను తొలగించాలా? | |
-| U42 | `deleteSomeBody` | They are removed from Arzi with their recordings and PDFs. You can undo for 5 seconds. | రికార్డింగ్‌లు, PDFలతో సహా ఇవి అర్జీ నుండి తొలగించబడతాయి. 5 సెకన్ల వరకు మీరు దీన్ని వెనక్కి తీసుకోవచ్చు. | |
-| U43 | `toastDeleted` | Deleted | తొలగించబడింది | |
-| U44 | `toastDeletedN` | {n} deleted | {n} తొలగించబడ్డాయి | |
-| U45 | `undo` | Undo | వెనక్కి | |
-| U46 | `pdfReady` | PDF ready | PDF సిద్ధంగా ఉంది | |
-| U47 | `back` | Back | వెనక్కి | |
-| U48 | `lockedHint` | Listen and agree first to unlock your PDF | మీ PDF కోసం ముందు విని అంగీకరించండి | |
-| U49 | `step_drafted` | Drafted | నోటీసు తయారైంది | |
-| U50 | `step_reviewed` | Reviewed by advocate | న్యాయవాది పరిశీలించారు | |
-| U51 | `step_agreed` | You agreed | మీరు అంగీకరించారు | |
-| U52 | `step_ready` | Ready to send | పంపడానికి సిద్ధం | |
-| U53 | `stepsLabel` | Progress | పురోగతి | |
-| U54 | `stepDone` | done | పూర్తయింది | |
-| U55 | `stepNow` | current step | ప్రస్తుత దశ | |
-| U56 | `deleteAllLink` | Delete all my documents | నా అన్ని పత్రాలను తొలగించండి | |
-| U57 | `listenAgain` | Listen again | మళ్ళీ వినండి | |
-| U58 | `waitingAdvocate` | An advocate is checking your notice. This page updates by itself. | ఒక న్యాయవాది మీ నోటీసును పరిశీలిస్తున్నారు. ఈ పేజీ దానంతట అదే మారుతుంది. | |
+| U1 | `consentHelpAffidavit` | You can also say “read again”, or tap the button below to hear the full affidavit. | మీరు “మళ్ళీ చదవండి” అని కూడా చెప్పవచ్చు, లేదా పూర్తి అఫిడవిట్ వినడానికి క్రింది బటన్ నొక్కండి. | |
+| U2 | `unlockHintNotice` | Listen to all {n} points, then say “Yes, I understood and I agree” to unlock your PDF. | మొత్తం {n} అంశాలు వినండి, తర్వాత “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి, అప్పుడు మీ PDF అందుబాటులోకి వస్తుంది. | |
+| U3 | `unlockHintAffidavit` | Listen to all {n} points, then say “Yes, I understood and I agree” to unlock your PDF and Word file. | మొత్తం {n} అంశాలు వినండి, తర్వాత “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి, అప్పుడు మీ PDF, Word ఫైల్ అందుబాటులోకి వస్తాయి. | |
+| U4 | `consentNowHint` | Say “Yes, I understood and I agree”, or tap the button below. | “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి, లేదా క్రింది బటన్ నొక్కండి. | |
+| U5 | `step_drafted_affidavit` | Drafted | అఫిడవిట్ తయారైంది | |
+| U6 | `status_pending_review_notary` | Sent to the notary (demo) for checking | పరిశీలన కోసం నోటరీకి పంపారు (డెమో) | |
+| U7 | `status_changes_requested_notary` | The notary asked for changes | నోటరీ మార్పులు అడిగారు | |
+| U8 | `status_approved_notary` | Checked by the notary (demo) | నోటరీ పరిశీలించారు (డెమో) | |
+| U9 | `status_consented_notary` | Checked and agreed | పరిశీలించారు, మీరు అంగీకరించారు | |
+| U10 | `sentSpokenNotary` | Your affidavit has been sent to a notary for checking. This page will update by itself. | మీ అఫిడవిట్‌ను పరిశీలన కోసం నోటరీకి పంపారు. ఈ పేజీ దానంతట అదే మారుతుంది. | |
+| U11 | `approvedSpokenNotary` | Good news. The notary has checked your affidavit. Tap the big button to hear it and give your consent. | శుభవార్త. నోటరీ మీ అఫిడవిట్‌ను పరిశీలించారు. దాన్ని విని అంగీకారం ఇవ్వడానికి పెద్ద బటన్ నొక్కండి. | |
+| U12 | `changesSpokenNotary` | The notary has asked for some changes. Please see the note on the screen. | నోటరీ కొన్ని మార్పులు అడిగారు. దయచేసి స్క్రీన్‌పై ఉన్న నోట్ చూడండి. | |
+| U13 | `step_reviewed_notary` | Checked by notary (demo) | నోటరీ పరిశీలించారు (డెమో) | |
+| U14 | `step_ready_print` | Ready to print | ప్రింట్‌కు సిద్ధం | |
+| U15 | `betaNote` | Beta template, pending review by a notary or advocate. | బీటా నమూనా, ఇంకా నోటరీ లేదా న్యాయవాది పరిశీలించాల్సి ఉంది. | |
+| U16 | `downloadWord` | Word file (.docx) | Word ఫైల్ (.docx) | |
+| U17 | `reviewingNotary` | Checking notary | పరిశీలించే నోటరీ | |
+| U18 | `notaryReg` | Registration | నమోదు | |
+| U19 | `notaryArea` | Area | ప్రాంతం | |
+| U20 | `notaryBadge` | Checked by a notary (demo) | నోటరీ పరిశీలించారు (డెమో) | |
+| U21 | `affidavitHeading` | Affidavit ({lang}) | అఫిడవిట్ ({lang}) | |
+| U22 | `affidavitIntro` | Here is the full affidavit, in {lang}. | ఇదిగో పూర్తి అఫిడవిట్, {lang}లో. | |
+| U23 | `hearAffidavit` | Hear the affidavit in {lang} | అఫిడవిట్‌ను {lang}లో వినండి | |
+| U24 | `copyFailed` | Could not copy. Press and hold the link above to copy it. | కాపీ కాలేదు. పైన ఉన్న లింక్‌ను నొక్కి పట్టి కాపీ చేయండి. | |
+| U25 | `chip_pending_review` | Waiting for review | పరిశీలన కోసం | |
+| U26 | `chip_changes_requested` | Changes needed | మార్పులు కావాలి | |
+| U27 | `chip_approved` | Approved | ఆమోదించబడింది | |
+| U28 | `chip_consented` | Ready | సిద్ధం | |
+| U29 | `filterAll` | All | అన్నీ | |
+| U30 | `filterAction` | Needs action | మీరు చేయాల్సినవి | |
+| U31 | `filterReady` | Ready | సిద్ధం | |
+| U32 | `emptyTitle` | No documents yet | ఇంకా పత్రాలు లేవు | |
+| U33 | `emptyBody` | Speak your problem and Arzi will make a notice for an advocate to review. | మీ సమస్య చెప్పండి, అర్జీ ఒక నోటీసు తయారు చేస్తుంది, దాన్ని ఒక న్యాయవాది పరిశీలిస్తారు. | |
+| U34 | `emptyFiltered` | Nothing here right now. | ప్రస్తుతం ఇక్కడ ఏమీ లేదు. | |
+| U35 | `moreActions` | More actions | మరిన్ని ఎంపికలు | |
+| U36 | `share` | Share | షేర్ చేయండి | |
+| U37 | `copyLink` | Copy link | లింక్ కాపీ చేయండి | |
+| U38 | `linkCopied` | Link copied | లింక్ కాపీ అయింది | |
+| U39 | `shareTitle` | Share the notice | నోటీసును షేర్ చేయండి | |
+| U40 | `deleteOne` | Delete | తొలగించండి | |
+| U41 | `select` | Select | ఎంచుకోండి | |
+| U42 | `selectedCount` | {n} selected | {n} ఎంచుకున్నారు | |
+| U43 | `deleteSelected` | Delete ({n}) | తొలగించండి ({n}) | |
+| U44 | `deleteOneTitle` | Delete this document? | ఈ పత్రాన్ని తొలగించాలా? | |
+| U45 | `deleteManyTitle` | Delete {n} documents? | {n} పత్రాలను తొలగించాలా? | |
+| U46 | `deleteSomeBody` | They are removed from Arzi with their recordings and PDFs. You can undo for 5 seconds. | రికార్డింగ్‌లు, PDFలతో సహా ఇవి అర్జీ నుండి తొలగించబడతాయి. 5 సెకన్ల వరకు మీరు దీన్ని వెనక్కి తీసుకోవచ్చు. | |
+| U47 | `toastDeleted` | Deleted | తొలగించబడింది | |
+| U48 | `toastDeletedN` | {n} deleted | {n} తొలగించబడ్డాయి | |
+| U49 | `undo` | Undo | వెనక్కి | |
+| U50 | `pdfReady` | PDF ready | PDF సిద్ధంగా ఉంది | |
+| U51 | `back` | Back | వెనక్కి | |
+| U52 | `lockedHint` | Listen and agree first to unlock your PDF | మీ PDF కోసం ముందు విని అంగీకరించండి | |
+| U53 | `step_drafted` | Drafted | నోటీసు తయారైంది | |
+| U54 | `step_reviewed` | Reviewed by advocate | న్యాయవాది పరిశీలించారు | |
+| U55 | `step_agreed` | You agreed | మీరు అంగీకరించారు | |
+| U56 | `step_ready` | Ready to send | పంపడానికి సిద్ధం | |
+| U57 | `stepsLabel` | Progress | పురోగతి | |
+| U58 | `stepDone` | done | పూర్తయింది | |
+| U59 | `stepNow` | current step | ప్రస్తుత దశ | |
+| U60 | `deleteAllLink` | Delete all my documents | నా అన్ని పత్రాలను తొలగించండి | |
+| U61 | `listenAgain` | Listen again | మళ్ళీ వినండి | |
+| U62 | `waitingAdvocate` | An advocate is checking your notice. This page updates by itself. | ఒక న్యాయవాది మీ నోటీసును పరిశీలిస్తున్నారు. ఈ పేజీ దానంతట అదే మారుతుంది. | |
 
 ### 0a++. Money owed notice: questions, labels and summary (data file `shared/src/families/`, added 29 Nov 2026)
 

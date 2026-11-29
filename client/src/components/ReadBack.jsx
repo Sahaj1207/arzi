@@ -19,6 +19,7 @@ import { getRate, setRate, RATE_MIN, RATE_MAX } from '../lib/prefs.js';
 import ArziSays from './ArziSays.jsx';
 import LiveTranscript from './LiveTranscript.jsx';
 import EmergencyPanel from './EmergencyPanel.jsx';
+import LockIcon from './LockIcon.jsx';
 
 export default function ReadBack({ doc, onDone, onClose }) {
   const lang = doc.language;
@@ -28,6 +29,8 @@ export default function ReadBack({ doc, onDone, onClose }) {
   const spoken = lines.map((line) => line.split(' ‖ ')[0]);
   const docLang = doc.docType === 'affidavit' ? doc.documentLanguage ?? 'en' : 'en';
   const altLang = docLang !== lang ? docLang : 'en';
+  // The spoken help after the consent question ("say English…" is for notices only).
+  const helpKey = doc.docType === 'affidavit' ? 'consentHelpAffidavit' : 'consentHelp';
 
   // phase: reading | asking | fallback | saving | declined | failed | emergency
   const [phase, setPhase] = useState('reading');
@@ -88,7 +91,7 @@ export default function ReadBack({ doc, onDone, onClose }) {
     prefetchSpeech(points[0]?.text, lang);
     await say(t(lang, 'readbackIntro'));
     // After the last point comes the consent question: load it too, so it follows without a gap.
-    await readList([...points.slice(0, -1), { ...points.at(-1), next: `${t(lang, 'consentAsk')} ${t(lang, 'consentHelp')}` }], { highlight: true });
+    await readList([...points.slice(0, -1), { ...points.at(-1), next: `${t(lang, 'consentAsk')} ${t(lang, helpKey)}` }], { highlight: true });
   }
 
   async function readEnglish() {
@@ -149,7 +152,7 @@ export default function ReadBack({ doc, onDone, onClose }) {
     for (;;) {
       if (signal()?.aborted) return;
       setPhase('asking');
-      await say(`${t(lang, 'consentAsk')} ${t(lang, 'consentHelp')}`);
+      await say(`${t(lang, 'consentAsk')} ${t(lang, helpKey)}`);
       if (signal()?.aborted) return;
 
       recRef.current = await startRecording();
@@ -231,6 +234,15 @@ export default function ReadBack({ doc, onDone, onClose }) {
 
   return (
     <section className="readback" lang={lang}>
+      {/* The files stay locked until the spoken consent: say so before the reading starts. */}
+      {['reading', 'asking', 'fallback'].includes(phase) && (
+        <p className="unlock-hint" role="note">
+          <LockIcon />{' '}
+          {phase === 'reading'
+            ? t(lang, doc.docType === 'affidavit' ? 'unlockHintAffidavit' : 'unlockHintNotice', { n: lines.length })
+            : t(lang, 'consentNowHint')}
+        </p>
+      )}
       <ol className="readback-points">
         {lines.map((line, i) => {
           const [main, alt] = line.split(' ‖ ');

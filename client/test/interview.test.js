@@ -241,7 +241,7 @@ test('affidavit: an ID number said aloud is never kept; a Hindi affidavit can be
   const { familyFor } = await import('@arzi/shared');
   const script = [...familyFor('nameAffidavit').script.en];
   script[2] = 'Hindi';
-  const i = script.indexOf('passport application');
+  const i = script.indexOf('a passport application');
   script[i] = 'passport application, my Aadhaar number is 1234 5678 9012';
   const r = await runInterview(fakeIo(script), { today });
   assert.equal(r.outcome, 'ready');

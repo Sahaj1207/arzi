@@ -3,6 +3,10 @@
 // marked NEW in docs/telugu-review.md until the Telugu speaker checks them.
 export const UX = {
   en: {
+    consentHelpAffidavit: 'You can also say “read again”, or tap the button below to hear the full affidavit.',
+    unlockHintNotice: 'Listen to all {n} points, then say “Yes, I understood and I agree” to unlock your PDF.',
+    unlockHintAffidavit: 'Listen to all {n} points, then say “Yes, I understood and I agree” to unlock your PDF and Word file.',
+    consentNowHint: 'Say “Yes, I understood and I agree”, or tap the button below.',
     step_drafted_affidavit: 'Drafted',
     status_pending_review_notary: 'Sent to the notary (demo) for checking',
     status_changes_requested_notary: 'The notary asked for changes',
@@ -64,6 +68,10 @@ export const UX = {
     waitingAdvocate: 'An advocate is checking your notice. This page updates by itself.',
   },
   hi: {
+    consentHelpAffidavit: 'आप “फिर से पढ़ो” भी बोल सकते हैं, या पूरा शपथ पत्र सुनने के लिए नीचे का बटन दबाइए।',
+    unlockHintNotice: 'सभी {n} बातें सुनिए, फिर “हाँ, मैं समझ गया और सहमत हूँ” कहिए, तब आपका PDF खुलेगा।',
+    unlockHintAffidavit: 'सभी {n} बातें सुनिए, फिर “हाँ, मैं समझ गया और सहमत हूँ” कहिए, तब आपका PDF और Word फ़ाइल खुलेंगे।',
+    consentNowHint: '“हाँ, मैं समझ गया और सहमत हूँ” कहिए, या नीचे का बटन दबाइए।',
     step_drafted_affidavit: 'शपथ पत्र बना',
     status_pending_review_notary: 'जाँच के लिए नोटरी को भेजा गया (डेमो)',
     status_changes_requested_notary: 'नोटरी ने बदलाव माँगे हैं',
@@ -124,6 +132,10 @@ export const UX = {
     waitingAdvocate: 'एक वकील आपका नोटिस जाँच रहे हैं। यह पेज अपने-आप बदलेगा।',
   },
   mr: {
+    consentHelpAffidavit: 'तुम्ही “पुन्हा वाचा” असेही म्हणू शकता, किंवा पूर्ण प्रतिज्ञापत्र ऐकण्यासाठी खालचे बटण दाबा.',
+    unlockHintNotice: 'सर्व {n} मुद्दे ऐका, मग “हो, मला समजले आणि मी सहमत आहे” म्हणा, तेव्हा तुमचा PDF उघडेल.',
+    unlockHintAffidavit: 'सर्व {n} मुद्दे ऐका, मग “हो, मला समजले आणि मी सहमत आहे” म्हणा, तेव्हा तुमचा PDF आणि Word फाइल उघडतील.',
+    consentNowHint: '“हो, मला समजले आणि मी सहमत आहे” म्हणा, किंवा खालचे बटण दाबा.',
     step_drafted_affidavit: 'प्रतिज्ञापत्र तयार',
     status_pending_review_notary: 'तपासणीसाठी नोटरीकडे पाठवले (डेमो)',
     status_changes_requested_notary: 'नोटरीने बदल सुचवले आहेत',
@@ -184,6 +196,10 @@ export const UX = {
     waitingAdvocate: 'एक वकील तुमची नोटीस तपासत आहेत. हे पान आपोआप बदलेल.',
   },
   te: {
+    consentHelpAffidavit: 'మీరు “మళ్ళీ చదవండి” అని కూడా చెప్పవచ్చు, లేదా పూర్తి అఫిడవిట్ వినడానికి క్రింది బటన్ నొక్కండి.',
+    unlockHintNotice: 'మొత్తం {n} అంశాలు వినండి, తర్వాత “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి, అప్పుడు మీ PDF అందుబాటులోకి వస్తుంది.',
+    unlockHintAffidavit: 'మొత్తం {n} అంశాలు వినండి, తర్వాత “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి, అప్పుడు మీ PDF, Word ఫైల్ అందుబాటులోకి వస్తాయి.',
+    consentNowHint: '“అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి, లేదా క్రింది బటన్ నొక్కండి.',
     step_drafted_affidavit: 'అఫిడవిట్ తయారైంది',
     status_pending_review_notary: 'పరిశీలన కోసం నోటరీకి పంపారు (డెమో)',
     status_changes_requested_notary: 'నోటరీ మార్పులు అడిగారు',
