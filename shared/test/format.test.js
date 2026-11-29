@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { formatINR, spellDigits, speakAmount, formatDate, speakDate, formatDuration, FIELDS } from '../src/index.js';
+import { amountInWords, formatINR, spellDigits, speakAmount, formatDate, speakDate, formatDuration, FIELDS } from '../src/index.js';
 
 test('Indian digit grouping', () => {
   assert.equal(formatINR(20000), '₹20,000');
@@ -11,7 +11,7 @@ test('digit-by-digit read-back', () => {
   assert.equal(spellDigits(20000, 'en'), 'two zero zero zero zero');
   assert.equal(spellDigits(25000, 'hi'), 'दो पांच शून्य शून्य शून्य');
   assert.equal(spellDigits(25000, 'mr'), 'दोन पाच शून्य शून्य शून्य');
-  assert.equal(speakAmount(20000, 'en'), '20,000 rupees. That is: two zero zero zero zero.');
+  assert.equal(speakAmount(20000, 'en'), '20,000, twenty thousand rupees. That is: two zero zero zero zero.');
 });
 
 test('dates shown and spoken per language', () => {
@@ -34,4 +34,12 @@ test('every field has a label and question in all three languages', () => {
       assert.ok(f.question[lang], `${f.id} question ${lang}`);
     }
   }
+});
+
+test('amounts in words, Indian system, 4 languages', () => {
+  assert.equal(amountInWords(300000, 'en'), 'three lakh');
+  assert.equal(amountInWords(350500, 'hi'), '3 लाख 50 हज़ार 500');
+  assert.equal(amountInWords(12000000, 'mr'), '1 कोटी 20 लाख');
+  assert.equal(amountInWords(25000, 'te'), '25 వేలు');
+  assert.match(speakAmount(300000, 'en'), /^3,00,000, three lakh rupees\./);
 });

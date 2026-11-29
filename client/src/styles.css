@@ -174,6 +174,22 @@ a.btn { display: grid; place-items: center; text-decoration: none; text-align: c
 .lang-on { background: var(--surface); font-weight: 600; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.08); }
 .lang-switch.count-4 { width: min(100%, 360px); }
 
+/* Home: what to make (grouped list, hairline separators, like a settings list). */
+.doc-choice { width: 100%; max-width: 520px; margin: 0 auto; border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+.doc-choice-row {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 12px 16px;
+  border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer;
+}
+.doc-choice-row + .doc-choice-row { box-shadow: inset 0 0.5px 0 rgba(60, 60, 67, 0.22); }
+.doc-choice-row:hover { background: rgba(0, 0, 0, 0.025); }
+.doc-choice-row:active { background: rgba(0, 0, 0, 0.05); }
+.doc-choice-row:focus-visible { outline: 3px solid var(--stamp); outline-offset: -3px; }
+.doc-choice-text { display: grid; gap: 2px; flex: 1; }
+.doc-choice-title { font-size: 17px; font-weight: 600; color: var(--stamp); }
+.doc-choice-sub { font-size: 14px; color: var(--muted); line-height: 1.35; }
+.doc-choice-chevron { font-size: 24px; color: var(--muted); line-height: 1; }
+.doc-choice-unsure { min-height: 52px; }
+.doc-choice-unsure .doc-choice-title { flex: 1; font-weight: 400; color: var(--ink); }
 .hero-action { display: grid; gap: 14px; justify-items: center; width: 100%; }
 /* Subtle halo around the mic */
 .mic-rings {

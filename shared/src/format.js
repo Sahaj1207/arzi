@@ -47,8 +47,30 @@ export function speakAmount(value, lang) {
   const l = lang3(lang);
   const grouped = new Intl.NumberFormat('en-IN').format(value);
   const lead = { en: 'That is', hi: 'यानी', mr: 'म्हणजे', te: 'అంటే' }[l];
-  return `${grouped} ${RUPEES[l]}. ${lead}: ${spellDigits(value, l)}.`;
+  return `${grouped}, ${amountInWords(value, l)} ${RUPEES[l]}. ${lead}: ${spellDigits(value, l)}.`;
 }
+
+// 300000 → "three lakh" / "3 लाख" / "3 లక్షలు"; 350500 → "3 लाख 50 हज़ार 500".
+// Indic languages keep the digits with the unit words (how people say it, and
+// text-to-speech reads "3 लाख" as "तीन लाख").
+const SCALE = {
+  hi: ['करोड़', 'लाख', 'हज़ार'],
+  mr: ['कोटी', 'लाख', 'हजार'],
+  te: ['కోట్లు', 'లక్షలు', 'వేలు'],
+};
+export function amountInWords(n, lang) {
+  const l = lang3(lang);
+  if (l === 'en') return amountInWordsEn(n).toLowerCase();
+  n = Math.floor(n);
+  const parts = [Math.floor(n / 1e7), Math.floor(n / 1e5) % 100, Math.floor(n / 1e3) % 100];
+  const out = parts.map((v, i) => (v ? `${v} ${SCALE[l][i]}` : '')).filter(Boolean);
+  if (n % 1000 || !out.length) out.push(String(n % 1000));
+  return out.join(' ');
+}
+
+// Amounts this large get a second "please check" question (a lakh misheard as a
+// crore, an extra zero).
+export const LARGE_AMOUNT = 500000;
 
 // "2026-03-15" → "15 March 2026" / "15 मार्च 2026"; month precision → "March 2026"
 export function formatDate(iso, lang, precision = 'day') {

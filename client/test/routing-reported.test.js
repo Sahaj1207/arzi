@@ -38,6 +38,8 @@ function fakeAi() {
     'college fee not refunded': { intent: 'owed' },
     'I need a notary': { intent: 'nameAffidavit' },
     'notary for EWS certificate': { intent: 'other', category: 'certificate' },
+    'my college is not refunding my fees': { intent: 'owed' },
+    'I need a notary affidavit': { intent: 'nameAffidavit' },
   };
   return { calls, aiIntent: async (text) => (calls.push(text), answers[text] ?? { intent: 'other', category: 'other' }) };
 }
@@ -104,3 +106,57 @@ for (const [mode, setup] of MODES) {
     assert.equal(r2.kind, 'nameAffidavit');
   });
 }
+
+// Round 2 of tester reports (13 attempts, "Use without AI"): these exact phrases.
+for (const [mode, setup] of MODES) {
+  test(`${mode}: "my college is not refunding my fees" → money owed`, async () => {
+    const { opts } = setup();
+    const r = await runInterview(fakeIo(['my college is not refunding my fees', 'yes', ...familyFor('owed').script.en.slice(2)]), { today, ...opts });
+    assert.equal(r.outcome, 'ready');
+    assert.equal(r.kind, 'owed');
+  });
+
+  test(`${mode}: "I need a notary affidavit" → the name affidavit`, async () => {
+    const { opts } = setup();
+    const r = await runInterview(fakeIo(['I need a notary affidavit', 'yes', ...familyFor('nameAffidavit').script.en.slice(2)]), { today, ...opts });
+    assert.equal(r.outcome, 'ready');
+    assert.equal(r.kind, 'nameAffidavit');
+  });
+}
+
+test('short refund / salary phrases route to money owed in 4 languages (no AI)', () => {
+  for (const text of [
+    'college fees refund', 'fee refund', 'school fees refund', 'my salary not paid', 'refund not given',
+    'कॉलेज फीस रिफंड नहीं दे रहा', 'मेरा कॉलेज फीस वापस नहीं कर रहा', 'सैलरी नहीं मिली',
+    'कॉलेज फी परत करत नाही', 'पगार मिळाला नाही', 'ఫీజు తిరిగి ఇవ్వలేదు', 'జీతం రాలేదు',
+  ]) assert.equal(detectIntent(text).intent, 'owed', text);
+});
+
+test('home choice "Draft an affidavit": no guessing, straight to the affidavit questions', async () => {
+  const io = fakeIo(familyFor('nameAffidavit').script.en.slice(2));
+  const r = await runInterview(io, { today, choice: 'affidavit' });
+  assert.equal(r.outcome, 'ready');
+  assert.equal(r.kind, 'nameAffidavit');
+  assert.ok(io.said.some((x) => /name affidavit/.test(x)));
+});
+
+test('home choice "Draft a legal notice": unclear words become money owed, deposits stay deposits', async () => {
+  const io = fakeIo(['they are not giving my money back', 'yes', ...familyFor('owed').script.en.slice(2)]);
+  const r = await runInterview(io, { today, choice: 'notice' });
+  assert.equal(r.kind, 'owed');
+  assert.ok(/legal notice/.test(io.asked[0]));
+  const d = await runInterview(fakeIo(['landlord kept my deposit', 'no']), { today, choice: 'notice' });
+  assert.notEqual(d.kind, 'owed');
+});
+
+test('a large amount is confirmed twice, in figures and words; "no" asks again', async () => {
+  const script = familyFor('owed').script.en.slice(2);
+  const amountAt = familyFor('owed').fields.findIndex((f) => f.id === 'owedAmount');
+  const answers = [...script];
+  answers.splice(amountAt * 2, 2, 'thirty lakh', 'yes', 'no', '3 lakh', 'yes');
+  const io = fakeIo(['fee refund', 'yes', ...answers]);
+  const r = await runInterview(io, { today });
+  assert.ok(io.asked.some((p) => /large amount: ₹30,00,000, thirty lakh rupees/.test(p)), io.asked.join('\n'));
+  assert.ok(io.asked.some((p) => /3,00,000, three lakh rupees/.test(p)));
+  assert.equal(r.fields.owedAmount.amount, 300000);
+});

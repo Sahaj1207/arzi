@@ -34,6 +34,14 @@ export default {
   // `context` word AND an `unpaid` word, and is not a deposit, a loan, or a
   // property / family dispute (those stay with a lawyer, lane 2).
   routing: {
+    // Enough on their own (a refund or unpaid fee/salary is always money owed).
+    any: [
+      'refund', 'refunds', 'refunding', 'fee refund', 'fees refund', 'fee wapas', 'fees wapas', 'unpaid salary', 'salary pending', 'pending salary',
+      'salary not', 'fees not', 'fee not', 'scholarship not',
+      'रिफंड', 'रिफ़ंड', 'फीस वापस', 'फ़ीस वापस', 'वेतन नहीं', 'सैलरी नहीं', 'तनख्वाह नहीं', 'फीस नहीं',
+      'परतावा', 'फी परत', 'पगार नाही', 'पगार मिळाला नाही', 'फी परत नाही',
+      'రీఫండ్', 'ఫీజు తిరిగి', 'జీతం ఇవ్వలేదు', 'జీతం రాలేదు',
+    ],
     context: [
       'fee', 'fees', 'refund', 'salary', 'wages', 'payment', 'invoice', 'freelance', 'client', 'booking', 'advance', 'college',
       'university', 'school', 'institute', 'coaching', 'hotel', 'ticket', 'travel agent', 'contractor', 'dues', 'stipend',
@@ -49,6 +57,8 @@ export default {
       'nahi diya', 'nahi di', 'nahi mila', 'nahi mili', 'baki', 'bakaya', 'wapas nahi',
       'नहीं दिया', 'नहीं दी', 'नहीं दिए', 'नहीं मिला', 'नहीं मिली', 'नहीं मिले', 'नहीं लौटाए', 'नहीं लौटाया', 'वापस नहीं', 'बाकी', 'बकाया',
       'मना', 'इनकार', 'दिला नाही', 'दिले नाही', 'दिली नाही', 'मिळाला नाही', 'मिळाली नाही', 'मिळाले नाहीत', 'परत केले नाही', 'दिलेले नाही', 'थकबाकी', 'थकले', 'नकार',
+      'नहीं दे रहा', 'नहीं दे रही', 'नहीं दे रहे', 'नहीं कर रहा', 'नहीं कर रही', 'नहीं कर रहे', 'nahi de raha', 'nahi kar raha', 'not giving', 'not returning',
+      'देत नाही', 'देत नाहीत', 'करत नाही', 'परत करत नाही', 'ఇవ్వడం లేదు', 'చేయడం లేదు',
       'ఇవ్వలేదు', 'చెల్లించలేదు', 'రాలేదు', 'తిరిగి ఇవ్వలేదు', 'బాకీ', 'నిరాకరించారు', 'ఇవ్వడం లేదు',
     ],
   },

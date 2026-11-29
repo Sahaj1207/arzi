@@ -64,15 +64,18 @@ export default function Home({ lang, setLang, config }) {
 
   // Real interview. The AI helpers check the consent choice themselves: without
   // it they do nothing and the session stays on browser speech and demo drafting.
-  const startInterview = () => {
+  // choice: 'notice' | 'affidavit' | null (picked on the home screen; null = guess from the words).
+  const [choice, setChoice] = useState(null);
+  const startInterview = (picked = choice) => {
     setSample(false);
     setConsult(null);
-    start((io) => runInterview(io, { aiExtract, aiIntent, aiStory }));
+    start((io) => runInterview(io, { aiExtract, aiIntent, aiStory, choice: picked }));
   };
 
   // First tap: a short note before the browser's own microphone prompt.
-  const onMicTap = async () => {
-    if (micNoteSeen() || (await micAlreadyAllowed())) return startInterview();
+  const onMicTap = async (picked = null) => {
+    setChoice(picked);
+    if (micNoteSeen() || (await micAlreadyAllowed())) return startInterview(picked);
     setMicNote(true);
   };
 
@@ -173,9 +176,29 @@ export default function Home({ lang, setLang, config }) {
             </div>
           </div>
 
+          {/* What to make, before speaking: the choice sets the document type. */}
+          <div className="doc-choice" role="group" aria-label={t(lang, 'choiceLabel')}>
+            {[
+              ['notice', 'choiceNotice', 'choiceNoticeSub'],
+              ['affidavit', 'choiceAffidavit', 'choiceAffidavitSub'],
+            ].map(([id, title, sub]) => (
+              <button key={id} type="button" className="doc-choice-row" onClick={() => onMicTap(id)}>
+                <span className="doc-choice-text">
+                  <span className="doc-choice-title">{t(lang, title)}</span>
+                  <span className="doc-choice-sub">{t(lang, sub)}</span>
+                </span>
+                <span className="doc-choice-chevron" aria-hidden="true">›</span>
+              </button>
+            ))}
+            <button type="button" className="doc-choice-row doc-choice-unsure" onClick={() => onMicTap(null)}>
+              <span className="doc-choice-title">{t(lang, 'choiceUnsure')}</span>
+              <span className="doc-choice-chevron" aria-hidden="true">›</span>
+            </button>
+          </div>
+
           <div className="hero-action">
             <div className="mic-rings">
-              <MicButton label={t(lang, 'tapToSpeak')} onClick={onMicTap} />
+              <MicButton label={t(lang, 'tapToSpeak')} onClick={() => onMicTap(null)} />
             </div>
             {!(hasSpeechRecognition() && isSecureForMic()) && (
               <p className="warning" role="alert">
@@ -192,7 +215,7 @@ export default function Home({ lang, setLang, config }) {
             onOk={() => {
               markMicNoteSeen();
               setMicNote(false);
-              startInterview(); // this tap is the gesture the browser's prompt needs
+              startInterview(choice); // this tap is the gesture the browser's prompt needs
             }}
           />
         )}

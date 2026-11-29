@@ -37,6 +37,9 @@ import {
   speakFieldValue,
   isValidFieldValue,
   laneOf,
+  formatINR,
+  amountInWords,
+  LARGE_AMOUNT,
 } from '@arzi/shared';
 
 class Stop extends Error {
@@ -87,7 +90,10 @@ export async function runCorrection(io, { fields, kind = 'deposit', note = '', .
 // aiExtract(field, text, lang) / aiIntent(text, lang) / aiStory(text, lang): optional
 // AI helpers, only passed in when the citizen agreed to AI. They may return null.
 //   aiStory → { fields: { <fieldId>: value }, facts: [{ en, local }] }
-function createSession(io, { today = new Date(), aiExtract = null, aiIntent = null, aiStory = null } = {}) {
+// choice: what the citizen picked on the home screen before speaking —
+// 'notice' (a legal notice: deposit, loan, fees/refund, other money owed),
+// 'affidavit' (the name affidavit), or nothing ("Not sure? Just speak": guess from the words).
+function createSession(io, { today = new Date(), aiExtract = null, aiIntent = null, aiStory = null, choice = null } = {}) {
   // kind: which notice ('deposit' | 'loan'); category: lane-2 problem type.
   const ctx = { problem: '', kind: 'deposit', category: null, fields: {}, facts: [], transcript: [], outcome: null };
   const L = () => io.getLang();
@@ -161,8 +167,16 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
         (lang) => t(lang, 'confirmHeard', { value: speakFieldValue(field, value, lang).replace(/[.।\s]+$/u, '') }),
         parseYesNo,
       );
+      // An unusually large amount: one more check, in words ("a lakh" misheard as "a crore").
+      let sure = yes;
+      if (yes === 'yes' && field.type === 'amount' && value.amount >= LARGE_AMOUNT) {
+        ({ value: sure } = await q(
+          (lang) => t(lang, 'amountLarge', { value: `${formatINR(value.amount)}, ${amountInWords(value.amount, lang)}` }),
+          parseYesNo,
+        ));
+      }
       io.update({ pending: null });
-      if (yes === 'yes') {
+      if (sure === 'yes') {
         ctx.fields[field.id] = value;
         io.update({ fields: { ...ctx.fields } });
         return;
@@ -185,11 +199,18 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
 
   // ---- 1. The problem ----
   async function askProblem() {
+    // "Draft an affidavit": no guessing, straight to the affidavit's questions.
+    if (choice === 'affidavit') {
+      ctx.kind = 'nameAffidavit';
+      io.update({ kind: ctx.kind });
+      await io.say(t(L(), 'chosenAffidavit'));
+      return;
+    }
     io.update({ current: 'describe' });
     let tries = 0;
     for (;;) {
       const { text } = await q(
-        (lang) => t(lang, tries === 0 ? 'greeting' : 'describeAgain'),
+        (lang) => t(lang, tries === 0 ? (choice === 'notice' ? 'greetingNotice' : 'greeting') : 'describeAgain'),
         (s) => (s.trim() ? s.trim() : null),
         { long: true }, // the whole story: until a ~3 s pause or the "done" tap
       );
@@ -201,6 +222,14 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
       if (intent === 'other' && category !== 'certificate' && aiIntent) {
         const ai = await aiIntent(text, L());
         if (ai?.intent) ({ intent, category = category } = ai);
+      }
+      // "Draft a legal notice" was chosen: it is one of the notices. Deposit and loan
+      // words pick those; anything else is money owed (the catch-all notice). Lane 3
+      // and property / family disputes still go their own way.
+      const keepsOwnWay = ['emergency', 'cyber', 'deposit', 'loan', 'owed'].includes(intent) || ['property', 'family', 'certificate'].includes(category);
+      if (choice === 'notice' && !keepsOwnWay) {
+        intent = 'owed';
+        category = undefined;
       }
       // Lane 3: stop and show the helplines (112, 1930 for cyber fraud, 15100).
       if (intent === 'emergency' || intent === 'cyber') {
