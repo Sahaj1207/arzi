@@ -35,12 +35,6 @@ export default function ReadBack({ doc, onDone, onClose }) {
   // phase: reading | asking | fallback | saving | declined | failed | emergency
   const [phase, setPhase] = useState('reading');
   const [current, setCurrent] = useState(-1); // highlighted summary point
-  // Once the last point has started, the person has gone through every point:
-  // "I understood and I agree" can be tapped without waiting for the voice to finish.
-  const [reachedLast, setReachedLast] = useState(false);
-  useEffect(() => {
-    if (lines.length && current === lines.length - 1) setReachedLast(true);
-  }, [current, lines.length]);
   const [said, setSaid] = useState('');
   const [voiceless, setVoiceless] = useState(false);
   const [voice, setVoice] = useState({ phase: 'idle', interim: '' });
@@ -303,7 +297,8 @@ export default function ReadBack({ doc, onDone, onClose }) {
 
       {['asking', 'fallback', 'declined', 'failed', 'reading'].includes(phase) && (
         <div className="readback-buttons">
-          {((phase !== 'reading' && phase !== 'declined') || (phase === 'reading' && reachedLast)) && (
+          {/* Shown from the start: someone who reads the points need not wait for the voice. */}
+          {phase !== 'declined' && (
             <button type="button" className="btn btn-primary btn-big" onClick={agreeByButton}>
               {t(lang, 'agreeButton')}
             </button>

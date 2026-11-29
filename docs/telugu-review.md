@@ -98,8 +98,8 @@ Added on 28 Nov 2026 for the money-lent notice, the consultation summary, the he
 | U3 | `cat_certificate` | Certificate (EWS, income, caste) | ధృవీకరణ పత్రం (EWS, ఆదాయం, కులం) | |
 | U4 | `templateNote` | Template not yet reviewed by a notary. Prototype only. | ఈ నమూనాను ఇంకా నోటరీ పరిశీలించలేదు. ప్రోటోటైప్ మాత్రమే. | |
 | U5 | `consentHelpAffidavit` | You can also say “read again”, or tap the button below to hear the full affidavit. | మీరు “మళ్ళీ చదవండి” అని కూడా చెప్పవచ్చు, లేదా పూర్తి అఫిడవిట్ వినడానికి క్రింది బటన్ నొక్కండి. | |
-| U6 | `unlockHintNotice` | Listen to all {n} points, then say “Yes, I understood and I agree” to unlock your PDF. | మొత్తం {n} అంశాలు వినండి, తర్వాత “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి, అప్పుడు మీ PDF అందుబాటులోకి వస్తుంది. | |
-| U7 | `unlockHintAffidavit` | Listen to all {n} points, then say “Yes, I understood and I agree” to unlock your PDF and Word file. | మొత్తం {n} అంశాలు వినండి, తర్వాత “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి, అప్పుడు మీ PDF, Word ఫైల్ అందుబాటులోకి వస్తాయి. | |
+| U6 | `unlockHintNotice` | Listen to or read all {n} points, then say “Yes, I understood and I agree” or tap the button below to unlock your PDF. | మొత్తం {n} అంశాలు వినండి లేదా చదవండి, తర్వాత “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి లేదా క్రింది బటన్ నొక్కండి, అప్పుడు మీ PDF అందుబాటులోకి వస్తుంది. | |
+| U7 | `unlockHintAffidavit` | Listen to or read all {n} points, then say “Yes, I understood and I agree” or tap the button below to unlock your PDF and Word file. | మొత్తం {n} అంశాలు వినండి లేదా చదవండి, తర్వాత “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి లేదా క్రింది బటన్ నొక్కండి, అప్పుడు మీ PDF, Word ఫైల్ అందుబాటులోకి వస్తాయి. | |
 | U8 | `consentNowHint` | Say “Yes, I understood and I agree”, or tap the button below. | “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి, లేదా క్రింది బటన్ నొక్కండి. | |
 | U9 | `step_drafted_affidavit` | Drafted | అఫిడవిట్ తయారైంది | |
 | U10 | `status_pending_review_notary` | Sent to the notary (demo) for checking | పరిశీలన కోసం నోటరీకి పంపారు (డెమో) | |
