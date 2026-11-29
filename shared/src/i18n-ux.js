@@ -3,6 +3,9 @@
 // marked NEW in docs/telugu-review.md until the Telugu speaker checks them.
 export const UX = {
   en: {
+    certificateInfo: 'Arzi cannot issue certificates. EWS, income and caste certificates are issued by your tehsil, taluka or local government office. An EWS affidavit is coming soon to Arzi.',
+    certificateNameAsk: 'If your name is written differently on any of your documents, I can make a name affidavit for you now. Is your name written differently? Say yes or no. If you say no, I can save a short case summary for an advocate.',
+    cat_certificate: 'Certificate (EWS, income, caste)',
     templateNote: 'Template not yet reviewed by a notary. Prototype only.',
     consentHelpAffidavit: 'You can also say “read again”, or tap the button below to hear the full affidavit.',
     unlockHintNotice: 'Listen to all {n} points, then say “Yes, I understood and I agree” to unlock your PDF.',
@@ -68,6 +71,9 @@ export const UX = {
     waitingAdvocate: 'An advocate is checking your notice. This page updates by itself.',
   },
   hi: {
+    certificateInfo: 'अर्ज़ी प्रमाणपत्र जारी नहीं कर सकती। EWS, आय और जाति प्रमाणपत्र आपके तहसील या स्थानीय सरकारी दफ़्तर से मिलते हैं। EWS का शपथ पत्र जल्द ही अर्ज़ी में आएगा।',
+    certificateNameAsk: 'अगर आपके किसी दस्तावेज़ में आपका नाम अलग लिखा है, तो मैं अभी आपके लिए नाम का शपथ पत्र बना सकती हूँ। क्या आपका नाम कहीं अलग लिखा है? हाँ या ना कहिए। ना कहने पर मैं वकील के लिए एक छोटा सारांश सेव कर सकती हूँ।',
+    cat_certificate: 'प्रमाणपत्र (EWS, आय, जाति)',
     templateNote: 'यह टेम्पलेट अभी किसी नोटरी ने नहीं जाँचा है। केवल प्रोटोटाइप।',
     consentHelpAffidavit: 'आप “फिर से पढ़ो” भी बोल सकते हैं, या पूरा शपथ पत्र सुनने के लिए नीचे का बटन दबाइए।',
     unlockHintNotice: 'सभी {n} बातें सुनिए, फिर “हाँ, मैं समझ गया और सहमत हूँ” कहिए, तब आपका PDF खुलेगा।',
@@ -132,6 +138,9 @@ export const UX = {
     waitingAdvocate: 'एक वकील आपका नोटिस जाँच रहे हैं। यह पेज अपने-आप बदलेगा।',
   },
   mr: {
+    certificateInfo: 'अर्ज़ी दाखले देऊ शकत नाही. EWS, उत्पन्नाचा आणि जातीचा दाखला तुमच्या तहसील, तालुका किंवा स्थानिक सरकारी कार्यालयातून मिळतो. EWS प्रतिज्ञापत्र लवकरच अर्ज़ीमध्ये येईल.',
+    certificateNameAsk: 'तुमच्या कोणत्याही कागदपत्रावर तुमचे नाव वेगळे लिहिले असेल, तर मी आत्ता तुमच्यासाठी नावाचे प्रतिज्ञापत्र तयार करू शकते. तुमचे नाव कुठे वेगळे लिहिले आहे का? हो किंवा नाही म्हणा. नाही म्हटल्यास मी वकिलांसाठी एक छोटा सारांश सेव्ह करू शकते.',
+    cat_certificate: 'दाखला (EWS, उत्पन्न, जात)',
     templateNote: 'हा नमुना अजून नोटरीने तपासलेला नाही. फक्त प्रोटोटाइप.',
     consentHelpAffidavit: 'तुम्ही “पुन्हा वाचा” असेही म्हणू शकता, किंवा पूर्ण प्रतिज्ञापत्र ऐकण्यासाठी खालचे बटण दाबा.',
     unlockHintNotice: 'सर्व {n} मुद्दे ऐका, मग “हो, मला समजले आणि मी सहमत आहे” म्हणा, तेव्हा तुमचा PDF उघडेल.',
@@ -196,6 +205,9 @@ export const UX = {
     waitingAdvocate: 'एक वकील तुमची नोटीस तपासत आहेत. हे पान आपोआप बदलेल.',
   },
   te: {
+    certificateInfo: 'అర్జీ ధృవీకరణ పత్రాలు ఇవ్వలేదు. EWS, ఆదాయ, కుల ధృవీకరణ పత్రాలు మీ తహసీల్ లేదా స్థానిక ప్రభుత్వ కార్యాలయం ఇస్తుంది. EWS అఫిడవిట్ త్వరలో అర్జీలో వస్తుంది.',
+    certificateNameAsk: 'మీ ఏదైనా పత్రంలో మీ పేరు వేరుగా ఉంటే, ఇప్పుడే మీ కోసం పేరు అఫిడవిట్ తయారు చేయగలను. మీ పేరు ఎక్కడైనా వేరుగా ఉందా? అవును లేదా కాదు అని చెప్పండి. కాదు అంటే, న్యాయవాది కోసం ఒక చిన్న సారాంశం సేవ్ చేయగలను.',
+    cat_certificate: 'ధృవీకరణ పత్రం (EWS, ఆదాయం, కులం)',
     templateNote: 'ఈ నమూనాను ఇంకా నోటరీ పరిశీలించలేదు. ప్రోటోటైప్ మాత్రమే.',
     consentHelpAffidavit: 'మీరు “మళ్ళీ చదవండి” అని కూడా చెప్పవచ్చు, లేదా పూర్తి అఫిడవిట్ వినడానికి క్రింది బటన్ నొక్కండి.',
     unlockHintNotice: 'మొత్తం {n} అంశాలు వినండి, తర్వాత “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి, అప్పుడు మీ PDF అందుబాటులోకి వస్తుంది.',

@@ -120,3 +120,12 @@ test('consultation summary lists are plain text, even when the AI returns object
     '₹36,000 — salary',
   ]);
 });
+
+test('a certificate request (EWS) becomes a consultation summary with its own documents list', async () => {
+  const r = await post('/consultations', { userId: 'consult-user-0002', lang: 'mr', category: 'certificate', problem: 'मला EWS दाखल्यासाठी नोटरी हवा आहे.' });
+  assert.equal(r.status, 201);
+  const { category, summary } = await r.json();
+  assert.equal(category, 'certificate');
+  assert.ok(summary.en.documents.some((d) => /Proof of income/.test(d)));
+  assert.ok(summary.local.documents.some((d) => /रेशन कार्ड/.test(d)));
+});

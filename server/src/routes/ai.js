@@ -167,11 +167,12 @@ aiRouter.post('/intent', async (req, res) => {
             'Classify what an Indian citizen said (any Indian language or mix). Reply JSON only, one of:\n' +
             '{"intent": "deposit"} — a landlord, PG or hostel owner is not returning a security deposit or advance;\n' +
             '{"intent": "loan"} — they lent money to a person (friend, relative, colleague…) who has not returned it;\n' +
-            '{"intent": "nameAffidavit"} — their name is written differently on their documents (spelling, missing middle name or surname) and they need a name affidavit;\n' +
+            '{"intent": "nameAffidavit"} — their name is written differently on their documents (spelling, missing middle name or surname), or they ask for a notary or an affidavit in general;\n' +
+            '{"intent": "other", "category": "certificate"} — they want an EWS, income, caste, domicile or similar certificate, or an affidavit or notary FOR such a certificate;\n' +
             '{"intent": "owed"} — any other money a person or organisation owes them and has not paid: a fee refund from a college or coaching, unpaid salary or wages, a freelance or work payment, an advance or booking refund (NOT land or property, NOT family matters);\n' +
             '{"intent": "emergency"} — violence, threats to safety, or any emergency;\n' +
             '{"intent": "cyber"} — online or phone fraud, OTP/UPI scams, hacking;\n' +
-            '{"intent": "other", "category": "property" | "family" | "employment" | "cheque" | "consumer" | "other"} — anything else ' +
+            '{"intent": "other", "category": "property" | "family" | "employment" | "cheque" | "consumer" | "certificate" | "other"} — anything else ' +
             '(land or property disputes; marriage, divorce, maintenance; a job problem that is not unpaid money; a bounced cheque; a faulty product or service).',
         },
         { role: 'user', content: String(text ?? '').slice(0, 800) },

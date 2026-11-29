@@ -103,6 +103,14 @@ export default {
 
   // Routing (shared/src/intent.js): a story that has a word from EACH list.
   routing: {
+    // Enough on their own: asking for a notary or an affidavit. (Certificates such as
+    // EWS are caught earlier, in shared/src/intent.js, and explained instead.)
+    any: [
+      'notary', 'notarise', 'notarize', 'notarised', 'notarized', 'affidavit', 'affidavits', 'name affidavit', 'one and the same',
+      'name mismatch', 'mismatch in name', 'name change', 'namechange', 'shapath patra', 'shapathpatra', 'halafnama', 'pratidnyapatra',
+      'नोटरी', 'शपथपत्र', 'शपथ पत्र', 'हलफनामा', 'हलफ़नामा', 'एफिडेविट', 'ऐफिडेविट', 'प्रतिज्ञापत्र', 'प्रतिज्ञा पत्र', 'नाम में अंतर', 'नावात फरक',
+      'నోటరీ', 'అఫిడవిట్', 'ప్రమాణ పత్రం', 'ప్రమాణపత్రం', 'పేరులో తేడా',
+    ],
     all: [
       ['name', 'naam', 'spelling', 'surname', 'नाम', 'नाव', 'आडनाव', 'स्पेलिंग', 'పేరు', 'ఇంటి పేరు', 'స్పెల్లింగ్'],
       [

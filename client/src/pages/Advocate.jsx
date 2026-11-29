@@ -51,6 +51,7 @@ const CATEGORY_LABEL = {
   employment: 'Job or salary',
   cheque: 'Cheque bounce',
   consumer: 'Consumer complaint',
+  certificate: 'Certificate (EWS, income, caste)',
   other: 'Other legal problem',
 };
 

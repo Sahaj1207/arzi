@@ -173,10 +173,10 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
 
   // Lane 2: a problem that needs a lawyer. Nothing is drafted; the story becomes a
   // consultation summary (made on the server) if the citizen agrees to send it.
-  async function consultation(category = 'other') {
+  async function consultation(category = 'other', { intro = true } = {}) {
     ctx.category = category;
     io.update({ current: 'consult', category });
-    await io.say(t(L(), 'consultIntro'));
+    if (intro) await io.say(t(L(), 'consultIntro'));
     const { value } = await q((lang) => t(lang, 'consultAsk'), parseYesNo);
     const send = value === 'yes';
     await io.say(t(L(), send ? 'consultSaved' : 'consultNotSaved'));
@@ -198,7 +198,7 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
 
       let { intent, category } = detectIntent(text);
       // Keywords did not find a notice? With AI allowed, ask the AI to sort it.
-      if (intent === 'other' && aiIntent) {
+      if (intent === 'other' && category !== 'certificate' && aiIntent) {
         const ai = await aiIntent(text, L());
         if (ai?.intent) ({ intent, category = category } = ai);
       }
@@ -207,6 +207,16 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
         io.update({ emergency: intent });
         await io.say(t(L(), intent === 'cyber' ? 'cyberStop' : 'emergency'));
         throw new Stop(result(intent));
+      }
+      // A certificate (EWS, income, caste): explain, offer the name affidavit, else lane 2.
+      if (category === 'certificate') {
+        await io.say(t(L(), 'certificateInfo'));
+        const { value: nameDiffers } = await q((lang) => t(lang, 'certificateNameAsk'), parseYesNo);
+        if (nameDiffers !== 'yes') {
+          ctx.outcome = await consultation('certificate', { intro: false });
+          return;
+        }
+        intent = 'nameAffidavit';
       }
       // Lane 2: needs a lawyer.
       if (laneOf(intent) !== 1) {

@@ -336,6 +336,12 @@ export const R3 = {
 // Documents to bring to a consultation, per problem type (lane 2). Shown in the
 // citizen's language and in English for the advocate.
 export const DOCS_TO_BRING = {
+  certificate: {
+    en: ['ID proof (by type; no numbers needed here)', 'Proof of income for the family, such as salary slips or an income statement', 'Any earlier certificate or application', 'Ration card or proof of address'],
+    hi: ['पहचान पत्र (सिर्फ़ प्रकार; यहाँ नंबर की ज़रूरत नहीं)', 'परिवार की आमदनी का सबूत, जैसे वेतन पर्ची या आय विवरण', 'पहले का कोई प्रमाणपत्र या आवेदन', 'राशन कार्ड या पते का सबूत'],
+    mr: ['ओळखपत्र (फक्त प्रकार; इथे क्रमांक लागत नाही)', 'कुटुंबाच्या उत्पन्नाचा पुरावा, जसे पगार पावती किंवा उत्पन्नाचे विवरण', 'आधीचा कोणताही दाखला किंवा अर्ज', 'रेशन कार्ड किंवा पत्त्याचा पुरावा'],
+    te: ['గుర్తింపు కార్డు (రకం మాత్రమే; ఇక్కడ నంబర్ అవసరం లేదు)', 'కుటుంబ ఆదాయ రుజువు, జీతం స్లిప్పులు లేదా ఆదాయ వివరణ వంటివి', 'ఇంతకు ముందు తీసుకున్న ధృవీకరణ పత్రం లేదా దరఖాస్తు', 'రేషన్ కార్డ్ లేదా చిరునామా రుజువు'],
+  },
   property: {
     en: ['Sale deed or title papers', 'Property tax receipts', 'Any agreement or letters about the property', 'ID proof'],
     hi: ['बिक्री विलेख या मालिकाना काग़ज़', 'संपत्ति कर की रसीदें', 'संपत्ति से जुड़ा कोई समझौता या पत्र', 'पहचान पत्र'],

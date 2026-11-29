@@ -67,7 +67,16 @@ const CATEGORIES = {
     'వినియోగదారు', 'వారంటీ', 'ఆర్డర్', 'డెలివరీ', 'షాప్', 'దుకాణం',
   ],
 };
-export const CONSULT_CATEGORIES = [...Object.keys(CATEGORIES), 'other'];
+// EWS, income, caste and similar certificates: Arzi cannot issue them. Lane 2 with
+// an explanation (and the name affidavit offered), never a plain refusal.
+const CERTIFICATE = [
+  'ews', 'e.w.s', 'ews certificate', 'income certificate', 'caste certificate', 'domicile certificate', 'non creamy layer',
+  'non-creamy layer', 'obc certificate', 'sc certificate', 'st certificate', 'jati praman', 'aay praman', 'income proof certificate',
+  'ईडब्ल्यूएस', 'ई डब्ल्यू एस', 'आय प्रमाण पत्र', 'आय प्रमाणपत्र', 'जाति प्रमाण पत्र', 'जाति प्रमाणपत्र', 'अधिवास प्रमाणपत्र', 'निवास प्रमाण पत्र',
+  'उत्पन्न दाखला', 'उत्पन्नाचा दाखला', 'जातीचा दाखला', 'जात प्रमाणपत्र', 'अधिवास दाखला', 'नॉन क्रिमीलेयर', 'नॉन-क्रिमीलेयर',
+  'ఈడబ్ల్యూఎస్', 'ఆదాయ ధృవీకరణ', 'ఆదాయ సర్టిఫికెట్', 'కుల ధృవీకరణ', 'కుల సర్టిఫికెట్', 'నివాస ధృవీకరణ',
+];
+export const CONSULT_CATEGORIES = [...Object.keys(CATEGORIES), 'certificate', 'other'];
 
 const DEPOSIT = [
   'deposit', 'security', 'advance', 'security money', 'caution money',
@@ -101,10 +110,12 @@ export function detectIntent(text) {
   const has = (list) => hasAny(tokens, norm, list);
   if (has(EMERGENCY)) return { intent: 'emergency' };
   if (has(CYBER)) return { intent: 'cyber' };
+  if (has(CERTIFICATE)) return { intent: 'other', category: 'certificate' };
   if (has(CATEGORIES.cheque)) return { intent: 'other', category: 'cheque' };
   // Families from data files. `routing.all`: a word from each list; money owed: a
   // `context` word and an `unpaid` word.
-  const matches = (f) => (f.routing.all ?? [f.routing.context, f.routing.unpaid]).every((list) => has(list));
+  const matches = (f) =>
+    (f.routing.any && has(f.routing.any)) || (f.routing.all ?? [f.routing.context, f.routing.unpaid]).every((list) => has(list));
   // An affidavit story ("my name is different on my documents") is not about money:
   // it is checked before deposits and loans.
   const affidavit = FAMILIES.find((f) => f.type === 'affidavit' && matches(f));
