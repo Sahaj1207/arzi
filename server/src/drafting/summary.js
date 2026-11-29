@@ -1,7 +1,8 @@
 // Demo-mode plain-language summary in the citizen's language, one point per line.
 // Step 7 reads these points aloud one by one: who it is sent to, the amount
 // claimed, the deadline, and what happens next.
-import { getField, displayFieldValue, formatINR } from '@arzi/shared';
+import { getField, displayFieldValue, formatINR, familyFor } from '@arzi/shared';
+import { familySummaryPoints } from './family.js';
 import { DAYS_TO_PAY } from './notice.js';
 import { loanSummaryPoints } from './loanNotice.js';
 
@@ -51,8 +52,10 @@ const FACTS_POINT = {
 // facts: [{ en, local }] (optional). kind: 'deposit' (default) | 'loan'.
 export function buildSummary(fields, lang, facts = [], kind = 'deposit') {
   const l = TEMPLATES[lang] ? lang : 'en';
-  const points =
-    kind === 'loan'
+  const family = familyFor(kind);
+  const points = family
+    ? familySummaryPoints(family, fields, l)
+    : kind === 'loan'
       ? loanSummaryPoints(fields, l)
       : TEMPLATES[l]({
           tenant: fields.tenantName.text,

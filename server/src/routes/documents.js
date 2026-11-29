@@ -12,11 +12,13 @@ import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import express, { Router } from 'express';
-import { LANGUAGES, KIND_IDS, fieldsFor, docKindFor, kindFromDocKind, isValidFieldValue } from '@arzi/shared';
+import { LANGUAGES, KIND_IDS, fieldsFor, docKindFor, kindFromDocKind, isValidFieldValue, NOTICE_DOC_KINDS } from '@arzi/shared';
 import { db } from '../db.js';
 import { config } from '../config.js';
 import { draftDocument } from '../drafting/index.js';
 import { withReviewLine } from '../drafting/notice.js';
+// Every notice docKind ('deposit_notice', 'loan_notice', 'owed_notice', …), from code, for SQL.
+const NOTICE_KINDS_SQL = NOTICE_DOC_KINDS.map((k) => `'${k}'`).join(', ');
 
 export const documentsRouter = Router();
 export const notesRouter = Router();
@@ -59,7 +61,7 @@ const latestVersion = db.prepare(
 );
 const reviewsFor = db.prepare('SELECT action, note, created_at FROM reviews WHERE document_id = ? ORDER BY id');
 const docsForUser = db.prepare(
-  "SELECT * FROM documents WHERE user_id = ? AND kind IN ('deposit_notice', 'loan_notice') ORDER BY created_at DESC, rowid DESC LIMIT 100",
+  `SELECT * FROM documents WHERE user_id = ? AND kind IN (${NOTICE_KINDS_SQL}) ORDER BY created_at DESC, rowid DESC LIMIT 100`,
 );
 const allVersions = db.prepare(
   'SELECT version_no, notice_text, summary_text, author, created_at FROM versions WHERE document_id = ? ORDER BY version_no',

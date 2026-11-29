@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { t, FIELDS, LOAN_FIELDS, DOCS_TO_BRING } from '../shared/src/index.js';
 import { R3 } from '../shared/src/i18n-r3.js';
 import { UX } from '../shared/src/i18n-ux.js';
+import { FAMILIES } from '../shared/src/families/index.js';
 import { TE } from '../shared/src/i18n-te.js';
 import { SAMPLE_SCRIPT } from '../client/src/demo/sampleScript.js';
 import { summaryPairs, cell } from './telugu-sample.mjs';
@@ -45,6 +46,23 @@ w('| # | Key | English | Telugu (NEW) | OK? / correction |');
 w('|---|---|---|---|---|');
 Object.keys(UX.te).forEach((key, i) => w(`| U${i + 1} | \`${key}\` | ${cell(UX.en[key])} | ${cell(UX.te[key])} | |`));
 w();
+// Notice families defined as data files (shared/src/families/*.js).
+for (const fam of FAMILIES) {
+  w(`### 0a++. ${fam.label.en}: questions, labels and summary (data file \`shared/src/families/\`, added 29 Nov 2026)`);
+  w();
+  w('| Item | English | Telugu (NEW) | OK? / correction |');
+  w('|---|---|---|---|');
+  w(`| Notice name | ${cell(fam.label.en)} | ${cell(fam.label.te)} | |`);
+  w(`| Confirmation | ${cell(fam.confirm.en)} | ${cell(fam.confirm.te)} | |`);
+  w(`| Sample button | ${cell(fam.sampleLabel.en)} | ${cell(fam.sampleLabel.te)} | |`);
+  for (const f of fam.fields) {
+    w(`| Label \`${f.id}\` | ${cell(f.label.en)} | ${cell(f.label.te)} | |`);
+    w(`| Question \`${f.id}\` | ${cell(f.question.en)} | ${cell(f.question.te)} | |`);
+  }
+  fam.summary.en.forEach((line, i) => w(`| Summary point ${i + 1} | ${cell(line)} | ${cell(fam.summary.te[i])} | |`));
+  w(`| Sample story | ${cell(fam.script.en[0])} | ${cell(fam.script.te[0])} | |`);
+  w();
+}
 w('### 0b. Money-lent notice: the eight questions');
 w();
 w('| Field | English label | Telugu label (NEW) | English question | Telugu question (NEW) | OK? / correction |');

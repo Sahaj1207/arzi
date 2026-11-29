@@ -5,6 +5,8 @@
 // `type` decides which parser reads the answer and how it is shown and read back.
 // `advocateLabel` is the wording on the advocate's desk; `label` is the citizen's.
 // Telugu (te) text was checked by a Telugu speaker (docs/telugu-review.md).
+import { FAMILIES } from './families/index.js';
+
 export const DEPOSIT_FIELDS = [
   {
     id: 'tenantName',
@@ -211,6 +213,8 @@ export const NOTICE_KINDS = {
     roles: { fromName: 'lenderName', fromAddress: 'lenderAddress', toName: 'borrowerName', toAddress: 'borrowerAddress', amount: 'loanAmount' },
   },
 };
+// Families defined as data files (shared/src/families/): e.g. 'owed' (money owed).
+for (const f of FAMILIES) NOTICE_KINDS[f.id] = { docKind: f.docKind, fields: f.fields, roles: f.roles, family: f };
 export const KIND_IDS = Object.keys(NOTICE_KINDS);
 const kindInfo = (kind) => NOTICE_KINDS[kind] ?? NOTICE_KINDS.deposit;
 export const fieldsFor = (kind) => kindInfo(kind).fields;
@@ -229,7 +233,9 @@ export function noticeParties(kind, fields = {}) {
   };
 }
 
-const ALL_FIELDS = [...DEPOSIT_FIELDS, ...LOAN_FIELDS];
+const ALL_FIELDS = [...DEPOSIT_FIELDS, ...LOAN_FIELDS, ...FAMILIES.flatMap((f) => f.fields)];
+// Every docKind that is a notice (for SQL lists): 'deposit_notice', 'loan_notice', …
+export const NOTICE_DOC_KINDS = Object.values(NOTICE_KINDS).map((k) => k.docKind);
 export const FIELD_IDS = DEPOSIT_FIELDS.map((f) => f.id);
 export const getField = (id) => ALL_FIELDS.find((f) => f.id === id) ?? null;
 

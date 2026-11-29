@@ -14,7 +14,7 @@ test('deposit problems in English, Hinglish, Hindi and Marathi', () => {
 });
 
 test('other problems are recognised as not deposit', () => {
-  assert.equal(intent('My employer has not paid my salary'), 'other');
+  assert.equal(intent('My employer fired me without notice'), 'other');
   assert.equal(intent('मेरा तलाक का केस है'), 'other');
   assert.equal(intent(''), 'empty');
 });
@@ -75,4 +75,25 @@ test('which field to correct', () => {
   assert.equal(detectFieldToChange('mera pata galat hai'), 'tenantAddress');
   assert.equal(detectFieldToChange('the date I moved out'), 'movedOutDate');
   assert.equal(detectFieldToChange('change the date'), null); // ambiguous: ask which date
+});
+
+test('money owed (other) goes to the money-owed family; deposits, loans and disputes do not', () => {
+  for (const text of [
+    'My college is not refunding my fees of one lakh after I withdrew',
+    'My employer has not paid my salary',
+    'Client has not paid my freelance invoice',
+    'I booked a hotel and paid advance, they refused refund',
+    'मेरी कॉलेज फीस वापस नहीं मिली',
+    'कंपनी ने तीन महीने की सैलरी नहीं दी',
+    'मी कोचिंगची फी भरली पण परत दिली नाही',
+    'నా జీతం ఇవ్వలేదు',
+  ]) {
+    assert.equal(intent(text), 'owed', text);
+  }
+  assert.equal(intent('advance paisa nahi mila'), 'deposit'); // "advance" alone: still a deposit
+  assert.equal(intent('My landlord did not return my deposit'), 'deposit');
+  assert.equal(intent('I lent my friend 20000 and he has not returned it'), 'loan');
+  // Property and family disputes stay with a lawyer, even with money in the story.
+  assert.deepEqual(detectIntent('builder took booking advance and not refunded'), { intent: 'other', category: 'property' });
+  assert.deepEqual(detectIntent('my husband has not paid maintenance'), { intent: 'other', category: 'family' });
 });

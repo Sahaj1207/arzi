@@ -4,8 +4,8 @@
 
 A person speaks their problem in **Hindi, Marathi, English or Telugu** (or a mix, like Hinglish). Arzi sorts it into one of three lanes:
 
-1. **A notice Arzi can draft:** a **security deposit** a landlord or PG owner has not returned, or **money lent** to someone who has not paid it back. Arzi asks the follow-up questions by voice, drafts a formal English legal notice, and an advocate reviews it. Once it's approved, Arzi reads it back point by point in the person's own language and records their spoken consent.
-2. **A problem that needs a lawyer** (property, family, job or salary, cheque bounce, consumer, anything else): Arzi drafts nothing. It writes a short case summary in the person's language and in English, saves it as a **consultation request** for the advocate, and points to **15100** (NALSA free legal aid).
+1. **A notice Arzi can draft:** a **security deposit** a landlord or PG owner has not returned, **money lent** to someone who has not paid it back, or any other **money owed** by a person or an organisation (a college fee refund, unpaid salary, a freelance payment, an advance or booking refund). Arzi asks the follow-up questions by voice, drafts a formal English legal notice, and an advocate reviews it. Once it's approved, Arzi reads it back point by point in the person's own language and records their spoken consent.
+2. **A problem that needs a lawyer** (property, family, a job problem that is not unpaid money, cheque bounce, consumer, anything else): Arzi drafts nothing. It writes a short case summary in the person's language and in English, saves it as a **consultation request** for the advocate, and points to **15100** (NALSA free legal aid).
 3. **Violence, threats or online fraud:** Arzi stops at once and shows **112**, **1930** (cyber crime) and **15100**.
 
 The person never has to type. Arzi is a document tool: it does not give legal advice or recommend lawyers.
@@ -129,6 +129,21 @@ All settings are optional and listed in [`.env.example`](.env.example):
 | `CHROMIUM_PATH` | auto | Chrome/Chromium for PDFs |
 | `PDF_ENGINE` | `auto` | `auto`, `chromium`, or `print` (browser Save as PDF; used on Render's free tier) |
 
+## Adding a notice family
+
+Notice types after deposit and loan are **data files**, not code. The first one is
+[`shared/src/families/money-owed.js`](shared/src/families/money-owed.js) ("Money owed (other)", the lane-1 catch-all). One file holds:
+
+- **fields**: id, type (`name`, `address`, `amount`, `date`, `text`, `note`, `payment` with its allowed `modes`), the advocate's label, and the label and spoken question in en / hi / mr / te;
+- **roles**: which fields are the sender, the other party and the amount (lists, titles and the advocate desk use these);
+- **routing** words: a story goes to the family when it has a `context` word and an `unpaid` word and is not a deposit, a loan, or a property or family dispute (those stay in lane 2);
+- the **notice skeleton**: fixed, human-written English paragraphs with `{placeholders}` (the demand, the 15-day deadline, the reservation of interest and costs). A paragraph with `when` is left out when that field is "none";
+- the plain-language **summary** (5 points per language), the **confirmation** question, **change words** for "change the …", and the **sample case** with its scripted answers.
+
+The AI never writes legal wording. In AI mode it only (a) fills details from the story, which the person confirms, (b) writes the `{facts}` paragraph ("The facts in brief are as follows: …") from the person's own story, and (c) translates free answers spoken in Hindi, Marathi or Telugu into English for the notice. Any AI sentence that cites a law or makes a legal claim (a section, an Act, "liable", "damages", "interest", "fraud"…) is dropped. Without AI, the notice is the template filled with the confirmed answers.
+
+To add a family: copy `money-owed.js`, change it, and add it to [`shared/src/families/index.js`](shared/src/families/index.js). The interview, drafting (`server/src/drafting/family.js`), summary, advocate desk, My documents, the sample-case button and the Telugu review sheet pick it up. Add a test like `server/test/money-owed.test.js`.
+
 ## Compliance: Bar Council of India Rule 36 and the DPDP Act, 2023
 
 - **No advertising of lawyers.** No ratings, reviews, rankings, "top lawyer" labels, success claims or paid placement anywhere. The UI says a document is "reviewed by an advocate"; it never says "hire a lawyer". The old animated "ADVOCATE VERIFIED" ring is now a plain static badge.
@@ -161,6 +176,7 @@ What a real launch would still need:
 | Built and tested | How it was tested |
 |---|---|
 | Deposit notice and money-lent notice, end to end (interview → advocate → read-back → consent → PDF / share) | 130+ automated tests (`npm test`); sample cases in all 4 languages |
+| Money owed (other) notice family from a data file: routing (fee refund, salary, freelance, booking refund → notice; property and family → lawyer), fixed skeleton, AI facts paragraph with legal claims dropped, college fee refund sample | `server/test/money-owed.test.js`, routing and interview tests in all 4 languages (143 tests in total) |
 | Advocate desk: summary row and filters, waiting times, the citizen's own words beside the draft, dictated edits and notes (Dictate button; Wispr Flow types into the boxes) | API tests for counts and filters; `node scripts/advocate-screens.mjs` at 375 px and 1280 px; inserted text saved as a note and a new version, checked in Chrome. The Dictate button needs a real microphone, so it was not run here. |
 | My documents (open, ⋯ menu, select and delete with Undo, filters), step tracker, locked PDF/Share, share menu with WhatsApp / Copy link fallback | API tests for single delete; `node scripts/ux-screens.mjs` screenshots at 375 px and 1280 px; delete-after-Undo-time and Copy link checked by hand in Chrome |
 | Three lanes: notices, consultation requests, helplines | Unit and API tests; voice test scenarios |

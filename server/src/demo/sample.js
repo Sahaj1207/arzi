@@ -10,7 +10,7 @@
 //                             (used by "Try a sample case" after the scripted interview).
 // The demo advocate itself needs no data: it is the PIN + name in config.js.
 import { Router } from 'express';
-import { LANGUAGES } from '@arzi/shared';
+import { LANGUAGES, familyFor } from '@arzi/shared';
 import { db } from '../db.js';
 import { createDocument, serializeDocument, getDocumentRow } from '../routes/documents.js';
 import { buildConsultSummary, saveConsultation } from '../routes/consultations.js';
@@ -145,8 +145,14 @@ export async function seedDemoData() {
     await createDocument({ id: 'sample-seed-loan-en', userId: SEED_USER, lang: 'en', kind: 'loan', isSample: true, ...LOAN_SAMPLE.en });
     added++;
   }
+  if (!getDocumentRow('sample-seed-owed-en')) {
+    const owed = familyFor('owed').sample.en;
+    await createDocument({ id: 'sample-seed-owed-en', userId: SEED_USER, lang: 'en', kind: 'owed', isSample: true, ...owed });
+    added++;
+  }
   if (!getDocumentRow('sample-seed-consult-en')) {
-    const problem = 'My employer has not paid my salary for two months. I worked at Sai Packaging in Bhosari from March 2025. They owe me ₹36,000.';
+    // Unpaid salary is now a money-owed notice (lane 1); this one needs a lawyer.
+    const problem = 'I was dismissed from Sai Packaging in Bhosari without any notice or reason after working there since March 2025. I want my job back.';
     const summary = await buildConsultSummary({ lang: 'en', category: 'employment', problem });
     saveConsultation({ id: 'sample-seed-consult-en', userId: SEED_USER, lang: 'en', category: 'employment', problem, summary, isSample: true });
     added++;
@@ -165,7 +171,8 @@ demoRouter.post('/sample', async (req, res, next) => {
     const { userId, lang, kind = 'deposit' } = req.body ?? {};
     if (!USER_ID.test(userId ?? '')) return res.status(400).json({ error: 'invalid_user' });
     const l = LANG_CODES.has(lang) && SAMPLE[lang] ? lang : 'en';
-    const sample = kind === 'loan' ? { kind: 'loan', ...LOAN_SAMPLE[l] } : SAMPLE[l];
+    const family = familyFor(kind);
+    const sample = family ? { kind, ...family.sample[l] } : kind === 'loan' ? { kind: 'loan', ...LOAN_SAMPLE[l] } : SAMPLE[l];
     const row = await createDocument({ userId, lang: l, isSample: true, ...sample });
     approveAsDemoAdvocate(row.id);
     res.status(201).json(serializeDocument(getDocumentRow(row.id), { versions: true }));

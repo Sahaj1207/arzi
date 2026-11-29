@@ -133,6 +133,38 @@ Added on 28 Nov 2026 for the money-lent notice, the consultation summary, the he
 | U38 | `listenAgain` | Listen again | మళ్ళీ వినండి | |
 | U39 | `waitingAdvocate` | An advocate is checking your notice. This page updates by itself. | ఒక న్యాయవాది మీ నోటీసును పరిశీలిస్తున్నారు. ఈ పేజీ దానంతట అదే మారుతుంది. | |
 
+### 0a++. Money owed notice: questions, labels and summary (data file `shared/src/families/`, added 29 Nov 2026)
+
+| Item | English | Telugu (NEW) | OK? / correction |
+|---|---|---|---|
+| Notice name | Money owed notice | బాకీ డబ్బు నోటీసు | |
+| Confirmation | Someone owes you money and has not paid it. I will make a legal notice asking them to pay. Is that right? Say yes or no. | ఎవరో మీకు డబ్బు బాకీ ఉన్నారు, ఇంకా చెల్లించలేదు. డబ్బు చెల్లించమని అడిగే లీగల్ నోటీసు తయారు చేస్తాను. ఇది సరైనదేనా? అవును లేదా కాదు అని చెప్పండి. | |
+| Sample button | Try a fee-refund sample | ఫీజు రీఫండ్ నమూనా కేసు ప్రయత్నించండి | |
+| Label `claimantName` | Your full name | మీ పూర్తి పేరు | |
+| Question `claimantName` | What is your full name? | మీ పూర్తి పేరు ఏమిటి? | |
+| Label `claimantAddress` | Your address | మీ చిరునామా | |
+| Question `claimantAddress` | What is your full address, with the pincode? | పిన్‌కోడ్‌తో సహా మీ పూర్తి చిరునామా ఏమిటి? | |
+| Label `partyName` | Who owes you | ఎవరు బాకీ ఉన్నారు | |
+| Question `partyName` | Who owes you this money? Say the full name of the person, or of the college, company or business. | ఈ డబ్బు మీకు ఎవరు బాకీ ఉన్నారు? ఆ వ్యక్తి పూర్తి పేరు, లేదా కాలేజీ, కంపెనీ, వ్యాపారం పేరు చెప్పండి. | |
+| Label `partyAddress` | Their address | వారి చిరునామా | |
+| Question `partyAddress` | What is their full address, with the pincode? | పిన్‌కోడ్‌తో సహా వారి పూర్తి చిరునామా ఏమిటి? | |
+| Label `owedAmount` | Amount owed | బాకీ మొత్తం | |
+| Question `owedAmount` | How much money do they owe you? | వారు మీకు ఎంత డబ్బు బాకీ ఉన్నారు? | |
+| Label `owedReason` | Why they owe it | ఎందుకు బాకీ | |
+| Question `owedReason` | In one sentence, why do they owe you this money? For example: a refund of my college fee, or my salary for March. | ఒక్క వాక్యంలో చెప్పండి, ఈ డబ్బు మీకు ఎందుకు రావాలి? ఉదాహరణకు: నా కాలేజీ ఫీజు రీఫండ్, లేదా మార్చి నెల నా జీతం. | |
+| Label `owedDate` | Due since | ఎప్పటి నుండి బాకీ | |
+| Question `owedDate` | From which date should you have got this money? Say the date, or the month and year. | ఈ డబ్బు మీకు ఏ తేదీకల్లా రావాలి? తేదీ, లేదా నెల మరియు సంవత్సరం చెప్పండి. | |
+| Label `owedPromise` | Promise or rule | హామీ లేదా నియమం | |
+| Question `owedPromise` | Did they promise to pay, or is there a written rule or policy about this money? Tell me what it says, or say no. | వారు డబ్బు ఇస్తామని మాట ఇచ్చారా, లేదా దీని గురించి రాతపూర్వక నియమం లేదా పాలసీ ఉందా? అది చెప్పండి, లేదా కాదు అనండి. | |
+| Label `paymentMode` | How it was paid | డబ్బు ఎలా చెల్లించారు | |
+| Question `paymentMode` | How did you pay them: cash, UPI, bank transfer, cheque or card? If they owe you for your work or salary, say: for my work. | మీరు వారికి డబ్బు ఎలా చెల్లించారు: నగదు, యూపీఐ, బ్యాంక్ ట్రాన్స్‌ఫర్, చెక్ లేదా కార్డ్? మీ పని లేదా జీతం కోసం బాకీ అయితే, నా పని కోసం అని చెప్పండి. | |
+| Summary point 1 | This is a legal notice from you, {from}, to {to}, at {toAddress}. | ఇది మీ నుండి, {from} నుండి, {to}కు, {toAddress} చిరునామాకు పంపే లీగల్ నోటీసు. | |
+| Summary point 2 | It says that they owe you {amount} for {reason}, that it was due on {dueDate}, that {paid}{promise}, and that the money has not been paid. | వారు మీకు {reason} కోసం {amount} బాకీ ఉన్నారని, అది {dueDate}కల్లా రావాలని, {paid}{promise}, ఆ డబ్బు ఇంకా రాలేదని ఇందులో ఉంది. | |
+| Summary point 3 | It asks them to pay {amount}. It does not ask for anything more now, but it keeps your right to ask for interest and legal costs later, if you go to court. | ఇందులో వారిని {amount} చెల్లించమని అడిగారు. ప్రస్తుతం ఇంతకంటే ఎక్కువ ఏమీ అడగలేదు, కానీ మీరు కోర్టుకు వెళ్తే తర్వాత వడ్డీ, న్యాయ ఖర్చులు అడిగే హక్కు మీకు ఉంటుంది. | |
+| Summary point 4 | They get {days} days from receiving the notice to pay you. | నోటీసు అందిన తర్వాత డబ్బు చెల్లించడానికి వారికి {days} రోజుల సమయం ఉంది. | |
+| Summary point 5 | If they do not pay within {days} days, you can file a case to get your money. An advocate checks this notice before it is final. | {days} రోజుల్లో డబ్బు చెల్లించకపోతే, మీ డబ్బు పొందడానికి మీరు కేసు వేయవచ్చు. ఈ నోటీసు ఖరారు కావడానికి ముందు ఒక లాయర్ దీన్ని పరిశీలిస్తారు. | |
+| Sample story | I withdrew from my engineering college after the first year and asked for my fee refund of one lakh rupees, but the college has not paid me anything | మొదటి సంవత్సరం తర్వాత నేను ఇంజనీరింగ్ కాలేజీ మానేసి లక్ష రూపాయల ఫీజు తిరిగి అడిగాను, కానీ కాలేజీ ఇంకా ఏమీ ఇవ్వలేదు | |
+
 ### 0b. Money-lent notice: the eight questions
 
 | Field | English label | Telugu label (NEW) | English question | Telugu question (NEW) | OK? / correction |
@@ -371,6 +403,7 @@ Arzi understands Telugu answers by looking for these words. Please add words peo
 | Problem type, emergency, language switch, consent, corrections | `employment` | జీతం, ఉద్యోగం, కంపెనీ, బాస్ | |
 | Problem type, emergency, language switch, consent, corrections | `consumer` | వినియోగదారు, వారంటీ, ఆర్డర్, డెలివరీ, షాప్, దుకాణం | |
 | Problem type, emergency, language switch, consent, corrections | `DEPOSIT` | డిపాజిట్, డిపాజిట్టు, అడ్వాన్స్, అడ్వాన్సు, సెక్యూరిటీ, సెక్యూరిటీ డిపాజిట్ | |
+| Problem type, emergency, language switch, consent, corrections | `DEPOSIT_LIKE` | అడ్వాన్స్ | |
 | Problem type, emergency, language switch, consent, corrections | `LANDLORD` | యజమాని, ఇంటి యజమాని, ఓనర్, ఇంటి ఓనర్, అద్దె, పీజీ, హాస్టల్, రూమ్ | |
 | Problem type, emergency, language switch, consent, corrections | `MONEY_BACK` | తిరిగి, ఇవ్వలేదు, ఇవ్వడం లేదు, డబ్బులు, డబ్బు | |
 | Problem type, emergency, language switch, consent, corrections | `en` | ఇంగ్లీష్, ఇంగ్లీషు, ఇంగ్లీషులో | |

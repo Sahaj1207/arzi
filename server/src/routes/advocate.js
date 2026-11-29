@@ -10,10 +10,12 @@
 //   GET  /api/advocate/notes                     non-deposit problems citizens asked to note
 import { timingSafeEqual } from 'node:crypto';
 import { Router } from 'express';
-import { fieldsFor, kindFromDocKind, noticeParties } from '@arzi/shared';
+import { fieldsFor, kindFromDocKind, noticeParties, NOTICE_DOC_KINDS } from '@arzi/shared';
 import { db } from '../db.js';
 import { config } from '../config.js';
 import { serializeDocument, getDocumentRow } from './documents.js';
+// Every notice docKind ('deposit_notice', 'loan_notice', 'owed_notice', …), from code, for SQL.
+const NOTICE_KINDS_SQL = NOTICE_DOC_KINDS.map((k) => `'${k}'`).join(', ');
 
 export const advocateRouter = Router();
 
@@ -50,7 +52,7 @@ advocateRouter.use(requirePin);
 
 // ---------- queries ----------
 const listDocs = db.prepare(
-  "SELECT * FROM documents WHERE kind IN ('deposit_notice', 'loan_notice') ORDER BY updated_at DESC, rowid DESC LIMIT 200",
+  `SELECT * FROM documents WHERE kind IN (${NOTICE_KINDS_SQL}) ORDER BY updated_at DESC, rowid DESC LIMIT 200`,
 );
 const listConsultations = db.prepare(
   "SELECT * FROM documents WHERE kind IN ('consultation', 'advocate_note') ORDER BY created_at DESC, rowid DESC LIMIT 200",
@@ -68,7 +70,7 @@ const insertReview = db.prepare('INSERT INTO reviews (document_id, action, note)
 const setStatus = db.prepare("UPDATE documents SET status = ?, updated_at = datetime('now') WHERE id = ?");
 
 const bad = (res, error, status = 400) => res.status(status).json({ error });
-const NOTICE_DOC_KINDS = new Set(['deposit_notice', 'loan_notice']);
+const NOTICE_DOC_KIND_SET = new Set(NOTICE_DOC_KINDS);
 
 // One line per document for the list.
 function listItem(row) {
@@ -120,7 +122,7 @@ advocateRouter.get('/summary', (_req, res) => {
 
 advocateRouter.get('/documents/:id', (req, res) => {
   const row = getDocumentRow(req.params.id);
-  if (!row || !NOTICE_DOC_KINDS.has(row.kind)) return bad(res, 'not_found', 404);
+  if (!row || !NOTICE_DOC_KIND_SET.has(row.kind)) return bad(res, 'not_found', 404);
   res.json({
     ...serializeDocument(row, { raw: true, versions: true }),
     fieldOrder: fieldsFor(kindFromDocKind(row.kind)).map((f) => f.id),
@@ -132,7 +134,7 @@ advocateRouter.get('/documents/:id', (req, res) => {
 function decide(action) {
   return (req, res) => {
     const row = getDocumentRow(req.params.id);
-    if (!row || !NOTICE_DOC_KINDS.has(row.kind)) return bad(res, 'not_found', 404);
+    if (!row || !NOTICE_DOC_KIND_SET.has(row.kind)) return bad(res, 'not_found', 404);
     if (row.status !== 'pending_review') return bad(res, 'not_pending', 409);
 
     const note = String(req.body?.note ?? '').trim();

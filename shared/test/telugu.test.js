@@ -61,7 +61,8 @@ test('yes / no, consent, intent and corrections in Telugu', () => {
   assert.equal(detectIntent('యజమాని నా సెక్యూరిటీ డిపాజిట్ తిరిగి ఇవ్వలేదు').intent, 'deposit');
   assert.equal(detectIntent('ఓనర్ నా డబ్బులు తిరిగి ఇవ్వడం లేదు').intent, 'deposit');
   assert.equal(detectIntent('యజమాని నన్ను కొట్టాడు').intent, 'emergency');
-  assert.equal(detectIntent('నా జీతం రాలేదు').intent, 'other');
+  assert.equal(detectIntent('నా జీతం రాలేదు').intent, 'owed'); // unpaid salary: money-owed notice
+  assert.equal(detectIntent('నా భర్త నన్ను వదిలేశాడు').intent, 'other');
   assert.equal(detectLanguageSwitch('తెలుగులో మాట్లాడండి'), 'te');
   assert.equal(detectLanguageSwitch('Speak in Telugu'), 'te');
   assert.equal(detectFieldToChange('మొత్తం మార్చండి'), 'depositAmount');

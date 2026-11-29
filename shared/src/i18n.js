@@ -2,6 +2,7 @@
 import { TE } from './i18n-te.js';
 import { R3 } from './i18n-r3.js';
 import { UX } from './i18n-ux.js';
+import { FAMILIES } from './families/index.js';
 export { DOCS_TO_BRING } from './i18n-r3.js';
 // Step 1 holds the home screen lines; later steps add the interview lines here.
 const STRINGS = {
@@ -520,6 +521,14 @@ STRINGS.te = { ...TE };
 // replaced keys for every language; the Telugu part is new and awaits review.
 for (const lang of Object.keys(R3)) Object.assign(STRINGS[lang], R3[lang]);
 for (const lang of Object.keys(UX)) Object.assign(STRINGS[lang], UX[lang]);
+// Notice families (data files): kind_<id>, confirm_<id>, trySample_<id>.
+for (const f of FAMILIES) {
+  for (const lang of Object.keys(STRINGS)) {
+    STRINGS[lang][`kind_${f.id}`] = f.label[lang] ?? f.label.en;
+    STRINGS[lang][`confirm_${f.id}`] = f.confirm[lang] ?? f.confirm.en;
+    STRINGS[lang][`trySample_${f.id}`] = f.sampleLabel[lang] ?? f.sampleLabel.en;
+  }
+}
 
 // t('hi', 'confirmHeard', { value: '₹20,000' }) fills {value}.
 export function t(lang, key, vars) {

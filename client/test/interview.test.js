@@ -128,7 +128,7 @@ test('emergency in the first description', async () => {
 });
 
 test('lane 2: a problem that needs a lawyer becomes a consultation request (no draft)', async () => {
-  const io = fakeIo(['My employer has not paid my salary', 'yes']);
+  const io = fakeIo(['My employer fired me without any notice', 'yes']);
   const r = await runInterview(io, { today });
   assert.equal(r.outcome, 'consult');
   assert.equal(r.category, 'employment');
@@ -176,6 +176,47 @@ test('lane 1: money lent and not returned asks the 8 loan questions', async () =
   assert.equal(r.fields.borrowerAddress.same, true);
   assert.ok(io.asked.some((q) => q.prompt === 'How did you give the money: cash, UPI, or bank transfer?'));
   assert.ok(io.asked.some((q) => /^What is the full name of the person you lent the money to\?/.test(q.prompt)));
+});
+
+test('lane 1: money owed (college fee refund) runs the family from its data file, in all four languages', async () => {
+  const { familyFor } = await import('@arzi/shared');
+  const owed = familyFor('owed');
+  for (const lang of ['en', 'hi', 'mr', 'te']) {
+    const io = fakeIo(owed.script[lang], lang);
+    const r = await runInterview(io, { today, lang });
+    assert.equal(r.outcome, 'ready', lang);
+    assert.equal(r.kind, 'owed', lang);
+    assert.equal(r.fields.owedAmount.amount, 100000, lang);
+    assert.equal(r.fields.owedDate.iso, '2026-08-31', lang);
+    assert.deepEqual(r.fields.paymentMode, { mode: 'bank' }, lang);
+    assert.equal(r.fields.owedPromise.kind, 'text', lang);
+    assert.ok(r.fields.partyName.text.length > 5, lang);
+  }
+  const en = await runInterview(fakeIo(owed.script.en), { today });
+  assert.equal(en.fields.partyName.text, 'Sunrise College of Engineering');
+});
+
+test('money owed: "no" to the promise question, and "for my work" as the payment', async () => {
+  const answers = [
+    'My employer has not paid my salary for two months', 'yes',
+    'my name is Ravi Kumar', 'yes',
+    '12 Shivaji Nagar, Pune 411005', 'yes',
+    'Sai Packaging Private Limited', 'yes',
+    'Plot 9, MIDC Bhosari, Pune 411026', 'yes',
+    '36000', 'yes',
+    'my salary for August and September', 'yes',
+    '30 September 2026', 'yes',
+    'no', 'yes',
+    'for my work', 'yes',
+    'change the reason', 'my unpaid salary for August and September 2026', 'yes',
+    'yes',
+  ];
+  const r = await runInterview(fakeIo(answers), { today });
+  assert.equal(r.outcome, 'ready');
+  assert.equal(r.kind, 'owed');
+  assert.deepEqual(r.fields.owedPromise, { kind: 'none' });
+  assert.deepEqual(r.fields.paymentMode, { mode: 'work' });
+  assert.equal(r.fields.owedReason.text, 'my unpaid salary for August and September 2026');
 });
 
 test('"no" to the deposit confirmation lets the user describe again', async () => {

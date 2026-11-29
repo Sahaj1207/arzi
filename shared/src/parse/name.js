@@ -48,8 +48,10 @@ function strip(text, prefixes) {
   return s.replace(/^[\s,:-]+|[\s,:-]+$/g, '').replace(/\s+/g, ' ');
 }
 
+// Small words stay lower case inside a name ("Sunrise College of Engineering").
+const SMALL = new Set(['of', 'and', 'the', 'for', 'in', 'at', 'de', 'da']);
 const titleCase = (s) =>
-  s.replace(/\b[a-z][a-z']*/g, (w) => w[0].toUpperCase() + w.slice(1));
+  s.replace(/\b[a-z][a-z']*/g, (w, i) => (i > 0 && SMALL.has(w) ? w : w[0].toUpperCase() + w.slice(1)));
 
 // Returns the name, or null when it does not look like a name.
 export function extractName(text) {

@@ -10,7 +10,7 @@
 //   POST /api/ai/intent   { userId, lang, text, aiConsent }        → { intent }
 //   POST /api/ai/story    { userId, lang, text, aiConsent }        → { fields, facts }
 import express, { Router } from 'express';
-import { fieldsFor, KIND_IDS, CONSULT_CATEGORIES, getField, isValidFieldValue, LANGUAGES, SAME_ADDRESS_WORDS } from '@arzi/shared';
+import { fieldsFor, KIND_IDS, CONSULT_CATEGORIES, getField, isValidFieldValue, LANGUAGES, SAME_ADDRESS_WORDS, familyFor, FAMILIES } from '@arzi/shared';
 import { synthesize, chat, sarvamConfigured } from '../providers/sarvam.js';
 import { ProviderError } from '../providers/errors.js';
 import { transcribeWithFallback, sttChain } from '../providers/speech.js';
@@ -74,7 +74,12 @@ const SHAPES = {
     '{"kind": "date", "iso": "YYYY-MM-DD", "precision": "day" or "month"}  OR  {"kind": "duration", "value": <number>, "unit": "day"|"week"|"month"|"year"}',
   promise: '{"kind": "date", "iso": "YYYY-MM-DD", "precision": "day" or "month"}  OR  {"kind": "none"} if they clearly said no date was fixed',
   payment: '{"mode": "cash" | "upi" | "bank" | "cheque"}',
+  text: '{"text": "<the answer exactly as said, in the same script, short>", "en": "<the same in plain English, faithful, no legal words>"}',
+  note: '{"kind": "text", "text": "<what was promised or the rule, exactly as said>", "en": "<the same in plain English, faithful>"}  OR  {"kind": "none"} if they clearly said there was none',
 };
+// A payment field may allow more modes than the four above (e.g. "card", "work").
+const shapeFor = (field) =>
+  field.type === 'payment' && field.modes ? `{"mode": ${field.modes.map((m) => `"${m}"`).join(' | ')}}` : SHAPES[field.type];
 const DAYS = { day: 1, week: 7, month: 30, year: 365 };
 
 export function parseJsonReply(text) {
@@ -109,6 +114,10 @@ function normalizeValue(field, v, today) {
   }
   if (field.type === 'amount') v = { amount: Math.round(Number(v.amount)) };
   if ((field.type === 'name' || field.type === 'address') && typeof v.text === 'string') v = { text: v.text.trim().slice(0, 300) };
+  if ((field.type === 'text' || (field.type === 'note' && v.kind === 'text')) && typeof v.text === 'string') {
+    const en = typeof v.en === 'string' && v.en.trim() && !isLegalClaim(v.en) ? v.en.trim().slice(0, 400) : undefined;
+    v = { ...(field.type === 'note' ? { kind: 'text' } : {}), text: v.text.trim().slice(0, 300), ...(en ? { en } : {}) };
+  }
   if (v.iso && v.iso > today) return null;
   return isValidFieldValue(field, v) ? v : null;
 }
@@ -127,7 +136,7 @@ aiRouter.post('/extract', async (req, res) => {
         content:
           'You read one answer spoken by an Indian tenant (Hindi, Marathi, Telugu, English or a mix) and extract one fact. ' +
           `Today is ${today}. Dates are in the past. Indian numbering: hazaar/వేలు = thousand, lakh = 100,000. ` +
-          `Reply with JSON only, in this shape: ${SHAPES[field.type]}. If the answer does not clearly contain the fact, reply {"value": null}. Never guess.`,
+          `Reply with JSON only, in this shape: ${shapeFor(field)}. If the answer does not clearly contain the fact, reply {"value": null}. Never guess.`,
       },
       { role: 'user', content: `Question: ${field.question.en}\nAnswer: ${String(text).slice(0, 600)}` },
     ]);
@@ -149,17 +158,18 @@ aiRouter.post('/intent', async (req, res) => {
             'Classify what an Indian citizen said (any Indian language or mix). Reply JSON only, one of:\n' +
             '{"intent": "deposit"} — a landlord, PG or hostel owner is not returning a security deposit or advance;\n' +
             '{"intent": "loan"} — they lent money to a person (friend, relative, colleague…) who has not returned it;\n' +
+            '{"intent": "owed"} — any other money a person or organisation owes them and has not paid: a fee refund from a college or coaching, unpaid salary or wages, a freelance or work payment, an advance or booking refund (NOT land or property, NOT family matters);\n' +
             '{"intent": "emergency"} — violence, threats to safety, or any emergency;\n' +
             '{"intent": "cyber"} — online or phone fraud, OTP/UPI scams, hacking;\n' +
             '{"intent": "other", "category": "property" | "family" | "employment" | "cheque" | "consumer" | "other"} — anything else ' +
-            '(land or property disputes; marriage, divorce, maintenance; salary or job; a bounced cheque; a faulty product or service).',
+            '(land or property disputes; marriage, divorce, maintenance; a job problem that is not unpaid money; a bounced cheque; a faulty product or service).',
         },
         { role: 'user', content: String(text ?? '').slice(0, 800) },
       ],
       { maxTokens: 40 },
     );
     const data = parseJsonReply(reply) ?? {};
-    const intent = ['deposit', 'loan', 'emergency', 'cyber', 'other'].includes(data.intent) ? data.intent : null;
+    const intent = ['deposit', 'loan', ...FAMILIES.map((f) => f.id), 'emergency', 'cyber', 'other'].includes(data.intent) ? data.intent : null;
     const category = intent === 'other' && CONSULT_CATEGORIES.includes(data.category) ? data.category : intent === 'other' ? 'other' : undefined;
     res.json({ intent, category });
   } catch (err) {
@@ -196,6 +206,10 @@ const STORY = {
 const RESTATES = /not (yet )?(been )?(returned|refunded|repaid|paid back|given back)|has(n't| not) (returned|repaid|paid)|still not|till date|so far/i;
 const ADDS = /deduct|cut|paint|damage|clean|repair|promis|said|says|told|excuse|call|phone|asked|message|whatsapp|part|partial|reason|because|refus|threat|written|receipt|proof|witness/i;
 export const isRestatement = (en) => RESTATES.test(en) && !ADDS.test(en);
+// The notice's legal wording is a fixed template: an AI sentence must not add law.
+// Any fact or translation that cites a law or makes a legal claim is dropped.
+const LEGAL = /\b(section|sec\.|act|ipc|bns|bnss|crpc|cpc|article|rule \d|court|tribunal|forum|judgment|liable|liability|breach|damages|compensation|interest|penalt|criminal|cheat|fraud|illegal|unlawful|negligen|harass|consumer protection|deficiency|legal action|sue)\b/i;
+export const isLegalClaim = (en) => LEGAL.test(en);
 
 const factText = (s) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, 240);
 
@@ -206,8 +220,8 @@ aiRouter.post('/story', async (req, res) => {
     if (!text || typeof text !== 'string') throw new ProviderError('bad_request', 'no text');
     if (!KIND_IDS.includes(kind)) throw new ProviderError('bad_request', 'bad kind');
     const today = new Date().toISOString().slice(0, 10);
-    const story = STORY[kind];
-    const shapes = fieldsFor(kind).map((f) => `"${f.id}": ${SHAPES[f.type]}  // ${f.question.en}`).join('\n');
+    const story = STORY[kind] ?? familyFor(kind).story;
+    const shapes = fieldsFor(kind).map((f) => `"${f.id}": ${shapeFor(f)}  // ${f.question.en}`).join('\n');
 
     const reply = await chat(
       [
@@ -223,7 +237,7 @@ aiRouter.post('/story', async (req, res) => {
             'Never use placeholders such as "same", "unknown" or "N/A": leave the detail out instead.\n' +
             `"facts": up to 4 other facts from the story that matter for a legal notice about ${story.about} ` +
             `(${story.facts}). Do NOT repeat the details above. Each fact: ` +
-            `{"en": "<one short sentence in English, first person (I/my), neutral, no legal claims>", "local": "<the same in ${LANG_NAME[lang] ?? 'English'}>"}. ` +
+            `{"en": "<one short sentence in English, first person (I/my), neutral, only what the person said: no laws, sections, legal claims or legal words>", "local": "<the same in ${LANG_NAME[lang] ?? 'English'}>"}. ` +
             'If there are no such facts, "facts": [].',
         },
         { role: 'user', content: text.slice(0, 4000) },
@@ -238,7 +252,7 @@ aiRouter.post('/story', async (req, res) => {
     }
     const facts = (Array.isArray(data.facts) ? data.facts : [])
       .map((x) => ({ en: factText(x?.en), local: factText(x?.local) }))
-      .filter((x) => x.en.length >= 8 && x.local.length >= 4 && !isRestatement(x.en))
+      .filter((x) => x.en.length >= 8 && x.local.length >= 4 && !isRestatement(x.en) && !isLegalClaim(x.en))
       .slice(0, 4);
     res.json({ fields, facts });
   } catch (err) {

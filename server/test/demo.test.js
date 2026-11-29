@@ -10,7 +10,7 @@ const USER = 'demo-visitor-0001';
 
 test('startup seed puts sample cases on the advocate desk, only once', async () => {
   const { seedDemoData } = await import('../src/demo/sample.js');
-  assert.equal(await seedDemoData(), 4); // deposit pending, deposit approved, money lent, consultation
+  assert.equal(await seedDemoData(), 5); // deposit pending, deposit approved, money lent, money owed, consultation
   assert.equal(await seedDemoData(), 0); // already there: nothing added
 
   const pending = await fetch(`${s.base}/advocate/documents?status=pending_review`, { headers: PIN }).then((r) => r.json());
@@ -21,9 +21,14 @@ test('startup seed puts sample cases on the advocate desk, only once', async () 
   const consults = await fetch(`${s.base}/advocate/consultations`, { headers: PIN }).then((r) => r.json());
   const c = consults.find((x) => x.id === 'sample-seed-consult-en');
   assert.equal(c.category, 'employment');
-  assert.match(c.summary.en.facts[0], /salary/);
-  assert.deepEqual(c.summary.en.amounts, ['₹36,000']);
+  assert.match(c.summary.en.facts[0], /dismissed/);
   assert.ok(c.summary.en.documents.some((d) => /Salary slips/.test(d)));
+  // The money-owed sample: a student's college fee refund.
+  const owed = pending.find((d) => d.id === 'sample-seed-owed-en');
+  assert.equal(owed.noticeKind, 'owed');
+  assert.equal(owed.from, 'Neha Kulkarni');
+  assert.equal(owed.to, 'Sunrise College of Engineering');
+  assert.equal(owed.amount, 100000);
 });
 
 test('"Skip to an approved document" makes an approved sample in the visitor’s history', async () => {

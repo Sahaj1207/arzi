@@ -1,6 +1,7 @@
 // Works out what the citizen is asking for, by keyword matching (Demo mode).
 // AI mode (step 9) can do better, but this must always work without any key.
 import { normalize, tokenize, hasAny, hasAnyStem } from './parse/normalize.js';
+import { FAMILIES } from './families/index.js';
 
 // Violence or emergency: show 112 and stop drafting. Checked FIRST, always.
 const EMERGENCY = [
@@ -75,6 +76,8 @@ const DEPOSIT = [
   'अनामत', 'ठेव', 'डिपॉझिट',
   'డిపాజిట్', 'డిపాజిట్టు', 'అడ్వాన్స్', 'అడ్వాన్సు', 'సెక్యూరిటీ', 'సెక్యూరిటీ డిపాజిట్',
 ];
+// Words a family's routing shares with deposits ("advance" in several scripts).
+const DEPOSIT_LIKE = new Set(['advance', 'एडवांस', 'एडव्हान्स', 'అడ్వాన్స్']);
 const LANDLORD = [
   'landlord', 'landlady', 'owner', 'house owner', 'pg', 'hostel', 'flat', 'room', 'rent', 'kiraya', 'makan malik',
   'malik', 'मकान मालिक', 'मालिक', 'किराया', 'किराए', 'पीजी', 'हॉस्टल', 'घरमालक', 'मालक', 'भाडे', 'खोली',
@@ -87,7 +90,7 @@ const MONEY_BACK = [
 ];
 
 // Sorts what the citizen said into one of three lanes:
-//   lane 1 (Arzi drafts):     'deposit' | 'loan'
+//   lane 1 (Arzi drafts):     'deposit' | 'loan' | a family id from shared/src/families/ ('owed': money owed)
 //   lane 2 (needs a lawyer):  'other' + category property | family | employment | cheque | consumer | other
 //   lane 3 (stop, helplines): 'emergency' (violence, threats) | 'cyber' (online fraud)
 // Returns { intent, category? }; 'empty' when nothing was said.
@@ -99,15 +102,23 @@ export function detectIntent(text) {
   if (has(EMERGENCY)) return { intent: 'emergency' };
   if (has(CYBER)) return { intent: 'cyber' };
   if (has(CATEGORIES.cheque)) return { intent: 'other', category: 'cheque' };
-  if (has(DEPOSIT)) return { intent: 'deposit' };
+  // A family whose routing words match: a money-owed story (fee refund, unpaid salary…).
+  const family = FAMILIES.find((f) => has(f.routing.context) && has(f.routing.unpaid));
+  // Deposit words ("advance", "jama") stay a deposit, unless the story also names
+  // something else that is owed (a booking, a fee, a salary…) and no landlord or PG.
+  const otherOwed = family && has(family.routing.context.filter((w) => !DEPOSIT.includes(w) && !DEPOSIT_LIKE.has(w)));
+  if (has(DEPOSIT) && !(otherOwed && !has(LANDLORD))) return { intent: 'deposit' };
   if (has(LOAN)) return { intent: 'loan' };
   if (has(LANDLORD) && has(MONEY_BACK)) return { intent: 'deposit' };
   if (has(PERSON) && has(GAVE) && has(MONEY_BACK)) return { intent: 'loan' };
-  const category = Object.keys(CATEGORIES).find((c) => has(CATEGORIES[c])) ?? 'other';
+  // Property and family disputes stay with a lawyer (lane 2), even when money is involved.
+  const dispute = ['property', 'family'].find((c) => has(CATEGORIES[c]));
+  if (family && !dispute) return { intent: family.id };
+  const category = dispute ?? Object.keys(CATEGORIES).find((c) => has(CATEGORIES[c])) ?? 'other';
   return { intent: 'other', category };
 }
 
-export const LANE = { deposit: 1, loan: 1, other: 2, emergency: 3, cyber: 3 };
+export const LANE = { deposit: 1, loan: 1, ...Object.fromEntries(FAMILIES.map((f) => [f.id, 1])), other: 2, emergency: 3, cyber: 3 };
 export const laneOf = (intent) => LANE[intent] ?? 2;
 
 // Violence or threats in any answer: stop and show the helplines.
@@ -202,11 +213,27 @@ const FIELD_WORDS = {
   payment: ['cash', 'upi', 'bank', 'cheque', 'paid', 'mode', 'नकद', 'यूपीआई', 'बैंक', 'कैसे', 'रोख', 'कसे', 'నగదు', 'యూపీఐ', 'ఎలా'],
 };
 
-// kind: 'deposit' (default) | 'loan'.
+// kind: 'deposit' (default) | 'loan' | a family id.
 export function detectFieldToChange(text, kind = 'deposit') {
   const norm = normalize(text);
   const tokens = tokenize(text);
   const has = (k) => hasAny(tokens, norm, FIELD_WORDS[k]);
+  const family = FAMILIES.find((f) => f.id === kind);
+  if (family) {
+    // Field words come from the family's data file; names and addresses use the shared words.
+    const w = family.changeWords;
+    const fam = (k) => hasAny(tokens, norm, w[k] ?? []);
+    const other = fam('other') || has('other') || has('landlord');
+    const byType = (type) => family.fields.filter((f) => f.type === type);
+    if (fam('owedPromise')) return byType('note')[0]?.id ?? null;
+    if (fam('owedReason')) return byType('text')[0]?.id ?? null;
+    if (has('payment') && !has('amount')) return byType('payment')[0]?.id ?? null;
+    if (has('amount')) return family.roles.amount;
+    if (fam('owedDate') || has('due') || has('given') || has('movedOut')) return byType('date')[0]?.id ?? null;
+    if (has('address')) return other ? family.roles.toAddress : family.roles.fromAddress;
+    if (has('name')) return other ? family.roles.toName : family.roles.fromName;
+    return null;
+  }
   if (kind === 'loan') {
     const other = has('other') || has('landlord');
     if (has('payment') && !has('amount')) return 'paymentMode';

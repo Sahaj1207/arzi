@@ -4,7 +4,7 @@
 // result is saved and the citizen is taken to the document's status page.
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LANGUAGES, t } from '@arzi/shared';
+import { LANGUAGES, t, familyFor, FAMILIES } from '@arzi/shared';
 import { api } from '../lib/api.js';
 import { getUserId } from '../lib/userId.js';
 import MicButton from '../components/MicButton.jsx';
@@ -80,7 +80,8 @@ export default function Home({ lang, setLang, config }) {
   const startSample = (kind = 'deposit') => {
     setSample(kind);
     setConsult(null);
-    const script = kind === 'loan' ? LOAN_SCRIPT : SAMPLE_SCRIPT;
+    // Families (data files) carry their own sample script.
+    const script = familyFor(kind)?.script ?? (kind === 'loan' ? LOAN_SCRIPT : SAMPLE_SCRIPT);
     start(runInterview, {
       provider: createScriptedProvider(script[lang] ?? script.en, { wordMs: 55, thinkMs: 250 }),
       speakWith: sampleSpeak,
@@ -93,7 +94,7 @@ export default function Home({ lang, setLang, config }) {
     setSkip('busy');
     try {
       reset();
-      const r = await api('/demo/sample', { method: 'POST', body: { userId: getUserId(), lang, kind: sample === 'loan' ? 'loan' : 'deposit' } });
+      const r = await api('/demo/sample', { method: 'POST', body: { userId: getUserId(), lang, kind: sample && sample !== true ? sample : 'deposit' } });
       if (!r.ok) throw new Error(r.error);
       setSkip(null);
       navigate(`/documents/${r.data.id}`, { state: { autoReadBack: true } });
@@ -208,6 +209,11 @@ export default function Home({ lang, setLang, config }) {
             <button type="button" className="btn btn-big" onClick={() => startSample('loan')}>
               {t(lang, 'trySampleLoan')}
             </button>
+            {FAMILIES.map((f) => (
+              <button key={f.id} type="button" className="btn btn-big" onClick={() => startSample(f.id)}>
+                {t(lang, `trySample_${f.id}`)}
+              </button>
+            ))}
             <button type="button" className="btn btn-big" onClick={skipToApproved} disabled={skip === 'busy'} aria-busy={skip === 'busy'}>
               {skip === 'busy' ? t(lang, 'opening') : t(lang, 'skipToApproved')}
             </button>

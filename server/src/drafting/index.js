@@ -1,5 +1,6 @@
 // Drafting entry point. Demo mode (templates) always works with no key.
 //   kind 'deposit' → notice.js (security deposit)      kind 'loan' → loanNotice.js (money lent)
+//   any family in shared/src/families/ (e.g. 'owed') → family.js (fills its data-file skeleton)
 //
 // AI mode (SARVAM_API_KEY set AND the citizen agreed to AI):
 // names and addresses spoken in Devanagari or Telugu script are transliterated
@@ -7,11 +8,12 @@
 // the plain-language summary keeps the original script. The legal wording itself
 // stays the reviewed template: an LLM never rewrites the notice.
 // Any AI failure falls back silently to the original script.
-import { fieldsFor } from '@arzi/shared';
+import { fieldsFor, familyFor } from '@arzi/shared';
+import { buildFamilyNotice } from './family.js';
 import { buildNotice } from './notice.js';
 import { buildLoanNotice } from './loanNotice.js';
 import { buildSummary } from './summary.js';
-import { sarvamConfigured, transliterate } from '../providers/sarvam.js';
+import { sarvamConfigured, transliterate, chat } from '../providers/sarvam.js';
 import { takeQuota } from '../usage.js';
 
 const DEVANAGARI = /[ऀ-ॿ]/;
@@ -39,6 +41,35 @@ async function latinFields(fields, lang, ai, kind) {
   return out;
 }
 
+// Free answers (a reason, a promise) spoken in Indic script, in English for the
+// notice: a faithful translation only, kept as `en` beside the original words.
+async function englishTexts(fields, kind, ai) {
+  const ids = fieldsFor(kind)
+    .filter((f) => (f.type === 'text' || f.type === 'note') && fields[f.id]?.text && !fields[f.id].en)
+    .map((f) => f.id)
+    .filter((id) => DEVANAGARI.test(fields[id].text) || TELUGU.test(fields[id].text));
+  if (ids.length === 0) return null;
+  takeQuota(ai);
+  const out = { ...fields };
+  for (const id of ids) {
+    const reply = await chat(
+      [
+        {
+          role: 'system',
+          content:
+            'Translate the user text into plain English, faithfully, as a short phrase. Keep names, numbers and dates. ' +
+            'Do not add anything: no legal terms, no claims, no explanation. Reply with the translation only.',
+        },
+        { role: 'user', content: fields[id].text },
+      ],
+      { maxTokens: 120 },
+    );
+    const en = String(reply ?? '').replace(/\s+/g, ' ').trim().replace(/^"|"$/g, '');
+    if (en && !DEVANAGARI.test(en) && !TELUGU.test(en) && en.length <= 400) out[id] = { ...fields[id], en };
+  }
+  return out;
+}
+
 // ai: { userId, ip } when AI may be used for this document, otherwise null.
 // facts: extra facts from the story (AI mode), [{ en, local }]; [] in demo mode.
 export async function draftDocument({ fields, lang, kind = 'deposit', today = new Date(), ai = null, facts = [] }) {
@@ -54,7 +85,23 @@ export async function draftDocument({ fields, lang, kind = 'deposit', today = ne
     } catch (err) {
       console.warn('[drafting] transliteration skipped:', err.kind ?? '', err.message);
     }
+    if (familyFor(kind)) {
+      try {
+        const english = await englishTexts(noticeFields, kind, ai);
+        if (english) {
+          noticeFields = english;
+          mode = 'ai';
+        }
+      } catch (err) {
+        console.warn('[drafting] translation skipped:', err.kind ?? '', err.message);
+      }
+    }
   }
-  const notice = kind === 'loan' ? buildLoanNotice(noticeFields, { today, facts }) : buildNotice(noticeFields, { today, facts });
+  const family = familyFor(kind);
+  const notice = family
+    ? buildFamilyNotice(family, noticeFields, { today, facts })
+    : kind === 'loan'
+      ? buildLoanNotice(noticeFields, { today, facts })
+      : buildNotice(noticeFields, { today, facts });
   return { notice, summary: buildSummary(fields, lang, facts, kind), mode };
 }

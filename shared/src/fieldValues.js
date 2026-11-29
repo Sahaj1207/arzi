@@ -52,8 +52,24 @@ export function parseFieldAnswer(field, text, { today = new Date(), fields = {} 
     case 'payment': {
       const tokens = tokenize(text);
       const norm = normalize(text);
-      const found = Object.keys(PAYMENT_WORDS).filter((mode) => hasAny(tokens, norm, PAYMENT_WORDS[mode]));
+      const modes = field.modes ?? PAYMENT_MODES;
+      const found = modes.filter((mode) => hasAny(tokens, norm, PAYMENT_WORDS[mode]));
       return found.length === 1 ? { mode: found[0] } : null; // "cash or UPI?" → ask again
+    }
+    case 'text': {
+      // A short free answer ("the refund of my college fee"). A bare yes/no is not one.
+      const clean = String(text).replace(/\s+/g, ' ').trim();
+      if (isJustYesNo(clean) || tokenize(clean).length < 2) return null;
+      return { text: clean.slice(0, 300) };
+    }
+    case 'note': {
+      // Optional free answer: "no" / "nothing" → none.
+      const clean = String(text).replace(/\s+/g, ' ').trim();
+      const tokens = tokenize(clean);
+      if (tokens.length === 0) return null;
+      if (parseYesNo(clean) === false || (tokens.length <= 4 && hasAny(tokens, normalize(clean), NOTHING_WORDS))) return { kind: 'none' };
+      if (tokens.length < 3) return null; // "yes" alone: ask what it says
+      return { kind: 'text', text: clean.slice(0, 300) };
     }
     default:
       return null;
@@ -74,20 +90,34 @@ const NO_DATE_WORDS = [
   'తేదీ లేదు', 'తేదీ చెప్పలేదు', 'తేదీ నిర్ణయించలేదు', 'డేట్ లేదు',
 ];
 
-// How the money was given.
+// "No promise / no rule" for an optional note.
+const NOTHING_WORDS = [
+  'no', 'nothing', 'none', 'no promise', 'no policy', 'nahi', 'kuch nahi', 'koi nahi',
+  'नहीं', 'कुछ नहीं', 'कोई नहीं', 'ना', 'नाही', 'काही नाही', 'कोणताही नाही', 'లేదు', 'ఏమీ లేదు', 'ఏదీ లేదు',
+];
+
+// How the money was given. (A field may allow more modes: `field.modes`.)
 export const PAYMENT_MODES = ['cash', 'upi', 'bank', 'cheque'];
 const PAYMENT_WORDS = {
   cash: ['cash', 'nakad', 'naqad', 'nagad', 'in hand', 'haath mein', 'नकद', 'नक़द', 'नगद', 'कैश', 'कॅश', 'हाथ में', 'रोख', 'रोकड', 'हातात', 'నగదు', 'నగదుగా', 'క్యాష్', 'చేతికి'],
   upi: ['upi', 'gpay', 'google pay', 'phonepe', 'phone pe', 'paytm', 'bhim', 'online', 'यूपीआई', 'यूपीआय', 'गूगल पे', 'फोनपे', 'पेटीएम', 'ऑनलाइन', 'ऑनलाईन', 'యూపీఐ', 'గూగుల్ పే', 'ఫోన్ పే', 'ఆన్‌లైన్'],
   bank: ['bank', 'transfer', 'neft', 'imps', 'rtgs', 'account', 'बैंक', 'ट्रांसफर', 'ट्रांसफ़र', 'खाते', 'खाता', 'बँक', 'ट्रान्सफर', 'బ్యాంక్', 'ట్రాన్స్‌ఫర్', 'ఖాతా', 'అకౌంట్'],
   cheque: ['cheque', 'check', 'chek', 'चेक', 'धनादेश', 'చెక్', 'చెక్కు'],
+  card: ['card', 'debit card', 'credit card', 'कार्ड', 'डेबिट कार्ड', 'क्रेडिट कार्ड', 'కార్డ్', 'కార్డు'],
+  work: [
+    'my work', 'for my work', 'work', 'salary', 'wages', 'freelance', 'services', 'kaam', 'mera kaam', 'tankhwah',
+    'मेरे काम', 'काम के', 'काम', 'तनख्वाह', 'वेतन', 'सैलरी', 'माझ्या कामाचे', 'कामाचे', 'पगार', 'ना पని', 'నా పని', 'పని', 'జీతం',
+  ],
 };
 const PAYMENT_LABEL = {
   cash: { en: 'Cash', hi: 'नकद', mr: 'रोख', te: 'నగదు' },
   upi: { en: 'UPI', hi: 'यूपीआई', mr: 'यूपीआय', te: 'యూపీఐ' },
   bank: { en: 'Bank transfer', hi: 'बैंक ट्रांसफ़र', mr: 'बँक ट्रान्सफर', te: 'బ్యాంక్ ట్రాన్స్‌ఫర్' },
   cheque: { en: 'Cheque', hi: 'चेक', mr: 'चेक', te: 'చెక్' },
+  card: { en: 'Card', hi: 'कार्ड', mr: 'कार्ड', te: 'కార్డ్' },
+  work: { en: 'For my work (nothing paid)', hi: 'मेरे काम के (कुछ नहीं दिया)', mr: 'माझ्या कामाचे (काही दिले नाही)', te: 'నా పని కోసం (ఏమీ చెల్లించలేదు)' },
 };
+const NONE_LABEL = { en: 'None', hi: 'कोई नहीं', mr: 'काही नाही', te: 'ఏమీ లేదు' };
 const NO_DATE_LABEL = { en: 'No date was fixed', hi: 'कोई तारीख तय नहीं हुई', mr: 'तारीख ठरली नव्हती', te: 'తేదీ నిర్ణయించలేదు' };
 export const paymentLabel = (mode, lang) => PAYMENT_LABEL[mode]?.[lang] ?? PAYMENT_LABEL[mode]?.en ?? mode;
 
@@ -111,7 +141,12 @@ export function isValidFieldValue(field, v) {
     case 'promise':
       return v.kind === 'none' || (v.kind === 'date' && ISO.test(v.iso) && PRECISION.has(v.precision));
     case 'payment':
-      return PAYMENT_MODES.includes(v.mode);
+      return (field.modes ?? PAYMENT_MODES).includes(v.mode);
+    case 'text':
+      return typeof v.text === 'string' && v.text.trim().length >= 3 && v.text.length <= 300 && (v.en === undefined || (typeof v.en === 'string' && v.en.length <= 400));
+    case 'note':
+      if (v.kind === 'none') return true;
+      return v.kind === 'text' && typeof v.text === 'string' && v.text.trim().length >= 3 && v.text.length <= 300 && (v.en === undefined || (typeof v.en === 'string' && v.en.length <= 400));
     default:
       return false;
   }
@@ -132,6 +167,8 @@ export function displayFieldValue(field, value, lang) {
       return value.kind === 'none' ? NO_DATE_LABEL[lang] ?? NO_DATE_LABEL.en : formatDate(value.iso, lang, value.precision);
     case 'payment':
       return paymentLabel(value.mode, lang);
+    case 'note':
+      return value.kind === 'none' ? NONE_LABEL[lang] ?? NONE_LABEL.en : value.text;
     default:
       return value.text;
   }
@@ -155,6 +192,8 @@ export function speakFieldValue(field, value, lang) {
         : `${formatDate(value.iso, lang, value.precision)}. ${speakDate(value.iso, lang, value.precision)}.`;
     case 'payment':
       return paymentLabel(value.mode, lang);
+    case 'note':
+      return value.kind === 'none' ? NONE_LABEL[lang] ?? NONE_LABEL.en : value.text;
     default:
       return value.text;
   }

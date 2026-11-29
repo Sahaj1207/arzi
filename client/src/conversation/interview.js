@@ -36,6 +36,7 @@ import {
   displayFieldValue,
   speakFieldValue,
   isValidFieldValue,
+  laneOf,
 } from '@arzi/shared';
 
 class Stop extends Error {
@@ -206,14 +207,15 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
         throw new Stop(result(intent));
       }
       // Lane 2: needs a lawyer.
-      if (intent !== 'deposit' && intent !== 'loan') {
+      if (laneOf(intent) !== 1) {
         ctx.outcome = await consultation(category);
         return;
       }
       // Lane 1: a notice Arzi drafts.
       ctx.kind = intent;
       io.update({ kind: intent });
-      const { value } = await q((lang) => t(lang, intent === 'loan' ? 'confirmLoan' : 'confirmDeposit'), parseYesNo);
+      const confirmKey = intent === 'loan' ? 'confirmLoan' : intent === 'deposit' ? 'confirmDeposit' : `confirm_${intent}`;
+      const { value } = await q((lang) => t(lang, confirmKey), parseYesNo);
       if (value === 'yes') return;
       tries += 1;
       if (tries >= MAX_DESCRIBE_TRIES) {

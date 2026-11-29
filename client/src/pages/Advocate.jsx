@@ -6,7 +6,7 @@
 //   (no draft): the case summary in English and in the citizen's language.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { fieldsFor, noticeParties, LANGUAGES, displayFieldValue, formatINR } from '@arzi/shared';
+import { fieldsFor, noticeParties, LANGUAGES, displayFieldValue, formatINR, FAMILIES } from '@arzi/shared';
 import { advocateApi, clearPin, getPin, setPin } from '../lib/advocateApi.js';
 import DictateButton from '../components/DictateButton.jsx';
 
@@ -23,7 +23,7 @@ const TILES = [
   ['approved', 'Approved'],
   ['consult', 'Consultation requests'],
 ];
-const KIND_LABEL = { deposit: 'Deposit notice', loan: 'Money-lent notice' };
+const KIND_LABEL = { deposit: 'Deposit notice', loan: 'Money-lent notice', ...Object.fromEntries(FAMILIES.map((f) => [f.id, f.label.en])) };
 
 // "2 h", "3 d": how long since a time stored by SQLite (UTC).
 function ago(sqlTime, now = Date.now()) {
