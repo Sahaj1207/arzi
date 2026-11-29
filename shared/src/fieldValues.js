@@ -17,6 +17,8 @@ import { formatINR, formatDate, formatDuration, speakAmount, speakDate } from '.
 //   amount:         { amount }
 //   date:           { iso, precision }
 //   pending:        { kind: 'date', iso, precision } | { kind: 'duration', value, unit, days, sinceIso }
+const NOT_A_NAME = /\b(caps|capital|capitals|uppercase|lowercase|small letters|letters|spelling|spelt|spelled|written|different|differently|mistake|wrong)\b|अक्षर|स्पेलिंग|स्पेलींग|गलत|अलग लिखा|वेगळे|चुकीचे|అక్షరాలు|స్పెల్లింగ్|తప్పు|వేరుగా/i;
+
 export function parseFieldAnswer(field, text, { today = new Date(), fields = {} } = {}) {
   // Families that must never hold ID numbers (affidavits): drop anything that
   // looks like an Aadhaar, PAN, passport or long account number before parsing.
@@ -24,6 +26,8 @@ export function parseFieldAnswer(field, text, { today = new Date(), fields = {} 
   switch (field.type) {
     case 'name': {
       if (isJustYesNo(text)) return null; // "yes" is not a name (found by the voice test)
+      // A description of the name ("written in caps", "spelling is different") is not a name.
+      if (NOT_A_NAME.test(text)) return null;
       const name = extractName(text);
       return name ? { text: name } : null;
     }

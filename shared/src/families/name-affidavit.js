@@ -138,6 +138,9 @@ export default {
     {
       id: 'affidavitLanguage',
       type: 'language',
+      // Not asked (fewer questions): English, which offices accept; the read-back is
+      // bilingual. Can be changed by voice in the final summary ("change the language").
+      auto: { code: 'en' },
       advocateLabel: 'Affidavit language',
       label: { en: 'Affidavit language', hi: 'शपथ पत्र की भाषा', mr: 'प्रतिज्ञापत्राची भाषा', te: 'అఫిడవిట్ భాష' },
       question: {
@@ -176,12 +179,12 @@ export default {
       id: 'variantName',
       type: 'name',
       advocateLabel: 'Name as written differently',
-      label: { en: 'Other way it is written', hi: 'दूसरी तरह लिखा नाम', mr: 'वेगळ्या प्रकारे लिहिलेले नाव', te: 'వేరుగా రాసిన పేరు' },
+      label: { en: 'Name on the other document', hi: 'दूसरे दस्तावेज़ में लिखा नाम', mr: 'दुसऱ्या कागदपत्रावरील नाव', te: 'మరో పత్రంలో ఉన్న పేరు' },
       question: {
-        en: 'How is your name written in the other document? Say it exactly as it is written there.',
-        hi: 'दूसरे दस्तावेज़ में आपका नाम कैसे लिखा है? ठीक वैसे ही बताइए जैसे वहाँ लिखा है।',
-        mr: 'दुसऱ्या कागदपत्रावर तुमचे नाव कसे लिहिले आहे? तिथे जसे लिहिले आहे तसेच सांगा.',
-        te: 'మరో పత్రంలో మీ పేరు ఎలా రాసి ఉంది? అక్కడ ఉన్నట్లే చెప్పండి.',
+        en: 'How is your name written differently on the other document? For example: N. P. Cheranthi instead of Naa Peru Cheranthi.',
+        hi: 'दूसरे दस्तावेज़ में आपका नाम किस तरह अलग लिखा है? जैसे: नीलम प्रकाश शर्मा की जगह एन. पी. शर्मा।',
+        mr: 'दुसऱ्या कागदपत्रावर तुमचे नाव कसे वेगळे लिहिले आहे? उदा.: नीलम प्रकाश शर्मा ऐवजी एन. पी. शर्मा.',
+        te: 'మరో పత్రంలో మీ పేరు ఎలా వేరుగా రాసి ఉంది? ఉదాహరణకు: నా పేరు చెరంతి బదులు ఎన్. పి. చెరంతి.',
       },
     },
     {
@@ -200,6 +203,7 @@ export default {
     {
       id: 'moreVariants',
       type: 'note',
+      auto: { kind: 'none' }, // not asked; can be added in the final summary
       advocateLabel: 'Other variants',
       label: { en: 'Any other differences', hi: 'और कोई अंतर', mr: 'आणखी काही फरक', te: 'ఇంకా ఏమైనా తేడాలు' },
       question: {
@@ -262,6 +266,8 @@ export default {
     {
       id: 'place',
       type: 'text',
+      // Not asked: a blank line, written by hand at the notary (or changed in the summary).
+      auto: { text: '_______________' },
       advocateLabel: 'Place of signing',
       label: { en: 'Place of signing', hi: 'हस्ताक्षर की जगह', mr: 'सही करण्याचे ठिकाण', te: 'సంతకం చేసే ఊరు' },
       question: {
@@ -281,6 +287,7 @@ export default {
     purpose: ['purpose', 'for what', 'मकसद', 'किसलिए', 'कशासाठी', 'उद्देश', 'కోసం', 'ఉద్దేశం'],
     place: ['place', 'city', 'town', 'जगह', 'शहर', 'ठिकाण', 'गाव', 'ఊరు', 'నగరం'],
     language: ['language', 'bhasha', 'भाषा', 'భాష'],
+    more: ['other differences', 'other difference', 'more differences', 'और कोई अंतर', 'और अंतर', 'आणखी फरक', 'ఇంకా తేడాలు'],
     document: ['document', 'card', 'दस्तावेज़', 'कागदपत्र', 'పత్రం'],
   },
 
@@ -499,65 +506,53 @@ export default {
     en: [
       'My name is different on my documents. On my Aadhaar card it is Priya Ramesh Sharma but on my 10th marksheet it is only Priya Sharma',
       'yes',
-      'English',
       'Priya Ramesh Sharma', 'yes',
       'Aadhaar card',
       'Priya Sharma', 'yes',
       'marksheet',
-      'no',
       'father, Ramesh Sharma',
       '19',
       'Room 12, Shanti PG, Kothrud, Pune 411038',
       'a passport application',
-      'Pune',
       'yes, everything is correct',
     ],
     hi: [
       'मेरे दस्तावेज़ों में मेरा नाम अलग-अलग है। आधार कार्ड में प्रिया रमेश शर्मा है पर दसवीं की मार्कशीट में सिर्फ़ प्रिया शर्मा लिखा है',
       'हाँ',
-      'हिंदी',
       'प्रिया रमेश शर्मा', 'हाँ',
       'आधार कार्ड',
       'प्रिया शर्मा', 'हाँ',
       'मार्कशीट',
-      'नहीं',
       'पिता, रमेश शर्मा',
       '19',
       'कमरा 12, शांति पीजी, कोथरूड, पुणे 411038',
       'पासपोर्ट के आवेदन',
-      'पुणे',
       'हाँ, सब सही है',
     ],
     mr: [
       'माझ्या कागदपत्रांवर माझे नाव वेगवेगळे आहे. आधार कार्डवर प्रिया रमेश शर्मा आहे पण दहावीच्या गुणपत्रिकेवर फक्त प्रिया शर्मा लिहिले आहे',
       'हो',
-      'मराठी',
       'प्रिया रमेश शर्मा', 'हो',
       'आधार कार्ड',
       'प्रिया शर्मा', 'हो',
       'गुणपत्रिका',
-      'नाही',
       'वडील, रमेश शर्मा',
       '19',
       'खोली 12, शांती पीजी, कोथरूड, पुणे 411038',
       'पासपोर्ट अर्ज',
-      'पुणे',
       'हो, सगळे बरोबर आहे',
     ],
     te: [
       'నా పత్రాల్లో నా పేరు వేర్వేరుగా ఉంది. ఆధార్ కార్డ్‌లో ప్రియా రమేష్ శర్మ అని ఉంది కానీ పదో తరగతి మార్కుల జాబితాలో ప్రియా శర్మ అని మాత్రమే ఉంది',
       'అవును',
-      'తెలుగు',
       'ప్రియా రమేష్ శర్మ', 'అవును',
       'ఆధార్ కార్డ్',
       'ప్రియా శర్మ', 'అవును',
       'మార్కుల జాబితా',
-      'లేదు',
       'తండ్రి, రమేష్ శర్మ',
       '19',
       'రూమ్ 12, శాంతి పీజీ, కోత్రుడ్, పుణె 411038',
       'పాస్‌పోర్ట్ దరఖాస్తు',
-      'పుణె',
       'అవును, అన్నీ సరిగ్గా ఉన్నాయి',
     ],
   },

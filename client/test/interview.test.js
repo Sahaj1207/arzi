@@ -228,22 +228,24 @@ test('affidavit: the name affidavit runs from its data file in all four language
     const r = await runInterview(io, { today, lang });
     assert.equal(r.outcome, 'ready', lang);
     assert.equal(r.kind, 'nameAffidavit', lang);
-    assert.deepEqual(r.fields.affidavitLanguage, { code: lang }, lang);
+    // Not asked any more (fewer questions): English, blank place, no other variants.
+    assert.deepEqual(r.fields.affidavitLanguage, { code: 'en' }, lang);
     assert.deepEqual(r.fields.correctDocument, { doc: 'aadhaar' }, lang);
     assert.deepEqual(r.fields.variantDocument, { doc: 'marksheet' }, lang);
     assert.deepEqual(r.fields.moreVariants, { kind: 'none' }, lang);
     assert.equal(r.fields.relative.relation, 'father', lang);
     assert.deepEqual(r.fields.age, { years: 19 }, lang);
-    assert.ok(r.fields.place.text.length >= 3, lang);
+    assert.equal(r.fields.place.text, '_______________', lang);
   }
 });
 
 test('affidavit: an ID number said aloud is never kept; a Hindi affidavit can be chosen from English', async () => {
   const { familyFor } = await import('@arzi/shared');
   const script = [...familyFor('nameAffidavit').script.en];
-  script[2] = 'Hindi';
   const i = script.indexOf('a passport application');
   script[i] = 'passport application, my Aadhaar number is 1234 5678 9012';
+  // The language is not asked; it is changed in the final summary.
+  script.splice(script.length - 1, 1, 'change the language', 'Hindi', 'yes');
   const r = await runInterview(fakeIo(script), { today });
   assert.equal(r.outcome, 'ready');
   assert.deepEqual(r.fields.affidavitLanguage, { code: 'hi' });

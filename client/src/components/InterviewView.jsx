@@ -111,7 +111,10 @@ export default function InterviewView({ lang, view, respond, interrupt, finishLi
         </>
       )}
 
-      {view.phase === 'keyboard' && !sample && (
+      {view.phase === 'keyboard' && !sample && view.buttons?.length > 0 && (
+        <p className="paused-note">{t(lang, 'tapButtons')}</p>
+      )}
+      {view.phase === 'keyboard' && !sample && !(view.buttons?.length > 0) && (
         <KeyboardFallback
           key={`${view.current}-${view.text}`}
           lang={lang}

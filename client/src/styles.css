@@ -771,3 +771,8 @@ body.has-sheet { overflow: hidden; }
 .role-label { margin: 6px 0 0; padding: 8px 12px; border-radius: var(--r-md); background: var(--marigold-tint); font-size: var(--t-sub); }
 .unlock-hint { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 12px; padding: 10px 14px; border-radius: var(--r-md); background: var(--stamp-tint); color: var(--stamp-dark); font-size: var(--t-sub); font-weight: 500; }
 .unlock-hint .lock-icon { margin-top: 3px; }
+
+/* Error boundary: a calm screen instead of a blank page. */
+.crash { display: grid; gap: 14px; justify-items: center; max-width: 520px; margin: 48px auto; padding: 24px 20px; text-align: center; border-radius: var(--r-lg); background: var(--surface); }
+.crash h1 { margin: 0; font-size: 24px; font-weight: 600; }
+.crash p { margin: 0; color: var(--muted); font-size: 17px; }

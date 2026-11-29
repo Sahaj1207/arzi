@@ -66,6 +66,8 @@ export async function runInterview(io, opts = {}) {
   return s.guard(async () => {
     await s.askProblem();
     if (s.ctx.outcome) return s.ctx.outcome; // lane 2 (consultation) — lane 3 stops with an emergency
+    // Fields with an `auto` value are not asked (shown and changeable in the summary).
+    for (const f of fieldsFor(s.ctx.kind)) if (f.auto && !s.ctx.fields[f.id]) s.ctx.fields[f.id] = f.auto;
     const fromStory = await s.fromStory();
     const missing = fieldsFor(s.ctx.kind).filter((f) => !s.ctx.fields[f.id]);
     if (fromStory && missing.length) await s.io.say(t(s.L(), 'storyRest'));

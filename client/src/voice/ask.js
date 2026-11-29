@@ -41,6 +41,7 @@ export async function ask({
   skipFirstPrompt = false,
   silenceMs = 8000,
   listenOptions = {},
+  oneTry = false, // yes/no questions: after one failed attempt, stop asking by voice (buttons)
 }) {
   let failures = 0;
   let silences = 0;
@@ -48,6 +49,7 @@ export async function ask({
 
   const fail = (messageKey) => {
     failures += 1;
+    if (oneTry) return { status: 'keyboard', reason: 'tapButtons' };
     if (failures >= MAX_FAILURES) return { status: 'keyboard', reason: messageKey };
     say = `${t(lang, messageKey)} ${prompt}`;
     return null;
@@ -86,6 +88,10 @@ export async function ask({
     }
 
     if (heard.status === 'silence') {
+      if (oneTry) {
+        onState({ phase: 'keyboard', messageKey: 'tapButtons' });
+        return { status: 'keyboard', reason: 'tapButtons' };
+      }
       silences += 1;
       if (silences >= 2) {
         onState({ phase: 'paused', messageKey: 'pausedPrompt' });

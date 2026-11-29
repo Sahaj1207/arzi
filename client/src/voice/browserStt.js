@@ -46,6 +46,7 @@ function listen({
   long = false,
   endPauseMs = 3000,
   maxMs = long ? 120000 : 45000,
+  acceptEarly = null, // (text) => true for a complete short answer ("yes", "haan"): stop at once
 } = {}) {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) return Promise.resolve({ status: 'unsupported', text: '' });
@@ -79,6 +80,8 @@ function listen({
         /* already stopped */
       }
       const text = finalText.trim();
+      // A one-word answer the question accepts is never "too short" or "unsure".
+      if (status === 'ok' && text && acceptEarly?.(text)) return resolve({ status, text, confidence: lastConfidence });
       if (status === 'ok') {
         if (text.length < MIN_CHARS) status = heardAnything ? 'unclear' : 'silence';
         else if (lastConfidence > 0 && lastConfidence < LOW_CONFIDENCE) status = 'unclear';
@@ -122,7 +125,11 @@ function listen({
           heardAnything = true;
           lastHeardAt = Date.now();
         }
-        onInterim(`${finalText} ${interim}`.replace(/\s+/g, ' ').trim());
+        const heardNow = `${finalText} ${interim}`.replace(/\s+/g, ' ').trim();
+        onInterim(heardNow);
+        // Short answers ("yes", "haan", "ho", "avunu"): accept as soon as recognised,
+        // even as an interim result (Android often never sends a final one for them).
+        if (!long && acceptEarly && heardNow && acceptEarly(heardNow)) finish('ok');
       };
 
       rec.onerror = (event) => {
@@ -151,6 +158,12 @@ function listen({
 
       rec.onend = () => {
         if (done) return;
+        // Android: a short word may only ever arrive as an interim result. Keep it.
+        if (!long && !finalText.trim() && interimText) {
+          finalText = interimText;
+          interimText = '';
+          return finish('ok');
+        }
         interimText = '';
         // Long answer: Chrome ended at a short pause; keep listening (the pause timer decides).
         if (long && Date.now() - started < maxMs) {

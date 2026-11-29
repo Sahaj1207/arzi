@@ -3,6 +3,11 @@
 // marked NEW in docs/telugu-review.md until the Telugu speaker checks them.
 export const UX = {
   en: {
+    crashTitle: 'Something went wrong',
+    crashBody: 'Your answers are saved. Please try again.',
+    crashRetry: 'Try again',
+    crashMyDocs: 'My documents',
+    tapButtons: 'Please tap Yes or No above. You can also tap the mic to speak again.',
     btn_yes: 'Yes',
     btn_no: 'No',
     btn_change: 'Change',
@@ -83,6 +88,11 @@ export const UX = {
     waitingAdvocate: 'An advocate is checking your notice. This page updates by itself.',
   },
   hi: {
+    crashTitle: 'कुछ गड़बड़ हो गई',
+    crashBody: 'आपके जवाब सेव हैं। कृपया फिर से कोशिश कीजिए।',
+    crashRetry: 'फिर से कोशिश करें',
+    crashMyDocs: 'मेरे दस्तावेज़',
+    tapButtons: 'कृपया ऊपर हाँ या नहीं दबाइए। दोबारा बोलने के लिए माइक भी दबा सकते हैं।',
     btn_yes: 'हाँ',
     btn_no: 'नहीं',
     btn_change: 'बदलें',
@@ -162,6 +172,11 @@ export const UX = {
     waitingAdvocate: 'एक वकील आपका नोटिस जाँच रहे हैं। यह पेज अपने-आप बदलेगा।',
   },
   mr: {
+    crashTitle: 'काहीतरी चुकले',
+    crashBody: 'तुमची उत्तरे सेव्ह आहेत. कृपया पुन्हा प्रयत्न करा.',
+    crashRetry: 'पुन्हा प्रयत्न करा',
+    crashMyDocs: 'माझी कागदपत्रे',
+    tapButtons: 'कृपया वर हो किंवा नाही दाबा. पुन्हा बोलण्यासाठी माइकही दाबू शकता.',
     btn_yes: 'हो',
     btn_no: 'नाही',
     btn_change: 'बदला',
@@ -241,6 +256,11 @@ export const UX = {
     waitingAdvocate: 'एक वकील तुमची नोटीस तपासत आहेत. हे पान आपोआप बदलेल.',
   },
   te: {
+    crashTitle: 'ఏదో పొరపాటు జరిగింది',
+    crashBody: 'మీ జవాబులు సేవ్ అయ్యాయి. దయచేసి మళ్లీ ప్రయత్నించండి.',
+    crashRetry: 'మళ్లీ ప్రయత్నించండి',
+    crashMyDocs: 'నా పత్రాలు',
+    tapButtons: 'దయచేసి పైన అవును లేదా కాదు నొక్కండి. మళ్లీ మాట్లాడడానికి మైక్ కూడా నొక్కవచ్చు.',
     btn_yes: 'అవును',
     btn_no: 'కాదు',
     btn_change: 'మార్చండి',

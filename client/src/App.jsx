@@ -11,10 +11,11 @@ import { Walkthrough, ConsentSheet } from './components/Onboarding.jsx';
 import { setRuntimeConfig } from './lib/ai.js';
 import { getAiChoice, setAiConsent, walkthroughSeen, markWalkthroughSeen } from './lib/prefs.js';
 import Home from './pages/Home.jsx';
+import ErrorBoundary, { lazyWithReload } from './components/ErrorBoundary.jsx';
 // Other screens load only when opened, so the home screen starts faster.
-const DocumentStatus = lazy(() => import('./pages/DocumentStatus.jsx'));
-const Advocate = lazy(() => import('./pages/Advocate.jsx'));
-const History = lazy(() => import('./pages/History.jsx'));
+const DocumentStatus = lazy(lazyWithReload(() => import('./pages/DocumentStatus.jsx')));
+const Advocate = lazy(lazyWithReload(() => import('./pages/Advocate.jsx')));
+const History = lazy(lazyWithReload(() => import('./pages/History.jsx')));
 
 export default function App() {
   const [config, setConfig] = useState(null);
@@ -97,12 +98,12 @@ export default function App() {
 
       <Suspense fallback={<p className="muted page-loading">…</p>}>
         <Routes>
-          <Route path="/" element={<Home lang={lang} setLang={setLang} config={config} />} />
-          <Route path="/documents/:id" element={<DocumentStatus lang={lang} config={config} />} />
-          <Route path="/history" element={<History lang={lang} />} />
-          <Route path="/advocate" element={<Advocate config={config} />} />
-          <Route path="/advocate/:id" element={<Advocate config={config} />} />
-          <Route path="*" element={<Home lang={lang} setLang={setLang} config={config} />} />
+          <Route path="/" element={<ErrorBoundary key={pathname} lang={lang}><Home lang={lang} setLang={setLang} config={config} /></ErrorBoundary>} />
+          <Route path="/documents/:id" element={<ErrorBoundary key={pathname} lang={lang}><DocumentStatus lang={lang} config={config} /></ErrorBoundary>} />
+          <Route path="/history" element={<ErrorBoundary key={pathname} lang={lang}><History lang={lang} /></ErrorBoundary>} />
+          <Route path="/advocate" element={<ErrorBoundary key={pathname} lang={lang}><Advocate config={config} /></ErrorBoundary>} />
+          <Route path="/advocate/:id" element={<ErrorBoundary key={pathname} lang={lang}><Advocate config={config} /></ErrorBoundary>} />
+          <Route path="*" element={<ErrorBoundary key={pathname} lang={lang}><Home lang={lang} setLang={setLang} config={config} /></ErrorBoundary>} />
         </Routes>
       </Suspense>
 

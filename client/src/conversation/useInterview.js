@@ -2,7 +2,7 @@
 // Implements the `io` object: ask() uses the voice loop from step 3 and, when
 // that ends in "paused" or "keyboard", waits for the user to tap or type.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { t } from '@arzi/shared';
+import { t, parseYesNo } from '@arzi/shared';
 import { runInterview } from './interview.js';
 import { ask as voiceAsk } from '../voice/ask.js';
 import { getSpeechProvider, warmUpMic, coolDownMic } from '../voice/speechProvider.js';
@@ -156,7 +156,12 @@ export function useInterview({ lang, setLang }) {
               provider: providerFor(),
               speak: speakTracked,
               signal,
-              listenOptions: long ? { long: true, endPauseMs: 3000 } : {},
+              listenOptions: long
+                ? { long: true, endPauseMs: 3000 }
+                : buttons
+                  ? { acceptEarly: (heard) => heard.split(/\s+/).length <= 4 && parseYesNo(heard) !== null }
+                  : {},
+              oneTry: Boolean(buttons), // a yes/no question: one voice try, then the buttons
               onState: (s) => !signal.aborted && patch(s),
             });
             if (r.status === 'answer') {
