@@ -1,7 +1,7 @@
-// Document family: "Affidavit (beta)", first type: NAME AFFIDAVIT ("one and the
+// Document family: "Affidavit", first type: NAME AFFIDAVIT ("one and the
 // same person"), for when a person's name is written differently on their
-// documents (e.g. Aadhaar card vs marksheet). Added 2026-11-29 as a BETA: the
-// template is pending review by a notary or an advocate.
+// documents (e.g. Aadhaar card vs marksheet). Added 2026-11-29. The template has
+// not yet been reviewed by a notary: the UI and PDF say "Prototype only".
 //
 // DATA ONLY, like money-owed.js. The affidavit wording (title, deponent details,
 // numbered declarations, verification) is a fixed, human-written skeleton in
@@ -82,21 +82,22 @@ const RELATIONS = {
 export default {
   id: 'nameAffidavit',
   type: 'affidavit', // not a notice: no amount, no other party; reviewed by a notary
-  beta: true,
+  // Not yet reviewed by a notary: a small note on the affidavit screen and PDF says so.
+  reviewed: false,
   reviewer: 'notary',
   noIdNumbers: true,
   docKind: 'affidavit_name',
   label: {
-    en: 'Name affidavit (beta)',
-    hi: 'नाम का शपथ पत्र (बीटा)',
-    mr: 'नावाचे प्रतिज्ञापत्र (बीटा)',
-    te: 'పేరు అఫిడవిట్ (బీటా)',
+    en: 'Name affidavit',
+    hi: 'नाम का शपथ पत्र',
+    mr: 'नावाचे प्रतिज्ञापत्र',
+    te: 'పేరు అఫిడవిట్',
   },
   confirm: {
-    en: 'Your name is written differently on your documents. I will make a name affidavit saying that both names are of the same person, you. It is a beta template, checked by a notary. Is that right? Say yes or no.',
-    hi: 'आपके दस्तावेज़ों में आपका नाम अलग-अलग लिखा है। मैं एक नाम का शपथ पत्र बनाऊँगी, जिसमें लिखा होगा कि दोनों नाम एक ही व्यक्ति के, यानी आपके हैं। यह बीटा टेम्पलेट है, जिसे एक नोटरी जाँचते हैं। क्या यह सही है? हाँ या ना कहिए।',
-    mr: 'तुमच्या कागदपत्रांवर तुमचे नाव वेगवेगळे लिहिले आहे. मी नावाचे प्रतिज्ञापत्र तयार करेन, ज्यात लिहिले असेल की दोन्ही नावे एकाच व्यक्तीची, म्हणजे तुमची आहेत. हा बीटा नमुना आहे, जो एक नोटरी तपासतात. हे बरोबर आहे का? हो किंवा नाही म्हणा.',
-    te: 'మీ పత్రాల్లో మీ పేరు వేర్వేరుగా ఉంది. రెండు పేర్లూ ఒకే వ్యక్తివి, అంటే మీవే అని చెప్పే పేరు అఫిడవిట్ తయారు చేస్తాను. ఇది బీటా నమూనా, ఒక నోటరీ దీన్ని పరిశీలిస్తారు. ఇది సరైనదేనా? అవును లేదా కాదు అని చెప్పండి.',
+    en: 'Your name is written differently on your documents. I will make a name affidavit saying that both names are of the same person, you. Is that right? Say yes or no.',
+    hi: 'आपके दस्तावेज़ों में आपका नाम अलग-अलग लिखा है। मैं एक नाम का शपथ पत्र बनाऊँगी, जिसमें लिखा होगा कि दोनों नाम एक ही व्यक्ति के, यानी आपके हैं। क्या यह सही है? हाँ या ना कहिए।',
+    mr: 'तुमच्या कागदपत्रांवर तुमचे नाव वेगवेगळे लिहिले आहे. मी नावाचे प्रतिज्ञापत्र तयार करेन, ज्यात लिहिले असेल की दोन्ही नावे एकाच व्यक्तीची, म्हणजे तुमची आहेत. हे बरोबर आहे का? हो किंवा नाही म्हणा.',
+    te: 'మీ పత్రాల్లో మీ పేరు వేర్వేరుగా ఉంది. రెండు పేర్లూ ఒకే వ్యక్తివి, అంటే మీవే అని చెప్పే పేరు అఫిడవిట్ తయారు చేస్తాను. ఇది సరైనదేనా? అవును లేదా కాదు అని చెప్పండి.',
   },
   roles: { fromName: 'fullName', fromAddress: 'address' },
 
@@ -481,10 +482,10 @@ export default {
 
   // Sample case: a student whose marksheet has her name without the middle name.
   sampleLabel: {
-    en: 'Try a name-affidavit sample (beta)',
-    hi: 'नाम शपथ पत्र का नमूना केस आज़माइए (बीटा)',
-    mr: 'नावाच्या प्रतिज्ञापत्राचा नमुना केस करून पाहा (बीटा)',
-    te: 'పేరు అఫిడవిట్ నమూనా కేసు ప్రయత్నించండి (బీటా)',
+    en: 'Try a name-affidavit sample',
+    hi: 'नाम शपथ पत्र का नमूना केस आज़माइए',
+    mr: 'नावाच्या प्रतिज्ञापत्राचा नमुना केस करून पाहा',
+    te: 'పేరు అఫిడవిట్ నమూనా కేసు ప్రయత్నించండి',
   },
   script: {
     en: [

@@ -3,6 +3,7 @@
 // marked NEW in docs/telugu-review.md until the Telugu speaker checks them.
 export const UX = {
   en: {
+    templateNote: 'Template not yet reviewed by a notary. Prototype only.',
     consentHelpAffidavit: 'You can also say “read again”, or tap the button below to hear the full affidavit.',
     unlockHintNotice: 'Listen to all {n} points, then say “Yes, I understood and I agree” to unlock your PDF.',
     unlockHintAffidavit: 'Listen to all {n} points, then say “Yes, I understood and I agree” to unlock your PDF and Word file.',
@@ -15,10 +16,9 @@ export const UX = {
     sentSpokenNotary: 'Your affidavit has been sent to a notary for checking. This page will update by itself.',
     approvedSpokenNotary: 'Good news. The notary has checked your affidavit. Tap the big button to hear it and give your consent.',
     changesSpokenNotary: 'The notary has asked for some changes. Please see the note on the screen.',
-    // Affidavits (beta)
+    // Affidavits
     step_reviewed_notary: 'Checked by notary (demo)',
     step_ready_print: 'Ready to print',
-    betaNote: 'Beta template, pending review by a notary or advocate.',
     downloadWord: 'Word file (.docx)',
     reviewingNotary: 'Checking notary',
     notaryReg: 'Registration',
@@ -68,6 +68,7 @@ export const UX = {
     waitingAdvocate: 'An advocate is checking your notice. This page updates by itself.',
   },
   hi: {
+    templateNote: 'यह टेम्पलेट अभी किसी नोटरी ने नहीं जाँचा है। केवल प्रोटोटाइप।',
     consentHelpAffidavit: 'आप “फिर से पढ़ो” भी बोल सकते हैं, या पूरा शपथ पत्र सुनने के लिए नीचे का बटन दबाइए।',
     unlockHintNotice: 'सभी {n} बातें सुनिए, फिर “हाँ, मैं समझ गया और सहमत हूँ” कहिए, तब आपका PDF खुलेगा।',
     unlockHintAffidavit: 'सभी {n} बातें सुनिए, फिर “हाँ, मैं समझ गया और सहमत हूँ” कहिए, तब आपका PDF और Word फ़ाइल खुलेंगे।',
@@ -82,7 +83,6 @@ export const UX = {
     changesSpokenNotary: 'नोटरी ने कुछ बदलाव माँगे हैं। कृपया स्क्रीन पर लिखा नोट देखिए।',
     step_reviewed_notary: 'नोटरी ने जाँचा (डेमो)',
     step_ready_print: 'छापने के लिए तैयार',
-    betaNote: 'बीटा टेम्पलेट, जिसे अभी किसी नोटरी या वकील द्वारा जाँचा जाना बाकी है।',
     downloadWord: 'Word फ़ाइल (.docx)',
     reviewingNotary: 'जाँचने वाले नोटरी',
     notaryReg: 'पंजीकरण',
@@ -132,6 +132,7 @@ export const UX = {
     waitingAdvocate: 'एक वकील आपका नोटिस जाँच रहे हैं। यह पेज अपने-आप बदलेगा।',
   },
   mr: {
+    templateNote: 'हा नमुना अजून नोटरीने तपासलेला नाही. फक्त प्रोटोटाइप.',
     consentHelpAffidavit: 'तुम्ही “पुन्हा वाचा” असेही म्हणू शकता, किंवा पूर्ण प्रतिज्ञापत्र ऐकण्यासाठी खालचे बटण दाबा.',
     unlockHintNotice: 'सर्व {n} मुद्दे ऐका, मग “हो, मला समजले आणि मी सहमत आहे” म्हणा, तेव्हा तुमचा PDF उघडेल.',
     unlockHintAffidavit: 'सर्व {n} मुद्दे ऐका, मग “हो, मला समजले आणि मी सहमत आहे” म्हणा, तेव्हा तुमचा PDF आणि Word फाइल उघडतील.',
@@ -146,7 +147,6 @@ export const UX = {
     changesSpokenNotary: 'नोटरीने काही बदल सुचवले आहेत. कृपया स्क्रीनवरील नोट पाहा.',
     step_reviewed_notary: 'नोटरीने तपासले (डेमो)',
     step_ready_print: 'छापण्यासाठी तयार',
-    betaNote: 'बीटा नमुना, जो अजून नोटरी किंवा वकिलांनी तपासायचा आहे.',
     downloadWord: 'Word फाइल (.docx)',
     reviewingNotary: 'तपासणारे नोटरी',
     notaryReg: 'नोंदणी',
@@ -196,6 +196,7 @@ export const UX = {
     waitingAdvocate: 'एक वकील तुमची नोटीस तपासत आहेत. हे पान आपोआप बदलेल.',
   },
   te: {
+    templateNote: 'ఈ నమూనాను ఇంకా నోటరీ పరిశీలించలేదు. ప్రోటోటైప్ మాత్రమే.',
     consentHelpAffidavit: 'మీరు “మళ్ళీ చదవండి” అని కూడా చెప్పవచ్చు, లేదా పూర్తి అఫిడవిట్ వినడానికి క్రింది బటన్ నొక్కండి.',
     unlockHintNotice: 'మొత్తం {n} అంశాలు వినండి, తర్వాత “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి, అప్పుడు మీ PDF అందుబాటులోకి వస్తుంది.',
     unlockHintAffidavit: 'మొత్తం {n} అంశాలు వినండి, తర్వాత “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి, అప్పుడు మీ PDF, Word ఫైల్ అందుబాటులోకి వస్తాయి.',
@@ -210,7 +211,6 @@ export const UX = {
     changesSpokenNotary: 'నోటరీ కొన్ని మార్పులు అడిగారు. దయచేసి స్క్రీన్‌పై ఉన్న నోట్ చూడండి.',
     step_reviewed_notary: 'నోటరీ పరిశీలించారు (డెమో)',
     step_ready_print: 'ప్రింట్‌కు సిద్ధం',
-    betaNote: 'బీటా నమూనా, ఇంకా నోటరీ లేదా న్యాయవాది పరిశీలించాల్సి ఉంది.',
     downloadWord: 'Word ఫైల్ (.docx)',
     reviewingNotary: 'పరిశీలించే నోటరీ',
     notaryReg: 'నమోదు',

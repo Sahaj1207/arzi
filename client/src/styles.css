@@ -728,8 +728,8 @@ body.has-sheet { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .dictate-btn.is-on { animation: none; } }
 .dictate-error { font-size: var(--t-note); color: var(--red); }
 
-/* ---------- Affidavits (beta) ---------- */
-.beta-note { margin: 0; padding: 10px 14px; border-radius: var(--r-md); background: var(--marigold-tint); color: #7a4f0e; font-size: var(--t-sub); }
+/* ---------- Affidavits ---------- */
+.template-note { margin: 0; padding: 10px 14px; border-radius: var(--r-md); background: var(--marigold-tint); color: #7a4f0e; font-size: var(--t-sub); }
 .alt-line { display: block; margin-top: 4px; font-size: var(--t-sub); color: var(--muted); }
 .readback-points .alt-line { font-size: var(--t-sub); }
 .next-steps { display: grid; gap: 12px; padding: 16px 18px; border-radius: var(--r-lg); background: var(--surface); }

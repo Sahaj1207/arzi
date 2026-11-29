@@ -1,4 +1,4 @@
-// "Affidavit (beta)": the name affidavit family (shared/src/families/name-affidavit.js).
+// "Affidavit": the name affidavit family (shared/src/families/name-affidavit.js).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { familyFor, LANGUAGES, isValidFieldValue } from '@arzi/shared';
@@ -88,4 +88,16 @@ test('approved affidavit: notary review on the same desk, stamp-paper print page
   const { data: notice } = await post('/documents', { userId: user, lang: 'en', kind: 'owed', fields: familyFor('owed').sample.en.fields });
   await post(`/advocate/documents/${notice.id}/approve`, {}, PIN);
   assert.equal((await fetch(`${s.base}/documents/${notice.id}/docx?userId=${user}`)).status, 404);
+});
+
+test('shown as a normal document type: no "beta" label; the template note is on the PDF', async () => {
+  for (const l of ['en', 'hi', 'mr', 'te']) {
+    assert.doesNotMatch(`${fam.label[l]} ${fam.sampleLabel[l]} ${fam.confirm[l]}`, /beta|बीटा|బీటా/i, l);
+  }
+  const user = 'affidavit-user-05';
+  const { data: doc } = await post('/demo/sample', { userId: user, lang: 'en', kind: 'nameAffidavit' });
+  const page = await fetch(`${s.base}/documents/${doc.id}/print?userId=${user}`).then((r) => r.text());
+  assert.match(page, /Template not yet reviewed by a notary\. Prototype only\./);
+  // Never on the stamp-paper page (page 1), only on page 2.
+  assert.ok(page.indexOf('Template not yet reviewed') > page.indexOf('class="page2"'));
 });

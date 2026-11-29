@@ -1,4 +1,4 @@
-// An affidavit (beta) as an HTML page for the PDF and the printable page, laid out
+// An affidavit as an HTML page for the PDF and the printable page, laid out
 // for stamp paper: page 1 leaves the top third blank (the stamp paper's printed
 // header), then the affidavit in its own language, the deponent's signature line
 // and a box for the notary's seal and signature. Page 2 (not for stamp paper)
@@ -10,10 +10,10 @@ const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 const PAGE2 = {
-  en: { title: 'For your records: do not print this page on stamp paper', summary: 'What the affidavit says', consent: 'Consent', stampHint: 'Leave this space blank: the stamp paper header goes here.' },
-  hi: { title: 'आपके रिकॉर्ड के लिए: यह पेज स्टांप पेपर पर न छापें', summary: 'शपथ पत्र में क्या लिखा है', consent: 'सहमति', stampHint: 'यह जगह खाली छोड़ें: यहाँ स्टांप पेपर का ऊपरी हिस्सा आता है।' },
-  mr: { title: 'तुमच्या नोंदीसाठी: हे पान स्टॅम्प पेपरवर छापू नका', summary: 'प्रतिज्ञापत्रात काय लिहिले आहे', consent: 'संमती', stampHint: 'ही जागा रिकामी ठेवा: इथे स्टॅम्प पेपरचा वरचा भाग येतो.' },
-  te: { title: 'మీ రికార్డుల కోసం: ఈ పేజీని స్టాంప్ పేపర్‌పై ప్రింట్ చేయకండి', summary: 'అఫిడవిట్‌లో ఏముంది', consent: 'అంగీకారం', stampHint: 'ఈ స్థలాన్ని ఖాళీగా వదలండి: ఇక్కడ స్టాంప్ పేపర్ పై భాగం వస్తుంది.' },
+  en: { note: 'Template not yet reviewed by a notary. Prototype only.', title: 'For your records: do not print this page on stamp paper', summary: 'What the affidavit says', consent: 'Consent', stampHint: 'Leave this space blank: the stamp paper header goes here.' },
+  hi: { note: 'यह टेम्पलेट अभी किसी नोटरी ने नहीं जाँचा है। केवल प्रोटोटाइप।', title: 'आपके रिकॉर्ड के लिए: यह पेज स्टांप पेपर पर न छापें', summary: 'शपथ पत्र में क्या लिखा है', consent: 'सहमति', stampHint: 'यह जगह खाली छोड़ें: यहाँ स्टांप पेपर का ऊपरी हिस्सा आता है।' },
+  mr: { note: 'हा नमुना अजून नोटरीने तपासलेला नाही. फक्त प्रोटोटाइप.', title: 'तुमच्या नोंदीसाठी: हे पान स्टॅम्प पेपरवर छापू नका', summary: 'प्रतिज्ञापत्रात काय लिहिले आहे', consent: 'संमती', stampHint: 'ही जागा रिकामी ठेवा: इथे स्टॅम्प पेपरचा वरचा भाग येतो.' },
+  te: { note: 'ఈ నమూనాను ఇంకా నోటరీ పరిశీలించలేదు. ప్రోటోటైప్ మాత్రమే.', title: 'మీ రికార్డుల కోసం: ఈ పేజీని స్టాంప్ పేపర్‌పై ప్రింట్ చేయకండి', summary: 'అఫిడవిట్‌లో ఏముంది', consent: 'అంగీకారం', stampHint: 'ఈ స్థలాన్ని ఖాళీగా వదలండి: ఇక్కడ స్టాంప్ పేపర్ పై భాగం వస్తుంది.' },
 };
 const SAVE = {
   en: 'Save as PDF', hi: 'PDF सेव करें', mr: 'PDF सेव्ह करा', te: 'PDF గా సేవ్ చేయండి',
@@ -54,7 +54,7 @@ export function affidavitHtml(doc, { print = false, nonce = '' } = {}) {
     .join('');
   const c = doc.consent;
   const consent = c
-    ? `<p>${esc(p2.consent)} / Consent: ${c.method === 'voice' ? 'given by voice' : 'given by tapping “I understood and I agree”'} (${esc(c.createdAt)} UTC, version ${c.versionNo}).</p>`
+    ? `<p>${esc(p2.consent)}${lang === 'en' ? '' : ' / Consent'}: ${c.method === 'voice' ? 'given by voice' : 'given by tapping “I understood and I agree”'} (${esc(c.createdAt)} UTC, version ${c.versionNo}).</p>`
     : '';
   const toolbar = print
     ? `<div class="toolbar no-print"><button type="button" id="save-pdf">${esc(SAVE[lang] ?? SAVE.en)}</button></div>`
@@ -91,6 +91,7 @@ export function affidavitHtml(doc, { print = false, nonce = '' } = {}) {
   .page2 ol { padding-left: 16pt; }
   .page2 li { margin-bottom: 6pt; }
   .alt { color: #555; }
+  .template-note { padding: 6pt 9pt; border: 1px solid #d9b46a; border-radius: 4pt; background: #fdf4e3; }
   footer { margin-top: 14pt; font-size: 8.5pt; color: #555; }
   @media screen {
     body { background: #f2ece1; }
@@ -115,10 +116,11 @@ ${toolbar}
 </div>
 <div class="page2" lang="${esc(lang)}">
   <h2>${esc(p2.title)}</h2>
+  <p class="template-note">${esc(p2.note)}${lang === 'en' ? '' : ` / Template not yet reviewed by a notary. Prototype only.`}</p>
   <h2>${esc(p2.summary)}</h2>
   <ol>${points}</ol>
   ${consent}
-  <footer>Document ${esc(doc.id)} · Version ${doc.version.no} · Made with Arzi (prototype, beta template pending review by a notary or advocate; not legal advice).</footer>
+  <footer>Document ${esc(doc.id)} · Version ${doc.version.no} · Made with Arzi. Template not yet reviewed by a notary. Prototype only; not legal advice.</footer>
 </div>
 ${print ? `<script${nonce ? ` nonce="${esc(nonce)}"` : ''}>document.getElementById('save-pdf').addEventListener('click', () => window.print());</script>` : ''}
 </body></html>`;

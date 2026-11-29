@@ -1,4 +1,4 @@
-// An affidavit (beta) as a Word file, so a notary can edit it before printing.
+// An affidavit as a Word file, so a notary can edit it before printing.
 // Same layout as the PDF: the top third left blank for the stamp paper's header,
 // the affidavit in its own language, the deponent's signature line, and a box for
 // the notary's seal. Only the affidavit (no read-back, no consent record).
@@ -63,7 +63,7 @@ export async function affidavitDocx(doc) {
   );
 
   const file = new Document({
-    creator: 'Arzi (beta template, pending review by a notary or advocate)',
+    creator: 'Arzi (template not yet reviewed by a notary; prototype only)',
     title: `${a.title} ${a.subtitle}`,
     sections: [{ properties: { page: { size: { width: Math.round(210 * MM), height: Math.round(297 * MM) }, margin: { top: Math.round(18 * MM), bottom: Math.round(18 * MM), left: Math.round(20 * MM), right: Math.round(20 * MM) } } }, children }],
   });

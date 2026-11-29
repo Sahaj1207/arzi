@@ -219,7 +219,7 @@ test('money owed: "no" to the promise question, and "for my work" as the payment
   assert.equal(r.fields.owedReason.text, 'my unpaid salary for August and September 2026');
 });
 
-test('affidavit (beta): the name affidavit runs from its data file in all four languages', async () => {
+test('affidavit: the name affidavit runs from its data file in all four languages', async () => {
   const { familyFor } = await import('@arzi/shared');
   const fam = familyFor('nameAffidavit');
   for (const lang of ['en', 'hi', 'mr', 'te']) {

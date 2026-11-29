@@ -4,7 +4,7 @@
 
 A person speaks their problem in **Hindi, Marathi, English or Telugu** (or a mix, like Hinglish). Arzi sorts it into one of three lanes:
 
-1. **A notice Arzi can draft:** a **security deposit** a landlord or PG owner has not returned, **money lent** to someone who has not paid it back, or any other **money owed** by a person or an organisation (a college fee refund, unpaid salary, a freelance payment, an advance or booking refund). Arzi asks the follow-up questions by voice, drafts a formal English legal notice, and an advocate reviews it. Once it's approved, Arzi reads it back point by point in the person's own language and records their spoken consent. Also in this lane, as a **beta**: an **affidavit**, starting with the **name affidavit** ("one and the same person") for a name written differently on a person's documents (for example the Aadhaar card and a marksheet). The template is **beta, pending review by a notary or advocate**.
+1. **A notice Arzi can draft:** a **security deposit** a landlord or PG owner has not returned, **money lent** to someone who has not paid it back, or any other **money owed** by a person or an organisation (a college fee refund, unpaid salary, a freelance payment, an advance or booking refund). Arzi asks the follow-up questions by voice, drafts a formal English legal notice, and an advocate reviews it. Once it's approved, Arzi reads it back point by point in the person's own language and records their spoken consent. Also in this lane: an **affidavit**, starting with the **name affidavit** ("one and the same person") for a name written differently on a person's documents (for example the Aadhaar card and a marksheet). Its template has not yet been reviewed by a notary, and the affidavit screen and PDF say so.
 2. **A problem that needs a lawyer** (property, family, a job problem that is not unpaid money, cheque bounce, consumer, anything else): Arzi drafts nothing. It writes a short case summary in the person's language and in English, saves it as a **consultation request** for the advocate, and points to **15100** (NALSA free legal aid).
 3. **Violence, threats or online fraud:** Arzi stops at once and shows **112**, **1930** (cyber crime) and **15100**.
 
@@ -123,7 +123,7 @@ All settings are optional and listed in [`.env.example`](.env.example):
 | `ADVOCATE_NAME` | `R. Mehta (demo)` | The reviewing advocate's name (in "Reviewed by Advocate …") |
 | `ADVOCATE_ENROLMENT` | `MAH/0000/2026 (sample, demo only)` | Enrolment number shown with the advocate (clearly a sample by default) |
 | `ADVOCATE_PRACTICE` | `Civil law: tenancy and money recovery` | Area of practice shown with the advocate |
-| `NOTARY_NAME` | `S. Deshpande (demo)` | Demo notary who checks affidavits (beta) |
+| `NOTARY_NAME` | `S. Deshpande (demo)` | Demo notary who checks affidavits |
 | `NOTARY_REGISTRATION` | `Notary reg. no. 0000/2026 (sample, demo only)` | Shown with the notary (a sample, marked demo) |
 | `NOTARY_AREA` | `Pune district` | Area shown with the notary |
 | `PAID_CALLS_PER_USER_PER_DAY` / `PAID_CALLS_PER_IP_PER_DAY` | `150` / `500` | Daily caps on paid AI calls |
@@ -132,9 +132,9 @@ All settings are optional and listed in [`.env.example`](.env.example):
 | `CHROMIUM_PATH` | auto | Chrome/Chromium for PDFs |
 | `PDF_ENGINE` | `auto` | `auto`, `chromium`, or `print` (browser Save as PDF; used on Render's free tier) |
 
-## Affidavit (beta): name affidavit
+## Affidavit: name affidavit
 
-**Beta template, pending review by a notary or advocate.** A story like "my name is different on my documents" goes to the **name affidavit** ([`shared/src/families/name-affidavit.js`](shared/src/families/name-affidavit.js), a data file like money owed).
+It appears as a normal document type, like the notices. A small note on the affidavit screen and on the PDF (page 2, never the stamp-paper page) says: *"Template not yet reviewed by a notary. Prototype only."* The site-wide "Prototype, not legal advice" note stays. A story like "my name is different on my documents" goes to the **name affidavit** ([`shared/src/families/name-affidavit.js`](shared/src/families/name-affidavit.js), a data file like money owed).
 
 - **Questions** (by voice, en/hi/mr/te): the affidavit's language (English, Hindi, Marathi or Telugu), the correct full name and the document it is written in, the other way it is written and in which document, any other differences (or "no"), father's or husband's name, age (18+), address, purpose (passport, college, bank…) and the place of signing. Story extraction works as for notices.
 - **No ID numbers.** Arzi never asks for Aadhaar, PAN, passport or other numbers; documents are named by type only. Numbers that look like IDs are removed from answers, the server refuses them, and the AI is told never to include them.
@@ -143,7 +143,7 @@ All settings are optional and listed in [`.env.example`](.env.example):
 - **Bilingual read-back:** each point in the citizen's language, with the same point in the affidavit's language (or English) underneath. The last point is the next step: *"Print this on stamp paper of the value your state requires, then sign it in front of a notary with your original documents. Arzi cannot notarise documents."* "Hear the affidavit in …" reads the whole affidavit in its own language.
 - **Files** (after the spoken consent): a **PDF for stamp paper** (the top third left blank for the stamp paper's header, the deponent's signature line, a box for the notary's seal; page 2, "do not print on stamp paper", holds the read-back and the consent record) and a **Word file (.docx)** so a notary can edit it.
 - **Next steps** on the document page: general guidance (*"Buy non-judicial stamp paper or an e-stamp of the value your state requires; the notary or stamp vendor can tell you the amount."*, no fixed amounts), and two paths with steps: **Get it attested by a partner notary (demo)** (no booking is made; Arzi has no partner notaries yet) or **Take it to any notary yourself**.
-- **Sample case:** "Try a name-affidavit sample (beta)": Priya Ramesh Sharma (Aadhaar card) vs Priya Sharma (10th marksheet), for a passport application.
+- **Sample case:** "Try a name-affidavit sample": Priya Ramesh Sharma (Aadhaar card) vs Priya Sharma (10th marksheet), for a passport application.
 
 ## Adding a notice family
 
@@ -192,7 +192,7 @@ What a real launch would still need:
 | Built and tested | How it was tested |
 |---|---|
 | Deposit notice and money-lent notice, end to end (interview → advocate → read-back → consent → PDF / share) | 130+ automated tests (`npm test`); sample cases in all 4 languages |
-| Affidavit (beta): the name affidavit only. Data file in 4 languages, language choice, bilingual read-back, notary (demo) review, stamp-paper PDF and Word file, next-step paths, no ID numbers | `server/test/name-affidavit.test.js`, routing and interview tests in all 4 languages; whole sample run in Chrome at 375 px and 1280 px |
+| Affidavit: the name affidavit only (template not yet reviewed by a notary). Data file in 4 languages, language choice, bilingual read-back, notary (demo) review, stamp-paper PDF and Word file, next-step paths, no ID numbers | `server/test/name-affidavit.test.js`, routing and interview tests in all 4 languages; whole sample run in Chrome at 375 px and 1280 px |
 | Money owed (other) notice family from a data file: routing (fee refund, salary, freelance, booking refund → notice; property and family → lawyer), fixed skeleton, AI facts paragraph with legal claims dropped, college fee refund sample | `server/test/money-owed.test.js`, routing and interview tests in all 4 languages (143 tests in total) |
 | Advocate desk: summary row and filters, waiting times, the citizen's own words beside the draft, dictated edits and notes (Dictate button; Wispr Flow types into the boxes) | API tests for counts and filters; `node scripts/advocate-screens.mjs` at 375 px and 1280 px; inserted text saved as a note and a new version, checked in Chrome. The Dictate button needs a real microphone, so it was not run here. |
 | My documents (open, ⋯ menu, select and delete with Undo, filters), step tracker, locked PDF/Share, share menu with WhatsApp / Copy link fallback | API tests for single delete; `node scripts/ux-screens.mjs` screenshots at 375 px and 1280 px; delete-after-Undo-time and Copy link checked by hand in Chrome |
@@ -207,7 +207,7 @@ What a real launch would still need:
 | Telugu lines added in round 3 | In `docs/telugu-review.md` under "NEW", waiting for the Telugu speaker's check |
 | Beta languages (other Sarvam languages) | Lowest priority; not built |
 | More affidavits: EWS certificate affidavit (state formats and the central format), power of attorney, rent agreements | Roadmap; each would be a data file, but needs its own legal review first |
-| Real notary partners, stamp-duty amounts by state, e-stamp purchase | Roadmap; the beta only gives general guidance |
+| Real notary partners, stamp-duty amounts by state, e-stamp purchase | Roadmap; the prototype only gives general guidance |
 | Sarvam streaming speech-to-text | Needs a server WebSocket relay; the browser's live words are shown as a preview instead (not on Android) |
 | Wispr Flow and Anthropic adapters | Not built; keys ignored (Wispr API access is by approval only) |
 | Real advocate accounts, enrolment checks, sending notices | Out of scope for the prototype (one demo advocate) |

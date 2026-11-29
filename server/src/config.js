@@ -40,7 +40,7 @@ export const config = {
   // The default enrolment number is a clearly marked SAMPLE for the prototype.
   advocateEnrolment: env('ADVOCATE_ENROLMENT') ?? 'MAH/0000/2026 (sample, demo only)',
   advocatePractice: env('ADVOCATE_PRACTICE') ?? 'Civil law: tenancy and money recovery',
-  // Fictional demo notary who checks affidavits (beta) on the same review desk.
+  // Fictional demo notary who checks affidavits on the same review desk.
   // Factual details only (Bar Council of India Rule 36 spirit): name, registration, area.
   notaryName: env('NOTARY_NAME') ?? 'S. Deshpande (demo)',
   notaryRegistration: env('NOTARY_REGISTRATION') ?? 'Notary reg. no. 0000/2026 (sample, demo only)',

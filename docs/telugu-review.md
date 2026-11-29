@@ -93,21 +93,21 @@ Added on 28 Nov 2026 for the money-lent notice, the consultation summary, the he
 
 | # | Key | English | Telugu (NEW) | OK? / correction |
 |---|---|---|---|---|
-| U1 | `consentHelpAffidavit` | You can also say “read again”, or tap the button below to hear the full affidavit. | మీరు “మళ్ళీ చదవండి” అని కూడా చెప్పవచ్చు, లేదా పూర్తి అఫిడవిట్ వినడానికి క్రింది బటన్ నొక్కండి. | |
-| U2 | `unlockHintNotice` | Listen to all {n} points, then say “Yes, I understood and I agree” to unlock your PDF. | మొత్తం {n} అంశాలు వినండి, తర్వాత “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి, అప్పుడు మీ PDF అందుబాటులోకి వస్తుంది. | |
-| U3 | `unlockHintAffidavit` | Listen to all {n} points, then say “Yes, I understood and I agree” to unlock your PDF and Word file. | మొత్తం {n} అంశాలు వినండి, తర్వాత “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి, అప్పుడు మీ PDF, Word ఫైల్ అందుబాటులోకి వస్తాయి. | |
-| U4 | `consentNowHint` | Say “Yes, I understood and I agree”, or tap the button below. | “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి, లేదా క్రింది బటన్ నొక్కండి. | |
-| U5 | `step_drafted_affidavit` | Drafted | అఫిడవిట్ తయారైంది | |
-| U6 | `status_pending_review_notary` | Sent to the notary (demo) for checking | పరిశీలన కోసం నోటరీకి పంపారు (డెమో) | |
-| U7 | `status_changes_requested_notary` | The notary asked for changes | నోటరీ మార్పులు అడిగారు | |
-| U8 | `status_approved_notary` | Checked by the notary (demo) | నోటరీ పరిశీలించారు (డెమో) | |
-| U9 | `status_consented_notary` | Checked and agreed | పరిశీలించారు, మీరు అంగీకరించారు | |
-| U10 | `sentSpokenNotary` | Your affidavit has been sent to a notary for checking. This page will update by itself. | మీ అఫిడవిట్‌ను పరిశీలన కోసం నోటరీకి పంపారు. ఈ పేజీ దానంతట అదే మారుతుంది. | |
-| U11 | `approvedSpokenNotary` | Good news. The notary has checked your affidavit. Tap the big button to hear it and give your consent. | శుభవార్త. నోటరీ మీ అఫిడవిట్‌ను పరిశీలించారు. దాన్ని విని అంగీకారం ఇవ్వడానికి పెద్ద బటన్ నొక్కండి. | |
-| U12 | `changesSpokenNotary` | The notary has asked for some changes. Please see the note on the screen. | నోటరీ కొన్ని మార్పులు అడిగారు. దయచేసి స్క్రీన్‌పై ఉన్న నోట్ చూడండి. | |
-| U13 | `step_reviewed_notary` | Checked by notary (demo) | నోటరీ పరిశీలించారు (డెమో) | |
-| U14 | `step_ready_print` | Ready to print | ప్రింట్‌కు సిద్ధం | |
-| U15 | `betaNote` | Beta template, pending review by a notary or advocate. | బీటా నమూనా, ఇంకా నోటరీ లేదా న్యాయవాది పరిశీలించాల్సి ఉంది. | |
+| U1 | `templateNote` | Template not yet reviewed by a notary. Prototype only. | ఈ నమూనాను ఇంకా నోటరీ పరిశీలించలేదు. ప్రోటోటైప్ మాత్రమే. | |
+| U2 | `consentHelpAffidavit` | You can also say “read again”, or tap the button below to hear the full affidavit. | మీరు “మళ్ళీ చదవండి” అని కూడా చెప్పవచ్చు, లేదా పూర్తి అఫిడవిట్ వినడానికి క్రింది బటన్ నొక్కండి. | |
+| U3 | `unlockHintNotice` | Listen to all {n} points, then say “Yes, I understood and I agree” to unlock your PDF. | మొత్తం {n} అంశాలు వినండి, తర్వాత “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి, అప్పుడు మీ PDF అందుబాటులోకి వస్తుంది. | |
+| U4 | `unlockHintAffidavit` | Listen to all {n} points, then say “Yes, I understood and I agree” to unlock your PDF and Word file. | మొత్తం {n} అంశాలు వినండి, తర్వాత “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి, అప్పుడు మీ PDF, Word ఫైల్ అందుబాటులోకి వస్తాయి. | |
+| U5 | `consentNowHint` | Say “Yes, I understood and I agree”, or tap the button below. | “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి, లేదా క్రింది బటన్ నొక్కండి. | |
+| U6 | `step_drafted_affidavit` | Drafted | అఫిడవిట్ తయారైంది | |
+| U7 | `status_pending_review_notary` | Sent to the notary (demo) for checking | పరిశీలన కోసం నోటరీకి పంపారు (డెమో) | |
+| U8 | `status_changes_requested_notary` | The notary asked for changes | నోటరీ మార్పులు అడిగారు | |
+| U9 | `status_approved_notary` | Checked by the notary (demo) | నోటరీ పరిశీలించారు (డెమో) | |
+| U10 | `status_consented_notary` | Checked and agreed | పరిశీలించారు, మీరు అంగీకరించారు | |
+| U11 | `sentSpokenNotary` | Your affidavit has been sent to a notary for checking. This page will update by itself. | మీ అఫిడవిట్‌ను పరిశీలన కోసం నోటరీకి పంపారు. ఈ పేజీ దానంతట అదే మారుతుంది. | |
+| U12 | `approvedSpokenNotary` | Good news. The notary has checked your affidavit. Tap the big button to hear it and give your consent. | శుభవార్త. నోటరీ మీ అఫిడవిట్‌ను పరిశీలించారు. దాన్ని విని అంగీకారం ఇవ్వడానికి పెద్ద బటన్ నొక్కండి. | |
+| U13 | `changesSpokenNotary` | The notary has asked for some changes. Please see the note on the screen. | నోటరీ కొన్ని మార్పులు అడిగారు. దయచేసి స్క్రీన్‌పై ఉన్న నోట్ చూడండి. | |
+| U14 | `step_reviewed_notary` | Checked by notary (demo) | నోటరీ పరిశీలించారు (డెమో) | |
+| U15 | `step_ready_print` | Ready to print | ప్రింట్‌కు సిద్ధం | |
 | U16 | `downloadWord` | Word file (.docx) | Word ఫైల్ (.docx) | |
 | U17 | `reviewingNotary` | Checking notary | పరిశీలించే నోటరీ | |
 | U18 | `notaryReg` | Registration | నమోదు | |
@@ -188,13 +188,13 @@ Added on 28 Nov 2026 for the money-lent notice, the consultation summary, the he
 | Summary point 5 | If they do not pay within {days} days, you can file a case to get your money. An advocate checks this notice before it is final. | {days} రోజుల్లో డబ్బు చెల్లించకపోతే, మీ డబ్బు పొందడానికి మీరు కేసు వేయవచ్చు. ఈ నోటీసు ఖరారు కావడానికి ముందు ఒక లాయర్ దీన్ని పరిశీలిస్తారు. | |
 | Sample story | I withdrew from my engineering college after the first year and asked for my fee refund of one lakh rupees, but the college has not paid me anything | మొదటి సంవత్సరం తర్వాత నేను ఇంజనీరింగ్ కాలేజీ మానేసి లక్ష రూపాయల ఫీజు తిరిగి అడిగాను, కానీ కాలేజీ ఇంకా ఏమీ ఇవ్వలేదు | |
 
-### 0a++. Name affidavit (beta): questions, labels and summary (data file `shared/src/families/`, added 29 Nov 2026)
+### 0a++. Name affidavit: questions, labels and summary (data file `shared/src/families/`, added 29 Nov 2026)
 
 | Item | English | Telugu (NEW) | OK? / correction |
 |---|---|---|---|
-| Notice name | Name affidavit (beta) | పేరు అఫిడవిట్ (బీటా) | |
-| Confirmation | Your name is written differently on your documents. I will make a name affidavit saying that both names are of the same person, you. It is a beta template, checked by a notary. Is that right? Say yes or no. | మీ పత్రాల్లో మీ పేరు వేర్వేరుగా ఉంది. రెండు పేర్లూ ఒకే వ్యక్తివి, అంటే మీవే అని చెప్పే పేరు అఫిడవిట్ తయారు చేస్తాను. ఇది బీటా నమూనా, ఒక నోటరీ దీన్ని పరిశీలిస్తారు. ఇది సరైనదేనా? అవును లేదా కాదు అని చెప్పండి. | |
-| Sample button | Try a name-affidavit sample (beta) | పేరు అఫిడవిట్ నమూనా కేసు ప్రయత్నించండి (బీటా) | |
+| Notice name | Name affidavit | పేరు అఫిడవిట్ | |
+| Confirmation | Your name is written differently on your documents. I will make a name affidavit saying that both names are of the same person, you. Is that right? Say yes or no. | మీ పత్రాల్లో మీ పేరు వేర్వేరుగా ఉంది. రెండు పేర్లూ ఒకే వ్యక్తివి, అంటే మీవే అని చెప్పే పేరు అఫిడవిట్ తయారు చేస్తాను. ఇది సరైనదేనా? అవును లేదా కాదు అని చెప్పండి. | |
+| Sample button | Try a name-affidavit sample | పేరు అఫిడవిట్ నమూనా కేసు ప్రయత్నించండి | |
 | Label `affidavitLanguage` | Affidavit language | అఫిడవిట్ భాష | |
 | Question `affidavitLanguage` | In which language should the affidavit be written: English, Hindi, Marathi or Telugu? | అఫిడవిట్ ఏ భాషలో రాయాలి: ఇంగ్లీష్, హిందీ, మరాఠీ లేదా తెలుగు? | |
 | Label `fullName` | Your correct full name | మీ సరైన పూర్తి పేరు | |

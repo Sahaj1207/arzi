@@ -134,7 +134,7 @@ export default function Advocate({ config }) {
       )}
       {config?.notary && (
         <p className="muted adv-identity">
-          Affidavits (beta): Notary (demo) {config.notary.name} · {config.notary.registration} · Area: {config.notary.area}
+          Affidavits: Notary (demo) {config.notary.name} · {config.notary.registration} · Area: {config.notary.area}
         </p>
       )}
       {id ? <Review id={id} onAuthFail={logout} /> : <DraftList onAuthFail={logout} />}
@@ -344,8 +344,8 @@ function Review({ id, onAuthFail }) {
         <h2>{parties.toName ? `${parties.fromName} → ${parties.toName}` : parties.fromName}</h2>
         {affidavit && (
           <p className="role-label">
-            Reviewing as <strong>Notary (demo)</strong>: {doc.notary?.name} · {doc.notary?.registration}. Beta template, pending review by a
-            notary or advocate. Approving checks the draft only; the citizen still signs in front of a notary.
+            Reviewing as <strong>Notary (demo)</strong>: {doc.notary?.name} · {doc.notary?.registration}. Template not yet reviewed by a notary;
+            prototype only. Approving checks the draft only; the citizen still signs in front of a notary.
           </p>
         )}
         <p className="adv-item-meta">

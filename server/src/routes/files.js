@@ -2,7 +2,7 @@
 //
 //   GET  /api/documents/:id/pdf?userId=     PDF of an approved document (owner)
 //   GET  /api/documents/:id/print?userId=   printable page (browser print-to-PDF)
-//   GET  /api/documents/:id/docx?userId=    Word file of an affidavit (beta), for a notary to edit
+//   GET  /api/documents/:id/docx?userId=    Word file of an affidavit, for a notary to edit
 //   POST /api/documents/:id/share?userId=   make a share link for WhatsApp
 //   GET  /api/shared/:token                 the shared PDF (anyone with the link)
 //
@@ -55,7 +55,7 @@ filesRouter.get('/:id/pdf', async (req, res, next) => {
   }
 });
 
-// Affidavits (beta): a Word file, so a notary can edit it before it is printed.
+// Affidavits: a Word file, so a notary can edit it before it is printed.
 filesRouter.get('/:id/docx', async (req, res, next) => {
   try {
     const row = ownedFinal(req, res);

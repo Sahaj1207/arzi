@@ -79,7 +79,7 @@ function AdvocateCard({ lang, advocate }) {
   );
 }
 
-// The checking notary (affidavits, beta): factual details only, like the advocate.
+// The checking notary (affidavits): factual details only, like the advocate.
 function NotaryCard({ lang, notary }) {
   return (
     <section className="card advocate-card" aria-labelledby="notary-card-title">
@@ -248,7 +248,7 @@ export default function DocumentStatus({ lang, config }) {
           {(doc.status === 'approved' || ready) && <small className="status-verified">{t(dl, affidavit ? 'notaryBadge' : 'verifiedBadge')}</small>}
         </span>
       </div>
-      {affidavit && <p className="beta-note">{t(dl, 'betaNote')}</p>}
+      {affidavit && <p className="template-note">{t(dl, 'templateNote')}</p>}
       {doc.status === 'pending_review' && (
         <p className="muted">{t(dl, demo.sample ? 'demoAdvocateChecking' : 'waitingAdvocate')}</p>
       )}

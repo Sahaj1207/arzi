@@ -151,7 +151,7 @@ export async function seedDemoData() {
     added++;
   }
   if (!getDocumentRow('sample-seed-affidavit-hi')) {
-    // Affidavit (beta): a name affidavit in Hindi, waiting for the demo notary.
+    // Affidavit: a name affidavit in Hindi, waiting for the demo notary.
     const aff = familyFor('nameAffidavit').sample.hi;
     await createDocument({ id: 'sample-seed-affidavit-hi', userId: SEED_USER, lang: 'hi', kind: 'nameAffidavit', isSample: true, ...aff });
     added++;

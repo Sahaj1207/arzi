@@ -24,7 +24,7 @@ import LockIcon from './LockIcon.jsx';
 export default function ReadBack({ doc, onDone, onClose }) {
   const lang = doc.language;
   const lines = doc.version.summary.split('\n').filter(Boolean);
-  // Affidavits (beta) have a bilingual read-back: "citizen's language ‖ other language".
+  // Affidavits have a bilingual read-back: "citizen's language ‖ other language".
   // Arzi speaks the citizen's line; both are shown. The full document is in its own language.
   const spoken = lines.map((line) => line.split(' ‖ ')[0]);
   const docLang = doc.docType === 'affidavit' ? doc.documentLanguage ?? 'en' : 'en';
