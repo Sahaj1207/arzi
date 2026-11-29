@@ -1,13 +1,14 @@
 // /advocate — the demo advocate's review desk (English UI, laptop or phone).
-//   PIN gate (default 1234) → list of drafts by status → open one to see what the
-//   citizen said, the details (deposit or money-lent notice), every version, and
+//   PIN gate (default 1234) → summary row (counts, also the filters) → list → open
+//   one to see the citizen's own words beside the draft, the details (deposit or money-lent notice), every version, and
 //   edit the notice. Then Approve, or Request changes with a short note (the
 //   citizen fixes by voice). "Consultation requests" lists lane-2 problems
 //   (no draft): the case summary in English and in the citizen's language.
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { fieldsFor, noticeParties, LANGUAGES, displayFieldValue, formatINR } from '@arzi/shared';
 import { advocateApi, clearPin, getPin, setPin } from '../lib/advocateApi.js';
+import DictateButton from '../components/DictateButton.jsx';
 
 const STATUS_LABEL = {
   pending_review: 'Waiting for review',
@@ -15,14 +16,35 @@ const STATUS_LABEL = {
   approved: 'Approved',
   consented: 'Approved + consent',
 };
-const TABS = [
-  ['pending_review', 'To review'],
+// The summary row: each tile is also the filter for the list below it.
+const TILES = [
+  ['pending_review', 'Waiting for review'],
   ['changes_requested', 'Changes requested'],
   ['approved', 'Approved'],
-  ['', 'All'],
   ['consult', 'Consultation requests'],
 ];
-const KIND_LABEL = { deposit: 'Deposit', loan: 'Money lent' };
+const KIND_LABEL = { deposit: 'Deposit notice', loan: 'Money-lent notice' };
+
+// "2 h", "3 d": how long since a time stored by SQLite (UTC).
+function ago(sqlTime, now = Date.now()) {
+  const mins = Math.max(0, Math.round((now - new Date(`${sqlTime.replace(' ', 'T')}Z`).getTime()) / 60000));
+  if (mins < 1) return 'just now';
+  if (mins < 60) return `${mins} min`;
+  const hours = Math.round(mins / 60);
+  if (hours < 24) return `${hours} h`;
+  return `${Math.round(hours / 24)} d`;
+}
+// What the time on a row means, by status.
+const waitLabel = (d) =>
+  ago(d.updatedAt) === 'just now'
+    ? d.status === 'pending_review'
+      ? 'New'
+      : 'Just now'
+    : d.status === 'pending_review'
+    ? `Waiting ${ago(d.updatedAt)}`
+    : d.status === 'changes_requested'
+      ? `With the citizen ${ago(d.updatedAt)}`
+      : `Approved ${ago(d.updatedAt)} ago`;
 const CATEGORY_LABEL = {
   property: 'Property or land',
   family: 'Family matter',
@@ -160,17 +182,22 @@ function PinGate({ onOk, demoPin }) {
 }
 
 function DraftList({ onAuthFail }) {
-  const [tab, setTab] = useState('pending_review');
+  const [tab, setTab] = useState('pending_review'); // a tile key, or '' for all notices
   const [items, setItems] = useState(null);
+  const [counts, setCounts] = useState(null);
 
   useEffect(() => {
     let stopped = false;
     let timer;
     const load = async () => {
-      const r = await advocateApi(tab === 'consult' ? '/consultations' : `/documents${tab ? `?status=${tab}` : ''}`);
+      const [r, c] = await Promise.all([
+        advocateApi(tab === 'consult' ? '/consultations' : `/documents${tab ? `?status=${tab}` : ''}`),
+        advocateApi('/summary'),
+      ]);
       if (stopped) return;
-      if (r.status === 401 || r.status === 429) return onAuthFail();
+      if ([r.status, c.status].some((x) => x === 401 || x === 429)) return onAuthFail();
       if (r.ok) setItems(r.data);
+      if (c.ok) setCounts(c.data);
       timer = setTimeout(load, 10000); // new drafts appear without reloading
     };
     setItems(null);
@@ -181,50 +208,74 @@ function DraftList({ onAuthFail }) {
     };
   }, [tab, onAuthFail]);
 
+  const title = tab === '' ? 'All notices' : TILES.find(([k]) => k === tab)?.[1];
+
   return (
     <>
-      <div className="tabs" role="tablist">
-        {TABS.map(([key, label]) => (
+      <div className="adv-tiles" role="tablist" aria-label="Filter">
+        {TILES.map(([key, label]) => (
           <button
-            key={key || 'all'}
+            key={key}
             type="button"
             role="tab"
             aria-selected={tab === key}
-            className={`tab ${tab === key ? 'tab-on' : ''}`}
+            className={`adv-tile adv-tile-${key} ${tab === key ? 'is-on' : ''}`}
             onClick={() => setTab(key)}
           >
-            {label}
+            <span className="adv-tile-count">{counts ? counts[key] : '–'}</span>
+            <span className="adv-tile-label">{label}</span>
           </button>
         ))}
       </div>
 
+      <div className="adv-list-head">
+        <h2>{title}</h2>
+        {tab !== '' && tab !== 'consult' && (
+          <button type="button" className="btn btn-link" onClick={() => setTab('')}>
+            Show all notices
+          </button>
+        )}
+      </div>
+
       {items === null && <p className="muted">Loading…</p>}
-      {items?.length === 0 && <p className="muted">Nothing here.</p>}
+      {items?.length === 0 && <p className="muted adv-empty">Nothing here right now.</p>}
 
       {tab === 'consult' ? (
-        <ul className="adv-list">
-          {items?.map((c) => (
-            <ConsultItem key={c.id} c={c} />
-          ))}
-        </ul>
+        items?.length > 0 && (
+          <ul className="adv-list">
+            {items.map((c) => (
+              <ConsultItem key={c.id} c={c} />
+            ))}
+          </ul>
+        )
       ) : (
-        <ul className="adv-list">
-          {items?.map((d) => (
-            <li key={d.id}>
-              <Link className="adv-item" to={`/advocate/${d.id}`}>
-                <span className="adv-item-main">
-                  {d.from} → {d.to}
-                </span>
-                <span className="adv-item-amount">{d.amount ? formatINR(d.amount) : ''}</span>
-                <span className="muted">
-                  <span className="chip">{KIND_LABEL[d.noticeKind]}</span>
-                  <span className={`chip chip-${d.status}`}>{STATUS_LABEL[d.status] ?? d.status}</span> v{d.version} ·{' '}
-                  {langName(d.language)} · {when(d.updatedAt)}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        items?.length > 0 && (
+          <ul className="adv-list">
+            {items.map((d) => (
+              <li key={d.id}>
+                <Link className="adv-item" to={`/advocate/${d.id}`}>
+                  <span className="adv-item-main">
+                    {d.from} → {d.to}
+                  </span>
+                  <span className="adv-item-amount">{d.amount ? formatINR(d.amount) : ''}</span>
+                  <span className="adv-item-meta">
+                    {tab === '' && <span className={`chip chip-${d.status}`}>{STATUS_LABEL[d.status] ?? d.status}</span>}
+                    <span>{KIND_LABEL[d.noticeKind]}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{langName(d.language)}</span>
+                    {d.version > 1 && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>v{d.version}</span>
+                      </>
+                    )}
+                  </span>
+                  <span className={`adv-item-wait ${d.status === 'pending_review' ? 'is-waiting' : ''}`}>{waitLabel(d)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )
       )}
     </>
   );
@@ -239,6 +290,9 @@ function Review({ id, onAuthFail }) {
   const [viewNo, setViewNo] = useState(null); // older version being viewed
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const noticeRef = useRef(null);
+  const summaryRef = useRef(null);
+  const noteRef = useRef(null);
 
   const load = useCallback(async () => {
     const r = await advocateApi(`/documents/${id}`);
@@ -273,141 +327,177 @@ function Review({ id, onAuthFail }) {
     navigate('/advocate');
   };
 
+  const parties = noticeParties(doc.noticeKind, doc.fields);
+  // The citizen's own words: the story, then every answer they gave (not Arzi's questions).
+  const answers = doc.transcript.filter((e) => e.a && e.a.trim());
+
   return (
     <article className="review">
       <Link to="/advocate" className="btn btn-link">
-        ← All drafts
+        ‹ All drafts
       </Link>
       <header>
         <h2>
-          {noticeParties(doc.noticeKind, doc.fields).fromName} → {noticeParties(doc.noticeKind, doc.fields).toName}
+          {parties.fromName} → {parties.toName}
         </h2>
-        <p className="muted">
-          <span className="chip">{KIND_LABEL[doc.noticeKind]}</span>
-          <span className={`chip chip-${doc.status}`}>{STATUS_LABEL[doc.status]}</span> Version {doc.version.no} ·
-          Citizen language: {langName(doc.language)} · Received {when(doc.createdAt)}
+        <p className="adv-item-meta">
+          <span className={`chip chip-${doc.status}`}>{STATUS_LABEL[doc.status]}</span>
+          <span>{KIND_LABEL[doc.noticeKind]}</span>
+          <span aria-hidden="true">·</span>
+          <span>{parties.amount ? formatINR(parties.amount) : '—'}</span>
+          <span aria-hidden="true">·</span>
+          <span>{langName(doc.language)}</span>
+          <span aria-hidden="true">·</span>
+          <span>Version {doc.version.no}</span>
+          <span aria-hidden="true">·</span>
+          <span>Received {when(doc.createdAt)}</span>
         </p>
       </header>
 
-      <section>
-        <h3>What the citizen said</h3>
-        <blockquote lang={doc.language}>{doc.problem || '—'}</blockquote>
-      </section>
-
-      <section>
-        <h3>Details (confirmed by the citizen)</h3>
-        <dl className="facts">
-          {fieldsFor(doc.noticeKind).map((f) => (
-            <div key={f.id}>
-              <dt>{f.advocateLabel}</dt>
-              <dd lang={doc.language}>{displayFieldValue(f, doc.fields[f.id], 'en') || '—'}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <details className="transcript-log">
-        <summary>Full conversation ({doc.transcript.length} answers)</summary>
-        <ol>
-          {doc.transcript.map((e, i) => (
-            <li key={i}>
-              <span className="muted">Arzi: {e.q}</span>
-              <br />
-              <strong lang={doc.language}>{e.a}</strong>
-              {e.via === 'keyboard' && <span className="chip">typed</span>}
-            </li>
-          ))}
-        </ol>
-      </details>
-
-      {doc.reviews.length > 0 && (
-        <section>
-          <h3>Earlier decisions</h3>
-          <ul>
-            {doc.reviews.map((r, i) => (
-              <li key={i}>
-                {r.action === 'approve' ? 'Approved' : 'Changes requested'} · {when(r.createdAt)}
-                {r.note && <>: “{r.note}”</>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <section>
-        <h3>Versions</h3>
-        <div className="versions">
-          {doc.versions.map((v) => (
-            <button
-              key={v.no}
-              type="button"
-              className={`tab ${(viewNo ?? doc.version.no) === v.no ? 'tab-on' : ''}`}
-              onClick={() => setViewNo(v.no === doc.version.no ? null : v.no)}
-            >
-              v{v.no} · {v.author}
-            </button>
-          ))}
-        </div>
-      </section>
-
-      {older ? (
-        <section>
-          <h3>Version {older.no} (read only)</h3>
-          <pre className="notice-text">{older.notice}</pre>
-          <pre className="notice-text" lang={doc.language}>{older.summary}</pre>
-        </section>
-      ) : (
-        <>
-          <section>
-            <h3>Legal notice {pending ? '(you can edit)' : ''}</h3>
-            <textarea
-              className="editor"
-              value={notice}
-              onChange={(e) => setNotice(e.target.value)}
-              readOnly={!pending}
-              rows={24}
-              spellCheck
-            />
-            <p className="muted">“Reviewed by Advocate {doc.advocateName}” is added automatically when you approve.</p>
-          </section>
-          <section>
-            <h3>Plain-language summary for the citizen ({langName(doc.language)})</h3>
-            <textarea
-              className="editor"
-              value={summary}
-              onChange={(e) => setSummary(e.target.value)}
-              readOnly={!pending}
-              rows={7}
-              lang={doc.language}
-            />
-          </section>
-        </>
-      )}
-
-      {pending && (
-        <section className="decide">
-          <label htmlFor="note">Note for the citizen (needed for “Request changes”)</label>
-          <textarea
-            id="note"
-            className="editor"
-            rows={3}
-            maxLength={1000}
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            placeholder="e.g. Please confirm the exact date you moved out."
-          />
-          {message && <p className="keyboard-error" role="alert">{message}</p>}
-          <div className="decide-buttons">
-            <button type="button" className="btn btn-primary btn-big" disabled={busy} onClick={() => decide('approve')}>
-              {edited ? 'Save edits and approve' : 'Approve'}
-            </button>
-            <button type="button" className="btn btn-big btn-warn" disabled={busy} onClick={() => decide('request-changes')}>
-              Request changes
-            </button>
+      <div className="review-grid">
+        {/* Left: what the citizen actually said, in their own words and language. */}
+        <aside className="review-source" aria-labelledby="source-title">
+          <h3 id="source-title">The citizen’s own words ({langName(doc.language)})</h3>
+          <div className="source-card">
+            {doc.problem && (
+              <blockquote lang={doc.language} className="source-story">
+                {doc.problem}
+              </blockquote>
+            )}
+            {answers.length > 0 && (
+              <ol className="source-answers">
+                {answers.map((e, i) => (
+                  <li key={i}>
+                    <span className="source-q">{e.q}</span>
+                    <span className="source-a" lang={doc.language}>
+                      {e.a}
+                      {e.via === 'keyboard' && <span className="chip">typed</span>}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            )}
+            {!doc.problem && answers.length === 0 && <p className="muted">No recorded words (sample or typed case).</p>}
           </div>
+
+          <h3>Details (confirmed by the citizen)</h3>
+          <dl className="facts">
+            {fieldsFor(doc.noticeKind).map((f) => (
+              <div key={f.id}>
+                <dt>{f.advocateLabel}</dt>
+                <dd lang={doc.language}>{displayFieldValue(f, doc.fields[f.id], 'en') || '—'}</dd>
+              </div>
+            ))}
+          </dl>
+
+          {doc.reviews.length > 0 && (
+            <>
+              <h3>Earlier decisions</h3>
+              <ul className="source-card decisions">
+                {doc.reviews.map((r, i) => (
+                  <li key={i}>
+                    {r.action === 'approve' ? 'Approved' : 'Changes requested'} · {when(r.createdAt)}
+                    {r.note && <>: “{r.note}”</>}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </aside>
+
+        {/* Right: the draft, editable by typing, Dictate, or Wispr Flow. */}
+        <section className="review-draft" aria-labelledby="draft-title">
+          {doc.versions.length > 1 && (
+            <div className="versions" role="tablist" aria-label="Versions">
+              {doc.versions.map((v) => (
+                <button
+                  key={v.no}
+                  type="button"
+                  className={`tab ${(viewNo ?? doc.version.no) === v.no ? 'tab-on' : ''}`}
+                  onClick={() => setViewNo(v.no === doc.version.no ? null : v.no)}
+                >
+                  v{v.no} · {v.author}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {older ? (
+            <>
+              <h3 id="draft-title">Version {older.no} (read only)</h3>
+              <pre className="notice-text">{older.notice}</pre>
+              <pre className="notice-text" lang={doc.language}>{older.summary}</pre>
+            </>
+          ) : (
+            <>
+              <div className="field-head">
+                <h3 id="draft-title">Legal notice {pending ? '(you can edit)' : ''}</h3>
+                {pending && <DictateButton target={noticeRef} />}
+              </div>
+              <textarea
+                ref={noticeRef}
+                className="editor editor-notice"
+                aria-labelledby="draft-title"
+                value={notice}
+                onChange={(e) => setNotice(e.target.value)}
+                readOnly={!pending}
+                rows={22}
+                spellCheck
+                autoCorrect="on"
+                autoCapitalize="sentences"
+              />
+              <p className="muted field-note">“Reviewed by Advocate {doc.advocateName}” is added automatically when you approve.</p>
+
+              <div className="field-head">
+                <h3 id="summary-title">Plain-language summary for the citizen ({langName(doc.language)})</h3>
+                {pending && doc.language === 'en' && <DictateButton target={summaryRef} />}
+              </div>
+              <textarea
+                ref={summaryRef}
+                className="editor"
+                aria-labelledby="summary-title"
+                value={summary}
+                onChange={(e) => setSummary(e.target.value)}
+                readOnly={!pending}
+                rows={7}
+                lang={doc.language}
+              />
+            </>
+          )}
+
+          {pending && (
+            <div className="decide">
+              <div className="field-head">
+                <label htmlFor="note">Note for the citizen (needed for “Request changes”)</label>
+                <DictateButton target={noteRef} />
+              </div>
+              <textarea
+                id="note"
+                ref={noteRef}
+                className="editor"
+                rows={3}
+                maxLength={1000}
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                placeholder="Say or type it, e.g. Please confirm the exact date you moved out."
+                spellCheck
+                autoCapitalize="sentences"
+              />
+              <p className="muted field-note">Click in any box and speak with Wispr Flow, or use Dictate. Arzi reads this note aloud to the citizen.</p>
+              {message && <p className="keyboard-error" role="alert">{message}</p>}
+              <div className="decide-buttons">
+                <button type="button" className="btn btn-primary btn-big" disabled={busy} onClick={() => decide('approve')}>
+                  {edited ? 'Save edits and approve' : 'Approve'}
+                </button>
+                <button type="button" className="btn btn-big btn-warn" disabled={busy} onClick={() => decide('request-changes')}>
+                  Request changes
+                </button>
+              </div>
+            </div>
+          )}
+          {!pending && message && <p className="keyboard-error">{message}</p>}
         </section>
-      )}
-      {!pending && message && <p className="keyboard-error">{message}</p>}
+      </div>
     </article>
   );
 }

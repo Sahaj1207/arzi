@@ -105,8 +105,17 @@ advocateRouter.post('/login', (_req, res) => res.json({ ok: true, advocateName: 
 
 advocateRouter.get('/documents', (req, res) => {
   const { status } = req.query;
-  const rows = listDocs.all().filter((r) => !status || r.status === status);
-  res.json(rows.map(listItem));
+  // "approved" includes notices the citizen has since agreed to (consented).
+  const match = (r) => !status || r.status === status || (status === 'approved' && r.status === 'consented');
+  res.json(listDocs.all().filter(match).map(listItem));
+});
+
+// Counts for the summary row at the top of the desk.
+advocateRouter.get('/summary', (_req, res) => {
+  const counts = { pending_review: 0, changes_requested: 0, approved: 0, consult: 0 };
+  for (const r of listDocs.all()) counts[r.status === 'consented' ? 'approved' : r.status] += 1;
+  counts.consult = listConsultations.all().length;
+  res.json(counts);
 });
 
 advocateRouter.get('/documents/:id', (req, res) => {

@@ -161,6 +161,7 @@ What a real launch would still need:
 | Built and tested | How it was tested |
 |---|---|
 | Deposit notice and money-lent notice, end to end (interview → advocate → read-back → consent → PDF / share) | 130+ automated tests (`npm test`); sample cases in all 4 languages |
+| Advocate desk: summary row and filters, waiting times, the citizen's own words beside the draft, dictated edits and notes (Dictate button; Wispr Flow types into the boxes) | API tests for counts and filters; `node scripts/advocate-screens.mjs` at 375 px and 1280 px; inserted text saved as a note and a new version, checked in Chrome. The Dictate button needs a real microphone, so it was not run here. |
 | My documents (open, ⋯ menu, select and delete with Undo, filters), step tracker, locked PDF/Share, share menu with WhatsApp / Copy link fallback | API tests for single delete; `node scripts/ux-screens.mjs` screenshots at 375 px and 1280 px; delete-after-Undo-time and Copy link checked by hand in Chrome |
 | Three lanes: notices, consultation requests, helplines | Unit and API tests; voice test scenarios |
 | Sarvam path by voice (fake microphone, real Sarvam): deposit, loan and out-of-scope stories in Hindi, English and Hinglish | `npm run test:voice`: 9/9 passed on 28 Nov 2026, 55–144 s each (needs `SARVAM_API_KEY` and Chrome; spends a few credits) |
