@@ -93,71 +93,90 @@ Added on 28 Nov 2026 for the money-lent notice, the consultation summary, the he
 
 | # | Key | English | Telugu (NEW) | OK? / correction |
 |---|---|---|---|---|
-| U1 | `certificateInfo` | Arzi cannot issue certificates. EWS, income and caste certificates are issued by your tehsil, taluka or local government office. An EWS affidavit is coming soon to Arzi. | అర్జీ ధృవీకరణ పత్రాలు ఇవ్వలేదు. EWS, ఆదాయ, కుల ధృవీకరణ పత్రాలు మీ తహసీల్ లేదా స్థానిక ప్రభుత్వ కార్యాలయం ఇస్తుంది. EWS అఫిడవిట్ త్వరలో అర్జీలో వస్తుంది. | |
-| U2 | `certificateNameAsk` | If your name is written differently on any of your documents, I can make a name affidavit for you now. Is your name written differently? Say yes or no. If you say no, I can save a short case summary for an advocate. | మీ ఏదైనా పత్రంలో మీ పేరు వేరుగా ఉంటే, ఇప్పుడే మీ కోసం పేరు అఫిడవిట్ తయారు చేయగలను. మీ పేరు ఎక్కడైనా వేరుగా ఉందా? అవును లేదా కాదు అని చెప్పండి. కాదు అంటే, న్యాయవాది కోసం ఒక చిన్న సారాంశం సేవ్ చేయగలను. | |
-| U3 | `cat_certificate` | Certificate (EWS, income, caste) | ధృవీకరణ పత్రం (EWS, ఆదాయం, కులం) | |
-| U4 | `templateNote` | Template not yet reviewed by a notary. Prototype only. | ఈ నమూనాను ఇంకా నోటరీ పరిశీలించలేదు. ప్రోటోటైప్ మాత్రమే. | |
-| U5 | `consentHelpAffidavit` | You can also say “read again”, or tap the button below to hear the full affidavit. | మీరు “మళ్ళీ చదవండి” అని కూడా చెప్పవచ్చు, లేదా పూర్తి అఫిడవిట్ వినడానికి క్రింది బటన్ నొక్కండి. | |
-| U6 | `unlockHintNotice` | Listen to or read all {n} points, then say “Yes, I understood and I agree” or tap the button below to unlock your PDF. | మొత్తం {n} అంశాలు వినండి లేదా చదవండి, తర్వాత “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి లేదా క్రింది బటన్ నొక్కండి, అప్పుడు మీ PDF అందుబాటులోకి వస్తుంది. | |
-| U7 | `unlockHintAffidavit` | Listen to or read all {n} points, then say “Yes, I understood and I agree” or tap the button below to unlock your PDF and Word file. | మొత్తం {n} అంశాలు వినండి లేదా చదవండి, తర్వాత “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి లేదా క్రింది బటన్ నొక్కండి, అప్పుడు మీ PDF, Word ఫైల్ అందుబాటులోకి వస్తాయి. | |
-| U8 | `consentNowHint` | Say “Yes, I understood and I agree”, or tap the button below. | “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి, లేదా క్రింది బటన్ నొక్కండి. | |
-| U9 | `step_drafted_affidavit` | Drafted | అఫిడవిట్ తయారైంది | |
-| U10 | `status_pending_review_notary` | Sent to the notary (demo) for checking | పరిశీలన కోసం నోటరీకి పంపారు (డెమో) | |
-| U11 | `status_changes_requested_notary` | The notary asked for changes | నోటరీ మార్పులు అడిగారు | |
-| U12 | `status_approved_notary` | Checked by the notary (demo) | నోటరీ పరిశీలించారు (డెమో) | |
-| U13 | `status_consented_notary` | Checked and agreed | పరిశీలించారు, మీరు అంగీకరించారు | |
-| U14 | `sentSpokenNotary` | Your affidavit has been sent to a notary for checking. This page will update by itself. | మీ అఫిడవిట్‌ను పరిశీలన కోసం నోటరీకి పంపారు. ఈ పేజీ దానంతట అదే మారుతుంది. | |
-| U15 | `approvedSpokenNotary` | Good news. The notary has checked your affidavit. Tap the big button to hear it and give your consent. | శుభవార్త. నోటరీ మీ అఫిడవిట్‌ను పరిశీలించారు. దాన్ని విని అంగీకారం ఇవ్వడానికి పెద్ద బటన్ నొక్కండి. | |
-| U16 | `changesSpokenNotary` | The notary has asked for some changes. Please see the note on the screen. | నోటరీ కొన్ని మార్పులు అడిగారు. దయచేసి స్క్రీన్‌పై ఉన్న నోట్ చూడండి. | |
-| U17 | `step_reviewed_notary` | Checked by notary (demo) | నోటరీ పరిశీలించారు (డెమో) | |
-| U18 | `step_ready_print` | Ready to print | ప్రింట్‌కు సిద్ధం | |
-| U19 | `downloadWord` | Word file (.docx) | Word ఫైల్ (.docx) | |
-| U20 | `reviewingNotary` | Checking notary | పరిశీలించే నోటరీ | |
-| U21 | `notaryReg` | Registration | నమోదు | |
-| U22 | `notaryArea` | Area | ప్రాంతం | |
-| U23 | `notaryBadge` | Checked by a notary (demo) | నోటరీ పరిశీలించారు (డెమో) | |
-| U24 | `affidavitHeading` | Affidavit ({lang}) | అఫిడవిట్ ({lang}) | |
-| U25 | `affidavitIntro` | Here is the full affidavit, in {lang}. | ఇదిగో పూర్తి అఫిడవిట్, {lang}లో. | |
-| U26 | `hearAffidavit` | Hear the affidavit in {lang} | అఫిడవిట్‌ను {lang}లో వినండి | |
-| U27 | `copyFailed` | Could not copy. Press and hold the link above to copy it. | కాపీ కాలేదు. పైన ఉన్న లింక్‌ను నొక్కి పట్టి కాపీ చేయండి. | |
-| U28 | `chip_pending_review` | Waiting for review | పరిశీలన కోసం | |
-| U29 | `chip_changes_requested` | Changes needed | మార్పులు కావాలి | |
-| U30 | `chip_approved` | Approved | ఆమోదించబడింది | |
-| U31 | `chip_consented` | Ready | సిద్ధం | |
-| U32 | `filterAll` | All | అన్నీ | |
-| U33 | `filterAction` | Needs action | మీరు చేయాల్సినవి | |
-| U34 | `filterReady` | Ready | సిద్ధం | |
-| U35 | `emptyTitle` | No documents yet | ఇంకా పత్రాలు లేవు | |
-| U36 | `emptyBody` | Speak your problem and Arzi will make a notice for an advocate to review. | మీ సమస్య చెప్పండి, అర్జీ ఒక నోటీసు తయారు చేస్తుంది, దాన్ని ఒక న్యాయవాది పరిశీలిస్తారు. | |
-| U37 | `emptyFiltered` | Nothing here right now. | ప్రస్తుతం ఇక్కడ ఏమీ లేదు. | |
-| U38 | `moreActions` | More actions | మరిన్ని ఎంపికలు | |
-| U39 | `share` | Share | షేర్ చేయండి | |
-| U40 | `copyLink` | Copy link | లింక్ కాపీ చేయండి | |
-| U41 | `linkCopied` | Link copied | లింక్ కాపీ అయింది | |
-| U42 | `shareTitle` | Share the notice | నోటీసును షేర్ చేయండి | |
-| U43 | `deleteOne` | Delete | తొలగించండి | |
-| U44 | `select` | Select | ఎంచుకోండి | |
-| U45 | `selectedCount` | {n} selected | {n} ఎంచుకున్నారు | |
-| U46 | `deleteSelected` | Delete ({n}) | తొలగించండి ({n}) | |
-| U47 | `deleteOneTitle` | Delete this document? | ఈ పత్రాన్ని తొలగించాలా? | |
-| U48 | `deleteManyTitle` | Delete {n} documents? | {n} పత్రాలను తొలగించాలా? | |
-| U49 | `deleteSomeBody` | They are removed from Arzi with their recordings and PDFs. You can undo for 5 seconds. | రికార్డింగ్‌లు, PDFలతో సహా ఇవి అర్జీ నుండి తొలగించబడతాయి. 5 సెకన్ల వరకు మీరు దీన్ని వెనక్కి తీసుకోవచ్చు. | |
-| U50 | `toastDeleted` | Deleted | తొలగించబడింది | |
-| U51 | `toastDeletedN` | {n} deleted | {n} తొలగించబడ్డాయి | |
-| U52 | `undo` | Undo | వెనక్కి | |
-| U53 | `pdfReady` | PDF ready | PDF సిద్ధంగా ఉంది | |
-| U54 | `back` | Back | వెనక్కి | |
-| U55 | `lockedHint` | Listen and agree first to unlock your PDF | మీ PDF కోసం ముందు విని అంగీకరించండి | |
-| U56 | `step_drafted` | Drafted | నోటీసు తయారైంది | |
-| U57 | `step_reviewed` | Reviewed by advocate | న్యాయవాది పరిశీలించారు | |
-| U58 | `step_agreed` | You agreed | మీరు అంగీకరించారు | |
-| U59 | `step_ready` | Ready to send | పంపడానికి సిద్ధం | |
-| U60 | `stepsLabel` | Progress | పురోగతి | |
-| U61 | `stepDone` | done | పూర్తయింది | |
-| U62 | `stepNow` | current step | ప్రస్తుత దశ | |
-| U63 | `deleteAllLink` | Delete all my documents | నా అన్ని పత్రాలను తొలగించండి | |
-| U64 | `listenAgain` | Listen again | మళ్ళీ వినండి | |
-| U65 | `waitingAdvocate` | An advocate is checking your notice. This page updates by itself. | ఒక న్యాయవాది మీ నోటీసును పరిశీలిస్తున్నారు. ఈ పేజీ దానంతట అదే మారుతుంది. | |
+| U1 | `advocateDeskLink` | Advocate desk (demo) | న్యాయవాది డెస్క్ (డెమో) | |
+| U2 | `btn_skip` | Skip | దాటవేయండి | |
+| U3 | `crashTitle` | Something went wrong | ఏదో పొరపాటు జరిగింది | |
+| U4 | `crashBody` | Your answers are saved. Please try again. | మీ జవాబులు సేవ్ అయ్యాయి. దయచేసి మళ్లీ ప్రయత్నించండి. | |
+| U5 | `crashRetry` | Try again | మళ్లీ ప్రయత్నించండి | |
+| U6 | `crashMyDocs` | My documents | నా పత్రాలు | |
+| U7 | `tapButtons` | Please tap Yes or No above. You can also tap the mic to speak again. | దయచేసి పైన అవును లేదా కాదు నొక్కండి. మళ్లీ మాట్లాడడానికి మైక్ కూడా నొక్కవచ్చు. | |
+| U8 | `btn_yes` | Yes | అవును | |
+| U9 | `btn_no` | No | కాదు | |
+| U10 | `btn_change` | Change | మార్చండి | |
+| U11 | `choiceLabel` | What do you want to make? | మీరు ఏమి తయారు చేయాలనుకుంటున్నారు? | |
+| U12 | `choiceNotice` | Draft a legal notice | లీగల్ నోటీసు తయారు చేయండి | |
+| U13 | `choiceNoticeSub` | Deposit, money lent, fees or refund, other money owed | డిపాజిట్, అప్పుగా ఇచ్చిన డబ్బు, ఫీజు లేదా రీఫండ్, ఇతర బాకీ | |
+| U14 | `choiceAffidavit` | Draft an affidavit (for notary) | అఫిడవిట్ తయారు చేయండి (నోటరీ కోసం) | |
+| U15 | `choiceAffidavitSub` | Name affidavit: your name is written differently on documents | పేరు అఫిడవిట్: పత్రాలలో మీ పేరు వేరుగా ఉంది | |
+| U16 | `choiceUnsure` | Not sure? Just speak | ఖచ్చితంగా తెలియదా? మాట్లాడండి | |
+| U17 | `greetingNotice` | Let us make your legal notice. Tell me in your own words who owes you money and why: a deposit, money you lent, a fee or refund, or anything else. Tap the mic when you are done. | మీ లీగల్ నోటీసు తయారు చేద్దాం. మీ మాటల్లో చెప్పండి, ఎవరు మీ డబ్బు ఇవ్వలేదు, ఎందుకు: డిపాజిట్, అప్పుగా ఇచ్చిన డబ్బు, ఫీజు లేదా రీఫండ్, లేదా ఇంకేదైనా. పూర్తయ్యాక మైక్ నొక్కండి. | |
+| U18 | `chosenAffidavit` | Let us make your name affidavit. I will ask a few short questions, one at a time. | మీ పేరు అఫిడవిట్ తయారు చేద్దాం. ఒక్కొక్కటిగా కొన్ని చిన్న ప్రశ్నలు అడుగుతాను. | |
+| U19 | `amountLarge` | That is a large amount: {value} rupees. Please check it once more. Is it right? Say yes or no. | ఇది పెద్ద మొత్తం: {value} రూపాయలు. దయచేసి మళ్లీ ఒకసారి చూడండి. ఇది సరైనదేనా? అవును లేదా కాదు అని చెప్పండి. | |
+| U20 | `certificateInfo` | Arzi cannot issue certificates. EWS, income and caste certificates are issued by your tehsil, taluka or local government office. An EWS affidavit is coming soon to Arzi. | అర్జీ ధృవీకరణ పత్రాలు ఇవ్వలేదు. EWS, ఆదాయ, కుల ధృవీకరణ పత్రాలు మీ తహసీల్ లేదా స్థానిక ప్రభుత్వ కార్యాలయం ఇస్తుంది. EWS అఫిడవిట్ త్వరలో అర్జీలో వస్తుంది. | |
+| U21 | `certificateNameAsk` | If your name is written differently on any of your documents, I can make a name affidavit for you now. Is your name written differently? Say yes or no. If you say no, I can save a short case summary for an advocate. | మీ ఏదైనా పత్రంలో మీ పేరు వేరుగా ఉంటే, ఇప్పుడే మీ కోసం పేరు అఫిడవిట్ తయారు చేయగలను. మీ పేరు ఎక్కడైనా వేరుగా ఉందా? అవును లేదా కాదు అని చెప్పండి. కాదు అంటే, న్యాయవాది కోసం ఒక చిన్న సారాంశం సేవ్ చేయగలను. | |
+| U22 | `cat_certificate` | Certificate (EWS, income, caste) | ధృవీకరణ పత్రం (EWS, ఆదాయం, కులం) | |
+| U23 | `templateNote` | Template not yet reviewed by a notary. Prototype only. | ఈ నమూనాను ఇంకా నోటరీ పరిశీలించలేదు. ప్రోటోటైప్ మాత్రమే. | |
+| U24 | `consentHelpAffidavit` | You can also say “read again”, or tap the button below to hear the full affidavit. | మీరు “మళ్ళీ చదవండి” అని కూడా చెప్పవచ్చు, లేదా పూర్తి అఫిడవిట్ వినడానికి క్రింది బటన్ నొక్కండి. | |
+| U25 | `unlockHintNotice` | Listen to or read all {n} points, then say “Yes, I understood and I agree” or tap the button below to unlock your PDF. | మొత్తం {n} అంశాలు వినండి లేదా చదవండి, తర్వాత “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి లేదా క్రింది బటన్ నొక్కండి, అప్పుడు మీ PDF అందుబాటులోకి వస్తుంది. | |
+| U26 | `unlockHintAffidavit` | Listen to or read all {n} points, then say “Yes, I understood and I agree” or tap the button below to unlock your PDF and Word file. | మొత్తం {n} అంశాలు వినండి లేదా చదవండి, తర్వాత “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి లేదా క్రింది బటన్ నొక్కండి, అప్పుడు మీ PDF, Word ఫైల్ అందుబాటులోకి వస్తాయి. | |
+| U27 | `consentNowHint` | Say “Yes, I understood and I agree”, or tap the button below. | “అవును, నాకు అర్థమైంది, నేను అంగీకరిస్తున్నాను” అని చెప్పండి, లేదా క్రింది బటన్ నొక్కండి. | |
+| U28 | `step_drafted_affidavit` | Drafted | అఫిడవిట్ తయారైంది | |
+| U29 | `status_pending_review_notary` | Sent to the notary (demo) for checking | పరిశీలన కోసం నోటరీకి పంపారు (డెమో) | |
+| U30 | `status_changes_requested_notary` | The notary asked for changes | నోటరీ మార్పులు అడిగారు | |
+| U31 | `status_approved_notary` | Checked by the notary (demo) | నోటరీ పరిశీలించారు (డెమో) | |
+| U32 | `status_consented_notary` | Checked and agreed | పరిశీలించారు, మీరు అంగీకరించారు | |
+| U33 | `sentSpokenNotary` | Your affidavit has been sent to a notary for checking. This page will update by itself. | మీ అఫిడవిట్‌ను పరిశీలన కోసం నోటరీకి పంపారు. ఈ పేజీ దానంతట అదే మారుతుంది. | |
+| U34 | `approvedSpokenNotary` | Good news. The notary has checked your affidavit. Tap the big button to hear it and give your consent. | శుభవార్త. నోటరీ మీ అఫిడవిట్‌ను పరిశీలించారు. దాన్ని విని అంగీకారం ఇవ్వడానికి పెద్ద బటన్ నొక్కండి. | |
+| U35 | `changesSpokenNotary` | The notary has asked for some changes. Please see the note on the screen. | నోటరీ కొన్ని మార్పులు అడిగారు. దయచేసి స్క్రీన్‌పై ఉన్న నోట్ చూడండి. | |
+| U36 | `step_reviewed_notary` | Checked by notary (demo) | నోటరీ పరిశీలించారు (డెమో) | |
+| U37 | `step_ready_print` | Ready to print | ప్రింట్‌కు సిద్ధం | |
+| U38 | `downloadWord` | Word file (.docx) | Word ఫైల్ (.docx) | |
+| U39 | `reviewingNotary` | Checking notary | పరిశీలించే నోటరీ | |
+| U40 | `notaryReg` | Registration | నమోదు | |
+| U41 | `notaryArea` | Area | ప్రాంతం | |
+| U42 | `notaryBadge` | Checked by a notary (demo) | నోటరీ పరిశీలించారు (డెమో) | |
+| U43 | `affidavitHeading` | Affidavit ({lang}) | అఫిడవిట్ ({lang}) | |
+| U44 | `affidavitIntro` | Here is the full affidavit, in {lang}. | ఇదిగో పూర్తి అఫిడవిట్, {lang}లో. | |
+| U45 | `hearAffidavit` | Hear the affidavit in {lang} | అఫిడవిట్‌ను {lang}లో వినండి | |
+| U46 | `copyFailed` | Could not copy. Press and hold the link above to copy it. | కాపీ కాలేదు. పైన ఉన్న లింక్‌ను నొక్కి పట్టి కాపీ చేయండి. | |
+| U47 | `chip_pending_review` | Waiting for review | పరిశీలన కోసం | |
+| U48 | `chip_changes_requested` | Changes needed | మార్పులు కావాలి | |
+| U49 | `chip_approved` | Approved | ఆమోదించబడింది | |
+| U50 | `chip_consented` | Ready | సిద్ధం | |
+| U51 | `filterAll` | All | అన్నీ | |
+| U52 | `filterAction` | Needs action | మీరు చేయాల్సినవి | |
+| U53 | `filterReady` | Ready | సిద్ధం | |
+| U54 | `emptyTitle` | No documents yet | ఇంకా పత్రాలు లేవు | |
+| U55 | `emptyBody` | Speak your problem and Arzi will make a notice for an advocate to review. | మీ సమస్య చెప్పండి, అర్జీ ఒక నోటీసు తయారు చేస్తుంది, దాన్ని ఒక న్యాయవాది పరిశీలిస్తారు. | |
+| U56 | `emptyFiltered` | Nothing here right now. | ప్రస్తుతం ఇక్కడ ఏమీ లేదు. | |
+| U57 | `moreActions` | More actions | మరిన్ని ఎంపికలు | |
+| U58 | `share` | Share | షేర్ చేయండి | |
+| U59 | `copyLink` | Copy link | లింక్ కాపీ చేయండి | |
+| U60 | `linkCopied` | Link copied | లింక్ కాపీ అయింది | |
+| U61 | `shareTitle` | Share the notice | నోటీసును షేర్ చేయండి | |
+| U62 | `deleteOne` | Delete | తొలగించండి | |
+| U63 | `select` | Select | ఎంచుకోండి | |
+| U64 | `selectedCount` | {n} selected | {n} ఎంచుకున్నారు | |
+| U65 | `deleteSelected` | Delete ({n}) | తొలగించండి ({n}) | |
+| U66 | `deleteOneTitle` | Delete this document? | ఈ పత్రాన్ని తొలగించాలా? | |
+| U67 | `deleteManyTitle` | Delete {n} documents? | {n} పత్రాలను తొలగించాలా? | |
+| U68 | `deleteSomeBody` | They are removed from Arzi with their recordings and PDFs. You can undo for 5 seconds. | రికార్డింగ్‌లు, PDFలతో సహా ఇవి అర్జీ నుండి తొలగించబడతాయి. 5 సెకన్ల వరకు మీరు దీన్ని వెనక్కి తీసుకోవచ్చు. | |
+| U69 | `toastDeleted` | Deleted | తొలగించబడింది | |
+| U70 | `toastDeletedN` | {n} deleted | {n} తొలగించబడ్డాయి | |
+| U71 | `undo` | Undo | వెనక్కి | |
+| U72 | `pdfReady` | PDF ready | PDF సిద్ధంగా ఉంది | |
+| U73 | `back` | Back | వెనక్కి | |
+| U74 | `lockedHint` | Listen and agree first to unlock your PDF | మీ PDF కోసం ముందు విని అంగీకరించండి | |
+| U75 | `step_drafted` | Drafted | నోటీసు తయారైంది | |
+| U76 | `step_reviewed` | Reviewed by advocate | న్యాయవాది పరిశీలించారు | |
+| U77 | `step_agreed` | You agreed | మీరు అంగీకరించారు | |
+| U78 | `step_ready` | Ready to send | పంపడానికి సిద్ధం | |
+| U79 | `stepsLabel` | Progress | పురోగతి | |
+| U80 | `stepDone` | done | పూర్తయింది | |
+| U81 | `stepNow` | current step | ప్రస్తుత దశ | |
+| U82 | `deleteAllLink` | Delete all my documents | నా అన్ని పత్రాలను తొలగించండి | |
+| U83 | `listenAgain` | Listen again | మళ్ళీ వినండి | |
+| U84 | `waitingAdvocate` | An advocate is checking your notice. This page updates by itself. | ఒక న్యాయవాది మీ నోటీసును పరిశీలిస్తున్నారు. ఈ పేజీ దానంతట అదే మారుతుంది. | |
 
 ### 0a++. Money owed notice: questions, labels and summary (data file `shared/src/families/`, added 29 Nov 2026)
 
@@ -204,8 +223,8 @@ Added on 28 Nov 2026 for the money-lent notice, the consultation summary, the he
 | Question `fullName` | What is your correct full name, the one you want to use? | మీరు వాడాలనుకునే మీ సరైన పూర్తి పేరు ఏమిటి? | |
 | Label `correctDocument` | Correct name is in | సరైన పేరు ఏ పత్రంలో ఉంది | |
 | Question `correctDocument` | In which document is your name written correctly? For example: Aadhaar card, passport, marksheet. Say only the type of document, not its number. | ఏ పత్రంలో మీ పేరు సరిగ్గా ఉంది? ఉదాహరణకు: ఆధార్ కార్డ్, పాస్‌పోర్ట్, మార్కుల జాబితా. పత్రం రకం మాత్రమే చెప్పండి, దాని నంబర్ కాదు. | |
-| Label `variantName` | Other way it is written | వేరుగా రాసిన పేరు | |
-| Question `variantName` | How is your name written in the other document? Say it exactly as it is written there. | మరో పత్రంలో మీ పేరు ఎలా రాసి ఉంది? అక్కడ ఉన్నట్లే చెప్పండి. | |
+| Label `variantName` | Name on the other document | మరో పత్రంలో ఉన్న పేరు | |
+| Question `variantName` | How is your name written differently on the other document? For example: N. P. Cheranthi instead of Naa Peru Cheranthi. | మరో పత్రంలో మీ పేరు ఎలా వేరుగా రాసి ఉంది? ఉదాహరణకు: నా పేరు చెరంతి బదులు ఎన్. పి. చెరంతి. | |
 | Label `variantDocument` | Written that way in | అలా ఏ పత్రంలో ఉంది | |
 | Question `variantDocument` | In which document is your name written that way? Say only the type of document. | ఏ పత్రంలో మీ పేరు అలా రాసి ఉంది? పత్రం రకం మాత్రమే చెప్పండి. | |
 | Label `moreVariants` | Any other differences | ఇంకా ఏమైనా తేడాలు | |
@@ -523,18 +542,16 @@ Arzi understands Telugu answers by looking for these words. Please add words peo
 3. నా పేరు ప్రియా శర్మ
 4. అవును
 5. రూమ్ 12, శాంతి పీజీ, అమీర్‌పేట్, హైదరాబాద్ 500016
-6. అవును
-7. రాజేష్ గుప్తా
-8. అవును
-9. 8 మైత్రివనం రోడ్, అమీర్‌పేట్, హైదరాబాద్ 500016
+6. రాజేష్ గుప్తా
+7. అవును
+8. 8 మైత్రివనం రోడ్, అమీర్‌పేట్, హైదరాబాద్ 500016
+9. ఇరవై ఐదు వేల రూపాయలు
 10. అవును
-11. ఇరవై ఐదు వేల రూపాయలు
+11. 15 సెప్టెంబర్ 2026
 12. అవును
-13. 15 సెప్టెంబర్ 2026
+13. 30 సెప్టెంబర్ 2026
 14. అవును
-15. 30 సెప్టెంబర్ 2026
-16. అవును
-17. అవును, అన్నీ సరిగ్గా ఉన్నాయి
+15. అవును, అన్నీ సరిగ్గా ఉన్నాయి
 
 ## 6. What to test on the phone
 

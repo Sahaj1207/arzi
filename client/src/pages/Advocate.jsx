@@ -162,11 +162,6 @@ function PinGate({ onOk, demoPin }) {
     <main className="adv adv-gate">
       <h1>Review desk</h1>
       <form onSubmit={submit} className="pin-form">
-        {demoPin && (
-          <p className="pin-hint">
-            Demo PIN: <strong>{demoPin}</strong>
-          </p>
-        )}
         <label htmlFor="pin">Enter PIN</label>
         <input
           id="pin"
@@ -177,6 +172,12 @@ function PinGate({ onOk, demoPin }) {
           onChange={(e) => setPinValue(e.target.value)}
           autoFocus
         />
+        {/* Shown only with the built-in demo PIN (hidden when ADVOCATE_PIN is set). */}
+        {demoPin && (
+          <p className="pin-hint">
+            Demo PIN: <strong>{demoPin}</strong>
+          </p>
+        )}
         {error && <p className="keyboard-error" role="alert">{error}</p>}
         <button type="submit" className="btn btn-primary btn-big" disabled={!pin}>
           Open

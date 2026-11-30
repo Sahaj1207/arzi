@@ -118,6 +118,9 @@ export default function App() {
                 {t(lang, 'privacyLink')}
               </button>
             )}
+            <Link className="footer-link" to="/advocate">
+              {t(lang, 'advocateDeskLink')}
+            </Link>
           </nav>
         )}
         <p>{t(wide ? 'en' : lang, 'footerTool')}</p>

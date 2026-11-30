@@ -3,6 +3,7 @@
 // marked NEW in docs/telugu-review.md until the Telugu speaker checks them.
 export const UX = {
   en: {
+    advocateDeskLink: 'Advocate desk (demo)',
     btn_skip: 'Skip',
     crashTitle: 'Something went wrong',
     crashBody: 'Your answers are saved. Please try again.',
@@ -89,6 +90,7 @@ export const UX = {
     waitingAdvocate: 'An advocate is checking your notice. This page updates by itself.',
   },
   hi: {
+    advocateDeskLink: 'वकील डेस्क (डेमो)',
     btn_skip: 'छोड़ें',
     crashTitle: 'कुछ गड़बड़ हो गई',
     crashBody: 'आपके जवाब सेव हैं। कृपया फिर से कोशिश कीजिए।',
@@ -174,6 +176,7 @@ export const UX = {
     waitingAdvocate: 'एक वकील आपका नोटिस जाँच रहे हैं। यह पेज अपने-आप बदलेगा।',
   },
   mr: {
+    advocateDeskLink: 'वकील डेस्क (डेमो)',
     btn_skip: 'वगळा',
     crashTitle: 'काहीतरी चुकले',
     crashBody: 'तुमची उत्तरे सेव्ह आहेत. कृपया पुन्हा प्रयत्न करा.',
@@ -259,6 +262,7 @@ export const UX = {
     waitingAdvocate: 'एक वकील तुमची नोटीस तपासत आहेत. हे पान आपोआप बदलेल.',
   },
   te: {
+    advocateDeskLink: 'న్యాయవాది డెస్క్ (డెమో)',
     btn_skip: 'దాటవేయండి',
     crashTitle: 'ఏదో పొరపాటు జరిగింది',
     crashBody: 'మీ జవాబులు సేవ్ అయ్యాయి. దయచేసి మళ్లీ ప్రయత్నించండి.',
