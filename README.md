@@ -14,6 +14,8 @@ Advocate desk: /advocate, PIN 1234 (live: https://arzi-2p1d.onrender.com/advocat
 
 > Prototype for Scaler x Wispr Flow "India Runs on Voice", Round 2. Theme: public infrastructure and civic services. **Prototype, not legal advice.**
 
+**Demo video (2:46):** https://youtu.be/8Nf_zM0pxQ0
+
 **Live demo:** https://arzi-2p1d.onrender.com (open it in Chrome). The advocate desk is at [`/advocate`](https://arzi-2p1d.onrender.com/advocate), PIN **`1234`**. It runs on Render's free tier, so if nobody has used it for a while the first visit can take about a minute to load.
 
 ## Run it (no keys needed)
