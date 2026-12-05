@@ -178,6 +178,34 @@ Added on 28 Nov 2026 for the money-lent notice, the consultation summary, the he
 | U83 | `listenAgain` | Listen again | మళ్ళీ వినండి | |
 | U84 | `waitingAdvocate` | An advocate is checking your notice. This page updates by itself. | ఒక న్యాయవాది మీ నోటీసును పరిశీలిస్తున్నారు. ఈ పేజీ దానంతట అదే మారుతుంది. | |
 
+### 0a++. Review queue status, documents link, private browsing (added Dec 2026, finale)
+
+| # | Key | English | Telugu (NEW) | OK? / correction |
+|---|---|---|---|---|
+| F1 | `status_autoApproved` | Sample: approved automatically | నమూనా: ఆటోమేటిక్‌గా ఆమోదించబడింది | |
+| F2 | `step_autoApproved` | Auto-approved (sample) | ఆటోమేటిక్ ఆమోదం (నమూనా) | |
+| F3 | `approvedSpokenSample` | This sample was approved automatically for the demo. It was not reviewed by an advocate. Tap the big button to hear it and give your consent. | ఈ నమూనా డెమో కోసం ఆటోమేటిక్‌గా ఆమోదించబడింది. ఏ న్యాయవాదీ దీన్ని పరిశీలించలేదు. దీన్ని వినడానికి, మీ అంగీకారం ఇవ్వడానికి పెద్ద బటన్‌ను నొక్కండి. | |
+| F4 | `waitingForReviewer` | No reviewer for this language is available yet. Your document is saved and waits in the queue. | ఈ భాషకు ఇంకా పరిశీలించేవారు అందుబాటులో లేరు. మీ పత్రం సేవ్ అయింది, వరుసలో వేచి ఉంది. | |
+| F5 | `sampleAutoApproved` | Sample document — auto-approved for the demo. Not reviewed by an advocate. | నమూనా పత్రం — డెమో కోసం ఆటోమేటిక్‌గా ఆమోదించబడింది. ఏ న్యాయవాదీ పరిశీలించలేదు. | |
+| F6 | `consultTitle` | Your consultation requests | మీ సలహా అభ్యర్థనలు | |
+| F7 | `consultWaiting` | Waiting for an advocate to pick it up | ఒక న్యాయవాది తీసుకునే వరకు వేచి ఉంది | |
+| F8 | `consultPickedUp` | An advocate has picked up your request | ఒక న్యాయవాది మీ అభ్యర్థనను తీసుకున్నారు | |
+| F9 | `consultHandled` | An advocate has handled your request | ఒక న్యాయవాది మీ అభ్యర్థనపై పని పూర్తి చేశారు | |
+| F10 | `saveLinkTitle` | Save my documents link | నా పత్రాల లింక్‌ను సేవ్ చేయండి | |
+| F11 | `saveLinkBody` | Keep this link safe. Anyone who has it can see your documents. Open it on any phone to get your documents back. | ఈ లింక్‌ను జాగ్రత్తగా ఉంచండి. ఇది ఎవరి దగ్గర ఉంటే వారు మీ పత్రాలను చూడగలరు. ఏ ఫోన్‌లోనైనా దీన్ని తెరిచి మీ పత్రాలను తిరిగి పొందండి. | |
+| F12 | `saveLinkSend` | Send to my WhatsApp | నా WhatsAppకి పంపండి | |
+| F13 | `saveLinkNew` | Make a new link | కొత్త లింక్ చేయండి | |
+| F14 | `saveLinkNewDone` | New link made. The old link no longer works. | కొత్త లింక్ తయారైంది. పాత లింక్ ఇక పనిచేయదు. | |
+| F15 | `saveLinkMessage` | My Arzi documents link. Keep it private: | నా Arzi పత్రాల లింక్. దీన్ని ఎవరికీ ఇవ్వకండి: | |
+| F16 | `saveLinkError` | Could not make the link. Please try again. | లింక్ చేయలేకపోయాం. మళ్ళీ ప్రయత్నించండి. | |
+| F17 | `restoring` | Bringing back your documents… | మీ పత్రాలను తిరిగి తెస్తున్నాం… | |
+| F18 | `restored` | Your documents are back on this phone. | మీ పత్రాలు ఈ ఫోన్‌లోకి తిరిగి వచ్చాయి. | |
+| F19 | `restoreFailed` | This link no longer works. Make a new one on the phone where you saved it. | ఈ లింక్ ఇక పనిచేయదు. మీరు సేవ్ చేసిన ఫోన్‌లో కొత్త లింక్ చేయండి. | |
+| F20 | `privateNote` | You seem to be in private browsing. Your documents may disappear when you close it. Save your documents link to get them back. | మీరు ప్రైవేట్ బ్రౌజింగ్‌లో ఉన్నట్టు ఉంది. దాన్ని మూసేస్తే మీ పత్రాలు కనిపించకపోవచ్చు. వాటిని తిరిగి పొందడానికి పత్రాల లింక్‌ను సేవ్ చేయండి. | |
+| F21 | `pageNotFoundTitle` | Page not found | పేజీ కనిపించలేదు | |
+| F22 | `pageNotFoundBody` | This page does not exist. | ఈ పేజీ లేదు. | |
+| F23 | `pageNotFoundHome` | Go to the home page | హోమ్ పేజీకి వెళ్ళండి | |
+
 ### 0a++. Money owed notice: questions, labels and summary (data file `shared/src/families/`, added 29 Nov 2026)
 
 | Item | English | Telugu (NEW) | OK? / correction |

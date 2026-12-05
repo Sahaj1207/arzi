@@ -169,8 +169,7 @@ test('story facts reach the notice with consent, survive a redraft, and are igno
   assert.match(doc.version.summary, /सफ़ाई के ₹3,000/);
 
   // Advocate asks for changes → citizen fixes the amount → version 2 keeps the facts.
-  const pin = { 'Content-Type': 'application/json', 'X-Advocate-Pin': '1234' };
-  await fetch(`${s.base}/advocate/documents/${doc.id}/request-changes`, { method: 'POST', headers: pin, body: JSON.stringify({ note: 'Check the amount' }) });
+  await s.review(doc.id, 'request-changes', { note: 'Check the amount' });
   const v2 = await post(`/documents/${doc.id}/revise`, { userId: U(9), fields: { ...FIELDS_OK, depositAmount: { amount: 20000 } } }).then((x) => x.json());
   assert.equal(v2.version.no, 2);
   assert.match(v2.version.notice, /I further state that: The owner says he will cut ₹3,000/);

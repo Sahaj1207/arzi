@@ -54,3 +54,26 @@ export function detectLanguage() {
   return 'en';
 }
 export const saveLanguage = (code) => store.set(LANG_KEY, code);
+
+// Document recovery (/me/<token>): the link opened on this device takes over the ID.
+export const setUserId = (id) => store.set(KEY, id);
+const LINK_KEY = 'arzi.documentsLink';
+export const getSavedLink = () => store.get(LINK_KEY);
+export const saveLink = (url) => store.set(LINK_KEY, url);
+
+// Private / incognito browsing: storage may be wiped when the window closes. A gentle
+// guess: localStorage refuses to work, or the storage quota is tiny (Chrome incognito).
+export async function storageMayNotPersist() {
+  try {
+    localStorage.setItem('arzi.probe', '1');
+    localStorage.removeItem('arzi.probe');
+  } catch {
+    return true;
+  }
+  try {
+    const { quota } = (await navigator.storage?.estimate?.()) ?? {};
+    return typeof quota === 'number' && quota < 200 * 1024 * 1024;
+  } catch {
+    return false;
+  }
+}

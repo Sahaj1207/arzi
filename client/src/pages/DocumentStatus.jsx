@@ -9,6 +9,7 @@ import { getUserId } from '../lib/userId.js';
 import { speak } from '../voice/tts.js';
 import AnswerList from '../components/AnswerList.jsx';
 import Stamp from '../components/Stamp.jsx';
+import SaveLink from '../components/SaveLink.jsx';
 import FixDetails from '../components/FixDetails.jsx';
 import ReadBack from '../components/ReadBack.jsx';
 import ConsentRecord from '../components/ConsentRecord.jsx';
@@ -24,9 +25,10 @@ const AFFIDAVIT_STEPS = ['step_drafted_affidavit', 'step_reviewed_notary', 'step
 const DONE = { pending_review: 1, changes_requested: 1, approved: 2, consented: 4 };
 
 // Drafted → Reviewed by advocate → You agreed → Ready to send.
-function StepTracker({ lang, status, affidavit = false }) {
+function StepTracker({ lang, status, affidavit = false, autoApproved = false }) {
   const done = DONE[status] ?? 0;
-  const steps = affidavit ? AFFIDAVIT_STEPS : STEPS;
+  // A sample approved automatically never claims a review it did not get.
+  const steps = (affidavit ? AFFIDAVIT_STEPS : STEPS).map((k, i) => (i === 1 && autoApproved ? 'step_autoApproved' : k));
   return (
     <ol className="steps" aria-label={t(lang, 'stepsLabel')}>
       {steps.map((key, i) => {
@@ -195,7 +197,9 @@ export default function DocumentStatus({ lang, config }) {
         // Announce the status when it first loads and whenever it changes.
         if (r.data.status !== lastStatus.current) {
           lastStatus.current = r.data.status;
-          const key = SPOKEN[r.data.status] && `${SPOKEN[r.data.status]}${r.data.docType === 'affidavit' ? 'Notary' : ''}`;
+          const key = r.data.autoApproved && r.data.status === 'approved'
+            ? 'approvedSpokenSample'
+            : SPOKEN[r.data.status] && `${SPOKEN[r.data.status]}${r.data.docType === 'affidavit' ? 'Notary' : ''}`;
           if (key && !demo.autoReadBack) speak(t(r.data.language, key), r.data.language);
         }
       } else {
@@ -235,23 +239,26 @@ export default function DocumentStatus({ lang, config }) {
 
   return (
     <main className="doc">
-      <StepTracker lang={dl} status={doc.status} affidavit={affidavit} />
+      <StepTracker lang={dl} status={doc.status} affidavit={affidavit} autoApproved={doc.autoApproved} />
 
       <div className={`status status-${doc.status}`} role="status" aria-live="polite">
-        {doc.status === 'approved' || ready ? (
+        {(doc.status === 'approved' || ready) && !doc.autoApproved ? (
           <Stamp size={44} className="status-stamp" />
         ) : (
           <span className="status-dot" aria-hidden="true" />
         )}
         <span>
-          {t(dl, `status_${doc.status}${affidavit ? '_notary' : ''}`)}
-          {(doc.status === 'approved' || ready) && <small className="status-verified">{t(dl, affidavit ? 'notaryBadge' : 'verifiedBadge')}</small>}
+          {t(dl, doc.autoApproved && doc.status === 'approved' ? 'status_autoApproved' : `status_${doc.status}${affidavit ? '_notary' : ''}`)}
+          {(doc.status === 'approved' || ready) && !doc.autoApproved && <small className="status-verified">{t(dl, affidavit ? 'notaryBadge' : 'verifiedBadge')}</small>}
         </span>
       </div>
       {affidavit && <p className="template-note">{t(dl, 'templateNote')}</p>}
       {doc.status === 'pending_review' && (
-        <p className="muted">{t(dl, demo.sample ? 'demoAdvocateChecking' : 'waitingAdvocate')}</p>
+        <p className="muted">
+          {t(dl, demo.sample ? 'demoAdvocateChecking' : doc.waitingForReviewer ? 'waitingForReviewer' : 'waitingAdvocate')}
+        </p>
       )}
+      {doc.autoApproved && (doc.status === 'approved' || ready) && <p className="template-note">{t(dl, 'sampleAutoApproved')}</p>}
       {error === 'offline' && <p className="muted">{t(dl, 'offline')}</p>}
 
       {doc.status === 'changes_requested' && lastNote && (
@@ -336,10 +343,14 @@ export default function DocumentStatus({ lang, config }) {
 
       {affidavit && (doc.status === 'approved' || ready) && !reading && !fixing && <NextSteps lang={dl} family={family} />}
       {(doc.status === 'approved' || ready) && !reading &&
-        (affidavit
-          ? config?.notary && <NotaryCard lang={dl} notary={config.notary} />
-          : config?.advocate && <AdvocateCard lang={dl} advocate={config.advocate} />)}
+        doc.reviewer &&
+        (affidavit ? (
+          <NotaryCard lang={dl} notary={{ name: doc.reviewer.name, registration: doc.reviewer.number, area: doc.reviewer.practice }} />
+        ) : (
+          <AdvocateCard lang={dl} advocate={{ name: doc.reviewer.name, enrolment: doc.reviewer.number, practice: doc.reviewer.practice }} />
+        ))}
       {!reading && <ConsentRecord doc={doc} />}
+      {!reading && !fixing && <SaveLink lang={dl} />}
 
       {doc.version && !fixing && !reading && (
         <>

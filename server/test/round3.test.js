@@ -41,10 +41,11 @@ test('money lent: the notice, the Hindi summary, the advocate desk and history a
   assert.equal(bad.status, 400);
   assert.equal((await bad.json()).error, 'invalid_field:lenderName');
 
-  const desk = await fetch(`${s.base}/advocate/documents/${doc.id}`, { headers: PIN }).then((r) => r.json());
+  const adv = await s.signIn('DEMO/0001/2026');
+  assert.ok((await adv.get('/queue')).body.open.some((d) => d.id === doc.id && d.noticeKind === 'loan' && d.amount === 50000));
+  const desk = (await adv.post(`/items/${doc.id}/claim`)).body;
   assert.deepEqual(desk.fieldOrder, Object.keys(LOAN_FIELDS));
-  const list = await fetch(`${s.base}/advocate/documents?status=pending_review`, { headers: PIN }).then((r) => r.json());
-  assert.ok(list.some((d) => d.id === doc.id && d.from === 'Amit Verma' && d.to === 'Suresh Patil' && d.noticeKind === 'loan'));
+  assert.equal(desk.fields.borrowerName.text, 'Suresh Patil');
   const mine = await fetch(`${s.base}/documents?userId=${user}`).then((r) => r.json());
   assert.equal(mine[0].noticeKind, 'loan');
 });
@@ -66,10 +67,11 @@ test('consultation request (lane 2, demo): summary in both languages, documents 
   assert.ok(summary.en.documents.includes('Sale deed or title papers'));
   assert.ok(summary.local.documents.includes('पहचान पत्र'));
 
-  const desk = await fetch(`${s.base}/advocate/consultations`, { headers: PIN }).then((x) => x.json());
-  const c = desk.find((x) => x.id === id);
-  assert.equal(c.category, 'property');
-  assert.equal(c.summary.en.documents[0], 'Sale deed or title papers');
+  const adv = await s.signIn('DEMO/0001/2026');
+  assert.ok((await adv.get('/queue')).body.open.some((x) => x.id === id && x.type === 'consultation' && x.category === 'property'));
+  const c = (await adv.post(`/items/${id}/claim`)).body;
+  assert.equal(c.consultation.category, 'property');
+  assert.equal(c.consultation.en.documents[0], 'Sale deed or title papers');
 
   const unknown = await post('/consultations', { userId: 'consult-user-0001', lang: 'en', category: 'astrology', problem: 'x' });
   assert.equal((await unknown.json()).category, 'other');
@@ -79,7 +81,7 @@ test('"Delete my documents" removes the notices, consultations, recordings and u
   const user = 'erase-user-0001';
   const other = 'keep-user-00001';
   const doc = await post('/documents', { userId: user, lang: 'en', kind: 'loan', fields: LOAN_FIELDS }).then((r) => r.json());
-  await post(`/advocate/documents/${doc.id}/approve`, {}, { ...json, ...PIN });
+  await s.review(doc.id, 'approve');
   await fetch(`${s.base}/documents/${doc.id}/consent?userId=${user}&method=voice&transcript=yes`, {
     method: 'POST',
     headers: { 'Content-Type': 'audio/webm' },
@@ -99,17 +101,21 @@ test('"Delete my documents" removes the notices, consultations, recordings and u
   assert.equal(fs.readdirSync(recordings).length, before - 1);
   assert.deepEqual(await fetch(`${s.base}/documents?userId=${user}`).then((x) => x.json()), []);
   assert.equal((await fetch(`${s.base}/documents/${doc.id}?userId=${user}`)).status, 404);
-  const desk = await fetch(`${s.base}/advocate/consultations`, { headers: PIN }).then((x) => x.json());
-  assert.ok(!desk.some((c) => /my husband left/.test(c.problem)));
+  const { db } = await import('../src/db.js');
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM documents WHERE user_id = ?").get(user).n, 0);
   // someone else's document is untouched
   assert.equal((await fetch(`${s.base}/documents/${keep.id}?userId=${other}`)).status, 200);
 });
 
-test('the reviewing advocate is shown with factual details only (demo enrolment clearly marked)', async () => {
+test('the reviewing advocate is shown with factual details only (demo number clearly marked)', async () => {
+  const doc = await post('/documents', { userId: 'facts-user-0001', lang: 'en', kind: 'loan', fields: LOAN_FIELDS }).then((r) => r.json());
+  await s.review(doc.id, 'approve');
+  const seen = await fetch(`${s.base}/documents/${doc.id}?userId=facts-user-0001`).then((r) => r.json());
+  assert.deepEqual(Object.keys(seen.reviewer).sort(), ['name', 'number', 'practice', 'role']);
+  assert.match(seen.reviewer.number, /^DEMO\//);
+  assert.match(seen.reviewer.name, /\(demo\)/);
   const cfg = await fetch(`${s.base}/config`).then((r) => r.json());
-  assert.deepEqual(Object.keys(cfg.advocate).sort(), ['enrolment', 'name', 'practice']);
-  assert.match(cfg.advocate.enrolment, /sample, demo only/);
-  assert.doesNotMatch(JSON.stringify(cfg), /rating|top|best|success/i);
+  assert.doesNotMatch(JSON.stringify({ cfg, r: seen.reviewer }), /rating|top|best|success/i);
 });
 
 test('consultation summary lists are plain text, even when the AI returns objects', async () => {

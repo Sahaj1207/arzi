@@ -13,6 +13,8 @@ import Sheet from '../components/Sheet.jsx';
 import { useToast } from '../components/Toast.jsx';
 import { useShare } from '../components/ShareSheet.jsx';
 import LockIcon from '../components/LockIcon.jsx';
+import SaveLink from '../components/SaveLink.jsx';
+import { storageMayNotPersist } from '../lib/userId.js';
 
 const day = (sql, lang) =>
   new Date(`${sql.replace(' ', 'T')}Z`).toLocaleDateString(lang === 'en' ? 'en-IN' : `${lang}-IN`, { dateStyle: 'medium' });
@@ -50,8 +52,12 @@ export default function History({ lang }) {
   // Delete everything: null | 'confirm' | 'deleting' | 'failed'
   const [erase, setErase] = useState(null);
 
+  const [consults, setConsults] = useState([]); // consultation requests and where each stands
+  const [privateMode, setPrivateMode] = useState(false);
   useEffect(() => {
     api(`/documents?userId=${encodeURIComponent(getUserId())}`).then((r) => (r.ok ? setDocs(r.data) : setError(true)));
+    api(`/consultations?userId=${encodeURIComponent(getUserId())}`).then((r) => r.ok && setConsults(r.data));
+    storageMayNotPersist().then(setPrivateMode);
   }, []);
 
   const visible = useMemo(
@@ -124,6 +130,7 @@ export default function History({ lang }) {
         )}
       </div>
       {error && <p className="warning">{t(lang, 'offline')}</p>}
+      {privateMode && (hasDocs || consults.length > 0) && <p className="template-note private-note">{t(lang, 'privateNote')}</p>}
 
       {docs && !hasDocs && !error && (
         <section className="empty-state">
@@ -176,6 +183,7 @@ export default function History({ lang }) {
             </ul>
           )}
 
+          {!selecting && <SaveLink lang={lang} />}
           {!selecting && (
             <Link className="btn btn-primary btn-big" to="/">
               {t(lang, 'newNotice')}
@@ -187,6 +195,25 @@ export default function History({ lang }) {
             </button>
           )}
         </>
+      )}
+
+      {consults.length > 0 && !selecting && (
+        <section className="consult-status" aria-labelledby="consult-status-title">
+          <h2 id="consult-status-title" className="card-title">
+            {t(lang, 'consultTitle')}
+          </h2>
+          <ul className="doc-list">
+            {consults.map((c) => (
+              <li key={c.id} className="doc-row consult-row">
+                <span className={`chip chip-${c.state}`}>
+                  {t(lang, c.state === 'handled' ? 'consultHandled' : c.state === 'picked_up' ? 'consultPickedUp' : 'consultWaiting')}
+                </span>
+                <small className="muted">{day(c.createdAt, lang)}</small>
+              </li>
+            ))}
+          </ul>
+          {!hasDocs && <SaveLink lang={lang} />}
+        </section>
       )}
 
       {selecting && (

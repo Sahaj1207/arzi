@@ -19,6 +19,7 @@ import { db } from '../db.js';
 import { chat, sarvamConfigured } from '../providers/sarvam.js';
 import { takeQuota } from '../usage.js';
 import { parseJsonReply } from './ai.js';
+import { holder } from '../queue.js';
 
 export const consultRouter = Router();
 const USER_ID = /^[A-Za-z0-9-]{8,64}$/;
@@ -166,4 +167,21 @@ consultRouter.post('/', async (req, res, next) => {
   } catch (err) {
     next(err);
   }
+});
+
+// The citizen's own consultation requests and where each one stands:
+// waiting (in the queue), picked_up (an advocate holds it) or handled.
+const consultsForUser = db.prepare(
+  "SELECT * FROM documents WHERE user_id = ? AND kind = 'consultation' ORDER BY created_at DESC, rowid DESC LIMIT 50",
+);
+consultRouter.get('/', (req, res) => {
+  const { userId } = req.query;
+  if (!USER_ID.test(userId ?? '')) return res.status(400).json({ error: 'invalid_user' });
+  res.json(
+    consultsForUser.all(userId).map((row) => {
+      const s = JSON.parse(row.fields_json || '{}');
+      const state = row.status === 'handled' ? 'handled' : holder(row) != null ? 'picked_up' : 'waiting';
+      return { id: row.id, category: s.category ?? 'other', language: row.language, state, createdAt: row.created_at };
+    }),
+  );
 });

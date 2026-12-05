@@ -36,11 +36,7 @@ export function setupServer(env = {}) {
       headers: json,
       body: JSON.stringify({ userId, lang, fields }),
     }).then((r) => r.json());
-    await fetch(`${ctx.base}/advocate/documents/${doc.id}/approve`, {
-      method: 'POST',
-      headers: { ...json, 'X-Advocate-Pin': '1234' },
-      body: '{}',
-    });
+    await ctx.review(doc.id, 'approve');
     if (consent) {
       await fetch(`${ctx.base}/documents/${doc.id}/consent?userId=${userId}&method=voice&transcript=haan`, {
         method: 'POST',
@@ -49,6 +45,46 @@ export function setupServer(env = {}) {
       });
     }
     return { ...doc, userId };
+  };
+
+  // A signed-in reviewer (demo accounts; see server/src/auth/accounts.js).
+  //   const adv = await s.signIn('DEMO/0001/2026');  adv.get('/queue'), adv.post('/items/x/claim')
+  // get/post return { status, body } and talk to /api/advocate.
+  const sessions = new Map();
+  ctx.signIn = async (number = 'DEMO/0001/2026') => {
+    if (sessions.has(number)) return sessions.get(number);
+    const password = `arzi-demo-${number.split('/')[1]}`;
+    const r = await fetch(`${ctx.base}/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ number, password }),
+    });
+    if (r.status !== 200) throw new Error(`sign-in failed for ${number}: ${r.status}`);
+    const cookie = r.headers.get('set-cookie').split(';')[0];
+    const call = async (method, path, body) => {
+      const res = await fetch(`${ctx.base}/advocate${path}`, {
+        method,
+        headers: { 'Content-Type': 'application/json', Cookie: cookie },
+        body: body === undefined ? undefined : JSON.stringify(body),
+      });
+      return { status: res.status, body: await res.json().catch(() => null) };
+    };
+    const who = { number, cookie, get: (p) => call('GET', p), post: (p, b = {}) => call('POST', p, b) };
+    sessions.set(number, who);
+    return who;
+  };
+
+  // Claims a case with the first demo account allowed to take it, then approves it or
+  // requests changes. Returns { status, body, reviewer } of the decision.
+  ctx.review = async (id, action = 'approve', body = {}) => {
+    for (const number of ['DEMO/0001/2026', 'DEMO/0002/2026', 'DEMO/0003/2026']) {
+      const r = await ctx.signIn(number);
+      const c = await r.post(`/items/${id}/claim`);
+      if (c.status !== 200) continue;
+      const out = await r.post(`/items/${id}/${action}`, { version: c.body.version?.no, ...body });
+      return { ...out, reviewer: r };
+    }
+    throw new Error(`no demo reviewer could claim ${id}`);
   };
   return ctx;
 }

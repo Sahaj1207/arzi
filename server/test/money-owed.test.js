@@ -94,9 +94,11 @@ test('no promise → that paragraph is left out; salary → "for work done"; the
   assert.doesNotMatch(data.version.notice, /promised or stated/);
   assert.match(data.version.notice, /due to me for work done and services given by me/);
   assert.match(data.version.summary, /the money is for your work/);
-  const list = await fetch(`${s.base}/advocate/documents?status=pending_review`, { headers: { 'X-Advocate-Pin': '1234' } }).then((r) => r.json());
-  const row = list.find((d) => d.id === data.id);
-  assert.deepEqual([row.noticeKind, row.from, row.to, row.amount], ['owed', 'Neha Kulkarni', 'Sai Packaging Pvt Ltd', 100000]);
+  const adv = await s.signIn('DEMO/0001/2026');
+  const row = (await adv.get('/queue')).body.open.find((d) => d.id === data.id);
+  assert.deepEqual([row.noticeKind, row.amount], ['owed', 100000]);
+  const full = (await adv.post(`/items/${data.id}/claim`)).body;
+  assert.equal(full.fields.partyName.text, 'Sai Packaging Pvt Ltd');
   // A value that is not one of the family's payment modes is refused.
   const bad = await post('/documents', { userId: 'owed-demo-user-2', lang: 'en', kind: 'owed', fields: { ...fields, paymentMode: { mode: 'gold' } } });
   assert.equal(bad.status, 400);

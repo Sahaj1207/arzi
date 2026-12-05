@@ -1,4 +1,4 @@
-// Screenshots of the advocate desk (summary row, list, review screen) at 375 px and
+// Screenshots of the reviewer desk (login, queue, review screen) at 375 px and
 // 1280 px. Needs a running server (default http://localhost:3000) and Chrome.
 // Seeds a few drafts for a demo user and deletes them afterwards.
 //   node scripts/advocate-screens.mjs [outDir] [baseUrl]
@@ -6,14 +6,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import puppeteer from 'puppeteer-core';
 import { findChromium } from '../server/src/pdf/render.js';
+import { review as reviewAs } from './reviewer.mjs';
 
 const out = process.argv[2] ?? 'screens';
 const base = process.argv[3] ?? 'http://localhost:3000';
-const pin = process.env.ADVOCATE_PIN || '1234';
 fs.mkdirSync(out, { recursive: true });
 const user = `adv-shots-${Date.now()}`;
 const json = { 'Content-Type': 'application/json' };
-const PIN = { ...json, 'X-Advocate-Pin': pin };
 const api = (p, opts = {}) => fetch(`${base}/api${p}`, opts).then((r) => r.json());
 
 const LOAN = {
@@ -50,36 +49,39 @@ const review = await make({
   ],
 });
 const changes = await make({ lang: 'en', kind: 'deposit', fields: { ...DEPOSIT, landlordName: { text: 'Meena Joshi' } } });
-await api(`/advocate/documents/${changes.id}/request-changes`, { method: 'POST', headers: PIN, body: JSON.stringify({ note: 'Please add the pincode.' }) });
+await reviewAs(base, changes.id, 'request-changes', { note: 'Please add the pincode.' });
 const approved = await make({ lang: 'mr', kind: 'deposit', fields: { ...DEPOSIT, depositAmount: { amount: 40000 } } });
-await api(`/advocate/documents/${approved.id}/approve`, { method: 'POST', headers: PIN, body: '{}' });
+await reviewAs(base, approved.id, 'approve');
 if (!review?.id) throw new Error(`seeding failed: ${JSON.stringify(review)}`);
 
 const browser = await puppeteer.launch({ executablePath: findChromium(), headless: true });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const shots = [];
 for (const width of [375, 1280]) {
-  const p = await browser.newPage();
+  const context = await browser.createBrowserContext(); // fresh cookies: sign in again at each width
+  const p = await context.newPage();
   await p.setViewport({ width, height: width < 600 ? 812 : 900, deviceScaleFactor: width < 600 ? 2 : 1, isMobile: width < 600, hasTouch: width < 600 });
-  await p.goto(base, { waitUntil: 'networkidle0' });
-  await p.evaluate((pn) => {
-    sessionStorage.setItem('arzi.advocatePin', pn);
-  }, pin);
   const shot = async (name, full = false) => {
     await wait(500);
     const file = path.join(out, `${width}-${name}.png`);
     await p.screenshot({ path: file, fullPage: full });
     shots.push(file);
   };
-  await p.goto(`${base}/advocate`, { waitUntil: 'networkidle0' });
-  await shot('1-desk');
-  await p.evaluate(() => [...document.querySelectorAll('.adv-list-head button')][0]?.click());
-  await shot('2-all-notices', true);
-  await p.goto(`${base}/advocate/${review.id}`, { waitUntil: 'networkidle0' });
+  // Sign in with the first demo account (Hindi + English) through the login page.
+  await p.goto(`${base}/advocate/login`, { waitUntil: 'networkidle0' });
+  await shot('0-login', true);
+  await p.evaluate(() => document.querySelector('.demo-account')?.click());
+  await p.click('.pin-form button[type=submit]');
+  await p.waitForSelector('.adv-tiles');
+  await shot('1-queue', true);
+  await p.goto(`${base}/advocate/case/${review.id}`, { waitUntil: 'networkidle0' });
+  await shot('2-claim');
+  await p.evaluate(() => document.querySelector('.claim-card button')?.click());
+  await p.waitForSelector('.review-grid');
   await shot('3-review');
   await p.evaluate(() => document.querySelector('.decide')?.scrollIntoView({ block: 'center' }));
   await shot('4-note');
-  await p.close();
+  await context.close();
 }
 await browser.close();
 await fetch(`${base}/api/documents?userId=${user}`, { method: 'DELETE' });

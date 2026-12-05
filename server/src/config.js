@@ -3,6 +3,7 @@
 // Keys stay on the server; publicConfig() is the only thing the browser sees.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { randomBytes } from 'node:crypto';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = path.resolve(here, '..', '..');
@@ -33,18 +34,15 @@ export const config = {
   // 'auto' (Chromium if found), 'chromium', or 'print' (always the browser print-to-PDF
   // page; for hosts with too little memory for Chromium).
   pdfEngine: ['auto', 'chromium', 'print'].includes(env('PDF_ENGINE')) ? env('PDF_ENGINE') : 'auto',
-  advocatePin: env('ADVOCATE_PIN') ?? '1234',
-  // Fictional demo advocate; the notice reads "Reviewed by Advocate R. Mehta (demo)".
-  advocateName: env('ADVOCATE_NAME') ?? 'R. Mehta (demo)',
-  // Factual details only (Bar Council of India Rule 36: no ratings, rankings or claims).
-  // The default enrolment number is a clearly marked SAMPLE for the prototype.
-  advocateEnrolment: env('ADVOCATE_ENROLMENT') ?? 'MAH/0000/2026 (sample, demo only)',
-  advocatePractice: env('ADVOCATE_PRACTICE') ?? 'Civil law: tenancy and money recovery',
-  // Fictional demo notary who checks affidavits on the same review desk.
-  // Factual details only (Bar Council of India Rule 36 spirit): name, registration, area.
-  notaryName: env('NOTARY_NAME') ?? 'S. Deshpande (demo)',
-  notaryRegistration: env('NOTARY_REGISTRATION') ?? 'Notary reg. no. 0000/2026 (sample, demo only)',
-  notaryArea: env('NOTARY_AREA') ?? 'Pune district',
+  // Demo mode (default on): the advocate login shows "Use demo account" buttons.
+  // Set DEMO_MODE=0 to hide them. The demo accounts are seeded either way.
+  demoMode: !['0', 'false', 'off', 'no'].includes((env('DEMO_MODE') ?? 'on').toLowerCase()),
+  // How long a reviewer may hold a case before it goes back to the queue (seconds).
+  // The clock runs only while it is the reviewer's turn (not while the citizen fixes details).
+  claimTtl: int('CLAIM_TTL', 24 * 60 * 60),
+  // Secret for hashing advocate session tokens. Render generates one (render.yaml);
+  // without it a random secret is made at start (sessions then end on restart).
+  sessionSecret: env('SESSION_SECRET') ?? randomBytes(32).toString('hex'),
   keys: {
     sarvam: env('SARVAM_API_KEY'),
     groq: env('GROQ_API_KEY'),
@@ -88,11 +86,7 @@ export function publicConfig(extra = {}) {
     tts: p.tts,
     mode: p.drafting === 'demo' ? 'demo' : 'ai',
     aiProviders,
-    advocateName: config.advocateName,
-    advocate: { name: config.advocateName, enrolment: config.advocateEnrolment, practice: config.advocatePractice },
-    notary: { name: config.notaryName, registration: config.notaryRegistration, area: config.notaryArea },
-    // Shown on the advocate login only while the documented default is in use.
-    demoPin: env('ADVOCATE_PIN') ? null : '1234',
+    demoMode: config.demoMode,
     ...extra,
   };
 }

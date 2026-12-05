@@ -16,6 +16,8 @@ import ErrorBoundary, { lazyWithReload } from './components/ErrorBoundary.jsx';
 const DocumentStatus = lazy(lazyWithReload(() => import('./pages/DocumentStatus.jsx')));
 const Advocate = lazy(lazyWithReload(() => import('./pages/Advocate.jsx')));
 const History = lazy(lazyWithReload(() => import('./pages/History.jsx')));
+const Restore = lazy(lazyWithReload(() => import('./pages/Restore.jsx')));
+const NotFound = lazy(lazyWithReload(() => import('./pages/NotFound.jsx')));
 
 export default function App() {
   const [config, setConfig] = useState(null);
@@ -101,9 +103,13 @@ export default function App() {
           <Route path="/" element={<ErrorBoundary key={pathname} lang={lang}><Home lang={lang} setLang={setLang} config={config} /></ErrorBoundary>} />
           <Route path="/documents/:id" element={<ErrorBoundary key={pathname} lang={lang}><DocumentStatus lang={lang} config={config} /></ErrorBoundary>} />
           <Route path="/history" element={<ErrorBoundary key={pathname} lang={lang}><History lang={lang} /></ErrorBoundary>} />
-          <Route path="/advocate" element={<ErrorBoundary key={pathname} lang={lang}><Advocate config={config} /></ErrorBoundary>} />
-          <Route path="/advocate/:id" element={<ErrorBoundary key={pathname} lang={lang}><Advocate config={config} /></ErrorBoundary>} />
-          <Route path="*" element={<ErrorBoundary key={pathname} lang={lang}><Home lang={lang} setLang={setLang} config={config} /></ErrorBoundary>} />
+          {/* Keep in step with CLIENT_ROUTES in server/src/app.js (anything else is a 404). */}
+          <Route path="/advocate" element={<ErrorBoundary key={pathname} lang={lang}><Advocate view="queue" /></ErrorBoundary>} />
+          <Route path="/advocate/login" element={<ErrorBoundary key={pathname} lang={lang}><Advocate view="login" /></ErrorBoundary>} />
+          <Route path="/advocate/case/:id" element={<ErrorBoundary key={pathname} lang={lang}><Advocate view="case" /></ErrorBoundary>} />
+          <Route path="/advocate/:id" element={<ErrorBoundary key={pathname} lang={lang}><Advocate view="legacy" /></ErrorBoundary>} />
+          <Route path="/me/:token" element={<ErrorBoundary key={pathname} lang={lang}><Restore lang={lang} /></ErrorBoundary>} />
+          <Route path="*" element={<ErrorBoundary key={pathname} lang={lang}><NotFound lang={lang} /></ErrorBoundary>} />
         </Routes>
       </Suspense>
 

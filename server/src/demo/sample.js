@@ -11,7 +11,8 @@
 // The demo advocate itself needs no data: it is the PIN + name in config.js.
 import { Router } from 'express';
 import { LANGUAGES, familyFor } from '@arzi/shared';
-import { db } from '../db.js';
+import { autoApprove } from '../queue.js';
+import { seedAccounts, systemAccount } from '../auth/accounts.js';
 import { createDocument, serializeDocument, getDocumentRow } from '../routes/documents.js';
 import { buildConsultSummary, saveConsultation } from '../routes/consultations.js';
 
@@ -118,19 +119,14 @@ export const LOAN_SAMPLE = {
 };
 
 const SEED_USER = 'sample-citizen-seed';
-const DEMO_NOTE = 'Sample case: approved automatically by the demo advocate.';
-
-const insertReview = db.prepare('INSERT INTO reviews (document_id, action, note) VALUES (?, ?, ?)');
-const approve = db.prepare("UPDATE documents SET status = 'approved', updated_at = datetime('now') WHERE id = ?");
-
+// Sample cases are approved by the system account (no login), audited as automatic,
+// and say so on the document: never "Reviewed by Advocate".
 function approveAsDemoAdvocate(id) {
-  db.transaction(() => {
-    insertReview.run(id, 'approve', DEMO_NOTE);
-    approve.run(id);
-  })();
+  autoApprove(id, systemAccount());
 }
 
 export async function seedDemoData() {
+  seedAccounts(); // the system account must exist before a sample is approved
   let added = 0;
   if (!getDocumentRow('sample-seed-pending-hi')) {
     await createDocument({ id: 'sample-seed-pending-hi', userId: SEED_USER, lang: 'hi', isSample: true, ...SAMPLE.hi });

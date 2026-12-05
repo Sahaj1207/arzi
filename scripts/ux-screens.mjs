@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import puppeteer from 'puppeteer-core';
 import { findChromium } from '../server/src/pdf/render.js';
+import { review } from './reviewer.mjs';
 
 // The sample cases' fields (not imported from server/src/demo: that opens the database).
 const SAMPLE = {
@@ -33,19 +34,18 @@ const base = process.argv[3] ?? 'http://localhost:3000';
 fs.mkdirSync(out, { recursive: true });
 const user = `ux-shots-${Date.now()}`;
 const json = { 'Content-Type': 'application/json' };
-const PIN = { ...json, 'X-Advocate-Pin': process.env.ADVOCATE_PIN || '1234' };
 const api = (p, opts = {}) => fetch(`${base}/api${p}`, opts).then((r) => r.json());
 
 async function make(kind, sample, overrides = {}) {
   const fields = { ...sample, ...overrides };
   return api('/documents', { method: 'POST', headers: json, body: JSON.stringify({ userId: user, lang: 'en', kind, fields }) });
 }
-const approve = (id) => api(`/advocate/documents/${id}/approve`, { method: 'POST', headers: PIN, body: '{}' });
+const approve = (id) => review(base, id, 'approve');
 
 // Oldest first, so the list (newest first) shows: ready, approved, changes, waiting.
 const waiting = await make('deposit', SAMPLE);
 const changes = await make('loan', LOAN_SAMPLE, { borrowerName: { text: 'Ravi Kulkarni' }, loanAmount: { amount: 18000 } });
-await api(`/advocate/documents/${changes.id}/request-changes`, { method: 'POST', headers: PIN, body: JSON.stringify({ note: 'Please add the full address with the pincode.' }) });
+await review(base, changes.id, 'request-changes', { note: 'Please add the full address with the pincode.' });
 const approved = await make('loan', LOAN_SAMPLE);
 await approve(approved.id);
 const ready = await make('deposit', SAMPLE, { landlordName: { text: 'Meena Joshi' }, depositAmount: { amount: 45000 } });
