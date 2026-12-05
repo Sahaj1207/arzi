@@ -28,4 +28,6 @@ services:
       - key: PDF_ENGINE
         value: print
       # Render sets PORT itself; the server reads it. DATA_DIR defaults to /app/data.
-      # ADVOCATE_PIN is not set, so the demo PIN is the documented default 1234.
+      # Secret for reviewer sessions and documents links, generated once by Render.
+      - key: SESSION_SECRET
+        generateValue: true

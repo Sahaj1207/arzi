@@ -10,13 +10,13 @@ A person speaks their problem in **Hindi, Marathi, English or Telugu** (or a mix
 
 The person never has to type. Arzi is a document tool: it does not give legal advice or recommend lawyers.
 
-Advocate desk: /advocate, PIN 1234 (live: https://arzi-2p1d.onrender.com/advocate)
+Review desk for advocates and notaries: /advocate/login, then tap **Use demo account** (live: https://arzi-2p1d.onrender.com/advocate/login). Demo accounts are listed under [Review desk and queue](#review-desk-and-queue).
 
 > Prototype for Scaler x Wispr Flow "India Runs on Voice", Round 2. Theme: public infrastructure and civic services. **Prototype, not legal advice.**
 
 **Demo video (2:46):** https://youtu.be/8Nf_zM0pxQ0
 
-**Live demo:** https://arzi-2p1d.onrender.com (open it in Chrome). The advocate desk is at [`/advocate`](https://arzi-2p1d.onrender.com/advocate), PIN **`1234`**. It runs on Render's free tier, so if nobody has used it for a while the first visit can take about a minute to load.
+**Live demo:** https://arzi-2p1d.onrender.com (open it in Chrome). The review desk is at [`/advocate/login`](https://arzi-2p1d.onrender.com/advocate/login): tap **Use demo account**, pick one, then **Sign in**. It runs on Render's free tier, so if nobody has used it for a while the first visit can take about a minute to load.
 
 ## Run it (no keys needed)
 
@@ -28,8 +28,8 @@ docker compose up
 
 Open **http://localhost:3000** in **Google Chrome** or **Microsoft Edge**. You don't need a `.env` file or any API keys.
 
-- Advocate desk: **http://localhost:3000/advocate**, demo PIN **`1234`** (change it with `ADVOCATE_PIN`).
-- Sample cases are added on every start, so the advocate desk always has something to review.
+- Review desk: **http://localhost:3000/advocate/login**, then **Use demo account** (three demo accounts, see below).
+- Sample cases are added on every start, so the queue always has something to review.
 - Data (the SQLite database, consent recordings and PDFs) is kept in the `arzi-data` Docker volume.
 
 ## 2-minute tour for judges
@@ -53,7 +53,32 @@ On the read-back screen, try:
 
 With a microphone, press the big mic and tell the whole story in your own words, for example *"I left my PG in September, the owner still has my ₹25,000 deposit and says he will cut money for painting"*, or *"I gave my friend ₹50,000 five months ago and he hasn't returned it"*, or *"my employer has not paid my salary"* (that one becomes a consultation request). Arzi keeps listening until you pause for about 3 seconds or tap the mic (up to 2 minutes). You can tap the mic while Arzi is talking to answer straight away.
 
-Then open **/advocate** (PIN `1234`). You can edit the notice and **Approve** it, or **Request changes** with a note. If you request changes, the citizen sees your note and a **Fix my details** button, corrects the details by voice, and the fixed notice comes back to you as version 2. The **Consultation requests** tab shows the lane-2 case summaries.
+Then open **/advocate/login**, tap **Use demo account** → **R. Mehta (demo)** → **Sign in**. **Claim** a case from the **Open queue**, edit the notice and **Approve** it, or **Request changes** with a note. If you request changes, the citizen sees your note and a **Fix my details** button, corrects the details by voice, and the fixed notice comes back to you (the same advocate) as version 2. Consultation requests are in the same queue: claim one to read the case summary, then **Handled**.
+
+On any document page or in **My documents**, **Save my documents link** makes a private link (`/me/…`) to send to your own WhatsApp. Opening it on another phone brings the documents back (and merges them with any already there). **Make a new link** stops the old one working.
+
+## Review desk and queue
+
+Advocates and notaries sign in with their **enrolment / registration number and a password** (the number alone never signs anyone in). There is no public sign-up; these demo accounts are created on every start:
+
+| Account | Password | Role | Reviews |
+|---|---|---|---|
+| `DEMO/0001/2026` R. Mehta (demo) | `arzi-demo-0001` | Advocate | Hindi, English |
+| `DEMO/0002/2026` A. Kulkarni (demo) | `arzi-demo-0002` | Advocate | Marathi, Telugu |
+| `DEMO/0003/2026` S. Deshpande (demo) | `arzi-demo-0003` | Notary | all four languages |
+
+On the login page, **Use demo account** fills one of them (shown only while `DEMO_MODE` is on, the default).
+
+How the queue works:
+
+- Every notice, affidavit and consultation request enters **one queue**. Notices and consultations go to **advocates**, affidavits to **notaries**, and only reviewers who read the case's language see it.
+- Before claiming, a reviewer sees only a summary: type, language, amount and how long it has waited. **Claim** is atomic: if two reviewers press it at the same moment, one gets the case and the other sees "Someone else just took this case".
+- Only the reviewer holding a case can edit, approve, request changes or release it. A claim runs out after `CLAIM_TTL` (24 h by default) and the case goes back to the queue; the clock stops while the citizen is fixing details and restarts when the fix arrives. **Release** (with an optional reason) puts it back at once.
+- Edits carry the version they started from, so an edit made on an old version is refused instead of overwriting a newer one.
+- The approved notice reads "Reviewed by Advocate [the approving account's name]". Sample cases are approved automatically by a system account (no login) and say "Sample document — auto-approved for the demo. Not reviewed by an advocate." instead.
+- Every claim, release, edit, request for changes, approval and automatic approval is kept in an append-only **audit trail**, shown on the case page (times in IST, stored in UTC).
+- If no reviewer covers a language, the citizen is told honestly that the document is waiting for a reviewer.
+- **Bar Council of India Rule 36:** citizens never choose, rank or see a list of lawyers. There are no ratings, rankings, ads or "best match" scoring anywhere; cases are taken from a neutral queue, and a reviewer is shown with factual details only (name, number, area of practice).
 
 ## How it works
 
@@ -125,13 +150,10 @@ All settings are optional and listed in [`.env.example`](.env.example):
 | `GROQ_API_KEY` | not set | Free backup speech-to-text (`whisper-large-v3`) |
 | `GROQ_REQUESTS_PER_MINUTE` / `GROQ_REQUESTS_PER_DAY` | `20` / `2000` | Arzi's own Groq limits (the free plan's) |
 | `WISPR_API_KEY`, `ANTHROPIC_API_KEY` | not set | Planned, not built yet: ignored |
-| `ADVOCATE_PIN` | `1234` | PIN for `/advocate` |
-| `ADVOCATE_NAME` | `R. Mehta (demo)` | The reviewing advocate's name (in "Reviewed by Advocate …") |
-| `ADVOCATE_ENROLMENT` | `MAH/0000/2026 (sample, demo only)` | Enrolment number shown with the advocate (clearly a sample by default) |
-| `ADVOCATE_PRACTICE` | `Civil law: tenancy and money recovery` | Area of practice shown with the advocate |
-| `NOTARY_NAME` | `S. Deshpande (demo)` | Demo notary who checks affidavits |
-| `NOTARY_REGISTRATION` | `Notary reg. no. 0000/2026 (sample, demo only)` | Shown with the notary (a sample, marked demo) |
-| `NOTARY_AREA` | `Pune district` | Area shown with the notary |
+| `DEMO_MODE` | on | Shows **Use demo account** on the review-desk login. `0` hides it (the demo accounts still exist) |
+| `CLAIM_TTL` | `86400` | Seconds a reviewer may hold a case before it returns to the queue |
+| `SESSION_SECRET` | random per start | Secret for hashing reviewer sessions and documents links. Set it so sessions survive a restart (Render generates one) |
+| `LOG_REQUESTS` | not set | `1` logs each request (documents-link tokens are redacted) |
 | `PAID_CALLS_PER_USER_PER_DAY` / `PAID_CALLS_PER_IP_PER_DAY` | `150` / `500` | Daily caps on paid AI calls |
 | `PORT` | `3000` | Server port |
 | `DATA_DIR` | `./data` | SQLite database, consent recordings, PDFs |
@@ -145,7 +167,7 @@ It appears as a normal document type, like the notices. Asking for a **notary** 
 - **Questions** (by voice, en/hi/mr/te): the affidavit's language (English, Hindi, Marathi or Telugu), the correct full name and the document it is written in, the other way it is written and in which document, any other differences (or "no"), father's or husband's name, age (18+), address, purpose (passport, college, bank…) and the place of signing. Story extraction works as for notices.
 - **No ID numbers.** Arzi never asks for Aadhaar, PAN, passport or other numbers; documents are named by type only. Numbers that look like IDs are removed from answers, the server refuses them, and the AI is told never to include them.
 - **Fixed skeleton** in all four languages: title, deponent details (name, age, father's or husband's name, address), numbered declarations, the deponent's signature, and a verification with the place and a blank date (filled in on the day of signing). The AI only helps fill the details, which the citizen confirms; no statutory citations, nothing invented, no story "facts" paragraph.
-- **Review:** the advocate desk is the **review desk**; an affidavit is reviewed as **Notary (demo)** with factual details only (`NOTARY_NAME`, `NOTARY_REGISTRATION`, `NOTARY_AREA`). Same approve and request-changes flow. No "reviewed by" line is printed in the affidavit: the notary seals the printed copy in person.
+- **Review:** the advocate desk is the **review desk**; an affidavit is reviewed as **Notary (demo)** with factual details only (the notary account's name, registration number and area). Same claim, approve and request-changes flow. No "reviewed by" line is printed in the affidavit: the notary seals the printed copy in person.
 - **Bilingual read-back:** each point in the citizen's language, with the same point in the affidavit's language (or English) underneath. The last point is the next step: *"Print this on stamp paper of the value your state requires, then sign it in front of a notary with your original documents. Arzi cannot notarise documents."* "Hear the affidavit in …" reads the whole affidavit in its own language.
 - **Files** (after the spoken consent): a **PDF for stamp paper** (the top third left blank for the stamp paper's header, the deponent's signature line, a box for the notary's seal; page 2, "do not print on stamp paper", holds the read-back and the consent record) and a **Word file (.docx)** so a notary can edit it.
 - **Next steps** on the document page: general guidance (*"Buy non-judicial stamp paper or an e-stamp of the value your state requires; the notary or stamp vendor can tell you the amount."*, no fixed amounts), and two paths with steps: **Get it attested by a partner notary (demo)** (no booking is made; Arzi has no partner notaries yet) or **Take it to any notary yourself**.
@@ -188,8 +210,8 @@ Built hands-free: we dictated the brief, the decisions and every change to Claud
 
 What a real launch would still need:
 
-- **Demo PIN.** The advocate desk is protected only by a shared demo PIN (`1234` by default, `ADVOCATE_PIN`).
-- **No real advocate accounts.** One demo advocate from config; no sign-in, no enrolment check against the Bar Council roll, no assignment of cases to advocates.
+- **Demo accounts.** Reviewer accounts are seeded demo accounts with published passwords. A launch needs real onboarding: checking each enrolment number against the State Bar Council roll, password resets, and two-factor sign-in.
+- **Documents links in host logs.** Arzi never logs the `/me/…` token itself, but the hosting provider's own edge logs may record the page address.
 - **Free-tier storage.** The live link has no disk: documents, recordings and PDFs are wiped on every restart or redeploy (sample cases are re-created).
 - **Print-PDF on the live link.** Render's free tier is too slow for server PDFs, so the live link uses the browser's Save as PDF page; `docker compose up` makes real Chromium PDFs.
 
@@ -197,7 +219,7 @@ What a real launch would still need:
 
 | Built and tested | How it was tested |
 |---|---|
-| Deposit notice and money-lent notice, end to end (interview → advocate → read-back → consent → PDF / share) | 130+ automated tests (`npm test`); sample cases in all 4 languages |
+| Deposit notice and money-lent notice, end to end (interview → advocate → read-back → consent → PDF / share) | 200+ automated tests (`npm test`); sample cases in all 4 languages |
 | Affidavit: the name affidavit only (template not yet reviewed by a notary). Data file in 4 languages, language choice, bilingual read-back, notary (demo) review, stamp-paper PDF and Word file, next-step paths, no ID numbers | `server/test/name-affidavit.test.js`, routing and interview tests in all 4 languages; whole sample run in Chrome at 375 px and 1280 px |
 | Money owed (other) notice family from a data file: routing (fee refund, salary, freelance, booking refund → notice; property and family → lawyer), fixed skeleton, AI facts paragraph with legal claims dropped, college fee refund sample | `server/test/money-owed.test.js`, routing and interview tests in all 4 languages (143 tests in total) |
 | Advocate desk: summary row and filters, waiting times, the citizen's own words beside the draft, dictated edits and notes (Dictate button; Wispr Flow types into the boxes) | API tests for counts and filters; `node scripts/advocate-screens.mjs` at 375 px and 1280 px; inserted text saved as a note and a new version, checked in Chrome. The Dictate button needs a real microphone, so it was not run here. |
