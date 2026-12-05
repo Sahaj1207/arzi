@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import Database from 'better-sqlite3';
 import { config } from './config.js';
+import { runMigrations } from './migrations.js';
 
 fs.mkdirSync(config.dataDir, { recursive: true });
 fs.mkdirSync(path.join(config.dataDir, 'recordings'), { recursive: true });
@@ -67,14 +68,5 @@ db.exec(`
   );
 `);
 
-// Small migrations for databases created by an earlier version of the app.
-const hasColumn = (table, column) => db.prepare(`PRAGMA table_info(${table})`).all().some((c) => c.name === column);
-if (!hasColumn('documents', 'share_token')) {
-  // Random token for the WhatsApp share link (so the private userId is never shared).
-  db.exec('ALTER TABLE documents ADD COLUMN share_token TEXT');
-  db.exec('CREATE UNIQUE INDEX IF NOT EXISTS documents_share_token ON documents(share_token)');
-}
-if (!hasColumn('documents', 'is_sample')) {
-  // 1 = made by "Try a sample case" or the startup seed (demo advocate may auto-approve it).
-  db.exec('ALTER TABLE documents ADD COLUMN is_sample INTEGER NOT NULL DEFAULT 0');
-}
+// Changes for databases created by an earlier version of the app (idempotent).
+runMigrations(db);

@@ -71,3 +71,9 @@ export function withReviewLine(text, advocateName) {
   const line = reviewLine(advocateName);
   return text.includes(line) ? text : `${text.trimEnd()}\n\n${line}`;
 }
+
+// Sample cases are approved automatically for the demo, never by an advocate.
+export const SAMPLE_LINE = 'Sample document — auto-approved for the demo. Not reviewed by an advocate.';
+export const withSampleLine = (text) => (text.includes(SAMPLE_LINE) ? text : `${text.trimEnd()}
+
+${SAMPLE_LINE}`);

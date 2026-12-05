@@ -13,22 +13,29 @@ test('startup seed puts sample cases on the advocate desk, only once', async () 
   assert.equal(await seedDemoData(), 6); // deposit pending, deposit approved, money lent, money owed, affidavit, consultation
   assert.equal(await seedDemoData(), 0); // already there: nothing added
 
-  const pending = await fetch(`${s.base}/advocate/documents?status=pending_review`, { headers: PIN }).then((r) => r.json());
-  assert.ok(pending.some((d) => d.id === 'sample-seed-pending-hi' && d.from === 'प्रिया शर्मा'));
-  const approved = await fetch(`${s.base}/advocate/documents?status=approved`, { headers: PIN }).then((r) => r.json());
-  assert.ok(approved.some((d) => d.id === 'sample-seed-approved-mr'));
-  assert.ok(pending.some((d) => d.id === 'sample-seed-loan-en' && d.noticeKind === 'loan' && d.from === 'Amit Verma' && d.amount === 50000));
-  const consults = await fetch(`${s.base}/advocate/consultations`, { headers: PIN }).then((r) => r.json());
-  const c = consults.find((x) => x.id === 'sample-seed-consult-en');
-  assert.equal(c.category, 'employment');
-  assert.match(c.summary.en.facts[0], /dismissed/);
-  assert.ok(c.summary.en.documents.some((d) => /Salary slips/.test(d)));
+  // Hindi + English advocate: the Hindi deposit, English loan, money owed and consultation.
+  const adv = await s.signIn('DEMO/0001/2026');
+  const open = (await adv.get('/queue')).body.open;
+  for (const id of ['sample-seed-pending-hi', 'sample-seed-loan-en', 'sample-seed-owed-en', 'sample-seed-consult-en']) {
+    assert.ok(open.some((d) => d.id === id), id);
+  }
+  assert.ok(open.some((d) => d.id === 'sample-seed-loan-en' && d.noticeKind === 'loan' && d.amount === 50000));
+  // The affidavit waits for the notary; the Marathi sample was approved automatically.
+  assert.ok(!open.some((d) => d.id === 'sample-seed-affidavit-hi'));
+  const notary = await s.signIn('DEMO/0003/2026');
+  assert.ok((await notary.get('/queue')).body.open.some((d) => d.id === 'sample-seed-affidavit-hi'));
+  const mr = await fetch(`${s.base}/documents/sample-seed-approved-mr?userId=sample-citizen-seed`).then((r) => r.json());
+  assert.equal(mr.status, 'approved');
+  assert.equal(mr.autoApproved, true);
+
+  const c = (await adv.post('/items/sample-seed-consult-en/claim')).body;
+  assert.equal(c.consultation.category, 'employment');
+  assert.match(c.consultation.en.facts[0], /dismissed/);
+  assert.ok(c.consultation.en.documents.some((d) => /Salary slips/.test(d)));
   // The money-owed sample: a student's college fee refund.
-  const owed = pending.find((d) => d.id === 'sample-seed-owed-en');
+  const owed = (await adv.post('/items/sample-seed-owed-en/claim')).body;
   assert.equal(owed.noticeKind, 'owed');
-  assert.equal(owed.from, 'Neha Kulkarni');
-  assert.equal(owed.to, 'Sunrise College of Engineering');
-  assert.equal(owed.amount, 100000);
+  assert.equal(owed.fields.partyName.text, 'Sunrise College of Engineering');
 });
 
 test('"Skip to an approved document" makes an approved sample in the visitor’s history', async () => {
@@ -40,7 +47,11 @@ test('"Skip to an approved document" makes an approved sample in the visitor’s
   assert.equal(doc.status, 'approved');
   assert.equal(doc.isSample, true);
   assert.equal(doc.language, 'mr');
-  assert.match(doc.version.notice, /Reviewed by Advocate/);
+  // A sample is approved automatically and says so; it never claims an advocate's review.
+  assert.doesNotMatch(doc.version.notice, /Reviewed by Advocate/);
+  assert.match(doc.version.notice, /Sample document — auto-approved for the demo\. Not reviewed by an advocate\.$/);
+  assert.equal(doc.autoApproved, true);
+  assert.equal(doc.reviewer, null);
   const mine = await fetch(`${s.base}/documents?userId=${USER}`).then((r) => r.json());
   assert.ok(mine.some((d) => d.id === doc.id));
 });

@@ -2,6 +2,7 @@
 import { TE } from './i18n-te.js';
 import { R3 } from './i18n-r3.js';
 import { UX } from './i18n-ux.js';
+import { FINALE } from './i18n-finale.js';
 import { FAMILIES } from './families/index.js';
 export { DOCS_TO_BRING } from './i18n-r3.js';
 // Step 1 holds the home screen lines; later steps add the interview lines here.
@@ -521,6 +522,7 @@ STRINGS.te = { ...TE };
 // replaced keys for every language; the Telugu part is new and awaits review.
 for (const lang of Object.keys(R3)) Object.assign(STRINGS[lang], R3[lang]);
 for (const lang of Object.keys(UX)) Object.assign(STRINGS[lang], UX[lang]);
+for (const lang of Object.keys(FINALE)) Object.assign(STRINGS[lang], FINALE[lang]);
 // Notice families (data files): kind_<id>, confirm_<id>, trySample_<id>.
 for (const f of FAMILIES) {
   for (const lang of Object.keys(STRINGS)) {

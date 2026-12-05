@@ -16,7 +16,9 @@ import { LANGUAGES, KIND_IDS, fieldsFor, docKindFor, kindFromDocKind, isValidFie
 import { db } from '../db.js';
 import { config } from '../config.js';
 import { draftDocument } from '../drafting/index.js';
-import { withReviewLine } from '../drafting/notice.js';
+import { withReviewLine, withSampleLine } from '../drafting/notice.js';
+import { findById } from '../auth/accounts.js';
+import { anyReviewerFor } from '../queue.js';
 // Every notice docKind ('deposit_notice', 'loan_notice', 'owed_notice', …), from code, for SQL.
 const NOTICE_KINDS_SQL = NOTICE_DOC_KINDS.map((k) => `'${k}'`).join(', ');
 
@@ -67,7 +69,9 @@ const allVersions = db.prepare(
   'SELECT version_no, notice_text, summary_text, author, created_at FROM versions WHERE document_id = ? ORDER BY version_no',
 );
 const updateForRevision = db.prepare(`
-  UPDATE documents SET status = 'pending_review', fields_json = ?, transcript = ?, updated_at = datetime('now')
+  UPDATE documents SET status = 'pending_review', fields_json = ?, transcript = ?, updated_at = datetime('now'),
+    -- the same reviewer keeps the case; their clock restarts now that the fix has arrived
+    claimed_at = CASE WHEN claimed_by IS NULL THEN NULL ELSE datetime('now') END
   WHERE id = ?`);
 
 const latestConsent = db.prepare(
@@ -111,14 +115,24 @@ export function serializeDocument(row, { withVersion = true, raw = false, versio
     updatedAt: row.updated_at,
     isSample: row.is_sample === 1,
   };
+  // Who approved it (factual details only), or that it was approved automatically (sample).
+  const approver = APPROVED.has(row.status) ? findById(row.approved_by) : null;
+  out.autoApproved = approver?.role === 'system';
+  out.reviewer = approver && !out.autoApproved
+    ? { name: approver.name, role: approver.role, number: approver.number, practice: approver.practice }
+    : null;
+  // No reviewer account covers this language / document type: say so honestly.
+  out.waitingForReviewer = row.status === 'pending_review' && !anyReviewerFor(row);
   out.documentLanguage = out.docType === 'affidavit' ? out.fields.affidavitLanguage?.code ?? 'en' : 'en';
   if (withVersion) {
     const v = latestVersion.get(row.id);
     out.version = v ? shapeVersion(v) : null;
-    // Only an approved notice carries "Reviewed by Advocate …".
+    // Only a notice approved by an advocate carries "Reviewed by Advocate [their name]";
+    // a sample approved automatically says so instead.
     // (An affidavit carries no such line: the notary seals the printed copy in person.)
     if (out.version && !raw && APPROVED.has(row.status) && out.docType === 'notice') {
-      out.version.notice = withReviewLine(out.version.notice, config.advocateName);
+      if (out.autoApproved) out.version.notice = withSampleLine(out.version.notice);
+      else if (out.reviewer) out.version.notice = withReviewLine(out.version.notice, out.reviewer.name);
     }
     out.reviews = reviewsFor.all(row.id).map((r) => ({ action: r.action, note: r.note, createdAt: r.created_at }));
   }
@@ -204,6 +218,7 @@ const eraseStatements = [
 ].map((sql) => db.prepare(sql));
 const eraseUsage = db.prepare("DELETE FROM usage WHERE subject = ?");
 const eraseUser = db.prepare('DELETE FROM users WHERE id = ?');
+const eraseRecovery = db.prepare('DELETE FROM recovery_tokens WHERE user_id = ?'); // documents links
 
 // Erases documents with their versions, reviews, consent recordings and PDFs.
 function eraseDocuments(ids, extra = () => {}) {
@@ -228,6 +243,7 @@ export function deleteUserData(userId) {
   const ids = docIdsForUser.all(userId).map((r) => r.id);
   return eraseDocuments(ids, () => {
     eraseUsage.run(`user:${userId}`);
+    eraseRecovery.run(userId);
     eraseUser.run(userId);
   });
 }

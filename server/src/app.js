@@ -15,15 +15,34 @@ import { demoRouter, demoApproveHandler } from './demo/sample.js';
 import { aiRouter } from './routes/ai.js';
 import { consultRouter } from './routes/consultations.js';
 import { findChromium } from './pdf/render.js';
+import { authRouter } from './routes/auth.js';
+import { recoveryRouter } from './routes/recovery.js';
+import { originCheck } from './auth/middleware.js';
+import { seedAccounts } from './auth/accounts.js';
+
+// Every page the React app has (anything else is a 404). Keep in step with App.jsx.
+export const CLIENT_ROUTES = [
+  /^\/$/,
+  /^\/history\/?$/,
+  /^\/documents\/[A-Za-z0-9-]{1,80}\/?$/,
+  /^\/advocate\/?$/,
+  /^\/advocate\/login\/?$/,
+  /^\/advocate\/case\/[A-Za-z0-9-]{1,80}\/?$/,
+  /^\/advocate\/[A-Za-z0-9-]{1,80}\/?$/, // round-2 links: redirected to /advocate/case/:id
+  /^\/me\/[A-Za-z0-9_-]{20,100}\/?$/, // document recovery link
+];
 
 export function createApp() {
+  seedAccounts(); // demo reviewer accounts + the system account (idempotent)
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', true); // correct client IPs behind Render's proxy (used by usage limits)
   // gzip text responses (HTML, JS, CSS, JSON). Audio and PDFs are skipped as already compressed.
   app.use(compression({ filter: (req, res) => !/^(audio|application\/pdf)/.test(String(res.getHeader('Content-Type') ?? '')) && compression.filter(req, res) }));
   app.use(securityHeaders());
+  if (process.env.LOG_REQUESTS) app.use(requestLog);
   app.use(express.json({ limit: '1mb' }));
+  app.use('/api', originCheck); // every state-changing request must come from this site
 
   app.get('/api/health', (_req, res) => {
     const ok = db.prepare('SELECT 1 AS ok').get().ok === 1;
@@ -42,7 +61,9 @@ export function createApp() {
   app.use('/api/shared', sharedRouter);
   app.use('/api/notes', notesRouter);
   app.use('/api/consultations', consultRouter);
+  app.use('/api/auth', authRouter);
   app.use('/api/advocate', advocateRouter);
+  app.use('/api/recovery', recoveryRouter);
   app.use('/api/pdf', pdfRouter);
 
   app.use('/api', (_req, res) => res.status(404).json({ error: 'not_found' }));
@@ -60,10 +81,20 @@ export function createApp() {
         },
       }),
     );
-    app.get('/{*path}', (_req, res) => res.set('Cache-Control', 'no-cache').sendFile(path.join(clientDist, 'index.html')));
+    const index = path.join(clientDist, 'index.html');
+    app.get('/{*path}', (req, res) => {
+      res.set('Cache-Control', 'no-cache');
+      // Recovery links carry a secret: keep them out of search engines.
+      if (req.path.startsWith('/me/')) res.set('X-Robots-Tag', 'noindex, nofollow');
+      // Unknown pages get a real 404 status; the app shows its "page not found" screen.
+      res.status(CLIENT_ROUTES.some((r) => r.test(req.path)) ? 200 : 404).sendFile(index);
+    });
   } else {
-    app.get('/', (_req, res) =>
-      res.type('text').send('Arzi API is running. Frontend not built: run `npm run build` or use the Vite dev server.'),
+    app.get('/{*path}', (req, res) =>
+      res
+        .status(CLIENT_ROUTES.some((r) => r.test(req.path)) ? 200 : 404)
+        .type('text')
+        .send('Arzi API is running. Frontend not built: run `npm run build` or use the Vite dev server.'),
     );
   }
 
@@ -113,4 +144,13 @@ function securityHeaders() {
     res.locals.cspNonce = crypto.randomBytes(16).toString('base64');
     csp(req, res, next);
   };
+}
+
+// Optional request log (LOG_REQUESTS=1). Recovery tokens are secrets: they are cut out
+// of every logged path (/me/<token> → /me/[redacted]).
+export const redactPath = (p) => String(p).replace(/\/me\/[^/?#]+/g, '/me/[redacted]');
+function requestLog(req, res, next) {
+  const started = Date.now();
+  res.on('finish', () => console.log(`${req.method} ${redactPath(req.originalUrl)} ${res.statusCode} ${Date.now() - started}ms`));
+  next();
 }

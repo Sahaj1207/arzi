@@ -43,7 +43,7 @@ function noticeHtml(text) {
       }
       const lines = b.split('\n').map(esc).join('<br>');
       if (/^Subject:/.test(b)) return `<p class="subject">${lines}</p>`;
-      if (/^Reviewed by Advocate/.test(b)) return `<p class="reviewed">${lines}</p>`;
+      if (/^(Reviewed by Advocate|Sample document — auto-approved)/.test(b)) return `<p class="reviewed">${lines}</p>`;
       return `<p>${lines}</p>`;
     })
     .join('\n');

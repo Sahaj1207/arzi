@@ -59,19 +59,21 @@ test('ID numbers are refused', async () => {
 test('approved affidavit: notary review on the same desk, stamp-paper print page, Word file; no advocate line inside', async () => {
   const user = 'affidavit-user-04';
   const { data: doc } = await post('/documents', { userId: user, lang: 'hi', kind: 'nameAffidavit', fields: fam.sample.hi.fields });
-  const list = await fetch(`${s.base}/advocate/documents?status=pending_review`, { headers: PIN }).then((r) => r.json());
-  const row = list.find((d) => d.id === doc.id);
-  assert.equal(row.noticeKind, 'nameAffidavit');
-  assert.equal(row.from, 'प्रिया रमेश शर्मा');
-  assert.equal(row.amount, null);
-  const cfg = await fetch(`${s.base}/config`).then((r) => r.json());
-  assert.match(cfg.notary.name, /\(demo\)/);
-  assert.match(cfg.notary.registration, /sample, demo only/);
+  // Affidavits go to notaries only.
+  const adv = await s.signIn('DEMO/0001/2026');
+  assert.ok(!(await adv.get('/queue')).body.open.some((d) => d.id === doc.id));
+  assert.equal((await adv.post(`/items/${doc.id}/claim`)).status, 403);
+  const notary = await s.signIn('DEMO/0003/2026');
+  const row = (await notary.get('/queue')).body.open.find((d) => d.id === doc.id);
+  assert.deepEqual([row.type, row.noticeKind, row.amount], ['affidavit', 'nameAffidavit', null]);
 
-  const ok = await post(`/advocate/documents/${doc.id}/approve`, {}, PIN);
+  const ok = await s.review(doc.id, 'approve');
   assert.equal(ok.status, 200);
+  assert.equal(ok.reviewer.number, 'DEMO/0003/2026');
   const approved = await fetch(`${s.base}/documents/${doc.id}?userId=${user}`).then((r) => r.json());
   assert.doesNotMatch(approved.version.notice, /Reviewed by Advocate/);
+  assert.equal(approved.reviewer.role, 'notary');
+  assert.match(approved.reviewer.name, /\(demo\)/);
 
   const page = await fetch(`${s.base}/documents/${doc.id}/print?userId=${user}`).then((r) => r.text());
   assert.match(page, /class="stamp-space"/);
@@ -86,7 +88,7 @@ test('approved affidavit: notary review on the same desk, stamp-paper print page
   assert.equal(bytes.subarray(0, 2).toString(), 'PK'); // a .docx is a zip file
   // Not for notices.
   const { data: notice } = await post('/documents', { userId: user, lang: 'en', kind: 'owed', fields: familyFor('owed').sample.en.fields });
-  await post(`/advocate/documents/${notice.id}/approve`, {}, PIN);
+  await s.review(notice.id, 'approve');
   assert.equal((await fetch(`${s.base}/documents/${notice.id}/docx?userId=${user}`)).status, 404);
 });
 

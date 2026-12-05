@@ -1,11 +1,10 @@
-// Advocate desk: the summary row counts and the "Approved" filter (includes consented).
+// Reviewer desk: the queue buckets and their counts follow the cases.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { setupServer } from './helpers.js';
 
 const s = setupServer();
 const json = { 'Content-Type': 'application/json' };
-const PIN = { ...json, 'X-Advocate-Pin': '1234' };
 const FIELDS = {
   lenderName: { text: 'Amit Verma' },
   lenderAddress: { text: 'Flat 7, Green Park Society, Baner, Pune 411045' },
@@ -19,36 +18,42 @@ const FIELDS = {
 const user = 'desk-test-user-01';
 const make = () =>
   fetch(`${s.base}/documents`, { method: 'POST', headers: json, body: JSON.stringify({ userId: user, lang: 'hi', kind: 'loan', fields: FIELDS }) }).then((r) => r.json());
-const adv = (p, opts = {}) => fetch(`${s.base}/advocate${p}`, { headers: PIN, ...opts }).then((r) => r.json());
 
-test('summary counts follow the documents; Approved includes notices the citizen agreed to', async () => {
-  const before = await adv('/summary');
-  for (const key of ['pending_review', 'changes_requested', 'approved', 'consult']) assert.equal(typeof before[key], 'number');
+test('queue buckets: open → mine → waiting for citizen / done; counts match; consented stays done', async () => {
+  const adv = await s.signIn('DEMO/0001/2026');
+  const before = (await adv.get('/queue')).body.counts;
+  for (const key of ['open', 'mine', 'waiting', 'done']) assert.equal(typeof before[key], 'number');
 
   const a = await make();
   const b = await make();
   const c = await make();
-  await adv(`/documents/${b.id}/request-changes`, { method: 'POST', body: JSON.stringify({ note: 'Add the pincode.' }) });
-  await adv(`/documents/${c.id}/approve`, { method: 'POST', body: '{}' });
+  assert.equal((await adv.get('/queue')).body.counts.open - before.open, 3);
+
+  await adv.post(`/items/${a.id}/claim`);
+  await adv.post(`/items/${b.id}/claim`);
+  await adv.post(`/items/${b.id}/request-changes`, { note: 'Add the pincode.', version: 1 });
+  await adv.post(`/items/${c.id}/claim`);
+  await adv.post(`/items/${c.id}/approve`, { version: 1 });
   await fetch(`${s.base}/documents/${c.id}/consent?userId=${user}&method=button`, { method: 'POST' });
 
-  const after = await adv('/summary');
-  assert.equal(after.pending_review - before.pending_review, 1);
-  assert.equal(after.changes_requested - before.changes_requested, 1);
-  assert.equal(after.approved - before.approved, 1); // consented counts as approved
+  const q = (await adv.get('/queue')).body;
+  assert.equal(q.counts.open - before.open, 0);
+  assert.equal(q.counts.mine - before.mine, 1);
+  assert.equal(q.counts.waiting - before.waiting, 1);
+  assert.equal(q.counts.done - before.done, 1);
+  const done = q.done.find((d) => d.id === c.id);
+  assert.equal(done.status, 'consented');
+  // Each row carries what the list shows: type, amount, language, waiting time.
+  assert.deepEqual([done.type, done.noticeKind, done.amount, done.language], ['notice', 'loan', 50000, 'hi']);
+  const mine = q.mine.find((d) => d.id === a.id);
+  assert.ok(Date.parse(mine.claimExpiresAt) > Date.now());
 
-  const approved = await adv('/documents?status=approved');
-  const row = approved.find((d) => d.id === c.id);
-  assert.equal(row.status, 'consented');
-  assert.ok(!approved.some((d) => d.id === a.id));
-  // Each row carries what the list shows: type, amount, language, times.
-  assert.equal(row.noticeKind, 'loan');
-  assert.equal(row.amount, 50000);
-  assert.equal(row.language, 'hi');
-  assert.ok(row.updatedAt && row.createdAt);
+  // Another advocate does not see these cases at all.
+  const other = await s.signIn('DEMO/0002/2026');
+  const oq = (await other.get('/queue')).body;
+  assert.ok(![...oq.open, ...oq.mine, ...oq.waiting, ...oq.done].some((d) => [a.id, b.id, c.id].includes(d.id)));
 });
 
-test('the summary needs the PIN', async () => {
-  const r = await fetch(`${s.base}/advocate/summary`);
-  assert.equal(r.status, 401);
+test('the queue needs a session', async () => {
+  assert.equal((await fetch(`${s.base}/advocate/queue`)).status, 401);
 });
