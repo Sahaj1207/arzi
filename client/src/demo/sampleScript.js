@@ -3,6 +3,19 @@
 // ₹25,000 deposit, PG in Kothrud, Pune. Each line answers the next question;
 // "yes" lines confirm the read-back of the answer before them.
 export const SAMPLE_SCRIPT = {
+  // Kannada (Beta): same story, set in Bengaluru (matches server SAMPLE.kn).
+  kn: [
+    'ನಾನು ಎರಡು ತಿಂಗಳ ಹಿಂದೆ ಪಿಜಿ ಖಾಲಿ ಮಾಡಿದೆ ಆದರೆ ಮಾಲೀಕರು ನನ್ನ ಸೆಕ್ಯುರಿಟಿ ಡೆಪಾಸಿಟ್ ಹಿಂದಿರುಗಿಸಿಲ್ಲ',
+    'ಹೌದು',
+    'ಪ್ರಿಯಾ ಶರ್ಮಾ', 'ಹೌದು',
+    'ರೂಮ್ 12, ಶಾಂತಿ ಪಿಜಿ, ಜಯನಗರ, ಬೆಂಗಳೂರು 560041',
+    'ರಾಜೇಶ್ ಗುಪ್ತಾ', 'ಹೌದು',
+    '8 ಮಾರೇನಹಳ್ಳಿ ರಸ್ತೆ, ಜಯನಗರ, ಬೆಂಗಳೂರು 560041',
+    '25000 ರೂಪಾಯಿ', 'ಹೌದು',
+    '15 ಸೆಪ್ಟೆಂಬರ್ 2026', 'ಹೌದು',
+    '30 ಸೆಪ್ಟೆಂಬರ್ 2026', 'ಹೌದು',
+    'ಹೌದು, ಎಲ್ಲವೂ ಸರಿಯಿದೆ',
+  ],
   en: [
     'I left my PG two months ago but the owner has not returned my security deposit',
     'yes',

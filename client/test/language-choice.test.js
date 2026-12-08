@@ -20,7 +20,8 @@ test('4 fully supported + 19 Beta languages (the 22 scheduled Indian languages a
   assert.equal(new Set(ALL_LANGUAGES.map((l) => l.label)).size, 23);
   assert.ok(isBeta('kn') && !isBeta('te'));
   assert.deepEqual(ALL_LANGUAGES.filter((l) => textDir(l.code) === 'rtl').map((l) => l.code).sort(), ['ks', 'ur']);
-  assert.equal(interviewLanguage('kn'), 'en');
+  assert.equal(interviewLanguage('kn'), 'kn'); // Gate 5: Kannada interview ready
+  assert.equal(interviewLanguage('ta'), 'en');
   assert.equal(interviewLanguage('mr'), 'mr');
 });
 

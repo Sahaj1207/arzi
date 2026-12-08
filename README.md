@@ -64,7 +64,7 @@ Advocates and notaries sign in with their **enrolment / registration number and 
 | Account | Password | Role | Reviews |
 |---|---|---|---|
 | `DEMO/0001/2026` R. Mehta (demo) | `arzi-demo-0001` | Advocate | Hindi, English |
-| `DEMO/0002/2026` A. Kulkarni (demo) | `arzi-demo-0002` | Advocate | Marathi, Telugu |
+| `DEMO/0002/2026` A. Kulkarni (demo) | `arzi-demo-0002` | Advocate | Marathi, Telugu, Kannada (Beta) |
 | `DEMO/0003/2026` S. Deshpande (demo) | `arzi-demo-0003` | Notary | all four languages |
 
 On the login page, **Use demo account** fills one of them (shown only while `DEMO_MODE` is on, the default).
@@ -240,16 +240,43 @@ What a real launch would still need:
 | Wispr Flow and Anthropic adapters | Not built; keys ignored (Wispr API access is by approval only) |
 | Real advocate accounts, enrolment checks, sending notices | Out of scope for the prototype (one demo advocate) |
 
+## What goes where
+
+By default ("Better accuracy" off) nothing leaves the phone and Arzi's own server.
+
+| What | Default (Better accuracy off) | Better accuracy on (only after you turn it on) |
+|---|---|---|
+| Your voice | Chrome's on-device speech on the phone, else Arzi's own speech server (`indic-asr`, audio in memory, not stored), else you type | Sarvam AI → Groq → Chrome's cloud speech (Google) |
+| Arzi's voice (read-back) | Voices that run on the phone only; else the points are highlighted on screen | Also Sarvam text-to-speech and Chrome's Google voices |
+| Your answers while you talk | On the phone (IndexedDB) until you tap "Send for review" on "What the advocate will see" | Same; names may be sent to Sarvam to write them in English letters |
+| After "Send for review" | Arzi's server (SQLite): details, story, notice, summary | Same |
+| Advocate / notary | Sees the case only after claiming it from the queue; every action is in the audit trail | Same |
+| Consent recording | Arzi's server, with your document; "Delete my documents" erases it | Same |
+
+Checked by `server/test/privacy-e2e.test.js`: a full typed interview (English and Kannada) in a real Chromium fails on any request to another host, and a fake Sarvam/Groq must get 0 calls.
+
 ## Languages
 
 | Language | Status |
 |---|---|
 | Hindi, Marathi, English, Telugu | Fully supported without keys: questions, number and date words, yes/no, summaries, PDF fonts. Telugu was checked by our Telugu-speaking teammate ([review sheet](docs/telugu-review.md)); the lines added in round 3 are marked "NEW" there and still need that check. |
-| 19 more Indian languages ("Beta"): Bengali, Tamil, Kannada, Malayalam, Gujarati, Punjabi, Odia, Assamese, Urdu, Nepali, Konkani, Maithili, Dogri, Bodo, Sanskrit, Santali, Manipuri, Kashmiri, Sindhi | Selectable on the first screen ("Which language would you like to continue in?") and from the header. Screen text is machine translated **at build time** (`npm run translate:beta`, Sarvam-Translate on a developer machine) and committed as static files marked "not yet checked by a native speaker"; nothing is translated while you use Arzi. Urdu and Kashmiri are shown right-to-left. Work in progress: the interview for these languages still runs in English. |
+| 19 more Indian languages ("Beta"): Bengali, Tamil, Kannada, Malayalam, Gujarati, Punjabi, Odia, Assamese, Urdu, Nepali, Konkani, Maithili, Dogri, Bodo, Sanskrit, Santali, Manipuri, Kashmiri, Sindhi | Selectable on the first screen ("Which language would you like to continue in?") and from the header. Screen text is machine translated **at build time** (`npm run translate:beta`, Sarvam-Translate on a developer machine) and committed as static files marked "not yet checked by a native speaker"; nothing is translated while you use Arzi. Urdu and Kashmiri are shown right-to-left. **Kannada runs the whole interview in Kannada** (questions, yes/no, read-back, a Kannada summary of the deposit notice, PDF); it was written by AI and awaits a Kannada speaker's check ([review sheet](docs/kannada-review.md)). The other 18 still ask the questions in English ("Questions are in English for now"). In Beta languages amounts are typed on a number keypad and dates picked from a calendar; names and addresses are taken as spoken. The English notice is always the template. |
 
-**Local speech (optional):** `docker compose --profile local up` also starts `indic-asr`, our own speech-to-text on the laptop (AI4Bharat IndicConformer for the 22 Indian languages, Moonshine for English; MIT; audio kept in memory only). Models are downloaded on first use (~0.66 GB per Indian language, 0.25 GB English); at most 2 stay in memory (~2.6 GB RAM). Measured on an Intel Core Ultra 5 laptop: about 0.3 s (English) to 1 s (Indian languages) per 5-second answer. Not yet connected to the interview.
+**Local speech (optional):** `docker compose --profile local up` also starts `indic-asr`, our own speech-to-text on the laptop (AI4Bharat IndicConformer for the 22 Indian languages, Moonshine for English; MIT; audio kept in memory only). Models are downloaded on first use (~0.66 GB per Indian language, 0.25 GB English); at most 2 stay in memory (~2.6 GB RAM). Measured on an Intel Core Ultra 5 laptop: about 0.3 s (English) to 1 s (Indian languages) per 5-second answer. Used by the interview when the phone cannot recognise speech itself (chip "Processed by Arzi, not stored").
 
 **Phone check page:** `/lab/ondevice` (not linked) shows which languages Chrome can recognise on the phone itself.
+
+## Measured results
+
+| What | Result | How |
+|---|---|---|
+| Data leaving the device (default mode) | 0 requests to other hosts, 0 calls to Sarvam/Groq, in English and Kannada | `server/test/privacy-e2e.test.js` (Chromium, typed interview, preview, send) |
+| Arzi's own speech, end to end | English and Hindi stories understood; audio went only to `/api/speech/local` | `node scripts/local-voice-e2e.mjs` (fake microphone → indic-asr) |
+| indic-asr speed | ~1 s per 5 s answer (IndicConformer int8), ~0.3 s (Moonshine English) | Intel Core Ultra 5 laptop |
+| indic-asr memory | ~0.75 GB per Indian language; ~2.6 GB with 2 models loaded | `docker stats` |
+| English accuracy (Moonshine base) | 2% word errors clean, 13% with noise | Synthetic voices (Sarvam TTS), so optimistic |
+| Page load | Time to interactive 5.4 s → 3.0 s; 738 KB → 294 KB | Lighthouse mobile, median of 3 |
+| Tests | 219 automated tests, all passing (`npm test`) | Unit, API, Chromium end to end |
 
 ## Speed
 

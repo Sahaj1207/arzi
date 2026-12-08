@@ -10,7 +10,7 @@
 //                             (used by "Try a sample case" after the scripted interview).
 // The demo advocate itself needs no data: it is the PIN + name in config.js.
 import { Router } from 'express';
-import { LANGUAGES, familyFor } from '@arzi/shared';
+import { LANGUAGES, INTERVIEW_READY_BETA, familyFor } from '@arzi/shared';
 import { autoApprove } from '../queue.js';
 import { seedAccounts, systemAccount } from '../auth/accounts.js';
 import { createDocument, serializeDocument, getDocumentRow } from '../routes/documents.js';
@@ -63,6 +63,18 @@ SAMPLE.te = {
     tenantAddress: { text: 'రూమ్ 12, శాంతి పీజీ, అమీర్‌పేట్, హైదరాబాద్ 500016' },
     landlordName: { text: 'రాజేష్ గుప్తా' },
     landlordAddress: { text: '8 మైత్రివనం రోడ్, అమీర్‌పేట్, హైదరాబాద్ 500016' },
+    ...COMMON,
+  },
+};
+
+// Kannada sample (Beta, not yet checked by a Kannada speaker): the same story, in Bengaluru.
+SAMPLE.kn = {
+  problem: 'ನಾನು ಎರಡು ತಿಂಗಳ ಹಿಂದೆ ಪಿಜಿ ಖಾಲಿ ಮಾಡಿದೆ ಆದರೆ ಮಾಲೀಕರು ನನ್ನ ಸೆಕ್ಯುರಿಟಿ ಡೆಪಾಸಿಟ್ ಹಿಂದಿರುಗಿಸಿಲ್ಲ.',
+  fields: {
+    tenantName: { text: 'ಪ್ರಿಯಾ ಶರ್ಮಾ' },
+    tenantAddress: { text: 'ರೂಮ್ 12, ಶಾಂತಿ ಪಿಜಿ, ಜಯನಗರ, ಬೆಂಗಳೂರು 560041' },
+    landlordName: { text: 'ರಾಜೇಶ್ ಗುಪ್ತಾ' },
+    landlordAddress: { text: '8 ಮಾರೇನಹಳ್ಳಿ ರಸ್ತೆ, ಜಯನಗರ, ಬೆಂಗಳೂರು 560041' },
     ...COMMON,
   },
 };
@@ -165,7 +177,7 @@ export async function seedDemoData() {
 // ---------- routes ----------
 export const demoRouter = Router();
 const USER_ID = /^[A-Za-z0-9-]{8,64}$/;
-const LANG_CODES = new Set(LANGUAGES.map((l) => l.code));
+const LANG_CODES = new Set([...LANGUAGES.map((l) => l.code), ...INTERVIEW_READY_BETA]);
 
 // "Skip to approved document": a sample notice, already approved, in the visitor's history.
 demoRouter.post('/sample', async (req, res, next) => {
@@ -174,7 +186,8 @@ demoRouter.post('/sample', async (req, res, next) => {
     if (!USER_ID.test(userId ?? '')) return res.status(400).json({ error: 'invalid_user' });
     const l = LANG_CODES.has(lang) && SAMPLE[lang] ? lang : 'en';
     const family = familyFor(kind);
-    const sample = family ? { kind, ...family.sample[l] } : kind === 'loan' ? { kind: 'loan', ...LOAN_SAMPLE[l] } : SAMPLE[l];
+    // Beta languages have only the deposit sample; other kinds use the English one.
+    const sample = family ? { kind, ...(family.sample[l] ?? family.sample.en) } : kind === 'loan' ? { kind: 'loan', ...(LOAN_SAMPLE[l] ?? LOAN_SAMPLE.en) } : SAMPLE[l];
     const row = await createDocument({ userId, lang: l, isSample: true, ...sample });
     approveAsDemoAdvocate(row.id);
     res.status(201).json(serializeDocument(getDocumentRow(row.id), { versions: true }));

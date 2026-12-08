@@ -2,7 +2,11 @@
 // same page (with an auto-print script) is the browser print-to-PDF fallback.
 // Contents: the approved English notice, the plain-language summary in the
 // citizen's language, and the consent record.
-import { LANGUAGES } from '@arzi/shared';
+import { LANGUAGES, ALL_LANGUAGES, t, textDir } from '@arzi/shared';
+
+// Every Indian script, by name: bundled Devanagari / Telugu first, then the Noto fonts
+// installed in the Docker image (fonts-noto-core), incl. Nastaliq for Urdu / Kashmiri.
+const INDIC_FONTS = "'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Tamil', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Gurmukhi', 'Noto Sans Malayalam', 'Noto Sans Oriya', 'Noto Nastaliq Urdu', 'Noto Sans Ol Chiki', 'Noto Sans Meetei Mayek'";
 import { fontFaceCss } from './fonts.js';
 import { affidavitHtml } from './affidavitHtml.js';
 
@@ -55,8 +59,9 @@ function noticeHtml(text) {
 export function documentHtml(doc, { print = false, autoPrint = print, nonce = '' } = {}) {
   if (doc.docType === 'affidavit') return affidavitHtml(doc, { print, nonce }); // stamp-paper layout
   const lang = doc.language;
-  const h = HEADINGS[lang] ?? HEADINGS.en;
-  const langLabel = LANGUAGES.find((l) => l.code === lang)?.englishLabel ?? lang;
+  // Beta languages: the "In simple words" heading from their translations.
+  const h = HEADINGS[lang] ?? { summary: t(lang, 'summaryHeading'), consent: t(lang, 'consentTitle') };
+  const langLabel = ALL_LANGUAGES.find((l) => l.code === lang)?.englishLabel ?? lang;
   const points = doc.version.summary
     .split('\n')
     .filter(Boolean)
@@ -96,7 +101,7 @@ export function documentHtml(doc, { print = false, autoPrint = print, nonce = ''
   .reviewed { margin-top: 14pt; padding-top: 6pt; border-top: 1px solid #999; font-weight: 700; }
   .summary, .consent {
     margin-top: 18pt; padding: 10pt 12pt; border: 1px solid #bbb; border-radius: 6pt;
-    font-family: 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans', Arial, sans-serif; break-inside: avoid;
+    font-family: ${INDIC_FONTS}, 'Noto Sans', Arial, sans-serif; break-inside: avoid;
   }
   .summary h2, .consent h2 { font-size: 12pt; margin: 0 0 6pt; }
   .summary ol { margin: 0; padding-left: 16pt; }
@@ -130,7 +135,7 @@ export function documentHtml(doc, { print = false, autoPrint = print, nonce = ''
 ${toolbar}
 <div class="page">
 ${noticeHtml(doc.version.notice)}
-<section class="summary" lang="${esc(lang)}">
+<section class="summary" lang="${esc(lang)}" dir="${textDir(lang)}">
   <h2>${esc(h.summary)} (${esc(langLabel)})</h2>
   <ol>${points}</ol>
 </section>

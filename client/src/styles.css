@@ -335,7 +335,15 @@ a.btn { display: grid; place-items: center; text-decoration: none; text-align: c
   border-radius: var(--r-md); border: none; background: var(--surface); color: var(--ink); resize: vertical;
   box-shadow: inset 0 0 0 0.5px var(--line);
 }
-.keyboard textarea:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--stamp); }
+.keyboard :is(textarea, .kb-amount, .kb-date) {
+  width: 100%; font-size: var(--t-body); padding: 12px 14px;
+  border-radius: var(--r-md); border: none; background: var(--surface); color: var(--ink);
+  box-shadow: inset 0 0 0 0.5px var(--line); font-family: inherit;
+}
+.keyboard :is(textarea, .kb-amount, .kb-date):focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--stamp); }
+/* Amounts and dates are the details most worth checking: big digits. */
+.keyboard .kb-amount, .keyboard .kb-date { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; min-height: 56px; }
+.kb-amount-preview { margin: 0; font-size: var(--t-sub); color: var(--muted); }
 .keyboard-error { margin: 0; color: var(--red); font-weight: 500; font-size: var(--t-sub); }
 .paused-note { margin: 0; font-weight: 500; font-size: var(--t-body); }
 

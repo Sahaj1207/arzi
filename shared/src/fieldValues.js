@@ -153,21 +153,23 @@ const NO_DATE_WORDS = [
   'कोई तारीख नहीं', 'तारीख नहीं', 'तय नहीं', 'डेट नहीं', 'कोई डेट नहीं',
   'तारीख नाही', 'ठरली नाही', 'ठरली नव्हती', 'तारीख ठरली नाही',
   'తేదీ లేదు', 'తేదీ చెప్పలేదు', 'తేదీ నిర్ణయించలేదు', 'డేట్ లేదు',
+  'ದಿನಾಂಕ ಇಲ್ಲ', 'ದಿನಾಂಕ ನಿಗದಿಯಾಗಿಲ್ಲ', 'ಯಾವುದೇ ದಿನಾಂಕ ಇಲ್ಲ', // Kannada (Beta)
 ];
 
 // "No promise / no rule" for an optional note.
 const NOTHING_WORDS = [
   'no', 'nothing', 'none', 'no promise', 'no policy', 'nahi', 'kuch nahi', 'koi nahi',
   'नहीं', 'कुछ नहीं', 'कोई नहीं', 'ना', 'नाही', 'काही नाही', 'कोणताही नाही', 'లేదు', 'ఏమీ లేదు', 'ఏదీ లేదు',
+  'ಇಲ್ಲ', 'ಏನೂ ಇಲ್ಲ', 'ಯಾವುದೂ ಇಲ್ಲ', // Kannada (Beta)
 ];
 
 // How the money was given. (A field may allow more modes: `field.modes`.)
 export const PAYMENT_MODES = ['cash', 'upi', 'bank', 'cheque'];
 const PAYMENT_WORDS = {
-  cash: ['cash', 'nakad', 'naqad', 'nagad', 'in hand', 'haath mein', 'नकद', 'नक़द', 'नगद', 'कैश', 'कॅश', 'हाथ में', 'रोख', 'रोकड', 'हातात', 'నగదు', 'నగదుగా', 'క్యాష్', 'చేతికి'],
-  upi: ['upi', 'gpay', 'google pay', 'phonepe', 'phone pe', 'paytm', 'bhim', 'online', 'यूपीआई', 'यूपीआय', 'गूगल पे', 'फोनपे', 'पेटीएम', 'ऑनलाइन', 'ऑनलाईन', 'యూపీఐ', 'గూగుల్ పే', 'ఫోన్ పే', 'ఆన్‌లైన్'],
-  bank: ['bank', 'transfer', 'neft', 'imps', 'rtgs', 'account', 'बैंक', 'ट्रांसफर', 'ट्रांसफ़र', 'खाते', 'खाता', 'बँक', 'ट्रान्सफर', 'బ్యాంక్', 'ట్రాన్స్‌ఫర్', 'ఖాతా', 'అకౌంట్'],
-  cheque: ['cheque', 'check', 'chek', 'चेक', 'धनादेश', 'చెక్', 'చెక్కు'],
+  cash: ['cash', 'nakad', 'naqad', 'nagad', 'in hand', 'haath mein', 'नकद', 'नक़द', 'नगद', 'कैश', 'कॅश', 'हाथ में', 'रोख', 'रोकड', 'हातात', 'నగదు', 'నగదుగా', 'క్యాష్', 'చేతికి', 'ನಗದು', 'ಕ್ಯಾಶ್', 'ಕೈಯಲ್ಲಿ'],
+  upi: ['upi', 'gpay', 'google pay', 'phonepe', 'phone pe', 'paytm', 'bhim', 'online', 'यूपीआई', 'यूपीआय', 'गूगल पे', 'फोनपे', 'पेटीएम', 'ऑनलाइन', 'ऑनलाईन', 'యూపీఐ', 'గూగుల్ పే', 'ఫోన్ పే', 'ఆన్‌లైన్', 'ಯುಪಿಐ', 'ಗೂಗಲ್ ಪೇ', 'ಫೋನ್ ಪೇ', 'ಆನ್‌ಲೈನ್'],
+  bank: ['bank', 'transfer', 'neft', 'imps', 'rtgs', 'account', 'बैंक', 'ट्रांसफर', 'ट्रांसफ़र', 'खाते', 'खाता', 'बँक', 'ट्रान्सफर', 'బ్యాంక్', 'ట్రాన్స్‌ఫర్', 'ఖాతా', 'అకౌంట్', 'ಬ್ಯಾಂಕ್', 'ವರ್ಗಾವಣೆ', 'ಖಾತೆ'],
+  cheque: ['cheque', 'check', 'chek', 'चेक', 'धनादेश', 'చెక్', 'చెక్కు', 'ಚೆಕ್'],
   card: ['card', 'debit card', 'credit card', 'कार्ड', 'डेबिट कार्ड', 'क्रेडिट कार्ड', 'కార్డ్', 'కార్డు'],
   work: [
     'my work', 'for my work', 'work', 'salary', 'wages', 'freelance', 'services', 'kaam', 'mera kaam', 'tankhwah',
@@ -175,15 +177,15 @@ const PAYMENT_WORDS = {
   ],
 };
 const PAYMENT_LABEL = {
-  cash: { en: 'Cash', hi: 'नकद', mr: 'रोख', te: 'నగదు' },
-  upi: { en: 'UPI', hi: 'यूपीआई', mr: 'यूपीआय', te: 'యూపీఐ' },
-  bank: { en: 'Bank transfer', hi: 'बैंक ट्रांसफ़र', mr: 'बँक ट्रान्सफर', te: 'బ్యాంక్ ట్రాన్స్‌ఫర్' },
-  cheque: { en: 'Cheque', hi: 'चेक', mr: 'चेक', te: 'చెక్' },
+  cash: { en: 'Cash', hi: 'नकद', mr: 'रोख', te: 'నగదు', kn: 'ನಗದು' },
+  upi: { en: 'UPI', hi: 'यूपीआई', mr: 'यूपीआय', te: 'యూపీఐ', kn: 'UPI' },
+  bank: { en: 'Bank transfer', hi: 'बैंक ट्रांसफ़र', mr: 'बँक ट्रान्सफर', te: 'బ్యాంక్ ట్రాన్స్‌ఫర్', kn: 'ಬ್ಯಾಂಕ್ ವರ್ಗಾವಣೆ' },
+  cheque: { en: 'Cheque', hi: 'चेक', mr: 'चेक', te: 'చెక్', kn: 'ಚೆಕ್' },
   card: { en: 'Card', hi: 'कार्ड', mr: 'कार्ड', te: 'కార్డ్' },
   work: { en: 'For my work (nothing paid)', hi: 'मेरे काम के (कुछ नहीं दिया)', mr: 'माझ्या कामाचे (काही दिले नाही)', te: 'నా పని కోసం (ఏమీ చెల్లించలేదు)' },
 };
-const NONE_LABEL = { en: 'None', hi: 'कोई नहीं', mr: 'काही नाही', te: 'ఏమీ లేదు' };
-const NO_DATE_LABEL = { en: 'No date was fixed', hi: 'कोई तारीख तय नहीं हुई', mr: 'तारीख ठरली नव्हती', te: 'తేదీ నిర్ణయించలేదు' };
+const NONE_LABEL = { en: 'None', hi: 'कोई नहीं', mr: 'काही नाही', te: 'ఏమీ లేదు', kn: 'ಏನೂ ಇಲ್ಲ' };
+const NO_DATE_LABEL = { en: 'No date was fixed', hi: 'कोई तारीख तय नहीं हुई', mr: 'तारीख ठरली नव्हती', te: 'తేదీ నిర్ణయించలేదు', kn: 'ಯಾವುದೇ ದಿನಾಂಕ ನಿಗದಿಯಾಗಿರಲಿಲ್ಲ' };
 export const paymentLabel = (mode, lang) => PAYMENT_LABEL[mode]?.[lang] ?? PAYMENT_LABEL[mode]?.en ?? mode;
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;

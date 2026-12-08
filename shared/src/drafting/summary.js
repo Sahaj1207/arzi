@@ -38,6 +38,14 @@ const TEMPLATES = {
     `నోటీసు అందిన తర్వాత డబ్బు తిరిగి ఇవ్వడానికి యజమానికి ${DAYS_TO_PAY} రోజుల సమయం ఉంది.`,
     `${DAYS_TO_PAY} రోజుల్లో డబ్బు తిరిగి ఇవ్వకపోతే, మీ డబ్బు తిరిగి పొందడానికి మీరు కేసు వేయవచ్చు. ఈ నోటీసు ఖరారు కావడానికి ముందు ఒక లాయర్ దీన్ని పరిశీలిస్తారు.`,
   ],
+  // Kannada (Beta): written by Claude (AI), not yet checked (docs/kannada-review.md).
+  kn: (f) => [
+    `ಇದು ನಿಮ್ಮಿಂದ, ${f.tenant} ಅವರಿಂದ, ನಿಮ್ಮ ಮನೆ ಮಾಲೀಕರಾದ ${f.landlord} ಅವರಿಗೆ, ${f.landlordAddress} ವಿಳಾಸಕ್ಕೆ ಕಳುಹಿಸುವ ಲೀಗಲ್ ನೋಟಿಸ್.`,
+    `ನೀವು ${f.premises} ಗಾಗಿ ${f.amount} ಸೆಕ್ಯುರಿಟಿ ಡೆಪಾಸಿಟ್ ಕೊಟ್ಟಿದ್ದೀರಿ, ${f.movedOut} ರಂದು ಮನೆ ಖಾಲಿ ಮಾಡಿದ್ದೀರಿ, ಮತ್ತು ಡೆಪಾಸಿಟ್ ಇನ್ನೂ ಹಿಂದಿರುಗಿ ಬಂದಿಲ್ಲ ಎಂದು ಇದರಲ್ಲಿ ಬರೆದಿದೆ.`,
+    `ಇದರಲ್ಲಿ ಮನೆ ಮಾಲೀಕರಿಗೆ ${f.amount} ಹಿಂದಿರುಗಿಸಲು ಕೇಳಲಾಗಿದೆ. ಸದ್ಯಕ್ಕೆ ಇದಕ್ಕಿಂತ ಹೆಚ್ಚು ಏನೂ ಕೇಳಿಲ್ಲ, ಆದರೆ ನೀವು ನ್ಯಾಯಾಲಯಕ್ಕೆ ಹೋದರೆ ನಂತರ ಬಡ್ಡಿ ಮತ್ತು ಕಾನೂನು ವೆಚ್ಚ ಕೇಳುವ ನಿಮ್ಮ ಹಕ್ಕು ಉಳಿಯುತ್ತದೆ.`,
+    `ನೋಟಿಸ್ ತಲುಪಿದ ನಂತರ ಹಣ ಹಿಂದಿರುಗಿಸಲು ಮನೆ ಮಾಲೀಕರಿಗೆ ${DAYS_TO_PAY} ದಿನಗಳ ಸಮಯವಿದೆ.`,
+    `${DAYS_TO_PAY} ದಿನಗಳಲ್ಲಿ ಹಣ ಹಿಂದಿರುಗಿಸದಿದ್ದರೆ, ನಿಮ್ಮ ಹಣವನ್ನು ಮರಳಿ ಪಡೆಯಲು ನೀವು ಪ್ರಕರಣ ದಾಖಲಿಸಬಹುದು. ಈ ನೋಟಿಸ್ ಅಂತಿಮವಾಗುವ ಮೊದಲು ಒಬ್ಬ ವಕೀಲರು ಇದನ್ನು ಪರಿಶೀಲಿಸುತ್ತಾರೆ.`,
+  ],
 };
 
 // Extra facts from the citizen's story (AI mode) get their own point, right after
@@ -47,6 +55,7 @@ const FACTS_POINT = {
   hi: (x) => `इसमें आपकी बताई ये बातें भी लिखी हैं: ${x}।`,
   mr: (x) => `यात तुम्ही सांगितलेल्या या गोष्टीही लिहिल्या आहेत: ${x}.`,
   te: (x) => `మీరు చెప్పిన ఈ విషయాలు కూడా ఇందులో ఉన్నాయి: ${x}.`,
+  kn: (x) => `ನೀವು ಹೇಳಿದ ಈ ವಿಷಯಗಳೂ ಇದರಲ್ಲಿವೆ: ${x}.`,
 };
 
 // facts: [{ en, local }] (optional). kind: 'deposit' (default) | 'loan'.
@@ -69,7 +78,7 @@ export function buildSummary(fields, lang, facts = [], kind = 'deposit') {
         });
   if (facts.length) {
     const said = facts.map((x) => (l === 'en' ? x.en : x.local).replace(/[.।\s]+$/u, '')).join('; ');
-    points.splice(2, 0, FACTS_POINT[l](said));
+    points.splice(2, 0, (FACTS_POINT[l] ?? FACTS_POINT.en)(said));
   }
   return points.join('\n');
 }

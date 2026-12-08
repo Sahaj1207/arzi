@@ -242,4 +242,5 @@ export const getField = (id) => ALL_FIELDS.find((f) => f.id === id) ?? null;
 // Words meaning "same as my address" for the landlord-address question.
 export const SAME_ADDRESS_WORDS = [
   'same', 'same address', 'wahi', 'vahi', 'वही', 'वही पता', 'तोच', 'तेच', 'सेम', 'అదే', 'అదే చిరునామా', 'సేమ్',
+  'ಅದೇ', 'ಅದೇ ವಿಳಾಸ', // Kannada (Beta)
 ];

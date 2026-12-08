@@ -98,6 +98,7 @@ export function useInterview({ lang, setLang }) {
     };
 
     const io = {
+      scripted: Boolean(fixedProvider), // the sample case: answers come from a script, no pickers
       getLang: () => langRef.current,
       setLang: (code) => {
         langRef.current = code;
@@ -112,7 +113,8 @@ export function useInterview({ lang, setLang }) {
         if (!signal.aborted) patch({ phase: 'idle' });
       },
       // long: the problem story; listen until a ~3 s pause or the "done" tap, up to 2 minutes.
-      ask: async ({ prompt, parse, keyboard, long = false, buttons = null }) => {
+      // input: 'amount' | 'date' | 'pending' | 'promise' → number keypad or date picker (Beta languages).
+      ask: async ({ prompt, parse, keyboard, long = false, buttons = null, input = null }) => {
         // Tap answers (Yes / No / Change): a tap stops Arzi's voice or the listening
         // and counts as that word, spoken.
         const askCtl = new AbortController();
@@ -125,7 +127,7 @@ export function useInterview({ lang, setLang }) {
           askCtl.abort();
           respond({ typed: say, tap: true }); // also ends a paused / keyboard wait
         };
-        patch({ buttons });
+        patch({ buttons, input });
         try {
           const r = await askInner(askCtl.signal);
           if (tapped !== null && !signal.aborted) {
@@ -137,13 +139,13 @@ export function useInterview({ lang, setLang }) {
         } finally {
           tapRef.current = null;
           signal.removeEventListener('abort', onOuterAbort);
-          if (!signal.aborted) patch({ buttons: null });
+          if (!signal.aborted) patch({ buttons: null, input: null });
         }
 
         async function askInner(signal) {
         let useKeyboard = keyboard || !providerFor().isSupported();
         // Private mode with no private speech for this language: typing, said plainly.
-        let reason = keyboard ? null : providerFor().name === 'keyboard' ? 'privateTypingHelp' : 'unsupportedBrowser';
+        let reason = input ? (input === 'amount' ? 'kbAmount' : 'kbDate') : keyboard ? null : providerFor().name === 'keyboard' ? 'privateTypingHelp' : 'unsupportedBrowser';
         let promptSpoken = false;
 
         for (;;) {

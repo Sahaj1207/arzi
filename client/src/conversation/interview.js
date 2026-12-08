@@ -40,7 +40,12 @@ import {
   formatINR,
   amountInWords,
   LARGE_AMOUNT,
+  isBeta,
 } from '@arzi/shared';
+
+// Beta languages have no spoken-number or month parser yet: amounts get a number
+// keypad and dates a date picker (names and addresses are taken as spoken).
+const PICKER_TYPES = new Set(['amount', 'date', 'pending', 'promise']);
 
 // Answers confirmed the moment they are given; everything else waits for the summary.
 const CONFIRM_NOW = new Set(['name', 'amount', 'date', 'pending']);
@@ -126,7 +131,7 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
   // (the affidavit's language question).
   // buttons: tap answers shown next to the mic. Every yes/no question gets Yes / No;
   // the summaries also get Change. Tapping answers exactly as saying the word would.
-  async function q(promptFor, parse, { keyboard = false, long = false, switchLanguage = true, buttons } = {}) {
+  async function q(promptFor, parse, { keyboard = false, long = false, switchLanguage = true, buttons, input = null } = {}) {
     if (!buttons && parse === parseYesNo) buttons = YES_NO;
     for (;;) {
       const prompt = promptFor(L());
@@ -135,6 +140,7 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
         keyboard,
         long,
         buttons,
+        input,
         parse: async (text) => {
           if (isEmergency(text)) return { emergency: true };
           const lang = switchLanguage ? detectLanguageSwitch(text) : null;
@@ -164,8 +170,9 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
     io.update({ current: field.id });
     let rejections = 0;
     for (;;) {
-      const typing = rejections >= REJECTIONS_BEFORE_TYPING;
-      const lead = (lang) => (rejections === 0 ? '' : `${t(lang, typing ? 'pleaseType' : 'sayAgain')} `);
+      const picker = !io.scripted && isBeta(L()) && PICKER_TYPES.has(field.type) ? field.type : null;
+      const typing = rejections >= REJECTIONS_BEFORE_TYPING || Boolean(picker);
+      const lead = (lang) => (rejections === 0 ? '' : `${t(lang, typing && !picker ? 'pleaseType' : 'sayAgain')} `);
       const { value } = await q(
         (lang) => lead(lang) + field.question[lang],
         // Built-in parser first; if it cannot read the answer and AI is allowed,
@@ -174,7 +181,7 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
           parseFieldAnswer(field, text, { today, fields: ctx.fields }) ??
           (aiExtract ? await aiExtract(field, text, L()) : null),
         // Optional questions (a promise, a rule, other spellings): "No" and "Skip" buttons.
-        { keyboard: typing, switchLanguage: field.type !== 'language', buttons: OPTIONAL.has(field.type) ? SKIP_NO : undefined },
+        { keyboard: typing, input: picker, switchLanguage: field.type !== 'language', buttons: OPTIONAL.has(field.type) && !picker ? SKIP_NO : undefined },
       );
 
       // Names, amounts and dates are checked right away (easy to mishear); the other

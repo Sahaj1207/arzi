@@ -10,7 +10,7 @@
 //   POST /api/ai/intent   { userId, lang, text, aiConsent }        → { intent }
 //   POST /api/ai/story    { userId, lang, text, aiConsent }        → { fields, facts }
 import express, { Router } from 'express';
-import { fieldsFor, KIND_IDS, CONSULT_CATEGORIES, getField, isValidFieldValue, LANGUAGES, SAME_ADDRESS_WORDS, familyFor, FAMILIES } from '@arzi/shared';
+import { fieldsFor, KIND_IDS, CONSULT_CATEGORIES, getField, isValidFieldValue, LANGUAGES, INTERVIEW_READY_BETA, SAME_ADDRESS_WORDS, familyFor, FAMILIES } from '@arzi/shared';
 import { synthesize, chat, sarvamConfigured } from '../providers/sarvam.js';
 import { ProviderError } from '../providers/errors.js';
 import { transcribeWithFallback, sttChain } from '../providers/speech.js';
@@ -18,7 +18,7 @@ import { takeQuota } from '../usage.js';
 import { prepareFields } from '../drafting/index.js';
 
 export const aiRouter = Router();
-const LANG_CODES = new Set(LANGUAGES.map((l) => l.code));
+const LANG_CODES = new Set([...LANGUAGES.map((l) => l.code), ...INTERVIEW_READY_BETA]);
 const USER_ID = /^[A-Za-z0-9-]{8,64}$/;
 const AUDIO_TYPES = new Set(['audio/webm', 'audio/ogg', 'audio/wav', 'audio/mp4', 'audio/mpeg']);
 
