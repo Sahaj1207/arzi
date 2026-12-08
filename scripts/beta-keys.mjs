@@ -7,6 +7,8 @@ export const BETA_KEYS = [
   'walk1Title', 'walk1Body', 'walk2Title', 'walk2Body', 'walk3Title', 'walk3Body', 'walkNext', 'walkSkip', 'walkDone',
   'consentSheetTitle', 'consentSheetBody', 'consentSheetNo', 'consentSheetDpdp', 'consentAccept', 'consentDecline', 'and',
   'micNoteTitle', 'micNoteBody', 'micNoteOk',
+  // Gate 3–5 screens (translated by Claude while Sarvam had no credits; reviewed: false)
+  'previewTitle', 'previewIntro', 'previewDetails', 'previewStory', 'previewNotice', 'previewSummary', 'sendForReview', 'keepOnPhone', 'draftNotSent', 'draftKept', 'sendFailed', 'preparing', 'draftGone', 'betterTitle', 'betterBody', 'betterOff', 'betterOn', 'betterTurnOff', 'betterIsOn', 'betterIsOff', 'googleSpeech', 'speechChoiceTitle', 'speechChoiceBody', 'speechChoicePrivate', 'speechChoicePrivateSub', 'speechChoiceVoice', 'speechChoiceVoiceSub', 'privateTypingHelp',
 ];
 
 // English wording used only as the translation SOURCE, so that translations stay
