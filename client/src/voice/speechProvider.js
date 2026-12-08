@@ -28,7 +28,7 @@ const keyboard = { name: 'keyboard', isSupported: () => false, listen: async () 
 export const PRIVACY = {
   ondevice: 'privacyOnDevice', // Voice stays on this phone
   arzi: 'privacyArzi', // Processed by Arzi, not stored
-  server: 'privacySarvam', // Sent to Sarvam AI (you turned this on)
+  server: 'privacySarvam', // Sent to {provider} (you turned this on): Sarvam AI or Groq
   browser: 'privacyGoogle', // Sent to Google speech (you turned this on)
   keyboard: 'privacyTyping', // You type; nothing leaves this phone
 };
@@ -98,6 +98,18 @@ export const currentEngine = () => engine.name;
 // Which service actually heard the last answer ('sarvam' | 'groq'), for the status line.
 let lastServerProvider = null;
 export const lastSpeechService = () => lastServerProvider;
+
+// The privacy chip for an engine: { key, vars }. For the server engine it names the
+// service that actually heard the last answer, else the first one in the server's order.
+const SERVICE_NAME = { sarvam: 'Sarvam AI', groq: 'Groq' };
+export function privacyChip(engineName, service = null, chain = []) {
+  const key = PRIVACY[engineName];
+  if (!key) return null;
+  if (engineName !== 'server') return { key, vars: {} };
+  const id = service ?? chain[0] ?? 'sarvam';
+  return { key, vars: { provider: SERVICE_NAME[id] ?? id } };
+}
+export const serverSpeechChain = () => getRuntimeConfig()?.speechChain ?? [];
 
 const auto = {
   get name() {

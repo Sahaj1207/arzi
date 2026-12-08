@@ -17,3 +17,15 @@ test('default mode never picks a network voice', () => {
 test('with Better accuracy on, the network voice may be used', () => {
   assert.equal(pickVoice(voices, 'hi-IN', { allowRemote: true }).name, 'Google हिन्दी');
 });
+
+test('privacy chip names the service actually used', async () => {
+  const { privacyChip } = await import('../src/voice/speechProvider.js');
+  const { t } = await import('@arzi/shared');
+  const say = (...a) => { const c = privacyChip(...a); return t('en', c.key, c.vars); };
+  assert.equal(say('server', 'groq', ['sarvam', 'groq']), 'Sent to Groq (you turned this on)');
+  assert.equal(say('server', 'sarvam'), 'Sent to Sarvam AI (you turned this on)');
+  assert.equal(say('server', null, ['groq']), 'Sent to Groq (you turned this on)'); // Sarvam set aside
+  assert.equal(say('arzi'), 'Processed by Arzi, not stored');
+  assert.equal(say('ondevice'), 'Voice stays on this phone');
+  assert.match(t('kn', privacyChip('server', 'groq').key, { provider: 'Groq' }), /^Groq /);
+});
