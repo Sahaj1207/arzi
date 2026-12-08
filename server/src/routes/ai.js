@@ -15,6 +15,7 @@ import { synthesize, chat, sarvamConfigured } from '../providers/sarvam.js';
 import { ProviderError } from '../providers/errors.js';
 import { transcribeWithFallback, sttChain } from '../providers/speech.js';
 import { takeQuota } from '../usage.js';
+import { prepareFields } from '../drafting/index.js';
 
 export const aiRouter = Router();
 const LANG_CODES = new Set(LANGUAGES.map((l) => l.code));
@@ -38,6 +39,22 @@ function fail(res, err) {
   else if (kind !== 'no_consent' && kind !== 'not_configured') console.warn(`[ai] ${kind}: ${err.message}`);
   res.status(STATUS[kind] ?? 503).json({ error: kind, fallback: 'browser' });
 }
+
+// "Better accuracy" only: before the preview, write names and addresses in English
+// letters and free answers in English (Sarvam). Nothing is stored; the citizen then sees
+// the result in "What the advocate will see" and decides whether to send it.
+aiRouter.post('/prepare', async (req, res) => {
+  try {
+    const { userId, lang, kind = 'deposit', fields, aiConsent } = req.body ?? {};
+    guard(req, { userId, lang, aiConsent });
+    if (!KIND_IDS.includes(kind) || !fields || typeof fields !== 'object') throw new ProviderError('bad_request', 'bad fields');
+    for (const f of fieldsFor(kind)) if (!isValidFieldValue(f, fields[f.id])) throw new ProviderError('bad_request', `invalid_field:${f.id}`);
+    const clean = Object.fromEntries(fieldsFor(kind).map((f) => [f.id, fields[f.id]]));
+    res.json(await prepareFields({ fields: clean, lang, kind, ai: { userId, ip: req.ip } }));
+  } catch (err) {
+    fail(res, err);
+  }
+});
 
 aiRouter.post('/stt', express.raw({ type: () => true, limit: 4 * 1024 * 1024 }), async (req, res) => {
   try {

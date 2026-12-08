@@ -9,10 +9,7 @@
 // stays the reviewed template: an LLM never rewrites the notice.
 // Any AI failure falls back silently to the original script.
 import { fieldsFor, familyFor } from '@arzi/shared';
-import { buildFamilyNotice, buildAffidavit, documentLanguage } from './family.js';
-import { buildNotice } from './notice.js';
-import { buildLoanNotice } from './loanNotice.js';
-import { buildSummary } from './summary.js';
+import { documentLanguage, draftFromTemplates } from '@arzi/shared/drafting/index';
 import { sarvamConfigured, transliterate, chat } from '../providers/sarvam.js';
 import { takeQuota } from '../usage.js';
 
@@ -104,12 +101,32 @@ export async function draftDocument({ fields, lang, kind = 'deposit', today = ne
       }
     }
   }
-  const notice = family?.type === 'affidavit'
-    ? buildAffidavit(family, noticeFields)
-    : family
-    ? buildFamilyNotice(family, noticeFields, { today, facts })
-    : kind === 'loan'
-      ? buildLoanNotice(noticeFields, { today, facts })
-      : buildNotice(noticeFields, { today, facts });
-  return { notice, summary: buildSummary(fields, lang, facts, kind), mode };
+  const { notice, summary } = draftFromTemplates({ fields: noticeFields, summaryFields: fields, lang, kind, today, facts });
+  return { notice, summary, mode };
+}
+
+// "Better accuracy" only (the citizen switched it on): names and addresses in English
+// letters and free answers in English, done BEFORE the preview, so that the citizen sees
+// and sends exactly what the advocate gets. Returns { fields, mode }.
+export async function prepareFields({ fields, lang, kind, ai }) {
+  let out = fields;
+  let mode = 'demo';
+  const family = familyFor(kind);
+  const englishDocument = family?.type !== 'affidavit' || documentLanguage(fields) === 'en';
+  if (!ai || !sarvamConfigured() || !englishDocument) return { fields: out, mode };
+  try {
+    const latin = await latinFields(out, lang, ai, kind);
+    if (latin) [out, mode] = [latin, 'ai'];
+  } catch (err) {
+    console.warn('[drafting] transliteration skipped:', err.kind ?? '', err.message);
+  }
+  if (family) {
+    try {
+      const english = await englishTexts(out, kind, ai);
+      if (english) [out, mode] = [english, 'ai'];
+    } catch (err) {
+      console.warn('[drafting] translation skipped:', err.kind ?? '', err.message);
+    }
+  }
+  return { fields: out, mode };
 }

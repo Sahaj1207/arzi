@@ -11,7 +11,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { t, parseConsent, isEmergency, languageName } from '@arzi/shared';
 import { ask as voiceAsk } from '../voice/ask.js';
-import { getSpeechProvider } from '../voice/speechProvider.js';
+import { getSpeechProvider, prepareSpeech } from '../voice/speechProvider.js';
 import { speak, stopSpeaking, prefetchSpeech } from '../voice/tts.js';
 import { startRecording } from '../voice/recorder.js';
 import { getUserId } from '../lib/userId.js';
@@ -155,6 +155,7 @@ export default function ReadBack({ doc, onDone, onClose }) {
       await say(`${t(lang, 'consentAsk')} ${t(lang, helpKey)}`);
       if (signal()?.aborted) return;
 
+      await prepareSpeech(lang); // same private-first order as the interview
       recRef.current = await startRecording();
       setRecording(Boolean(recRef.current));
 

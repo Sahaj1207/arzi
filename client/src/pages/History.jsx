@@ -15,6 +15,7 @@ import { useShare } from '../components/ShareSheet.jsx';
 import LockIcon from '../components/LockIcon.jsx';
 import SaveLink from '../components/SaveLink.jsx';
 import { storageMayNotPersist } from '../lib/userId.js';
+import { listDrafts, deleteDraft, clearDrafts } from '../lib/localStore.js';
 
 const day = (sql, lang) =>
   new Date(`${sql.replace(' ', 'T')}Z`).toLocaleDateString(lang === 'en' ? 'en-IN' : `${lang}-IN`, { dateStyle: 'medium' });
@@ -54,7 +55,9 @@ export default function History({ lang }) {
 
   const [consults, setConsults] = useState([]); // consultation requests and where each stands
   const [privateMode, setPrivateMode] = useState(false);
+  const [drafts, setDrafts] = useState([]); // kept on this phone, not sent yet
   useEffect(() => {
+    listDrafts().then(setDrafts).catch(() => {});
     api(`/documents?userId=${encodeURIComponent(getUserId())}`).then((r) => (r.ok ? setDocs(r.data) : setError(true)));
     api(`/consultations?userId=${encodeURIComponent(getUserId())}`).then((r) => r.ok && setConsults(r.data));
     storageMayNotPersist().then(setPrivateMode);
@@ -98,6 +101,8 @@ export default function History({ lang }) {
     setErase('deleting');
     const r = await api(`/documents?userId=${encodeURIComponent(getUserId())}`, { method: 'DELETE' });
     if (!r.ok) return setErase('failed');
+    await clearDrafts().catch(() => {});
+    setDrafts([]);
     setDocs([]);
     setErase(null);
     toast(t(lang, 'deleted'));
@@ -110,7 +115,12 @@ export default function History({ lang }) {
       return next;
     });
 
-  const hasDocs = visible.length > 0;
+  const hasDocs = visible.length > 0 || drafts.length > 0;
+  const removeDraft = async (id) => {
+    await deleteDraft(id).catch(() => {});
+    setDrafts((list) => list.filter((d) => d.id !== id));
+    toast(t(lang, 'toastDeleted'));
+  };
 
   return (
     <main className="doc docs-page">
@@ -146,6 +156,14 @@ export default function History({ lang }) {
             {t(lang, 'newNotice')}
           </Link>
         </section>
+      )}
+
+      {drafts.length > 0 && !selecting && (
+        <ul className="doc-list draft-list" aria-label={t(lang, 'draftNotSent')}>
+          {drafts.map((d) => (
+            <DraftRow key={d.id} draft={d} onDelete={() => removeDraft(d.id)} />
+          ))}
+        </ul>
       )}
 
       {hasDocs && (
@@ -272,6 +290,33 @@ export default function History({ lang }) {
         </Sheet>
       )}
     </main>
+  );
+}
+
+// A draft kept on this phone ("Not sent yet"): opens "What the advocate will see".
+function DraftRow({ draft, onDelete }) {
+  const dl = draft.lang ?? 'en';
+  const p = noticeParties(draft.kind, draft.fields ?? {});
+  return (
+    <li className="doc-row" lang={dl}>
+      <Link className="doc-row-main" to={`/draft/${draft.id}`}>
+        <span className="doc-row-text">
+          <span className="doc-row-top">
+            <span className="doc-row-names">{partiesTitle(p) || t(dl, `kind_${draft.kind}`)}</span>
+            {p.amount != null && <span className="doc-row-amount">{formatINR(p.amount)}</span>}
+          </span>
+          <span className="doc-row-meta">
+            <span className="chip chip-draft">{t(dl, 'draftNotSent')}</span>
+            <span className="doc-row-sub">{t(dl, 'draftKept')}</span>
+          </span>
+        </span>
+      </Link>
+      <button type="button" className="doc-row-more" aria-label={t(dl, 'deleteOne')} onClick={onDelete}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </li>
   );
 }
 

@@ -2,7 +2,7 @@
 // deposit notice: sent by the lender in their own name, 15 days to pay, claims the
 // amount lent only and reserves interest and legal costs. Plus the plain-language
 // summary in the citizen's language (5 points; a 6th for extra facts from the story).
-import { formatINR, formatDate, amountInWordsEn } from '@arzi/shared';
+import { formatINR, formatDate, amountInWordsEn } from '../index.js';
 
 export const DAYS_TO_PAY = 15;
 

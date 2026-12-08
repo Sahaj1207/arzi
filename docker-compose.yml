@@ -12,6 +12,9 @@ services:
     env_file:
       - path: .env
         required: false
+    environment:
+      # Arzi's own speech service (only running with --profile local; otherwise unused)
+      INDIC_ASR_URL: ${INDIC_ASR_URL:-http://indic-asr:8090}
     volumes:
       - arzi-data:/app/data   # SQLite DB, consent recordings, PDFs
     restart: unless-stopped

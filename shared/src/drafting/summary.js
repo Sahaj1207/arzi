@@ -1,7 +1,7 @@
 // Demo-mode plain-language summary in the citizen's language, one point per line.
 // Step 7 reads these points aloud one by one: who it is sent to, the amount
 // claimed, the deadline, and what happens next.
-import { getField, displayFieldValue, formatINR, familyFor } from '@arzi/shared';
+import { getField, displayFieldValue, formatINR, familyFor } from '../index.js';
 import { familySummaryPoints, affidavitSummaryPoints } from './family.js';
 import { DAYS_TO_PAY } from './notice.js';
 import { loanSummaryPoints } from './loanNotice.js';

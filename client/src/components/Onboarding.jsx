@@ -54,24 +54,35 @@ export function Walkthrough({ lang, onDone }) {
 export const joinNames = (names, and) =>
   names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} ${and} ${names.at(-1)}`;
 
-// required: first time (no close button, no Escape); otherwise it can be dismissed.
-export function ConsentSheet({ lang, providers, current, required, onChoose, onClose }) {
+// "Privacy & AI": the "Better accuracy" switch. Off by default: speech stays on the
+// phone (or is processed by Arzi and not stored) and nothing goes to Sarvam, Groq or
+// Google. Turning it on names every outside service that will hear the person.
+export function ConsentSheet({ lang, providers, current, onChoose, onClose }) {
+  const on = current === 'yes';
   return (
-    <Sheet labelledBy="consent-title" onClose={required ? undefined : onClose} className="sheet-consent">
+    <Sheet labelledBy="consent-title" onClose={onClose} className="sheet-consent">
       <h2 id="consent-title" className="sheet-title">
-        {t(lang, 'consentSheetTitle')}
+        {t(lang, 'betterTitle')}
       </h2>
-      <p className="sheet-body">{t(lang, 'consentSheetBody', { providers: joinNames(providers, t(lang, 'and')) })}</p>
-      <p className="sheet-note">{t(lang, 'consentSheetNo')}</p>
+      <p className="sheet-status" role="status"><strong>{t(lang, on ? 'betterIsOn' : 'betterIsOff')}</strong></p>
+      <p className="sheet-note">{t(lang, 'betterOff')}</p>
+      {providers.length > 0 && (
+        <p className="sheet-body">{t(lang, 'betterBody', { providers: joinNames(providers, t(lang, 'and')) })}</p>
+      )}
       <p className="sheet-note">{t(lang, 'consentSheetDpdp')}</p>
       <div className="sheet-actions">
-        <button type="button" className="btn btn-primary btn-big" data-autofocus={current !== 'no' ? '' : undefined} onClick={() => onChoose(true)}>
-          {t(lang, 'consentAccept')}
-          {current === 'yes' && ' ✓'}
-        </button>
-        <button type="button" className="btn btn-big" data-autofocus={current === 'no' ? '' : undefined} onClick={() => onChoose(false)}>
-          {t(lang, 'consentDecline')}
-          {current === 'no' && ' ✓'}
+        {providers.length > 0 &&
+          (on ? (
+            <button type="button" className="btn btn-big" data-autofocus onClick={() => onChoose(false)}>
+              {t(lang, 'betterTurnOff')}
+            </button>
+          ) : (
+            <button type="button" className="btn btn-primary btn-big" onClick={() => onChoose(true)}>
+              {t(lang, 'betterOn')}
+            </button>
+          ))}
+        <button type="button" className="btn btn-link" data-autofocus={on ? undefined : ''} onClick={onClose}>
+          {t(lang, 'back')}
         </button>
       </div>
     </Sheet>

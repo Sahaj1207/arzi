@@ -19,6 +19,7 @@ import { authRouter } from './routes/auth.js';
 import { recoveryRouter } from './routes/recovery.js';
 import { originCheck } from './auth/middleware.js';
 import { seedAccounts } from './auth/accounts.js';
+import { speechRouter, localSpeechStatus } from './routes/speech.js';
 
 // Every page the React app has (anything else is a 404). Keep in step with App.jsx.
 export const CLIENT_ROUTES = [
@@ -31,6 +32,7 @@ export const CLIENT_ROUTES = [
   /^\/advocate\/[A-Za-z0-9-]{1,80}\/?$/, // round-2 links: redirected to /advocate/case/:id
   /^\/me\/[A-Za-z0-9_-]{20,100}\/?$/, // document recovery link
   /^\/lab\/ondevice\/?$/, // hidden test page (on-device speech check)
+  /^\/draft\/[A-Za-z0-9-]{8,80}\/?$/, // "What the advocate will see" (draft kept on the phone)
 ];
 
 export function createApp() {
@@ -51,7 +53,7 @@ export function createApp() {
   });
 
   app.get('/api/config', (_req, res) => {
-    res.json(publicConfig({ pdf: findChromium() ? 'server' : 'print' }));
+    res.json(publicConfig({ pdf: findChromium() ? 'server' : 'print', localSpeech: localSpeechStatus() }));
   });
 
   app.use('/api/documents', documentsRouter);
@@ -59,6 +61,7 @@ export function createApp() {
   app.post('/api/documents/:id/demo-approve', demoApproveHandler);
   app.use('/api/demo', demoRouter);
   app.use('/api/ai', aiRouter);
+  app.use('/api/speech', speechRouter);
   app.use('/api/shared', sharedRouter);
   app.use('/api/notes', notesRouter);
   app.use('/api/consultations', consultRouter);
