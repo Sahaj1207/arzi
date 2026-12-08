@@ -4,7 +4,7 @@
 // browser's language is highlighted as a suggestion; Arzi never picks for the user.
 // Choosing a Beta language shows the Beta note (in that language and English) first.
 import { useMemo, useState } from 'react';
-import { LANGUAGES, BETA_LANGUAGES, isBeta, t, textDir } from '@arzi/shared';
+import { LANGUAGES, BETA_LANGUAGES, isBeta, t, textDir, interviewLanguage } from '@arzi/shared';
 import Sheet from './Sheet.jsx';
 
 const matches = (l, q) => {
@@ -31,6 +31,9 @@ export default function LanguagePicker({ current, suggested, onChoose, onClose }
         <h2 id="lang-beta-title" className="sheet-title" lang={l.code} dir={l.dir}>{l.label}</h2>
         <p className="beta-note" lang={l.code} dir={l.dir}>{t(l.code, 'betaNote')}</p>
         <p className="beta-note beta-note-en" lang="en">{t('en', 'betaNote')}</p>
+        {interviewLanguage(l.code) === 'en' && (
+          <p className="beta-note"><strong lang={l.code} dir={l.dir}>{t(l.code, 'betaQuestionsEnglish')}</strong> <span lang="en">({t('en', 'betaQuestionsEnglish')})</span></p>
+        )}
         <div className="sheet-actions">
           <button type="button" className="btn btn-primary" data-autofocus onClick={() => onChoose(beta)}>
             <span lang={l.code} dir={l.dir}>{t(l.code, 'walkNext')}</span>

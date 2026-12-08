@@ -8,11 +8,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { BETA_LANGUAGES } from '../shared/src/languages.js';
 import { t } from '../shared/src/i18n.js';
-import { BETA_KEYS } from './beta-keys.mjs';
+import { BETA_KEYS, SOURCE, MANUAL, FEMININE } from './beta-keys.mjs';
 
 const OUT = path.resolve('shared/src/i18n-beta');
 const force = process.argv.includes('--force');
 const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7).split(',');
+const redo = process.argv.find((a) => a.startsWith('--keys='))?.slice(7).split(','); // re-translate these keys
 const key = fs.readFileSync('.env', 'utf8').split(/\r?\n/).find((l) => l.startsWith('SARVAM_API_KEY='))?.split('=').slice(1).join('=').replace(/["']/g, '').trim();
 if (!key) throw new Error('SARVAM_API_KEY is not set in .env');
 
@@ -46,8 +47,10 @@ const load = async (code) => {
 for (const l of BETA_LANGUAGES.filter((x) => !only || only.includes(x.code))) {
   const cur = await load(l.code);
   const strings = { ...cur.strings };
-  const todo = BETA_KEYS.filter((k) => force || !strings[k]);
-  for (const k of todo) strings[k] = await translate(t('en', k), l.sarvam);
+  const todo = BETA_KEYS.filter((k) => force || !strings[k] || redo?.includes(k));
+  for (const k of todo) strings[k] = await translate(SOURCE[k] ?? t('en', k), l.sarvam);
+  Object.assign(strings, MANUAL[l.code] ?? {});
+  for (const k of BETA_KEYS) if (FEMININE[l.code]?.test(strings[k] ?? '')) console.warn(`  check ${l.code}.${k}: may call the app "she"`);
   const sorted = Object.fromEntries(BETA_KEYS.filter((k) => strings[k]).map((k) => [k, strings[k]]));
   const body = `// ${l.englishLabel} (${l.label}). Machine translated by \`npm run translate:beta\`\n// (Sarvam-Translate, build time). Not yet checked by a native speaker.\nexport default ${JSON.stringify({ reviewed: cur.reviewed ?? false, strings: sorted }, null, 2)};\n`;
   fs.writeFileSync(path.join(OUT, `${l.code}.js`), body);

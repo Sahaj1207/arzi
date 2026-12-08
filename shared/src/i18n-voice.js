@@ -10,6 +10,7 @@ export const VOICE = {
     langPickNone: 'No language found',
     changeLanguage: 'Change language',
     betaNote: 'Beta: translations not yet checked by a native speaker. Every detail is confirmed with you.',
+    betaQuestionsEnglish: 'Questions are in English for now.',
   },
   hi: {
     langPickTitle: 'आप किस भाषा में आगे बढ़ना चाहेंगे?',
@@ -19,6 +20,7 @@ export const VOICE = {
     langPickSuggested: 'इस फ़ोन के लिए सुझाव',
     langPickNone: 'कोई भाषा नहीं मिली',
     changeLanguage: 'भाषा बदलें',
+    betaQuestionsEnglish: 'अभी सवाल अंग्रेज़ी में हैं।',
     betaNote: 'बीटा: अनुवाद अभी किसी मूल भाषी ने नहीं जाँचे हैं। हर जानकारी आपसे पक्की की जाती है।',
   },
   mr: {
@@ -29,6 +31,7 @@ export const VOICE = {
     langPickSuggested: 'या फोनसाठी सुचवलेली',
     langPickNone: 'कोणतीही भाषा सापडली नाही',
     changeLanguage: 'भाषा बदला',
+    betaQuestionsEnglish: 'सध्या प्रश्न इंग्रजीत आहेत.',
     betaNote: 'बीटा: भाषांतर अजून मूळ भाषकाने तपासलेले नाही. प्रत्येक तपशील तुमच्याकडून पक्का केला जातो.',
   },
   te: {
@@ -39,6 +42,7 @@ export const VOICE = {
     langPickSuggested: 'ఈ ఫోన్‌కు సూచన',
     langPickNone: 'ఏ భాషా కనిపించలేదు',
     changeLanguage: 'భాష మార్చండి',
+    betaQuestionsEnglish: 'ప్రస్తుతానికి ప్రశ్నలు ఇంగ్లీష్‌లో ఉన్నాయి.',
     betaNote: 'బీటా: అనువాదాలను ఇంకా మాతృభాష మాట్లాడేవారు పరిశీలించలేదు. ప్రతి వివరాన్ని మీతో నిర్ధారిస్తాం.',
   },
 };

@@ -179,8 +179,12 @@ export default function Home({ lang, setLang, config }) {
             {isBeta(lang) && (
               <p className="home-beta-note">
                 <span lang={lang} dir={getLanguage(lang).dir}>{t(lang, 'betaNote')}</span>
-                {' '}
                 <span lang="en">{t('en', 'betaNote')}</span>
+                {interviewLanguage(lang) === 'en' && (
+                  <strong lang={lang} dir={getLanguage(lang).dir}>
+                    {t(lang, 'betaQuestionsEnglish')} {t(lang, 'betaQuestionsEnglish') !== t('en', 'betaQuestionsEnglish') && <span lang="en">({t('en', 'betaQuestionsEnglish')})</span>}
+                  </strong>
+                )}
               </p>
             )}
           </div>
