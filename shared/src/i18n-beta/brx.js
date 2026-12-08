@@ -3,6 +3,7 @@
 export default {
   "reviewed": false,
   "strings": {
+    "betaQuestionsEnglish": "दानोसिम सोंनायफोरा इंराजियाव दं।",
     "langPickTitle": "नोंथाङा बबे रावआव सोलिबाय थानो लुबैयो?",
     "langPickFull": "आबुङै हेफाजाब होजानाय",
     "langPickBeta": "बिथा",

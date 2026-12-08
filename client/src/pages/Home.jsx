@@ -211,18 +211,14 @@ export default function Home({ lang, setLang, config }) {
                   lang={l.code}
                 >
                   {l.label}
+                  {isBeta(l.code) && <span className="lang-beta-tag" lang="en"> {t('en', 'langPickBeta')}</span>}
                 </button>
               ))}
             </div>
-            {isBeta(lang) && (
+            {isBeta(lang) && interviewLanguage(lang) === 'en' && (
               <p className="home-beta-note">
-                <span lang={lang} dir={getLanguage(lang).dir}>{t(lang, 'betaNote')}</span>
-                <span lang="en">{t('en', 'betaNote')}</span>
-                {interviewLanguage(lang) === 'en' && (
-                  <strong lang={lang} dir={getLanguage(lang).dir}>
-                    {t(lang, 'betaQuestionsEnglish')} {t(lang, 'betaQuestionsEnglish') !== t('en', 'betaQuestionsEnglish') && <span lang="en">({t('en', 'betaQuestionsEnglish')})</span>}
-                  </strong>
-                )}
+                <span lang={lang} dir={getLanguage(lang).dir}>{t(lang, 'betaQuestionsEnglish')}</span>
+                {t(lang, 'betaQuestionsEnglish') !== t('en', 'betaQuestionsEnglish') && <span lang="en"> ({t('en', 'betaQuestionsEnglish')})</span>}
               </p>
             )}
           </div>

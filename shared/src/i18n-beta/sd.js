@@ -3,6 +3,7 @@
 export default {
   "reviewed": false,
   "strings": {
+    "betaQuestionsEnglish": "हाल फ़िलहाल सवाल अंग्रेज़ीअ में आहिनि।",
     "langPickTitle": "तव्हां कहिड़ी ॿोलीअ में जारी रखणु पसंद कंदियूं?",
     "langPickFull": "मुकमल तौर ते हिमायत कयलु",
     "langPickBeta": "बीटा",

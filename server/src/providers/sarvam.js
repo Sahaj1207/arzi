@@ -6,7 +6,7 @@
 // The key is read only here, on the server. Every failure becomes a ProviderError
 // with a `kind` the caller can act on: 'quota' (out of credits / rate limit),
 // 'auth' (bad key), 'unavailable' (timeout, 5xx), 'bad_request', 'not_configured'.
-import { config } from '../config.js';
+import { config, sarvamUsable, markSarvamOutOfCredits } from '../config.js';
 import { ProviderError } from './errors.js';
 
 // SARVAM_BASE_URL exists only so tests can point at a fake Sarvam server.
@@ -18,7 +18,7 @@ const TTS_SPEAKER = process.env.SARVAM_TTS_SPEAKER || 'priya';
 
 export { ProviderError };
 
-export const sarvamConfigured = () => Boolean(config.keys.sarvam);
+export const sarvamConfigured = sarvamUsable;
 
 const LANG_TAG = { hi: 'hi-IN', mr: 'mr-IN', en: 'en-IN', te: 'te-IN' };
 export const sarvamLang = (lang) => LANG_TAG[lang] ?? 'unknown';
@@ -45,7 +45,11 @@ async function call(path, { json, form, timeoutMs }) {
   const body = await res.json().catch(() => null);
   const code = body?.error?.code ?? '';
   const message = `Sarvam ${path} ${res.status}: ${body?.error?.message ?? res.statusText}`;
-  if (res.status === 429 || code === 'insufficient_quota_error' || code === 'rate_limit_exceeded_error') {
+  if (res.status === 402 || code === 'insufficient_quota_error') {
+    markSarvamOutOfCredits();
+    throw new ProviderError('quota', message, res.status);
+  }
+  if (res.status === 429 || code === 'rate_limit_exceeded_error') {
     throw new ProviderError('quota', message, res.status);
   }
   if (res.status === 401 || res.status === 403 || code === 'invalid_api_key_error' || code === 'authentication_error') {

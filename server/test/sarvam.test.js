@@ -121,6 +121,12 @@ test('out of Sarvam credits → error with fallback to browser, server keeps run
   assert.deepEqual(await r.json(), { error: 'quota', fallback: 'browser' });
   fake.quota = false;
   assert.equal((await fetch(`${s.base}/health`)).status, 200);
+  // Sarvam is set aside for an hour: "Better accuracy" no longer names it.
+  const cfg = await fetch(`${s.base}/config`).then((x) => x.json());
+  assert.equal(cfg.mode, 'demo');
+  assert.ok(!cfg.aiProviders.includes('Sarvam AI'));
+  const { resetSarvamState } = await import('../src/config.js');
+  resetSarvamState();
 });
 
 test('daily per-user cap on paid calls', async () => {

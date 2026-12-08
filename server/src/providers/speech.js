@@ -5,13 +5,13 @@
 //
 // A service that ran out of credits or rejected the key is skipped for a while
 // (it is the same key for every user), so later answers don't wait on it.
-import { config } from '../config.js';
+import { config, sarvamUsable } from '../config.js';
 import { ProviderError } from './errors.js';
 import * as sarvam from './sarvam.js';
 import * as groq from './groq.js';
 
 const SERVICES = {
-  sarvam: { configured: () => Boolean(config.keys.sarvam), transcribe: sarvam.transcribe },
+  sarvam: { configured: sarvamUsable, transcribe: sarvam.transcribe },
   groq: { configured: () => Boolean(config.keys.groq), transcribe: groq.transcribe },
 };
 export const STT_ORDER = ['sarvam', 'groq'];

@@ -4,7 +4,7 @@ export const VOICE = {
   en: {
     privacyOnDevice: 'Voice stays on this phone',
     privacyArzi: 'Processed by Arzi, not stored',
-    privacySarvam: 'Sent to Sarvam AI (you turned this on)',
+    privacySarvam: 'Sent to {provider} (you turned this on)',
     privacyGoogle: 'Sent to Google speech (you turned this on)',
     privacyTyping: 'You type. Nothing leaves this phone.',
     speechChoiceTitle: 'How would you like to answer?',
@@ -51,7 +51,7 @@ export const VOICE = {
   hi: {
     privacyOnDevice: 'आवाज़ इसी फ़ोन पर रहती है',
     privacyArzi: 'Arzi पर प्रोसेस होती है, सेव नहीं होती',
-    privacySarvam: 'Sarvam AI को भेजी जा रही है (आपने चालू किया)',
+    privacySarvam: '{provider} को भेजी जा रही है (आपने चालू किया)',
     privacyGoogle: 'Google speech को भेजी जा रही है (आपने चालू किया)',
     privacyTyping: 'आप टाइप करते हैं। कुछ भी इस फ़ोन से बाहर नहीं जाता।',
     speechChoiceTitle: 'आप जवाब कैसे देना चाहेंगे?',
@@ -98,7 +98,7 @@ export const VOICE = {
   mr: {
     privacyOnDevice: 'आवाज याच फोनवर राहतो',
     privacyArzi: 'Arzi वर प्रोसेस होतो, जतन होत नाही',
-    privacySarvam: 'Sarvam AI कडे पाठवला जात आहे (तुम्ही सुरू केले)',
+    privacySarvam: '{provider} कडे पाठवला जात आहे (तुम्ही सुरू केले)',
     privacyGoogle: 'Google speech कडे पाठवला जात आहे (तुम्ही सुरू केले)',
     privacyTyping: 'तुम्ही टाइप करता. काहीही या फोनबाहेर जात नाही.',
     speechChoiceTitle: 'तुम्हाला उत्तर कसे द्यायचे आहे?',
@@ -145,7 +145,7 @@ export const VOICE = {
   te: {
     privacyOnDevice: 'మీ గొంతు ఈ ఫోన్‌లోనే ఉంటుంది',
     privacyArzi: 'Arzi లో ప్రాసెస్ అవుతుంది, సేవ్ అవ్వదు',
-    privacySarvam: 'Sarvam AI కి పంపబడుతోంది (మీరు ఆన్ చేశారు)',
+    privacySarvam: '{provider} కి పంపబడుతోంది (మీరు ఆన్ చేశారు)',
     privacyGoogle: 'Google speech కి పంపబడుతోంది (మీరు ఆన్ చేశారు)',
     privacyTyping: 'మీరు టైప్ చేస్తారు. ఏదీ ఈ ఫోన్ బయటకు వెళ్ళదు.',
     speechChoiceTitle: 'మీరు ఎలా సమాధానం ఇవ్వాలనుకుంటున్నారు?',

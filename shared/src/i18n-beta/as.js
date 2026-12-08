@@ -3,6 +3,7 @@
 export default {
   "reviewed": false,
   "strings": {
+    "betaQuestionsEnglish": "এতিয়ালৈ প্ৰশ্নবোৰ ইংৰাজীত আছে।",
     "langPickTitle": "আপুনি কোনটো ভাষাত আগবাঢ়িব বিচাৰে?",
     "langPickFull": "সম্পূৰ্ণৰূপে সমৰ্থিত",
     "langPickBeta": "বিটা",
