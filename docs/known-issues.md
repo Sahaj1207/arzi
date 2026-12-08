@@ -5,6 +5,7 @@ top of each section). For Thursday morning, before the 12:00 freeze.
 
 ## Needs your input
 
+- **All Beta translations of the Gate 3–5 screens (28 strings × 18 languages) and "Questions are in English for now" were written by AI (Claude)**, since Sarvam had no credits. Low-resource ones (Bodo, Santali, Manipuri, Dogri, Kashmiri, Sindhi, Konkani, Maithili, Sanskrit) are the least certain. "Better accuracy" now works on Groq alone while Sarvam has no credits.
 - **Sarvam credits are used up** (2026-12-08, `402 insufficient_quota_error`). Sarvam-Translate is
   needed for `npm run translate:beta`. Until credits are topped up, the 18 newest strings
   (Gates 3–5) show in English in the 18 Beta languages other than Kannada. It also means the
