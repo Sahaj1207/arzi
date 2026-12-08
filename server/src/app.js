@@ -30,6 +30,7 @@ export const CLIENT_ROUTES = [
   /^\/advocate\/case\/[A-Za-z0-9-]{1,80}\/?$/,
   /^\/advocate\/[A-Za-z0-9-]{1,80}\/?$/, // round-2 links: redirected to /advocate/case/:id
   /^\/me\/[A-Za-z0-9_-]{20,100}\/?$/, // document recovery link
+  /^\/lab\/ondevice\/?$/, // hidden test page (on-device speech check)
 ];
 
 export function createApp() {
@@ -85,7 +86,7 @@ export function createApp() {
     app.get('/{*path}', (req, res) => {
       res.set('Cache-Control', 'no-cache');
       // Recovery links carry a secret: keep them out of search engines.
-      if (req.path.startsWith('/me/')) res.set('X-Robots-Tag', 'noindex, nofollow');
+      if (req.path.startsWith('/me/') || req.path.startsWith('/lab/')) res.set('X-Robots-Tag', 'noindex, nofollow');
       // Unknown pages get a real 404 status; the app shows its "page not found" screen.
       res.status(CLIENT_ROUTES.some((r) => r.test(req.path)) ? 200 : 404).sendFile(index);
     });
