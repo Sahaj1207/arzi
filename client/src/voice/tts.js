@@ -3,7 +3,7 @@
 // exists, so the caller can rely on on-screen text instead).
 import { getLanguage } from '@arzi/shared';
 import { hasSpeechSynthesis } from './support.js';
-import { getRate } from '../lib/prefs.js';
+import { getRate, getAiConsent } from '../lib/prefs.js';
 import { api } from '../lib/api.js';
 import { getUserId } from '../lib/userId.js';
 import { getRuntimeConfig, aiServiceUp, markAiFailed } from '../lib/ai.js';
@@ -24,8 +24,12 @@ function loadVoices() {
 
 // Prefer exact locale (hi-IN), then same language (hi), then Google/Microsoft
 // network voices, which sound more natural than the default local ones.
-export function pickVoice(voices, speechTag) {
+// Default mode ("Better accuracy" off): only voices that run on the device
+// (localService). Chrome's "Google …" desktop voices send the text to Google, so they
+// are used only with "Better accuracy" on; without a local voice the text is highlighted.
+export function pickVoice(voices, speechTag, { allowRemote = getAiConsent() === 'yes' } = {}) {
   const base = speechTag.split('-')[0];
+  if (!allowRemote) voices = voices.filter((v) => v.localService !== false);
   const score = (v) =>
     (v.lang === speechTag ? 4 : 0) +
     (v.lang.split(/[-_]/)[0] === base ? 2 : 0) +

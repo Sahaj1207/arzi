@@ -14,6 +14,24 @@ top of each section). For Thursday morning, before the 12:00 freeze.
 - **Sindhi is shown in Devanagari**: Sarvam-Translate wrote Sindhi in Devanagari, so it is
   not right-to-left. Only Urdu and Kashmiri are right-to-left.
 
+## Gate 4 (speech without outside companies)
+
+- **Hindi and Marathi wording changed so Arzi is not female** (it said "मैं … बनाऊँगी",
+  "सुन रही हूँ", "मी … करते"). First-person lines now use neutral forms ("… बनाया जाएगा",
+  "माइक चालू है…", "… केली जाईल"). Please check they read naturally. Lines where the
+  word अर्ज़ी is the subject ("अर्ज़ी … कर सकती है") keep the feminine verb: that is the
+  grammar of the noun, not a persona. Telugu needs no change (verbs are not gendered).
+- **Read-back on a laptop may be silent in default mode**: Chrome's "Google …" voices on
+  desktop send the text to Google, so they are used only with "Better accuracy" on.
+  Without an on-device voice for the language, the points are highlighted on screen.
+  Android phones' voices run on the phone and are used.
+- Chrome on-device speech (`processLocally`) is the first choice, but it is checked only on
+  the hidden `/lab/ondevice` page so far; phone results not received.
+- Arzi's own speech is checked end to end with a fake microphone
+  (`node scripts/local-voice-e2e.mjs`, needs `docker compose --profile local up -d indic-asr`):
+  English and Hindi stories go only to `/api/speech/local`, no other host. The live link
+  has no indic-asr (Render free tier: 512 MB), so there it is on-device speech or typing.
+
 ## Gate 3 (device-first)
 
 - **"Fix my details" (after the advocate asks for changes) has no preview step yet**: the
