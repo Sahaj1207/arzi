@@ -41,10 +41,10 @@ test('behind the proxy the public host comes from X-Forwarded-Host (the live Ren
 // ---------- 404 allowlist ----------
 test('every app page is served; unknown pages get 404; unknown API paths get JSON 404', async () => {
   const token = 'a'.repeat(43);
-  for (const p of ['/', '/history', '/documents/abc-123', '/advocate', '/advocate/login', '/advocate/case/abc-123', '/advocate/abc-123', `/me/${token}`]) {
+  for (const p of ['/', '/history', '/documents/abc-123', '/advocate', '/advocate/login', '/advocate/case/abc-123', '/advocate/abc-123', `/me/${token}`, '/lab/ondevice']) {
     assert.equal((await fetch(site() + p)).status, 200, p);
   }
-  for (const p of ['/nope', '/documents', '/documents/a/b', '/advocate/case/a/b', '/me/short', '/wp-login.php']) {
+  for (const p of ['/nope', '/documents', '/documents/a/b', '/advocate/case/a/b', '/me/short', '/wp-login.php', '/lab/other']) {
     assert.equal((await fetch(site() + p)).status, 404, p);
   }
   const api = await fetch(`${s.base}/nope`);

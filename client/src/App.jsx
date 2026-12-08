@@ -17,6 +17,7 @@ const DocumentStatus = lazy(lazyWithReload(() => import('./pages/DocumentStatus.
 const Advocate = lazy(lazyWithReload(() => import('./pages/Advocate.jsx')));
 const History = lazy(lazyWithReload(() => import('./pages/History.jsx')));
 const Restore = lazy(lazyWithReload(() => import('./pages/Restore.jsx')));
+const LabOnDevice = lazy(lazyWithReload(() => import('./pages/LabOnDevice.jsx')));
 const NotFound = lazy(lazyWithReload(() => import('./pages/NotFound.jsx')));
 
 export default function App() {
@@ -34,7 +35,7 @@ export default function App() {
 
   const aiProviders = config?.aiProviders ?? [];
   const { pathname } = useLocation();
-  const wide = pathname.startsWith('/advocate'); // advocate desk: laptop layout, no onboarding
+  const wide = pathname.startsWith('/advocate') || pathname.startsWith('/lab/'); // advocate desk, lab: laptop layout, no onboarding
   const inner = !wide && pathname !== '/';
 
   useEffect(() => {
@@ -109,6 +110,7 @@ export default function App() {
           <Route path="/advocate/case/:id" element={<ErrorBoundary key={pathname} lang={lang}><Advocate view="case" /></ErrorBoundary>} />
           <Route path="/advocate/:id" element={<ErrorBoundary key={pathname} lang={lang}><Advocate view="legacy" /></ErrorBoundary>} />
           <Route path="/me/:token" element={<ErrorBoundary key={pathname} lang={lang}><Restore lang={lang} /></ErrorBoundary>} />
+          <Route path="/lab/ondevice" element={<ErrorBoundary key={pathname} lang={lang}><LabOnDevice /></ErrorBoundary>} />
           <Route path="*" element={<ErrorBoundary key={pathname} lang={lang}><NotFound lang={lang} /></ErrorBoundary>} />
         </Routes>
       </Suspense>
