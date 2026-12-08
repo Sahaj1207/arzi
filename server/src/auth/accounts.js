@@ -22,7 +22,7 @@ export const DEMO_ACCOUNTS = [
     name: 'A. Kulkarni (demo)',
     role: 'advocate',
     practice: 'Civil law: money recovery and consumer matters',
-    languages: ['mr', 'te'],
+    languages: ['mr', 'te', 'kn'],
   },
   {
     number: 'DEMO/0003/2026',

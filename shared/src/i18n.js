@@ -531,9 +531,10 @@ for (const [lang, strings] of Object.entries(BETA_STRINGS)) STRINGS[lang] = { ..
 // Notice families (data files): kind_<id>, confirm_<id>, trySample_<id>.
 for (const f of FAMILIES) {
   for (const lang of Object.keys(STRINGS)) {
-    STRINGS[lang][`kind_${f.id}`] = f.label[lang] ?? f.label.en;
-    STRINGS[lang][`confirm_${f.id}`] = f.confirm[lang] ?? f.confirm.en;
-    STRINGS[lang][`trySample_${f.id}`] = f.sampleLabel[lang] ?? f.sampleLabel.en;
+    // A Beta file may translate these itself; the family file's own text wins otherwise.
+    STRINGS[lang][`kind_${f.id}`] = f.label[lang] ?? STRINGS[lang][`kind_${f.id}`] ?? f.label.en;
+    STRINGS[lang][`confirm_${f.id}`] = f.confirm[lang] ?? STRINGS[lang][`confirm_${f.id}`] ?? f.confirm.en;
+    STRINGS[lang][`trySample_${f.id}`] = f.sampleLabel[lang] ?? STRINGS[lang][`trySample_${f.id}`] ?? f.sampleLabel.en;
   }
 }
 

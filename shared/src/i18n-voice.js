@@ -44,6 +44,9 @@ export const VOICE = {
     changeLanguage: 'Change language',
     betaNote: 'Beta: translations not yet checked by a native speaker. Every detail is confirmed with you.',
     betaQuestionsEnglish: 'Questions are in English for now.',
+    kbAmount: 'Type the amount in numbers.',
+    kbDate: 'Choose the date.',
+    noDateFixed: 'No date was fixed',
   },
   hi: {
     privacyOnDevice: 'आवाज़ इसी फ़ोन पर रहती है',
@@ -87,6 +90,9 @@ export const VOICE = {
     langPickNone: 'कोई भाषा नहीं मिली',
     changeLanguage: 'भाषा बदलें',
     betaQuestionsEnglish: 'अभी सवाल अंग्रेज़ी में हैं।',
+    kbAmount: 'रकम अंकों में लिखिए।',
+    kbDate: 'तारीख चुनिए।',
+    noDateFixed: 'कोई तारीख तय नहीं हुई',
     betaNote: 'बीटा: अनुवाद अभी किसी मूल भाषी ने नहीं जाँचे हैं। हर जानकारी आपसे पक्की की जाती है।',
   },
   mr: {
@@ -131,6 +137,9 @@ export const VOICE = {
     langPickNone: 'कोणतीही भाषा सापडली नाही',
     changeLanguage: 'भाषा बदला',
     betaQuestionsEnglish: 'सध्या प्रश्न इंग्रजीत आहेत.',
+    kbAmount: 'रक्कम अंकांत लिहा.',
+    kbDate: 'तारीख निवडा.',
+    noDateFixed: 'तारीख ठरली नव्हती',
     betaNote: 'बीटा: भाषांतर अजून मूळ भाषकाने तपासलेले नाही. प्रत्येक तपशील तुमच्याकडून पक्का केला जातो.',
   },
   te: {
@@ -175,6 +184,9 @@ export const VOICE = {
     langPickNone: 'ఏ భాషా కనిపించలేదు',
     changeLanguage: 'భాష మార్చండి',
     betaQuestionsEnglish: 'ప్రస్తుతానికి ప్రశ్నలు ఇంగ్లీష్‌లో ఉన్నాయి.',
+    kbAmount: 'మొత్తాన్ని అంకెల్లో టైప్ చేయండి.',
+    kbDate: 'తేదీని ఎంచుకోండి.',
+    noDateFixed: 'తేదీ నిర్ణయించలేదు',
     betaNote: 'బీటా: అనువాదాలను ఇంకా మాతృభాష మాట్లాడేవారు పరిశీలించలేదు. ప్రతి వివరాన్ని మీతో నిర్ధారిస్తాం.',
   },
 };

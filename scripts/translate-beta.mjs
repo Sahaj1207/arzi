@@ -51,7 +51,8 @@ for (const l of BETA_LANGUAGES.filter((x) => !only || only.includes(x.code))) {
   for (const k of todo) strings[k] = await translate(SOURCE[k] ?? t('en', k), l.sarvam);
   Object.assign(strings, MANUAL[l.code] ?? {});
   for (const k of BETA_KEYS) if (FEMININE[l.code]?.test(strings[k] ?? '')) console.warn(`  check ${l.code}.${k}: may call the app "she"`);
-  const sorted = Object.fromEntries(BETA_KEYS.filter((k) => strings[k]).map((k) => [k, strings[k]]));
+  // Keys translated here first, then any others already in the file (hand-written ones are kept).
+  const sorted = Object.fromEntries([...BETA_KEYS.filter((k) => strings[k]), ...Object.keys(strings).filter((k) => !BETA_KEYS.includes(k))].map((k) => [k, strings[k]]));
   const body = `// ${l.englishLabel} (${l.label}). Machine translated by \`npm run translate:beta\`\n// (Sarvam-Translate, build time). Not yet checked by a native speaker.\nexport default ${JSON.stringify({ reviewed: cur.reviewed ?? false, strings: sorted }, null, 2)};\n`;
   fs.writeFileSync(path.join(OUT, `${l.code}.js`), body);
   console.log(`${l.code}: ${todo.length} translated, ${Object.keys(sorted).length} total`);

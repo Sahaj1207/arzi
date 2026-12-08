@@ -14,7 +14,7 @@
 // amounts and people in both languages; the documents list stays the fixed one.
 import { randomUUID } from 'node:crypto';
 import { Router } from 'express';
-import { LANGUAGES, CONSULT_CATEGORIES, DOCS_TO_BRING, parseAmount, parseDate, formatINR, formatDate } from '@arzi/shared';
+import { LANGUAGES, INTERVIEW_READY_BETA, CONSULT_CATEGORIES, DOCS_TO_BRING, parseAmount, parseDate, formatINR, formatDate } from '@arzi/shared';
 import { db } from '../db.js';
 import { chat, sarvamConfigured } from '../providers/sarvam.js';
 import { takeQuota } from '../usage.js';
@@ -23,7 +23,7 @@ import { holder } from '../queue.js';
 
 export const consultRouter = Router();
 const USER_ID = /^[A-Za-z0-9-]{8,64}$/;
-const LANG_CODES = new Set(LANGUAGES.map((l) => l.code));
+const LANG_CODES = new Set([...LANGUAGES.map((l) => l.code), ...INTERVIEW_READY_BETA]);
 const LANG_NAME = { hi: 'Hindi', mr: 'Marathi', en: 'English', te: 'Telugu' };
 
 const ensureUser = db.prepare('INSERT OR IGNORE INTO users (id) VALUES (?)');

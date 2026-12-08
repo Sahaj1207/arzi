@@ -40,7 +40,7 @@ try {
 const skip = !chromium || !built || !puppeteer ? 'needs Chromium, puppeteer-core and a built client (npm run build)' : false;
 
 // Typed answers, picked by the question on screen.
-const ANSWERS = [
+const ANSWERS_EN = [
   [/is that right|is everything correct|say yes or no/i, 'yes'],
   [/in your own words|describe|your problem|what happened/i, 'My landlord has not returned my security deposit of 25000 rupees after I moved out of the PG.'],
   [/your full name/i, 'Priya Sharma'],
@@ -51,10 +51,30 @@ const ANSWERS = [
   [/date did you move out/i, '15 September 2026'],
   [/supposed to be returned|pending/i, '30 September 2026'],
 ];
+// Kannada (Gate 5): questions in Kannada; the amount uses the keypad and dates the
+// date picker (yyyy-mm-dd is set on the <input type="date">).
+const ANSWERS_KN = [
+  [/ಇದು ಸರಿಯೇ|ಸರಿಯಿದೆಯೇ|ಹೌದು ಅಥವಾ ಇಲ್ಲ/, 'ಹೌದು'],
+  [/ನಿಮ್ಮದೇ ಮಾತುಗಳಲ್ಲಿ/, 'ನಾನು ಪಿಜಿ ಖಾಲಿ ಮಾಡಿದೆ ಆದರೆ ಮಾಲೀಕರು ನನ್ನ ಸೆಕ್ಯುರಿಟಿ ಡೆಪಾಸಿಟ್ ಹಿಂದಿರುಗಿಸಿಲ್ಲ'],
+  [/ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರೇನು/, 'ಪ್ರಿಯಾ ಶರ್ಮಾ'],
+  [/ಮನೆ ಅಥವಾ PG ಯ ಪೂರ್ಣ ವಿಳಾಸ/, 'ರೂಮ್ 12, ಶಾಂತಿ ಪಿಜಿ, ಜಯನಗರ, ಬೆಂಗಳೂರು 560041'],
+  [/ಮಾಲೀಕರ ಪೂರ್ಣ ಹೆಸರೇನು/, 'ರಾಜೇಶ್ ಗುಪ್ತಾ'],
+  [/ಮಾಲೀಕರ ವಿಳಾಸ ಏನು/, 'ಅದೇ'],
+  [/ಡೆಪಾಸಿಟ್ ಕೊಟ್ಟಿದ್ದೀರಿ/, '25000'],
+  [/ಖಾಲಿ ಮಾಡಿದಿರಿ/, '2026-09-15'],
+  [/ಹಿಂದಿರುಗಬೇಕಿತ್ತು/, '2026-09-30'],
+];
 const log = (...a) => process.env.DEBUG_E2E && console.error('[e2e]', ...a);
-const answerFor = (q) => ANSWERS.find(([re]) => re.test(q))?.[1] ?? 'yes';
 
-test('default mode: a whole interview talks only to Arzi itself', { skip, timeout: 300_000 }, async () => {
+const RUNS = [
+  { lang: 'en', answers: ANSWERS_EN, fallback: 'yes', names: [/Priya Sharma/, /Rajesh Gupta/] },
+  { lang: 'kn', answers: ANSWERS_KN, fallback: 'ಹೌದು', names: [/ಪ್ರಿಯಾ ಶರ್ಮಾ|Priya/, /ರಾಜೇಶ್ ಗುಪ್ತಾ|Rajesh/, /₹25,000/] },
+];
+
+for (const run of RUNS)
+test(`default mode (${run.lang}): a whole interview talks only to Arzi itself`, { skip, timeout: 300_000 }, async () => {
+  const answerFor = (q) => run.answers.find(([re]) => re.test(q))?.[1] ?? run.fallback;
+  outsideCalls = 0;
   const { createApp } = await import('../src/app.js');
   const server = createApp().listen(0, '127.0.0.1');
   await new Promise((r) => server.once('listening', r));
@@ -75,12 +95,12 @@ test('default mode: a whole interview talks only to Arzi itself', { skip, timeou
       if (u.hostname !== 'localhost') outside.push(req.url());
     });
     await page.goto(base, { waitUntil: 'networkidle0' });
-    await page.evaluate(() => {
-      localStorage.setItem('arzi.language', 'en');
+    await page.evaluate((lang) => {
+      localStorage.setItem('arzi.language', lang);
       localStorage.setItem('arzi.walkthroughSeen', '1');
       // No speech in headless Chromium: the interview falls back to typing.
       window.speechSynthesis?.cancel();
-    });
+    }, run.lang);
     await page.reload({ waitUntil: 'networkidle0' });
 
     // "Draft a legal notice" → the one-time speech choice → "Private".
@@ -100,10 +120,21 @@ test('default mode: a whole interview talks only to Arzi itself', { skip, timeou
       }
       const q = await page.$eval('.question p', (p) => p.textContent).catch(() => '');
       log(i, q, '→', answerFor(q));
-      await box.click({ clickCount: 3 });
-      await page.keyboard.press('Backspace');
-      await box.type(answerFor(q));
-      await page.keyboard.press('Enter');
+      const kind = await box.evaluate((b) => b.type);
+      if (kind === 'date') {
+        // Date picker: set the value the way a pick does, then press Send.
+        await box.evaluate((b, v) => {
+          Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(b, v);
+          b.dispatchEvent(new Event('input', { bubbles: true }));
+        }, answerFor(q));
+        await page.click('.keyboard button[type="submit"]');
+      } else {
+        await box.click({ clickCount: 3 });
+        await page.keyboard.press('Backspace');
+        await box.type(answerFor(q));
+        if (kind === 'textarea') await page.keyboard.press('Enter');
+        else await page.click('.keyboard button[type="submit"]');
+      }
       await page.waitForFunction((old) => document.querySelector('.question p')?.textContent !== old || location.pathname.startsWith('/draft/'), { timeout: 20_000 }, q).catch(() => {});
     }
     assert.match(page.url(), /\/draft\//, 'the interview should end on "What the advocate will see"');
@@ -113,8 +144,7 @@ test('default mode: a whole interview talks only to Arzi itself', { skip, timeou
     assert.equal(before.length, 0, 'no document on the server before "Send for review"');
 
     const preview = await page.$eval('main', (m) => m.innerText);
-    assert.match(preview, /Priya Sharma/);
-    assert.match(preview, /Rajesh Gupta/);
+    for (const re of run.names) assert.match(preview, re);
 
     await page.click('.send-review-btn');
     await page.waitForFunction(() => location.pathname.startsWith('/documents/'), { timeout: 20_000 });
@@ -122,12 +152,14 @@ test('default mode: a whole interview talks only to Arzi itself', { skip, timeou
     const userId = await page.evaluate(() => localStorage.getItem('arzi.userId'));
     const doc = await fetch(`${base}/api/documents/${docId}?userId=${userId}`).then((r) => r.json());
     // The stored notice is exactly what the preview showed.
-    assert.ok(preview.includes(doc.versions?.at(-1)?.noticeText?.split('\n').find((l) => l.includes('Rajesh Gupta')) ?? 'Rajesh Gupta'));
+    const line = doc.version?.notice?.split('\n').find((l) => run.names[1].test(l));
+    assert.ok(line && preview.includes(line.trim()), 'the stored notice is the one previewed');
   } finally {
     await browser.close();
     server.close();
-    fake.close();
   }
   assert.deepEqual(outside, [], `requests to other hosts: ${outside.join(', ')}`);
   assert.equal(outsideCalls, 0, 'the fake Sarvam / Groq server must get no calls');
 });
+
+test.after(() => fake.close());

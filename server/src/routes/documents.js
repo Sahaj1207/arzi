@@ -12,7 +12,7 @@ import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import express, { Router } from 'express';
-import { LANGUAGES, KIND_IDS, fieldsFor, docKindFor, kindFromDocKind, isValidFieldValue, NOTICE_DOC_KINDS, familyFor } from '@arzi/shared';
+import { LANGUAGES, INTERVIEW_READY_BETA, KIND_IDS, fieldsFor, docKindFor, kindFromDocKind, isValidFieldValue, NOTICE_DOC_KINDS, familyFor } from '@arzi/shared';
 import { db } from '../db.js';
 import { config } from '../config.js';
 import { draftDocument } from '../drafting/index.js';
@@ -25,7 +25,7 @@ const NOTICE_KINDS_SQL = NOTICE_DOC_KINDS.map((k) => `'${k}'`).join(', ');
 export const documentsRouter = Router();
 export const notesRouter = Router();
 
-const LANG_CODES = new Set(LANGUAGES.map((l) => l.code));
+const LANG_CODES = new Set([...LANGUAGES.map((l) => l.code), ...INTERVIEW_READY_BETA]);
 const USER_ID = /^[A-Za-z0-9-]{8,64}$/;
 
 const bad = (res, error, status = 400) => res.status(status).json({ error });

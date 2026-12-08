@@ -6,13 +6,42 @@ top of each section). For Thursday morning, before the 12:00 freeze.
 ## Needs your input
 
 - **Sarvam credits are used up** (2026-12-08, `402 insufficient_quota_error`). Sarvam-Translate is
-  needed for `npm run translate:beta` (Gate 5). Until credits are topped up, new strings
-  in Beta languages fall back to English. Fallback plan if not topped up: AI4Bharat
-  IndicTrans2 (MIT) run locally at build time; same files, same `reviewed: false` mark.
+  needed for `npm run translate:beta`. Until credits are topped up, the 18 newest strings
+  (Gates 3–5) show in English in the 18 Beta languages other than Kannada. It also means the
+  final "one run with Sarvam on" check could not be done (Sarvam answers 402, the app falls
+  back to private speech / typing as designed).
+- **IndicTrans2 (the no-credits fallback) was not built**: setting it up (clone + pip install
+  + ~1 GB model download into `tools/indictrans2`) was blocked by Claude Code's permission
+  check, and I did not work around it. Your choice: (a) top up Sarvam and run
+  `npm run translate:beta`, or (b) allow the IndicTrans2 tool, or (c) leave the 18 strings in
+  English for the finale.
+- **Kannada was written by AI (Claude), not by Sarvam** (no credits): every string, the 27
+  field questions and labels, number words, months, yes/no and intent words, the deposit
+  summary. Please get it checked: `docs/kannada-review.md` (part 1 first, 52 rows).
 - **19 Beta languages, not 18**: the 22 scheduled Indian languages + English = 23 in all.
   Say if one should be dropped.
 - **Sindhi is shown in Devanagari**: Sarvam-Translate wrote Sindhi in Devanagari, so it is
   not right-to-left. Only Urdu and Kashmiri are right-to-left.
+
+## Gate 5 (Beta languages: Kannada end to end)
+
+- Only **Kannada** runs its own interview (`INTERVIEW_READY_BETA` in shared/src/languages.js).
+  The other 18 Beta languages still ask the questions in English, with the note
+  "Questions are in English for now". Adding one = its strings, `l.*`/`q.*` field text and
+  yes/no words, then add it to the set.
+- In Beta languages **amounts use a number keypad and dates a date picker** (spoken
+  Kannada numbers and dates are not parsed yet). Spoken yes/no, names and addresses work.
+  Read-back of numbers is digit by digit in Kannada.
+- Kannada **summaries for money lent, money owed and the affidavit are in English**; only the
+  deposit summary has a Kannada template. The affidavit's own answers (document type,
+  father/husband) are only understood in en/hi/mr/te words.
+- Names stay in Kannada script in the English notice when "Better accuracy" is off (same as
+  Hindi/Marathi/Telugu); the advocate can edit them, or Sarvam transliterates them when on.
+- Demo advocate **DEMO/0002/2026 now also reads Kannada** (demo data), so Kannada notices
+  reach someone in the queue; other Beta languages get the honest "no reviewer for your
+  language yet" message.
+- The Kannada PDF was checked by eye on Windows (Chromium picked Noto Sans Kannada / a system
+  font); in Docker the bundled Noto fonts cover every script.
 
 ## Gate 4 (speech without outside companies)
 
@@ -52,7 +81,7 @@ top of each section). For Thursday morning, before the 12:00 freeze.
   "ꯅꯨꯄꯤ"). Fixed by translating from a neutral English wording where Arzi is never the
   subject (`SOURCE` in `scripts/beta-keys.mjs`); the script now warns when a "she" word
   appears. The Urdu Beta note was corrected by hand (`MANUAL`).
-- Still flagged: Kannada `consentSheetBody` (to be re-translated with the Gate 3 wording).
+- Kannada `consentSheetBody` was rewritten with the rest of Kannada (Gate 5).
 - Every Beta language needs a native speaker's check. Kannada: `docs/kannada-review.md`.
 
 ## Gate 1 / local speech

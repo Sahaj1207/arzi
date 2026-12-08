@@ -18,6 +18,7 @@
     "test:voice": "node scripts/voice-e2e.mjs",
     "review:telugu": "node scripts/telugu-review.mjs && node scripts/telugu-review-short.mjs",
     "review:telugu-short": "node scripts/telugu-review-short.mjs",
+    "review:kannada": "node scripts/kannada-review.mjs",
     "translate:beta": "node scripts/translate-beta.mjs"
   },
   "engines": {

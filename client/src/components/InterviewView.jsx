@@ -121,6 +121,7 @@ export default function InterviewView({ lang, view, respond, interrupt, finishLi
           lang={lang}
           messageKey={view.messageKey}
           error={view.kbError}
+          mode={view.input}
           onSubmit={(typed) => respond({ typed })}
         />
       )}

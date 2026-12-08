@@ -46,6 +46,9 @@ export function getLanguage(code) {
 export const isBeta = (code) => BETA_LANGUAGES.some((l) => l.code === code);
 export const textDir = (code) => getLanguage(code).dir ?? 'ltr';
 
-// Until a Beta language has its own interview (Gate 5), the interview and documents use
-// English; the screens use the chosen language where a translation exists.
-export const interviewLanguage = (code) => (LANGUAGES.some((l) => l.code === code) ? code : DEFAULT_LANGUAGE);
+// Beta languages whose whole interview is translated (every string, field question and
+// the summary template; checked by client/test/beta-interview.test.js). Others run the
+// interview in English, with "Questions are in English for now".
+export const INTERVIEW_READY_BETA = new Set(['kn']);
+export const interviewLanguage = (code) =>
+  LANGUAGES.some((l) => l.code === code) || INTERVIEW_READY_BETA.has(code) ? code : DEFAULT_LANGUAGE;
