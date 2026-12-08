@@ -211,7 +211,7 @@ export default function Home({ lang, setLang, config }) {
                   lang={l.code}
                 >
                   {l.label}
-                  {isBeta(l.code) && <span className="lang-beta-tag" lang="en"> {t('en', 'langPickBeta')}</span>}
+                  {isBeta(l.code) && <span className="lang-beta-tag" lang="en">{t('en', 'langPickBeta')}</span>}
                 </button>
               ))}
             </div>
