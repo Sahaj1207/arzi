@@ -1,15 +1,51 @@
 // The languages Arzi supports, with the BCP-47 tag the browser speech engines expect.
-// All four are fully supported (Telugu checked by a Telugu speaker, 2026-11-28).
+// LANGUAGES: fully supported (strings, parsers and templates written and checked by people;
+// Telugu checked by a Telugu speaker, 2026-11-28).
+// BETA_LANGUAGES: the other scheduled Indian languages. Their fixed strings are machine
+// translated at build time (npm run translate:beta, marked reviewed: false); every detail
+// is confirmed with the user. dir: 'rtl' for Arabic-script languages.
 export const LANGUAGES = [
-  { code: 'hi', label: 'हिन्दी', englishLabel: 'Hindi', speechTag: 'hi-IN' },
-  { code: 'mr', label: 'मराठी', englishLabel: 'Marathi', speechTag: 'mr-IN' },
-  { code: 'en', label: 'English', englishLabel: 'English', speechTag: 'en-IN' },
-  { code: 'te', label: 'తెలుగు', englishLabel: 'Telugu', speechTag: 'te-IN' },
+  { code: 'hi', label: 'हिन्दी', englishLabel: 'Hindi', speechTag: 'hi-IN', tier: 'full' },
+  { code: 'mr', label: 'मराठी', englishLabel: 'Marathi', speechTag: 'mr-IN', tier: 'full' },
+  { code: 'en', label: 'English', englishLabel: 'English', speechTag: 'en-IN', tier: 'full' },
+  { code: 'te', label: 'తెలుగు', englishLabel: 'Telugu', speechTag: 'te-IN', tier: 'full' },
 ];
+
+// sarvam: the code Sarvam's APIs use (Odia is od-IN there).
+export const BETA_LANGUAGES = [
+  { code: 'bn', label: 'বাংলা', englishLabel: 'Bengali', script: 'Bengali' },
+  { code: 'ta', label: 'தமிழ்', englishLabel: 'Tamil', script: 'Tamil' },
+  { code: 'kn', label: 'ಕನ್ನಡ', englishLabel: 'Kannada', script: 'Kannada' },
+  { code: 'ml', label: 'മലയാളം', englishLabel: 'Malayalam', script: 'Malayalam' },
+  { code: 'gu', label: 'ગુજરાતી', englishLabel: 'Gujarati', script: 'Gujarati' },
+  { code: 'pa', label: 'ਪੰਜਾਬੀ', englishLabel: 'Punjabi', script: 'Gurmukhi' },
+  { code: 'or', label: 'ଓଡ଼ିଆ', englishLabel: 'Odia', script: 'Oriya', sarvam: 'od-IN' },
+  { code: 'as', label: 'অসমীয়া', englishLabel: 'Assamese', script: 'Bengali' },
+  { code: 'ur', label: 'اردو', englishLabel: 'Urdu', script: 'Arabic', dir: 'rtl' },
+  { code: 'ne', label: 'नेपाली', englishLabel: 'Nepali', script: 'Devanagari' },
+  { code: 'kok', label: 'कोंकणी', englishLabel: 'Konkani', script: 'Devanagari' },
+  { code: 'mai', label: 'मैथिली', englishLabel: 'Maithili', script: 'Devanagari' },
+  { code: 'doi', label: 'डोगरी', englishLabel: 'Dogri', script: 'Devanagari' },
+  { code: 'brx', label: 'बड़ो', englishLabel: 'Bodo', script: 'Devanagari' },
+  { code: 'sa', label: 'संस्कृतम्', englishLabel: 'Sanskrit', script: 'Devanagari' },
+  { code: 'sat', label: 'ᱥᱟᱱᱛᱟᱲᱤ', englishLabel: 'Santali', script: 'Ol Chiki' },
+  { code: 'mni', label: 'ꯃꯩꯇꯩꯂꯣꯟ', englishLabel: 'Manipuri', script: 'Meetei Mayek' },
+  { code: 'ks', label: 'کٲشُر', englishLabel: 'Kashmiri', script: 'Arabic', dir: 'rtl' },
+  // Sarvam-Translate writes Sindhi in Devanagari (common in India), so it is shown that way.
+  { code: 'sd', label: 'सिन्धी', englishLabel: 'Sindhi', script: 'Devanagari' },
+].map((l) => ({ speechTag: `${l.code}-IN`, sarvam: `${l.code}-IN`, dir: 'ltr', tier: 'beta', ...l }));
+
+export const ALL_LANGUAGES = [...LANGUAGES, ...BETA_LANGUAGES];
 
 // Used when nothing else is known. The browser's own language is checked first (client).
 export const DEFAULT_LANGUAGE = 'en';
 
 export function getLanguage(code) {
-  return LANGUAGES.find((l) => l.code === code) ?? LANGUAGES.find((l) => l.code === DEFAULT_LANGUAGE);
+  return ALL_LANGUAGES.find((l) => l.code === code) ?? LANGUAGES.find((l) => l.code === DEFAULT_LANGUAGE);
 }
+export const isBeta = (code) => BETA_LANGUAGES.some((l) => l.code === code);
+export const textDir = (code) => getLanguage(code).dir ?? 'ltr';
+
+// Until a Beta language has its own interview (Gate 5), the interview and documents use
+// English; the screens use the chosen language where a translation exists.
+export const interviewLanguage = (code) => (LANGUAGES.some((l) => l.code === code) ? code : DEFAULT_LANGUAGE);

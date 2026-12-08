@@ -23,7 +23,9 @@ services:
     ports:
       - "127.0.0.1:8090:8090"  # measurement only; Arzi reaches it as http://indic-asr:8090
     environment:
-      PRELOAD: ${INDIC_ASR_PRELOAD:-}
+      PREDOWNLOAD: ${INDIC_ASR_PREDOWNLOAD:-en,hi,kn,mr,te}
+      MAX_LOADED: ${INDIC_ASR_MAX_LOADED:-2}
+      EN_MODEL: ${INDIC_ASR_EN_MODEL:-moonshine-base}
       ASR_THREADS: ${INDIC_ASR_THREADS:-4}
     volumes:
       - indic-models:/models  # downloaded models (not user data)

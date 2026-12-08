@@ -86,8 +86,8 @@ function dist(a, b) {
 const wer = (ref, hyp) => dist(norm(ref).split(' '), norm(hyp).split(' ').filter(Boolean)) / norm(ref).split(' ').length;
 const cer = (ref, hyp) => dist([...norm(ref).replace(/ /g, '')], [...norm(hyp).replace(/ /g, '')]) / norm(ref).replace(/ /g, '').length;
 
-// English is not in IndicConformer (22 Indic languages only), so it is not sent.
-const langs = (process.env.LANGS || 'hi,kn,ta').split(',');
+// English goes to the English model (Moonshine by default).
+const langs = (process.env.LANGS || 'en,hi,kn,ta').split(',');
 const rows = [];
 for (const lang of langs) {
   for (const [i, ref] of SENTENCES[lang].entries()) {

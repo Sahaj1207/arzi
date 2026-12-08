@@ -2,9 +2,11 @@
 // and the footer ("not legal advice", document-tool line, How it works, Privacy & AI).
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
-import { LANGUAGES, t } from '@arzi/shared';
+import { ALL_LANGUAGES, getLanguage, t, textDir } from '@arzi/shared';
 import { api } from './lib/api.js';
-import { getUserId, getSavedLanguage, saveLanguage, detectLanguage } from './lib/userId.js';
+import { getUserId, getSavedLanguage, saveLanguage, suggestLanguage } from './lib/userId.js';
+import LanguagePicker from './components/LanguagePicker.jsx';
+import { firstPanel } from './lib/onboarding.js';
 import ModeBadges from './components/ModeBadges.jsx';
 import { ToastProvider } from './components/Toast.jsx';
 import { Walkthrough, ConsentSheet } from './components/Onboarding.jsx';
@@ -23,13 +25,12 @@ const NotFound = lazy(lazyWithReload(() => import('./pages/NotFound.jsx')));
 export default function App() {
   const [config, setConfig] = useState(null);
   const [lang, setLangState] = useState(() => {
-    const visible = (code) => LANGUAGES.some((l) => l.code === code);
     const saved = getSavedLanguage();
-    if (saved && visible(saved)) return saved;
-    const detected = detectLanguage();
-    return visible(detected) ? detected : 'en';
+    return saved && ALL_LANGUAGES.some((l) => l.code === saved) ? saved : 'en';
   });
-  // null | 'walk' | 'consent' — which onboarding panel is open
+  // Shown on the language screen as a suggestion only.
+  const [suggested] = useState(() => suggestLanguage(ALL_LANGUAGES.map((l) => l.code)));
+  // null | 'lang' | 'walk' | 'consent' — which onboarding panel is open
   const [panel, setPanel] = useState(null);
   const [consentRequired, setConsentRequired] = useState(false);
 
@@ -47,24 +48,43 @@ export default function App() {
     });
   }, []);
 
-  // First visit: walkthrough, then (only with AI keys) the consent choice.
+  // First visit: language choice, then the walkthrough, then (only with AI keys) the
+  // consent choice — each in the chosen language.
+  const showFirst = useCallback(
+    (providers) => {
+      const next = firstPanel({
+        hasLanguage: Boolean(getSavedLanguage()),
+        walkSeen: walkthroughSeen(),
+        needsConsent: providers.length > 0 && getAiChoice() === null,
+      });
+      if (next === 'consent') setConsentRequired(true);
+      setPanel(next);
+    },
+    [],
+  );
   useEffect(() => {
-    if (!config || wide) return;
-    if (!walkthroughSeen()) setPanel('walk');
-    else if (config.aiProviders?.length && getAiChoice() === null) {
-      setConsentRequired(true);
-      setPanel('consent');
-    }
-  }, [config, wide]);
+    if (wide) return;
+    if (!getSavedLanguage()) setPanel('lang'); // before anything else, even before /config answers
+    else if (config) showFirst(config.aiProviders ?? []);
+  }, [config, wide, showFirst]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    document.documentElement.dir = textDir(lang);
   }, [lang]);
 
   const setLang = useCallback((code) => {
     saveLanguage(code);
     setLangState(code);
   }, []);
+
+  // First visit: continue to the walkthrough; from the header: just close.
+  const chooseLanguage = (code) => {
+    const first = !getSavedLanguage();
+    setLang(code);
+    if (first) showFirst(aiProviders);
+    else setPanel(null);
+  };
 
   const walkDone = () => {
     markWalkthroughSeen();
@@ -92,11 +112,19 @@ export default function App() {
             <span className="brand-name notranslate">arzi</span>
           </Link>
         )}
-        {!wide && pathname !== '/history' && (
-          <Link to="/history" className="nav-link">
-            {t(lang, 'history')}
-          </Link>
-        )}
+        <div className="topbar-right">
+          {!wide && (
+            <button type="button" className="lang-button" onClick={() => setPanel('lang')} aria-label={t(lang, 'changeLanguage')} title={t(lang, 'changeLanguage')} translate="no">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.9 8ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96ZM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26Zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A8 8 0 0 1 5.08 16Zm2.95-8H5.08a8 8 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.03 8ZM12 19.96A14.1 14.1 0 0 1 10.09 16h3.82A14.1 14.1 0 0 1 12 19.96ZM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4Zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56ZM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38Z"/></svg>
+              <span className="notranslate" lang={lang} dir={textDir(lang)}>{getLanguage(lang).label}</span>
+            </button>
+          )}
+          {!wide && pathname !== '/history' && (
+            <Link to="/history" className="nav-link">
+              {t(lang, 'history')}
+            </Link>
+          )}
+        </div>
       </header>
 
       <Suspense fallback={<p className="muted page-loading">…</p>}>
@@ -136,6 +164,14 @@ export default function App() {
         <ModeBadges config={config} />
       </footer>
 
+      {panel === 'lang' && (
+        <LanguagePicker
+          current={getSavedLanguage() ? lang : null}
+          suggested={suggested}
+          onChoose={chooseLanguage}
+          onClose={getSavedLanguage() ? () => setPanel(null) : undefined}
+        />
+      )}
       {panel === 'walk' && <Walkthrough lang={lang} onDone={walkDone} />}
       {panel === 'consent' && (
         <ConsentSheet
