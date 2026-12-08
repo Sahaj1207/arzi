@@ -55,6 +55,17 @@ export function detectLanguage() {
 }
 export const saveLanguage = (code) => store.set(LANG_KEY, code);
 
+// The browser's own language, if Arzi has it, shown as a suggestion on the language
+// screen (never chosen for the user). null when there is no match.
+export function suggestLanguage(codes) {
+  const prefs = typeof navigator === 'undefined' ? [] : navigator.languages?.length ? navigator.languages : [navigator.language];
+  for (const tag of prefs) {
+    const base = String(tag ?? '').toLowerCase().split('-')[0];
+    if (codes.includes(base)) return base;
+  }
+  return null;
+}
+
 // Document recovery (/me/<token>): the link opened on this device takes over the ID.
 export const setUserId = (id) => store.set(KEY, id);
 const LINK_KEY = 'arzi.documentsLink';

@@ -245,7 +245,11 @@ What a real launch would still need:
 | Language | Status |
 |---|---|
 | Hindi, Marathi, English, Telugu | Fully supported without keys: questions, number and date words, yes/no, summaries, PDF fonts. Telugu was checked by our Telugu-speaking teammate ([review sheet](docs/telugu-review.md)); the lines added in round 3 are marked "NEW" there and still need that check. |
-| Other Indian languages ("Beta") | Planned; they need a Sarvam key |
+| 19 more Indian languages ("Beta"): Bengali, Tamil, Kannada, Malayalam, Gujarati, Punjabi, Odia, Assamese, Urdu, Nepali, Konkani, Maithili, Dogri, Bodo, Sanskrit, Santali, Manipuri, Kashmiri, Sindhi | Selectable on the first screen ("Which language would you like to continue in?") and from the header. Screen text is machine translated **at build time** (`npm run translate:beta`, Sarvam-Translate on a developer machine) and committed as static files marked "not yet checked by a native speaker"; nothing is translated while you use Arzi. Urdu and Kashmiri are shown right-to-left. Work in progress: the interview for these languages still runs in English. |
+
+**Local speech (optional):** `docker compose --profile local up` also starts `indic-asr`, our own speech-to-text on the laptop (AI4Bharat IndicConformer for the 22 Indian languages, Moonshine for English; MIT; audio kept in memory only). Models are downloaded on first use (~0.66 GB per Indian language, 0.25 GB English); at most 2 stay in memory (~2.6 GB RAM). Measured on an Intel Core Ultra 5 laptop: about 0.3 s (English) to 1 s (Indian languages) per 5-second answer. Not yet connected to the interview.
+
+**Phone check page:** `/lab/ondevice` (not linked) shows which languages Chrome can recognise on the phone itself.
 
 ## Speed
 

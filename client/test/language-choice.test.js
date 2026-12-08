@@ -1,0 +1,45 @@
+// Gate 2: language choice comes first; Beta languages, their translations and placeholders.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { firstPanel } from '../src/lib/onboarding.js';
+import { LANGUAGES, BETA_LANGUAGES, ALL_LANGUAGES, isBeta, textDir, interviewLanguage, t } from '@arzi/shared';
+import { BETA_STRINGS, BETA_REVIEWED } from '../../shared/src/i18n-beta/index.js';
+import { BETA_KEYS } from '../../scripts/beta-keys.mjs';
+
+test('first visit: language → walkthrough → Privacy & AI (only when needed)', () => {
+  assert.equal(firstPanel({ hasLanguage: false, walkSeen: true, needsConsent: true }), 'lang');
+  assert.equal(firstPanel({ hasLanguage: true, walkSeen: false, needsConsent: true }), 'walk');
+  assert.equal(firstPanel({ hasLanguage: true, walkSeen: true, needsConsent: true }), 'consent');
+  assert.equal(firstPanel({ hasLanguage: true, walkSeen: true, needsConsent: false }), null);
+});
+
+test('4 fully supported + 19 Beta languages (the 22 scheduled Indian languages and English), no duplicates', () => {
+  assert.deepEqual(LANGUAGES.map((l) => l.code).sort(), ['en', 'hi', 'mr', 'te']);
+  assert.equal(BETA_LANGUAGES.length, 19);
+  assert.equal(new Set(ALL_LANGUAGES.map((l) => l.code)).size, 23);
+  assert.equal(new Set(ALL_LANGUAGES.map((l) => l.label)).size, 23);
+  assert.ok(isBeta('kn') && !isBeta('te'));
+  assert.deepEqual(ALL_LANGUAGES.filter((l) => textDir(l.code) === 'rtl').map((l) => l.code).sort(), ['ks', 'ur']);
+  assert.equal(interviewLanguage('kn'), 'en');
+  assert.equal(interviewLanguage('mr'), 'mr');
+});
+
+test('every Beta language has every translated string, marked not reviewed', () => {
+  for (const l of BETA_LANGUAGES) {
+    assert.equal(BETA_REVIEWED[l.code], false, l.code);
+    for (const k of BETA_KEYS) assert.ok(BETA_STRINGS[l.code][k], `${l.code}.${k}`);
+    assert.notEqual(t(l.code, 'betaNote'), t('en', 'betaNote'), l.code);
+  }
+});
+
+test('translations keep every {placeholder} of the English string', () => {
+  const holes = (s) => (s.match(/\{\w+\}/g) ?? []).sort();
+  for (const l of BETA_LANGUAGES)
+    for (const k of BETA_KEYS) assert.deepEqual(holes(BETA_STRINGS[l.code][k]), holes(t('en', k)), `${l.code}.${k}`);
+});
+
+test('the Gate 2 strings exist in the four full languages', () => {
+  for (const l of LANGUAGES)
+    for (const k of ['langPickTitle', 'langPickFull', 'langPickBeta', 'langPickSearch', 'langPickSuggested', 'changeLanguage'])
+      assert.ok(t(l.code, k) && t(l.code, k) !== k, `${l.code}.${k}`);
+});

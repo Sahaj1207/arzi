@@ -1,5 +1,7 @@
 # Start Arzi with:  docker compose up
 # Then open http://localhost:3000 in Chrome. No .env or API keys needed.
+# Optional local speech-to-text (IndicConformer, ~0.7 GB per language, downloaded on first use):
+#   docker compose --profile local up
 services:
   arzi:
     build: .
@@ -14,5 +16,21 @@ services:
       - arzi-data:/app/data   # SQLite DB, consent recordings, PDFs
     restart: unless-stopped
 
+  indic-asr:
+    profiles: ["local"]
+    build: ./services/indic-asr
+    image: arzi-indic-asr:local
+    ports:
+      - "127.0.0.1:8090:8090"  # measurement only; Arzi reaches it as http://indic-asr:8090
+    environment:
+      PREDOWNLOAD: ${INDIC_ASR_PREDOWNLOAD:-en,hi,kn,mr,te}
+      MAX_LOADED: ${INDIC_ASR_MAX_LOADED:-2}
+      EN_MODEL: ${INDIC_ASR_EN_MODEL:-moonshine-base}
+      ASR_THREADS: ${INDIC_ASR_THREADS:-4}
+    volumes:
+      - indic-models:/models  # downloaded models (not user data)
+    restart: unless-stopped
+
 volumes:
   arzi-data:
+  indic-models:

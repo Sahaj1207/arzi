@@ -4,7 +4,7 @@
 // result is saved and the citizen is taken to the document's status page.
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LANGUAGES, t, familyFor, FAMILIES } from '@arzi/shared';
+import { LANGUAGES, t, familyFor, FAMILIES, isBeta, getLanguage, interviewLanguage } from '@arzi/shared';
 import { api } from '../lib/api.js';
 import { getUserId } from '../lib/userId.js';
 import MicButton from '../components/MicButton.jsx';
@@ -51,7 +51,9 @@ async function micAlreadyAllowed() {
 }
 
 export default function Home({ lang, setLang, config }) {
-  const { view, start, respond, reset, interrupt, finishListening, tapAnswer } = useInterview({ lang, setLang });
+  // Beta languages: the interview runs in English until their own interview exists (Gate 5).
+  const { view, start, respond, reset, interrupt, finishListening, tapAnswer } = useInterview({ lang: interviewLanguage(lang), setLang });
+  const segment = isBeta(lang) ? [...LANGUAGES, getLanguage(lang)] : LANGUAGES;
   const aiNames = config?.aiProviders ?? [];
   const started = view.running || view.outcome;
   const navigate = useNavigate();
@@ -148,19 +150,19 @@ export default function Home({ lang, setLang, config }) {
             <h1 className="tagline">
               <Accented text={t(lang, 'tagline')} accent={t(lang, 'taglineAccent')} />
             </h1>
-            {lang !== 'en' && (
+            {t(lang, 'tagline') !== t('en', 'tagline') && (
               <p className="tagline-en" lang="en">
                 {t('en', 'tagline')}
               </p>
             )}
             {/* Language names stay in their own script, even under browser page-translation. */}
             <div
-              className={`lang-switch count-${LANGUAGES.length}`}
+              className={`lang-switch count-${segment.length}`}
               role="radiogroup"
               aria-label={t(lang, 'chooseLanguage')}
               translate="no"
             >
-              {LANGUAGES.map((l) => (
+              {segment.map((l) => (
                 <button
                   key={l.code}
                   type="button"
@@ -174,6 +176,13 @@ export default function Home({ lang, setLang, config }) {
                 </button>
               ))}
             </div>
+            {isBeta(lang) && (
+              <p className="home-beta-note">
+                <span lang={lang} dir={getLanguage(lang).dir}>{t(lang, 'betaNote')}</span>
+                {' '}
+                <span lang="en">{t('en', 'betaNote')}</span>
+              </p>
+            )}
           </div>
 
           {/* What to make, before speaking: the choice sets the document type. */}
