@@ -4,6 +4,17 @@ import { db } from './db.js';
 import { createApp } from './app.js';
 import { pdfEngine, closePdfBrowser } from './pdf/render.js';
 import { seedDemoData } from './demo/sample.js';
+import { transliterate } from './providers/sarvam.js';
+import { sarvamUsable } from './config.js';
+
+// One tiny request at startup tells whether Sarvam still has credits; if not, the app
+// offers "Better accuracy" with Groq alone from the first visit (see sarvamUsable).
+if (sarvamUsable()) {
+  transliterate('a', 'hi-IN').then(
+    () => console.log('  sarvam: credits ok'),
+    (err) => console.warn(`  sarvam: ${err.kind ?? 'error'} at startup (${err.message})`),
+  );
+}
 
 // Demo data on every start (the Render free tier wipes the database). Never fatal.
 try {

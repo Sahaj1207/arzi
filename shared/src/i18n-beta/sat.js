@@ -3,6 +3,7 @@
 export default {
   "reviewed": false,
   "strings": {
+    "betaQuestionsEnglish": "ᱱᱤᱛᱚᱜ ᱠᱩᱠᱞᱤ ᱠᱚ ᱟᱝᱜᱽᱨᱮᱡᱤ ᱛᱮ ᱢᱮᱱᱟᱜ-ᱟ ᱾",
     "langPickTitle": "ᱟᱢ ᱚᱠᱟ ᱯᱟᱹᱨᱥᱤ ᱨᱮᱢ ᱞᱟᱹᱭ ᱥᱟᱱᱟᱭᱮᱫ ᱢᱮᱭᱟ ?",
     "langPickFull": "ᱯᱩᱨᱟᱹᱯᱩᱨᱤ ᱜᱚᱲᱚ ᱟᱠᱟᱱᱟ ᱾",
     "langPickBeta": "ᱵᱤᱴᱟ",

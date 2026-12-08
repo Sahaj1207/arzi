@@ -3,6 +3,7 @@
 export default {
   "reviewed": false,
   "strings": {
+    "betaQuestionsEnglish": "فی الحال چھِ سوال انگریزی پٲٹھۍ۔",
     "langPickTitle": "تۄہہِ کُنہِ زبٲنہِ منٛز جٲری تھاوُن پَسَنٛد کَرِو؟",
     "langPickFull": "پوٗرٕ پٲٹھۍ حمایت کٔرمٕژ۔",
     "langPickBeta": "بیٹا",

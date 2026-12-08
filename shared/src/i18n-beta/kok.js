@@ -3,6 +3,7 @@
 export default {
   "reviewed": false,
   "strings": {
+    "betaQuestionsEnglish": "सध्या प्रस्न इंग्लीशींत आसात.",
     "langPickTitle": "तुमी खंयची भास चालू दवरपाक सोदतात?",
     "langPickFull": "पुराय तरेन तेंको दिल्लो",
     "langPickBeta": "बीटा",

@@ -59,12 +59,26 @@ export const config = {
   },
 };
 
-// Which provider is active for each job, based only on which keys are present.
+// Sarvam can be set aside without removing its key: SARVAM_OFF=1, or for an hour after
+// it answers "no credits" (402 / insufficient_quota). Then "Better accuracy" runs on
+// Groq alone (speech), with the browser's own voice and template drafting.
+export const sarvamState = { outUntil: 0 };
+export const SARVAM_REST_MS = 60 * 60_000;
+export const markSarvamOutOfCredits = () => {
+  if (Date.now() >= sarvamState.outUntil) console.warn('[sarvam] no credits: using Groq alone for the next hour');
+  sarvamState.outUntil = Date.now() + SARVAM_REST_MS;
+};
+export const resetSarvamState = () => (sarvamState.outUntil = 0); // tests
+export const sarvamUsable = () =>
+  Boolean(config.keys.sarvam) && !['1', 'true', 'yes'].includes(String(process.env.SARVAM_OFF ?? '').toLowerCase()) && Date.now() >= sarvamState.outUntil;
+
+// Which provider is active for each job, based on which keys are present (and usable).
 export function activeProviders() {
   // Only providers that are actually implemented are reported. Wispr Flow
   // (approval-only) and Anthropic are not wired up yet, so their keys are ignored.
   // Speech-to-text tries Sarvam, then Groq (free backup), then the browser.
-  const { sarvam, groq } = config.keys;
+  const sarvam = sarvamUsable();
+  const { groq } = config.keys;
   const speechChain = [sarvam && 'sarvam', groq && 'groq'].filter(Boolean);
   return {
     speech: speechChain[0] ?? 'browser',

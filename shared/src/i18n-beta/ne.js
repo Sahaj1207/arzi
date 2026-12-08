@@ -3,6 +3,7 @@
 export default {
   "reviewed": false,
   "strings": {
+    "betaQuestionsEnglish": "अहिलेका लागि प्रश्नहरू अङ्ग्रेजीमा छन्।",
     "langPickTitle": "तपाईं कुन भाषामा जारी राख्न चाहनुहुन्छ?",
     "langPickFull": "पूर्ण रूपमा समर्थित",
     "langPickBeta": "बीटा",
