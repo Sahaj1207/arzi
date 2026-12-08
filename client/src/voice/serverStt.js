@@ -27,12 +27,14 @@ const MAX_LONG_MS = 120000;
 const isAndroid = () => typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
 const previewStt = createBrowserStt();
 
-export function createServerStt() {
+// local: Arzi's own speech service (indic-asr): /api/speech/local, audio processed in
+// memory and not stored, and NO live preview (the preview would send audio to Google).
+export function createServerStt({ local = false } = {}) {
   return {
-    name: 'server',
+    name: local ? 'arzi' : 'server',
     isSupported: () =>
       typeof navigator !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== 'undefined',
-    listen,
+    listen: (options) => listen({ ...options, local }),
   };
 }
 
@@ -65,9 +67,9 @@ async function getStream() {
   return prepareMic();
 }
 
-async function upload(blob, lang, signal) {
-  const qs = new URLSearchParams({ userId: getUserId(), lang, aiConsent: 'yes' });
-  const res = await fetch(`/api/ai/stt?${qs}`, {
+async function upload(blob, lang, signal, local) {
+  const qs = new URLSearchParams(local ? { userId: getUserId(), lang } : { userId: getUserId(), lang, aiConsent: 'yes' });
+  const res = await fetch(`${local ? '/api/speech/local' : '/api/ai/stt'}?${qs}`, {
     method: 'POST',
     headers: { 'Content-Type': blob.type || 'audio/webm' },
     body: blob,
@@ -78,7 +80,7 @@ async function upload(blob, lang, signal) {
   return { text: String(data?.text ?? '').trim(), provider: data?.provider ?? null };
 }
 
-async function listen({ lang, onInterim = () => {}, signal, finishSignal, silenceMs = 8000, long = false, endPauseMs = 3000 } = {}) {
+async function listen({ lang, onInterim = () => {}, signal, finishSignal, silenceMs = 8000, long = false, endPauseMs = 3000, local = false } = {}) {
   let stream;
   try {
     stream = await getStream();
@@ -98,7 +100,7 @@ async function listen({ lang, onInterim = () => {}, signal, finishSignal, silenc
   // Live preview with the browser's recognition (words only for the screen).
   const previewAbort = new AbortController();
   let previewText = '';
-  if (!isAndroid() && hasSpeechRecognition()) {
+  if (!local && !isAndroid() && hasSpeechRecognition()) {
     previewStt
       .listen({
         lang,
@@ -135,7 +137,7 @@ async function listen({ lang, onInterim = () => {}, signal, finishSignal, silenc
     if (!r) return;
     if (r.state !== 'inactive') r.stop();
     if (!send) return;
-    const up = r.done.then((blob) => upload(blob, lang, signal));
+    const up = r.done.then((blob) => upload(blob, lang, signal, local));
     up.catch(() => {}); // handled when all pieces are awaited
     uploads.push(up);
   };

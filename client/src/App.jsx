@@ -11,6 +11,7 @@ import ModeBadges from './components/ModeBadges.jsx';
 import { ToastProvider } from './components/Toast.jsx';
 import { Walkthrough, ConsentSheet } from './components/Onboarding.jsx';
 import { setRuntimeConfig } from './lib/ai.js';
+import { hasSpeechRecognition } from './voice/support.js';
 import { getAiChoice, setAiConsent, walkthroughSeen, markWalkthroughSeen } from './lib/prefs.js';
 import Home from './pages/Home.jsx';
 import ErrorBoundary, { lazyWithReload } from './components/ErrorBoundary.jsx';
@@ -19,6 +20,7 @@ const DocumentStatus = lazy(lazyWithReload(() => import('./pages/DocumentStatus.
 const Advocate = lazy(lazyWithReload(() => import('./pages/Advocate.jsx')));
 const History = lazy(lazyWithReload(() => import('./pages/History.jsx')));
 const Restore = lazy(lazyWithReload(() => import('./pages/Restore.jsx')));
+const SendReview = lazy(lazyWithReload(() => import('./pages/SendReview.jsx')));
 const LabOnDevice = lazy(lazyWithReload(() => import('./pages/LabOnDevice.jsx')));
 const NotFound = lazy(lazyWithReload(() => import('./pages/NotFound.jsx')));
 
@@ -55,7 +57,7 @@ export default function App() {
       const next = firstPanel({
         hasLanguage: Boolean(getSavedLanguage()),
         walkSeen: walkthroughSeen(),
-        needsConsent: providers.length > 0 && getAiChoice() === null,
+        needsConsent: false, // "Better accuracy" is off by default; changed under Privacy & AI
       });
       if (next === 'consent') setConsentRequired(true);
       setPanel(next);
@@ -88,10 +90,7 @@ export default function App() {
 
   const walkDone = () => {
     markWalkthroughSeen();
-    if (aiProviders.length && getAiChoice() === null) {
-      setConsentRequired(true);
-      setPanel('consent');
-    } else setPanel(null);
+    setPanel(null); // "Better accuracy" stays off until turned on under Privacy & AI
   };
   const choose = (yes) => {
     setAiConsent(yes);
@@ -138,6 +137,7 @@ export default function App() {
           <Route path="/advocate/case/:id" element={<ErrorBoundary key={pathname} lang={lang}><Advocate view="case" /></ErrorBoundary>} />
           <Route path="/advocate/:id" element={<ErrorBoundary key={pathname} lang={lang}><Advocate view="legacy" /></ErrorBoundary>} />
           <Route path="/me/:token" element={<ErrorBoundary key={pathname} lang={lang}><Restore lang={lang} /></ErrorBoundary>} />
+          <Route path="/draft/:id" element={<ErrorBoundary key={pathname} lang={lang}><SendReview lang={lang} /></ErrorBoundary>} />
           <Route path="/lab/ondevice" element={<ErrorBoundary key={pathname} lang={lang}><LabOnDevice /></ErrorBoundary>} />
           <Route path="*" element={<ErrorBoundary key={pathname} lang={lang}><NotFound lang={lang} /></ErrorBoundary>} />
         </Routes>
@@ -149,11 +149,9 @@ export default function App() {
             <button type="button" className="footer-link" onClick={() => setPanel('walk')}>
               {t(lang, 'howItWorksLink')}
             </button>
-            {aiProviders.length > 0 && (
-              <button type="button" className="footer-link" onClick={() => setPanel('consent')}>
-                {t(lang, 'privacyLink')}
-              </button>
-            )}
+            <button type="button" className="footer-link" onClick={() => setPanel('consent')}>
+              {t(lang, 'privacyLink')}
+            </button>
             <Link className="footer-link" to="/advocate">
               {t(lang, 'advocateDeskLink')}
             </Link>
@@ -176,9 +174,8 @@ export default function App() {
       {panel === 'consent' && (
         <ConsentSheet
           lang={lang}
-          providers={aiProviders}
+          providers={[...aiProviders, ...(hasSpeechRecognition() ? [t(lang, 'googleSpeech')] : [])]}
           current={getAiChoice()}
-          required={consentRequired}
           onChoose={choose}
           onClose={() => setPanel(null)}
         />

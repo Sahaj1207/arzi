@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildNotice, withReviewLine } from '../src/drafting/notice.js';
-import { buildSummary } from '../src/drafting/summary.js';
+import { buildNotice, withReviewLine } from '@arzi/shared/drafting/notice';
+import { buildSummary } from '@arzi/shared/drafting/summary';
 import { amountInWordsEn } from '@arzi/shared';
 import { FIELDS_OK } from './fixtures.js';
 

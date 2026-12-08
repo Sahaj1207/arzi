@@ -27,7 +27,7 @@ w('**Try it live:** open <https://arzi-2p1d.onrender.com/> in Chrome on your And
 w();
 
 // ---------- NEW lines (round 3, 2026-11-28): not reviewed yet ----------
-const { loanSummaryPoints } = await import('../server/src/drafting/loanNotice.js');
+const { loanSummaryPoints } = await import('../shared/src/drafting/loanNotice.js');
 const { LOAN_SAMPLE } = await import('../server/src/demo/sample.js');
 w('## 0. NEW — please check these first');
 w();

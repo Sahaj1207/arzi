@@ -191,6 +191,8 @@ async function run(kind, variant, server) {
   const outcome = await page
     .waitForFunction(
       () => {
+        // Gate 3: the draft waits on the phone until "Send for review".
+        if (location.pathname.startsWith('/draft/')) document.querySelector('.send-review-btn:not([disabled])')?.click();
         if (location.pathname.startsWith('/documents/')) return { notice: location.pathname.split('/').pop() };
         if (document.querySelector('.consult-note')) return { consult: true };
         if (document.querySelector('.keyboard, .emergency')) return { stuck: document.querySelector('.keyboard') ? 'keyboard' : 'emergency', text: document.querySelector('.question p')?.textContent };

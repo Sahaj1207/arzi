@@ -3,7 +3,7 @@
 // to pay; claims the deposit only, reserving interest and legal costs.
 // The "Reviewed by Advocate [name]" line is added only once an advocate approves
 // (see withReviewLine), so an unchecked draft never claims to be reviewed.
-import { formatINR, formatDate, formatDuration, amountInWordsEn } from '@arzi/shared';
+import { formatINR, formatDate, formatDuration, amountInWordsEn } from '../index.js';
 
 export const DAYS_TO_PAY = 15;
 

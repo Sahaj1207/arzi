@@ -138,7 +138,10 @@ test('with consent, names and addresses are transliterated for the English notic
     tenantAddress: { text: 'कमरा 12, पुणे' },
     landlordAddress: { text: 'कमरा 12, पुणे', same: true },
   };
-  const doc = await post('/documents', { userId: U(6), lang: 'hi', fields, aiConsent: true }).then((r) => r.json());
+  // "Better accuracy": prepared before the preview, then sent as shown.
+  const prep = await post('/ai/prepare', { userId: U(6), lang: 'hi', fields, aiConsent: true }).then((r) => r.json());
+  assert.equal(prep.mode, 'ai');
+  const doc = await post('/documents', { userId: U(6), lang: 'hi', fields, noticeFields: prep.fields, aiConsent: true }).then((r) => r.json());
   assert.match(doc.version.notice, /From:\nPriya Sharma\nKamra 12, Pune/);
   assert.match(doc.version.notice, /To:\nRajesh Gupta/);
   assert.match(doc.version.summary, /प्रिया शर्मा/);

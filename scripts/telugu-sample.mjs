@@ -1,6 +1,6 @@
 // Shared by both Telugu review sheets: the 5 summary points rendered with the
 // sample case values, in English and Telugu, straight from the server template.
-const { buildSummary } = await import('../server/src/drafting/summary.js');
+const { buildSummary } = await import('../shared/src/drafting/summary.js');
 
 const sampleFields = {
   tenantName: { text: 'ప్రియా శర్మ' },

@@ -18,7 +18,11 @@ import { useInterview } from '../conversation/useInterview.js';
 import { runInterview } from '../conversation/interview.js';
 import { createScriptedProvider } from '../demo/scriptedProvider.js';
 import { SAMPLE_SCRIPT, LOAN_SCRIPT } from '../demo/sampleScript.js';
-import { getAiConsent, micNoteSeen, markMicNoteSeen } from '../lib/prefs.js';
+import { getAiConsent, micNoteSeen, markMicNoteSeen, getSpeechChoice, setSpeechChoice, setAiConsent } from '../lib/prefs.js';
+import { prepareSpeech } from '../voice/speechProvider.js';
+import { saveDraft, newDraftId } from '../lib/localStore.js';
+import SpeechChoice from '../components/SpeechChoice.jsx';
+import PrivacyChip from '../components/PrivacyChip.jsx';
 import { aiExtract, aiIntent, aiStory } from '../lib/ai.js';
 import { hasSpeechRecognition, isSecureForMic } from '../voice/support.js';
 
@@ -74,11 +78,33 @@ export default function Home({ lang, setLang, config }) {
     start((io) => runInterview(io, { aiExtract, aiIntent, aiStory, choice: picked }));
   };
 
-  // First tap: a short note before the browser's own microphone prompt.
-  const onMicTap = async (picked = null) => {
-    setChoice(picked);
+  // First tap: pick the speech engine for this language (private first, see
+  // voice/speechProvider.js). No private speech and no choice yet → ask once:
+  // "Private: type" or "Voice with Sarvam AI". Then a short note before the browser's
+  // own microphone prompt.
+  const [speechAsk, setSpeechAsk] = useState(false);
+  const voiceService = aiNames.includes('Sarvam AI') ? 'Sarvam AI' : aiNames[0] ?? (hasSpeechRecognition() ? t(lang, 'googleSpeech') : null);
+  const afterEngine = async (engine, picked) => {
+    if (engine === 'keyboard') return startInterview(picked); // typing needs no microphone
     if (micNoteSeen() || (await micAlreadyAllowed())) return startInterview(picked);
     setMicNote(true);
+  };
+  const onMicTap = async (picked = null) => {
+    setChoice(picked);
+    const engine = await prepareSpeech(interviewLanguage(lang));
+    if (engine === 'keyboard' && getSpeechChoice() === null) return setSpeechAsk(true);
+    return afterEngine(engine, picked);
+  };
+  const choosePrivate = () => {
+    setSpeechChoice('private');
+    setSpeechAsk(false);
+    startInterview(choice);
+  };
+  const chooseVoice = async () => {
+    setSpeechChoice('voice');
+    setAiConsent(true); // "Better accuracy" on, as the button said
+    setSpeechAsk(false);
+    afterEngine(await prepareSpeech(interviewLanguage(lang)), choice);
   };
 
   // "Try a sample case": the real interview, answered by a script (no mic, no keys).
@@ -124,14 +150,26 @@ export default function Home({ lang, setLang, config }) {
       return setConsult(r.ok ? { status: 'saved', summary: r.data.summary } : { status: 'failed' });
     }
     setSave('saving');
+    if (!sample) {
+      // The citizen's own case stays on this phone until they tap "Send for review" on
+      // "What the advocate will see".
+      const id = newDraftId();
+      try {
+        await saveDraft({ ...base, id, createdAt: new Date().toISOString(), kind: o.kind, fields: o.fields, facts: consent === true ? (o.facts ?? []) : [], aiConsent: consent });
+      } catch {
+        return setSave('failed');
+      }
+      setSave(null);
+      return navigate(`/draft/${id}`);
+    }
     const r = await api('/documents', {
       method: 'POST',
-      body: { ...base, kind: o.kind, fields: o.fields, facts: o.facts ?? [], sample: Boolean(sample), aiConsent: consent },
+      body: { ...base, kind: o.kind, fields: o.fields, facts: o.facts ?? [], sample: true, aiConsent: consent },
     });
     if (!r.ok) return setSave('failed');
     setSave(null);
     // A sample case goes on to the demo advocate's approval and then the read-back.
-    navigate(`/documents/${r.data.id}`, { state: sample ? { sample: true } : undefined });
+    navigate(`/documents/${r.data.id}`, { state: { sample: true } });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view.outcome, navigate, sample]);
 
@@ -179,8 +217,12 @@ export default function Home({ lang, setLang, config }) {
             {isBeta(lang) && (
               <p className="home-beta-note">
                 <span lang={lang} dir={getLanguage(lang).dir}>{t(lang, 'betaNote')}</span>
-                {' '}
                 <span lang="en">{t('en', 'betaNote')}</span>
+                {interviewLanguage(lang) === 'en' && (
+                  <strong lang={lang} dir={getLanguage(lang).dir}>
+                    {t(lang, 'betaQuestionsEnglish')} {t(lang, 'betaQuestionsEnglish') !== t('en', 'betaQuestionsEnglish') && <span lang="en">({t('en', 'betaQuestionsEnglish')})</span>}
+                  </strong>
+                )}
               </p>
             )}
           </div>
@@ -216,6 +258,10 @@ export default function Home({ lang, setLang, config }) {
             )}
           </div>
         </section>
+
+        {speechAsk && (
+          <SpeechChoice lang={lang} provider={voiceService} onPrivate={choosePrivate} onVoice={chooseVoice} onClose={() => setSpeechAsk(false)} />
+        )}
 
         {micNote && (
           <MicNote
@@ -271,6 +317,7 @@ export default function Home({ lang, setLang, config }) {
         </div>
       )}
 
+      {!sample && view.running && <PrivacyChip lang={lang} />}
       <InterviewView
         lang={lang}
         view={view}

@@ -267,7 +267,7 @@ test('"Speak in Marathi" switches language and repeats the question', async () =
   const r = await runInterview(io, { today });
   assert.equal(r.lang, 'mr');
   assert.equal(r.fields.tenantName.text, 'रमेश कुमार');
-  assert.ok(io.said.includes('ठीक आहे, आता मी मराठीत बोलते.'));
+  assert.ok(io.said.includes('ठीक आहे, आता संभाषण मराठीत होईल.'));
   assert.ok(io.asked.some((a) => a.prompt === 'तुमचे पूर्ण नाव काय आहे?'));
 });
 

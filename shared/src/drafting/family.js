@@ -3,7 +3,7 @@
 // fields. Nothing here invents wording: the only text not from the data file is
 // the citizen's own answers and, in AI mode, the {facts} sentences taken from
 // their story (filtered for legal citations and claims in routes/ai.js).
-import { formatINR, formatDate, amountInWordsEn, languageName } from '@arzi/shared';
+import { formatINR, formatDate, amountInWordsEn, languageName } from '../index.js';
 
 export const DAYS_TO_PAY = 15;
 

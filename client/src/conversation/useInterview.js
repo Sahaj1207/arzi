@@ -142,7 +142,8 @@ export function useInterview({ lang, setLang }) {
 
         async function askInner(signal) {
         let useKeyboard = keyboard || !providerFor().isSupported();
-        let reason = keyboard ? null : 'unsupportedBrowser';
+        // Private mode with no private speech for this language: typing, said plainly.
+        let reason = keyboard ? null : providerFor().name === 'keyboard' ? 'privateTypingHelp' : 'unsupportedBrowser';
         let promptSpoken = false;
 
         for (;;) {

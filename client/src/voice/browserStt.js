@@ -29,15 +29,18 @@ import { hasSpeechRecognition } from './support.js';
 const LOW_CONFIDENCE = 0.3;
 const MIN_CHARS = 2;
 
-export function createBrowserStt() {
+// onDevice: Chrome recognises speech on the phone itself (processLocally); audio does not
+// go to Google. Without it, Chrome sends the audio to Google (only with "Better accuracy").
+export function createBrowserStt({ onDevice = false } = {}) {
   return {
-    name: 'browser',
+    name: onDevice ? 'ondevice' : 'browser',
     isSupported: hasSpeechRecognition,
-    listen,
+    listen: (options) => listen({ ...options, onDevice }),
   };
 }
 
 function listen({
+  onDevice = false,
   lang,
   onInterim = () => {},
   signal,
@@ -108,6 +111,10 @@ function listen({
       rec.interimResults = true;
       rec.continuous = false; // ends after a natural pause; continuous mode duplicates text on Android
       rec.maxAlternatives = 1;
+      if (onDevice) {
+        if (typeof SR.available === 'function') rec.processLocally = true;
+        else rec.mode = 'ondevice-only'; // Chrome 138 origin-trial name
+      }
 
       rec.onresult = (event) => {
         let interim = '';

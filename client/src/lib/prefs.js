@@ -55,3 +55,12 @@ export const markWalkthroughSeen = () => local.set(WALK_KEY, '1');
 const MIC_NOTE_KEY = 'arzi.micNoteSeen';
 export const micNoteSeen = () => local.get(MIC_NOTE_KEY) === '1';
 export const markMicNoteSeen = () => local.set(MIC_NOTE_KEY, '1');
+
+// The one-time "How would you like to answer?" choice (no private speech available):
+// 'private' (type) | 'voice' (Better accuracy on) | null (not asked yet).
+const SPEECH_CHOICE_KEY = 'arzi.speechChoice';
+export const getSpeechChoice = () => {
+  const v = local.get(SPEECH_CHOICE_KEY);
+  return v === 'private' || v === 'voice' ? v : null;
+};
+export const setSpeechChoice = (v) => local.set(SPEECH_CHOICE_KEY, v);

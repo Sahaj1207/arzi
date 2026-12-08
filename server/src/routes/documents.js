@@ -16,7 +16,7 @@ import { LANGUAGES, KIND_IDS, fieldsFor, docKindFor, kindFromDocKind, isValidFie
 import { db } from '../db.js';
 import { config } from '../config.js';
 import { draftDocument } from '../drafting/index.js';
-import { withReviewLine, withSampleLine } from '../drafting/notice.js';
+import { withReviewLine, withSampleLine, draftFromTemplates } from '@arzi/shared/drafting/index';
 import { findById } from '../auth/accounts.js';
 import { anyReviewerFor } from '../queue.js';
 // Every notice docKind ('deposit_notice', 'loan_notice', 'owed_notice', …), from code, for SQL.
@@ -152,10 +152,14 @@ export const getDocumentRow = (id) => getDoc.get(id);
 // facts: extra facts from the story (AI mode only); kept with the transcript so a
 // redraft after "Request changes" keeps them.
 // kind: 'deposit' (default) | 'loan'.
-export async function createDocument({ id = randomUUID(), userId, lang, kind = 'deposit', problem = '', transcript = [], fields, facts = [], isSample = false, meta = {}, ai = null }) {
+// noticeFields: the same details prepared for the English notice by "Better accuracy"
+// (names in English letters); the summary keeps `fields` as the citizen said them.
+export async function createDocument({ id = randomUUID(), userId, lang, kind = 'deposit', problem = '', transcript = [], fields, noticeFields = null, facts = [], isSample = false, meta = {}, ai = null }) {
   const clean = Object.fromEntries(fieldsFor(kind).map((f) => [f.id, fields[f.id]]));
   const storyFacts = cleanFacts(facts);
-  const draft = await draftDocument({ fields: clean, lang, kind, ai, facts: storyFacts });
+  const draft = noticeFields
+    ? { ...draftFromTemplates({ fields: Object.fromEntries(fieldsFor(kind).map((f) => [f.id, noticeFields[f.id]])), summaryFields: clean, lang, kind, facts: storyFacts }) }
+    : await draftDocument({ fields: clean, lang, kind, ai, facts: storyFacts });
   db.transaction(() => {
     ensureUser.run(userId);
     insertDoc.run({
@@ -176,15 +180,17 @@ export async function createDocument({ id = randomUUID(), userId, lang, kind = '
 // ---------- routes ----------
 documentsRouter.post('/', async (req, res, next) => {
   try {
-    const { userId, lang, kind = 'deposit', problem = '', transcript, fields, facts = [], sample = false, aiConsent = null } = req.body ?? {};
+    const { userId, lang, kind = 'deposit', problem = '', transcript, fields, noticeFields = null, facts = [], sample = false, aiConsent = null } = req.body ?? {};
     if (!USER_ID.test(userId ?? '')) return bad(res, 'invalid_user');
     if (!LANG_CODES.has(lang)) return bad(res, 'invalid_language');
     if (!KIND_IDS.includes(kind)) return bad(res, 'invalid_kind');
     if (!fields || typeof fields !== 'object') return bad(res, 'missing_fields');
     for (const f of fieldsFor(kind)) {
       if (!isValidFieldValue(f, fields[f.id])) return bad(res, `invalid_field:${f.id}`);
+      if (noticeFields && !isValidFieldValue(f, noticeFields[f.id])) return bad(res, `invalid_field:${f.id}`);
     }
     const row = await createDocument({
+      noticeFields: noticeFields && typeof noticeFields === 'object' ? noticeFields : null,
       userId,
       lang,
       kind,
@@ -196,7 +202,9 @@ documentsRouter.post('/', async (req, res, next) => {
       isSample: sample === true,
       // Whether the citizen allowed outside AI services this session (null = never asked: no keys).
       meta: { aiConsent: typeof aiConsent === 'boolean' ? aiConsent : null },
-      ai: aiConsent === true && sample !== true ? { userId, ip: req.ip } : null,
+      // Templates only: the citizen saw this exact draft in "What the advocate will see"
+      // (names already prepared by /api/ai/prepare when "Better accuracy" is on).
+      ai: null,
     });
     res.status(201).json(serializeDocument(row));
   } catch (err) {

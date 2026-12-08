@@ -155,13 +155,14 @@ test('AI story: fields and the facts paragraph from the story; legal citations a
 
 test('AI mode: a reason spoken in Hindi without an English version is translated for the notice; the summary keeps Hindi', async () => {
   const fields = { ...owed.sample.hi.fields, owedReason: { text: 'कोर्स छोड़ने के बाद फीस का रिफंड' } };
-  const { data } = await post('/documents', { userId: 'owed-ai-user-2', lang: 'hi', kind: 'owed', fields, aiConsent: true });
+  const prep = await post('/ai/prepare', { userId: 'owed-ai-user-2', lang: 'hi', kind: 'owed', fields, aiConsent: true });
+  const { data } = await post('/documents', { userId: 'owed-ai-user-2', lang: 'hi', kind: 'owed', fields, noticeFields: prep.data.fields, aiConsent: true });
   assert.match(data.version.notice, /towards refund of my fee after leaving the course\./);
   assert.match(data.version.summary, /कोर्स छोड़ने के बाद फीस का रिफंड/);
 });
 
 test('wording found in the live run: no capital mid-sentence, no promise said twice, names keep "of"', async () => {
-  const { buildFamilyNotice } = await import('../src/drafting/family.js');
+  const { buildFamilyNotice } = await import('@arzi/shared/drafting/family');
   const fields = {
     ...owed.sample.en.fields,
     owedReason: { text: 'फीस लौटाना', en: 'Refund of my college fee' },
