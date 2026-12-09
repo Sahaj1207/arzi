@@ -72,3 +72,17 @@ test('pending: a period OR a date', () => {
   assert.deepEqual(parsePending('2 mahine pehle', { today }), { kind: 'date', iso: '2026-09-27', precision: 'month' });
   assert.equal(parsePending('pata nahi', { today }), null);
 });
+
+// Found by the local speech self-test (2026-12-09): indic-asr writes spoken days as
+// ordinal words, and the day was dropped ("September 2026" confirmed, notice said the 1st).
+test('spoken ordinal days keep the day', () => {
+  const at = { today: new Date('2026-12-09T12:00:00') };
+  assert.equal(parseDate('Fifteenth September twenty-twenty six.', at)?.iso, '2026-09-15');
+  assert.equal(parseDate('Thirtieth September 2026', at)?.iso, '2026-09-30');
+  assert.equal(parseDate('the fifteenth of September 2026', at)?.iso, '2026-09-15');
+  assert.equal(parseDate('twenty-first March 2026', at)?.iso, '2026-03-21');
+  assert.equal(parseDate('twenty first March 2026', at)?.iso, '2026-03-21');
+  assert.equal(parseDate('September fifteenth 2026', at)?.iso, '2026-09-15');
+  assert.equal(parseDate('Fifteenth September twenty-twenty six.', at)?.precision, 'day');
+  assert.equal(parseDate('thirty-second March 2026', at)?.precision, 'month'); // not a day
+});
