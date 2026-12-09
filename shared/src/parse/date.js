@@ -81,11 +81,32 @@ function result(y, m, d, precision, today, allowFuture) {
   return { iso, precision };
 }
 
-// A number token that could be a day of the month (digits or words, 1–31).
+// English ordinal words as speech-to-text writes them ("fifteenth", "twenty-first").
+const ORDINAL_UNITS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth',
+  'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth'];
+const ORDINALS = new Map(ORDINAL_UNITS.map((w, i) => [w, i + 1]));
+ORDINALS.set('twentieth', 20).set('thirtieth', 30);
+for (const [tens, base] of [['twenty', 20], ['thirty', 30]]) {
+  for (let i = 0; i < 9; i++) ORDINALS.set(`${tens}-${ORDINAL_UNITS[i]}`, base + i + 1).set(`${tens}${ORDINAL_UNITS[i]}`, base + i + 1);
+}
+
+// A number token that could be a day of the month (digits, words or ordinals, 1–31).
 const dayValue = (tok) => {
-  const v = digitValue(tok) ?? wordValue(tok);
+  const v = digitValue(tok) ?? wordValue(tok) ?? ORDINALS.get(tok) ?? null;
   return v !== null && Number.isInteger(v) && v >= 1 && v <= 31 ? v : null;
 };
+// "fifteenth" / "15th" before the month, also "the fifteenth of", "twenty first".
+function dayBefore(tokens, mi) {
+  let i = mi - 1;
+  if (tokens[i] === 'of') i--;
+  if (i < 0) return null;
+  const d = dayValue(tokens[i]);
+  if (d !== null && d < 10 && ORDINALS.has(tokens[i]) && ['twenty', 'thirty'].includes(tokens[i - 1])) {
+    const v = (tokens[i - 1] === 'twenty' ? 20 : 30) + d;
+    return v <= 31 ? v : null;
+  }
+  return d;
+}
 const yearValue = (tok) => {
   const v = digitValue(tok);
   return v !== null && Number.isInteger(v) && v >= 1990 && v <= 2100 ? v : null;
@@ -109,7 +130,7 @@ export function parseDate(text, { today = new Date(), allowFuture = false } = {}
   for (let mi = 0; mi < tokens.length; mi++) {
     const month = monthOf(tokens[mi]);
     if (month === null) continue;
-    let day = mi > 0 ? dayValue(tokens[mi - 1]) : null; // "15 march"
+    let day = dayBefore(tokens, mi); // "15 march", "fifteenth of march"
     if (day === null && tokens[mi + 1] !== undefined && yearValue(tokens[mi + 1]) === null) {
       day = dayValue(tokens[mi + 1]); // "march 15"
     }
