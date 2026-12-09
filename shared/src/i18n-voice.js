@@ -4,6 +4,7 @@ export const VOICE = {
   en: {
     privacyOnDevice: 'Voice stays on this phone',
     privacyArzi: 'Processed by Arzi, not stored',
+    wakingSpeech: 'Waking up our speech service…',
     privacySarvam: 'Sent to {provider} (you turned this on)',
     privacyGoogle: 'Sent to Google speech (you turned this on)',
     privacyTyping: 'You type. Nothing leaves this phone.',
@@ -51,6 +52,7 @@ export const VOICE = {
   hi: {
     privacyOnDevice: 'आवाज़ इसी फ़ोन पर रहती है',
     privacyArzi: 'Arzi पर प्रोसेस होती है, सेव नहीं होती',
+    wakingSpeech: 'हमारी आवाज़ सेवा चालू हो रही है…',
     privacySarvam: '{provider} को भेजी जा रही है (आपने चालू किया)',
     privacyGoogle: 'Google speech को भेजी जा रही है (आपने चालू किया)',
     privacyTyping: 'आप टाइप करते हैं। कुछ भी इस फ़ोन से बाहर नहीं जाता।',
@@ -98,6 +100,7 @@ export const VOICE = {
   mr: {
     privacyOnDevice: 'आवाज याच फोनवर राहतो',
     privacyArzi: 'Arzi वर प्रोसेस होतो, जतन होत नाही',
+    wakingSpeech: 'आमची आवाज सेवा सुरू होत आहे…',
     privacySarvam: '{provider} कडे पाठवला जात आहे (तुम्ही सुरू केले)',
     privacyGoogle: 'Google speech कडे पाठवला जात आहे (तुम्ही सुरू केले)',
     privacyTyping: 'तुम्ही टाइप करता. काहीही या फोनबाहेर जात नाही.',
@@ -145,6 +148,7 @@ export const VOICE = {
   te: {
     privacyOnDevice: 'మీ గొంతు ఈ ఫోన్‌లోనే ఉంటుంది',
     privacyArzi: 'Arzi లో ప్రాసెస్ అవుతుంది, సేవ్ అవ్వదు',
+    wakingSpeech: 'మా వాయిస్ సేవ ప్రారంభమవుతోంది…',
     privacySarvam: '{provider} కి పంపబడుతోంది (మీరు ఆన్ చేశారు)',
     privacyGoogle: 'Google speech కి పంపబడుతోంది (మీరు ఆన్ చేశారు)',
     privacyTyping: 'మీరు టైప్ చేస్తారు. ఏదీ ఈ ఫోన్ బయటకు వెళ్ళదు.',

@@ -67,6 +67,8 @@ async function getStream() {
   return prepareMic();
 }
 
+const slow = (on) => window.dispatchEvent(new CustomEvent('arzi:speech-slow', { detail: { slow: on } }));
+
 async function upload(blob, lang, signal, local) {
   const qs = new URLSearchParams(local ? { userId: getUserId(), lang } : { userId: getUserId(), lang, aiConsent: 'yes' });
   const res = await fetch(`${local ? '/api/speech/local' : '/api/ai/stt'}?${qs}`, {
@@ -196,8 +198,13 @@ async function listen({ lang, onInterim = () => {}, signal, finishSignal, silenc
   }
 
   onInterim(previewText || '…');
+  // Arzi's own service may be waking up (hosted, sleeps when idle): say so after 2.5 s.
+  const slowTimer = local ? setTimeout(() => slow(true), 2500) : null;
   try {
-    const parts = await Promise.all(uploads);
+    const parts = await Promise.all(uploads).finally(() => {
+      clearTimeout(slowTimer);
+      if (local) slow(false);
+    });
     const text = parts
       .map((p) => p.text)
       .filter(Boolean)

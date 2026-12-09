@@ -4,6 +4,7 @@
 export default {
   "reviewed": false,
   "strings": {
+    "wakingSpeech": "ನಮ್ಮ ಧ್ವನಿ ಸೇವೆ ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ…",
     "langPickTitle": "ನೀವು ಯಾವ ಭಾಷೆಯಲ್ಲಿ ಮುಂದುವರಿಯಲು ಬಯಸುತ್ತೀರಿ?",
     "langPickFull": "ಸಂಪೂರ್ಣವಾಗಿ ಬೆಂಬಲಿತವಾಗಿದೆ",
     "langPickBeta": "ಬೀಟಾ",

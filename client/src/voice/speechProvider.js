@@ -78,7 +78,11 @@ export async function prepareSpeech(lang) {
     if (hasSpeechRecognition()) return set(cloudBrowser);
   }
   if (hasSpeechRecognition() && (await onDeviceStatus(lang)) === 'available') return set(onDevice);
-  if (localServerHas(lang) && !brokenLocal.has('arzi')) return set(arzi);
+  if (localServerHas(lang) && !brokenLocal.has('arzi')) {
+    // Load this language's model now, so the first answer does not wait for it.
+    fetch(`/api/speech/warm?lang=${encodeURIComponent(lang)}`, { method: 'POST' }).catch(() => {});
+    return set(arzi);
+  }
   return set(keyboard);
 }
 // Without asking Chrome (used where an answer is needed at once).

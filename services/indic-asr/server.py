@@ -14,7 +14,7 @@ POST /load?lang=hi         ->  download (first time) and load a language model
 Privacy: audio is decoded with ffmpeg through pipes and kept only in memory. Nothing is
 written to disk and no transcript or audio is logged (only language, duration, timing).
 """
-import ctypes, gc, json, os, subprocess, tarfile, threading, time, urllib.request
+import ctypes, gc, hmac, json, os, subprocess, tarfile, threading, time, urllib.request
 from collections import OrderedDict
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
@@ -32,6 +32,8 @@ EN_MODELS = {
 }
 EN_MODEL = os.environ.get("EN_MODEL", "moonshine-base")
 MAX_LOADED = int(os.environ.get("MAX_LOADED", "2"))
+# Shared secret: when set, every request (health too) must send it in X-Arzi-Key.
+API_KEY = os.environ.get("INDIC_ASR_KEY", "")
 MODEL_DIR = os.environ.get("MODEL_DIR", "/models")
 THREADS = int(os.environ.get("ASR_THREADS", "4"))
 MAX_BYTES = 10 * 1024 * 1024
@@ -151,13 +153,25 @@ class H(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _authorised(self):
+        if not API_KEY:
+            return True
+        if hmac.compare_digest(self.headers.get("X-Arzi-Key", "").encode(), API_KEY.encode()):
+            return True
+        self._send(401, {"error": "unauthorised"})
+        return False
+
     def do_GET(self):
+        if not self._authorised():
+            return
         if urlparse(self.path).path == "/health":
             return self._send(200, {"ok": True, "loaded": list(_models), "maxLoaded": MAX_LOADED, "englishModel": EN_MODEL,
                                     "languages": LANGS, "rssMb": rss_mb()})
         self._send(404, {"error": "not_found"})
 
     def do_POST(self):
+        if not self._authorised():
+            return
         u = urlparse(self.path)
         lang = (parse_qs(u.query).get("lang") or [""])[0]
         if lang not in LANGS:
@@ -190,5 +204,14 @@ class H(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     pre = [x for x in os.environ.get("PREDOWNLOAD", "en,hi,kn,mr,te").split(",") if x in LANGS]
-    threading.Thread(target=predownload, args=(pre,), daemon=True).start()
+    # PRELOAD: also load these into memory at start (e.g. en,hi on the live site).
+    warm = [x for x in os.environ.get("PRELOAD", "").split(",") if x in LANGS]
+
+    def start():
+        predownload(pre)
+        for x in warm:
+            model(x)
+        print(f"[indic-asr] ready, loaded: {list(_models)}", flush=True)
+
+    threading.Thread(target=start, daemon=True).start()
     ThreadingHTTPServer(("0.0.0.0", int(os.environ.get("PORT", "8090"))), H).serve_forever()
