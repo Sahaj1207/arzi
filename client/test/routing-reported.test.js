@@ -37,7 +37,8 @@ function fakeAi() {
   const answers = {
     'college fee not refunded': { intent: 'owed' },
     'I need a notary': { intent: 'nameAffidavit' },
-    'notary for EWS certificate': { intent: 'other', category: 'certificate' },
+    'notary for EWS certificate': { intent: 'ewsAffidavit' },
+    'I need an income certificate': { intent: 'other', category: 'certificate' },
     'my college is not refunding my fees': { intent: 'owed' },
     'I need a notary affidavit': { intent: 'nameAffidavit' },
   };
@@ -65,7 +66,11 @@ test('keywords alone (Use without AI): the three phrases and their hi/mr/te vers
     ['मुझे शपथपत्र चाहिए', 'nameAffidavit'],
   ];
   for (const [text, intent] of cases) assert.equal(detectIntent(text).intent, intent, text);
-  for (const text of ['notary for EWS certificate', 'EWS प्रमाणपत्र के लिए नोटरी', 'उत्पन्न दाखला हवा आहे', 'ఈడబ్ల్యూఎస్ సర్టిఫికెట్ కోసం నోటరీ']) {
+  // EWS (2026-12-12): its own affidavit, in all five languages; other certificates stay lane 2.
+  for (const text of ['notary for EWS certificate', 'EWS प्रमाणपत्र के लिए नोटरी', 'मला EWS दाखला हवा आहे', 'ఈడబ్ల్యూఎస్ సర్టిఫికెట్ కోసం నోటరీ', 'ನನಗೆ ಇಡಬ್ಲ್ಯೂಎಸ್ ಅಫಿಡವಿಟ್ ಬೇಕು']) {
+    assert.deepEqual(detectIntent(text), { intent: 'ewsAffidavit' }, text);
+  }
+  for (const text of ['I need an income certificate', 'उत्पन्न दाखला हवा आहे', 'जाति प्रमाण पत्र चाहिए', 'కుల సర్టిఫికెట్ కావాలి']) {
     assert.deepEqual(detectIntent(text), { intent: 'other', category: 'certificate' }, text);
   }
 });
@@ -87,20 +92,27 @@ for (const [mode, setup] of MODES) {
     assert.equal(r.kind, 'nameAffidavit');
   });
 
-  test(`${mode}: "notary for EWS certificate" → explained, name affidavit offered, consultation summary`, async () => {
+  test(`${mode}: "notary for EWS certificate" → the EWS affidavit`, async () => {
+    const { opts } = setup();
+    const r = await runInterview(fakeIo(['notary for EWS certificate', 'yes', ...familyFor('ewsAffidavit').script.en.slice(2)]), { today, ...opts });
+    assert.equal(r.outcome, 'ready');
+    assert.equal(r.kind, 'ewsAffidavit');
+  });
+
+  test(`${mode}: "I need an income certificate" → explained, name affidavit offered, consultation summary`, async () => {
     const { opts, calls } = setup();
-    const io = fakeIo(['notary for EWS certificate', 'no', 'yes']);
+    const io = fakeIo(['I need an income certificate', 'no', 'yes']);
     const r = await runInterview(io, { today, ...opts });
     assert.equal(r.outcome, 'consult');
     assert.equal(r.category, 'certificate');
     assert.equal(r.send, true);
-    assert.ok(io.said.some((s) => /cannot issue certificates.*EWS affidavit is coming soon/.test(s)));
+    assert.ok(io.said.some((s) => /cannot issue certificates. Income, caste/.test(s)));
     assert.ok(io.asked.some((p) => /name affidavit/.test(p)));
     assert.ok(!io.said.some((s) => /needs a lawyer’s advice/.test(s)), 'no plain "can\'t"');
     if (calls) assert.equal(calls.length, 0, 'keywords already sorted it: the AI is not asked');
 
     // "Yes, my name differs" → the name affidavit instead.
-    const io2 = fakeIo(['notary for EWS certificate', 'yes', 'yes', ...familyFor('nameAffidavit').script.en.slice(2)]);
+    const io2 = fakeIo(['I need an income certificate', 'yes', 'yes', ...familyFor('nameAffidavit').script.en.slice(2)]);
     const r2 = await runInterview(io2, { today, ...opts });
     assert.equal(r2.outcome, 'ready');
     assert.equal(r2.kind, 'nameAffidavit');

@@ -117,6 +117,7 @@ ${toolbar}
 <div class="page2" lang="${esc(lang)}">
   <h2>${esc(p2.title)}</h2>
   <p class="template-note">${esc(p2.note)}${lang === 'en' ? '' : ` / Template not yet reviewed by a notary. Prototype only.`}</p>
+  ${family.formatNote ? `<p class="template-note format-note">${esc(family.formatNote[lang] ?? family.formatNote.en)}${lang === 'en' || !family.formatNote[lang] ? '' : ` / ${esc(family.formatNote.en)}`}</p>` : ''}
   <h2>${esc(p2.summary)}</h2>
   <ol>${points}</ol>
   ${consent}

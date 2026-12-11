@@ -214,7 +214,7 @@ export function isValidFieldValue(field, v) {
     case 'text':
       return typeof v.text === 'string' && v.text.trim().length >= 3 && v.text.length <= 300 && (v.en === undefined || (typeof v.en === 'string' && v.en.length <= 400));
     case 'language':
-      return ['en', 'hi', 'mr', 'te'].includes(v.code);
+      return (field.languages ?? ['en', 'hi', 'mr', 'te']).includes(v.code);
     case 'document':
       return Boolean(field.options?.[v.doc]);
     case 'relative':

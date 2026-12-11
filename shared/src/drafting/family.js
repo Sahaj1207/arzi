@@ -3,7 +3,7 @@
 // fields. Nothing here invents wording: the only text not from the data file is
 // the citizen's own answers and, in AI mode, the {facts} sentences taken from
 // their story (filtered for legal citations and claims in routes/ai.js).
-import { formatINR, formatDate, amountInWordsEn, languageName } from '../index.js';
+import { formatINR, formatDate, amountInWordsEn, amountInWords, languageName } from '../index.js';
 
 export const DAYS_TO_PAY = 15;
 
@@ -169,6 +169,12 @@ function affidavitValues(family, fields, l, { english = l === 'en' } = {}) {
       case 'age':
         values[f.id] = String(v.years);
         break;
+      case 'amount': {
+        const tpl = family.money?.[l] ?? family.money?.en ?? '{figures}';
+        const words = l === 'en' || !family.money?.[l] ? amountInWordsEn(v.amount) : amountInWords(v.amount, l);
+        values[f.id] = fill(tpl, { figures: formatINR(v.amount), words });
+        break;
+      }
       case 'language':
         break;
       case 'note':
@@ -192,7 +198,7 @@ export function buildAffidavit(family, fields) {
   const a = family.affidavit[l] ?? family.affidavit.en;
   const values = affidavitValues(family, fields, l);
   const hasMore = conditionMet('moreVariants', fields, []);
-  values.andOthers = hasMore ? a.andOthers : '';
+  values.andOthers = hasMore ? a.andOthers ?? '' : '';
   const declarations = a.declarations.filter((d) => conditionMet(d.when, fields, [])).map((d) => fill(d.text, values));
   return [
     a.title,
@@ -218,7 +224,7 @@ function affidavitPoints(family, fields, l) {
   const values = affidavitValues(family, fields, l, { english: l === 'en' });
   values.docLanguage = languageName(documentLanguage(fields), l);
   const more = fields.moreVariants && fields.moreVariants.kind !== 'none' ? values.moreVariants : '';
-  values.more = more ? fill(family.phrases.more[l], { x: more }) : '';
+  values.more = more ? fill(family.phrases.more[l] ?? '', { x: more }) : '';
   return family.summary[l].map((t) => fill(t, values));
 }
 
