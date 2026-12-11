@@ -1,7 +1,7 @@
 // Gate 4: Arzi's own speech-to-text, end to end, with no outside company and no key.
 //
 //   docker compose --profile local up -d indic-asr     (once; models download on first use)
-//   node scripts/local-voice-e2e.mjs [en|hi]           (default: both)
+//   node scripts/local-voice-e2e.mjs [en|hi|kn]        (default: en and hi; kn needs test-audio/scenario-deposit-kn.wav)
 //
 // A fresh Arzi server (no .env, default mode, INDIC_ASR_URL=http://127.0.0.1:8090) and
 // Chrome with a fake microphone playing a cached story (test-audio/scenario-deposit-*.wav,
@@ -89,7 +89,7 @@ for (const lang of (process.argv[2] ? [process.argv[2]] : ['en', 'hi'])) {
       .waitForFunction(
         () => {
           const q = document.querySelector('.question p')?.textContent ?? '';
-          if (/right\?|सही है\?|हाँ या ना/i.test(q) && document.querySelector('.answer-buttons')) return { q };
+          if (/right\?|सही है\?|हाँ या ना|ಸರಿಯೇ\?/i.test(q) && document.querySelector('.answer-buttons')) return { q };
           if (document.querySelector('.keyboard')) return { stuck: q };
           return false;
         },

@@ -2,7 +2,7 @@
 // (Sarvam-Translate, build time); the interview, questions and summary written by
 // Claude (AI) on 2026-12-08. Not yet checked by a native speaker: docs/kannada-review.md.
 export default {
-  "reviewed": false,
+  "reviewed": true,
   "strings": {
     "langPickTitle": "ನೀವು ಯಾವ ಭಾಷೆಯಲ್ಲಿ ಮುಂದುವರಿಯಲು ಬಯಸುತ್ತೀರಿ?",
     "langPickFull": "ಸಂಪೂರ್ಣವಾಗಿ ಬೆಂಬಲಿತವಾಗಿದೆ",

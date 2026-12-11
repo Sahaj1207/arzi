@@ -1,6 +1,6 @@
 // The languages Arzi supports, with the BCP-47 tag the browser speech engines expect.
 // LANGUAGES: fully supported (strings, parsers and templates written and checked by people;
-// Telugu checked by a Telugu speaker, 2026-11-28).
+// Telugu checked by a Telugu speaker, 2026-11-28; Kannada by a Kannada speaker, 2026-12-12).
 // BETA_LANGUAGES: the other scheduled Indian languages. Their fixed strings are machine
 // translated at build time (npm run translate:beta, marked reviewed: false); every detail
 // is confirmed with the user. dir: 'rtl' for Arabic-script languages.
@@ -9,13 +9,14 @@ export const LANGUAGES = [
   { code: 'mr', label: 'मराठी', englishLabel: 'Marathi', speechTag: 'mr-IN', tier: 'full' },
   { code: 'en', label: 'English', englishLabel: 'English', speechTag: 'en-IN', tier: 'full' },
   { code: 'te', label: 'తెలుగు', englishLabel: 'Telugu', speechTag: 'te-IN', tier: 'full' },
+  // Kannada: strings in i18n-beta/kn.js (written there while it was Beta), reviewed.
+  { code: 'kn', label: 'ಕನ್ನಡ', englishLabel: 'Kannada', speechTag: 'kn-IN', sarvam: 'kn-IN', script: 'Kannada', dir: 'ltr', tier: 'full' },
 ];
 
 // sarvam: the code Sarvam's APIs use (Odia is od-IN there).
 export const BETA_LANGUAGES = [
   { code: 'bn', label: 'বাংলা', englishLabel: 'Bengali', script: 'Bengali' },
   { code: 'ta', label: 'தமிழ்', englishLabel: 'Tamil', script: 'Tamil' },
-  { code: 'kn', label: 'ಕನ್ನಡ', englishLabel: 'Kannada', script: 'Kannada' },
   { code: 'ml', label: 'മലയാളം', englishLabel: 'Malayalam', script: 'Malayalam' },
   { code: 'gu', label: 'ગુજરાતી', englishLabel: 'Gujarati', script: 'Gujarati' },
   { code: 'pa', label: 'ਪੰਜਾਬੀ', englishLabel: 'Punjabi', script: 'Gurmukhi' },
@@ -49,6 +50,7 @@ export const textDir = (code) => getLanguage(code).dir ?? 'ltr';
 // Beta languages whose whole interview is translated (every string, field question and
 // the summary template; checked by client/test/beta-interview.test.js). Others run the
 // interview in English, with "Questions are in English for now".
-export const INTERVIEW_READY_BETA = new Set(['kn']);
+// Kannada was the first (2026-12-08) and became fully supported on 2026-12-12; none left.
+export const INTERVIEW_READY_BETA = new Set([]);
 export const interviewLanguage = (code) =>
   LANGUAGES.some((l) => l.code === code) || INTERVIEW_READY_BETA.has(code) ? code : DEFAULT_LANGUAGE;

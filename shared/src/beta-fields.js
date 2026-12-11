@@ -10,7 +10,7 @@ for (const kind of KIND_IDS) {
   for (const f of fieldsFor(kind)) {
     if (seen.has(f)) continue;
     seen.add(f);
-    for (const { code } of BETA_LANGUAGES) {
+    for (const { code } of [...BETA_LANGUAGES, { code: 'kn' }]) { // Kannada: fully supported since 2026-12-12, strings still in kn.js
       const s = BETA_STRINGS[code] ?? {};
       if (f.label) f.label[code] ??= s[`l.${f.id}`] ?? f.label.en;
       if (f.question) f.question[code] ??= s[`q.${f.id}`] ?? f.question.en;

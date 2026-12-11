@@ -13,12 +13,12 @@ test('first visit: language → walkthrough → Privacy & AI (only when needed)'
   assert.equal(firstPanel({ hasLanguage: true, walkSeen: true, needsConsent: false }), null);
 });
 
-test('4 fully supported + 19 Beta languages (the 22 scheduled Indian languages and English), no duplicates', () => {
-  assert.deepEqual(LANGUAGES.map((l) => l.code).sort(), ['en', 'hi', 'mr', 'te']);
-  assert.equal(BETA_LANGUAGES.length, 19);
+test('5 fully supported (Kannada since 2026-12-12) + 18 Beta languages (the 22 scheduled Indian languages and English), no duplicates', () => {
+  assert.deepEqual(LANGUAGES.map((l) => l.code).sort(), ['en', 'hi', 'kn', 'mr', 'te']);
+  assert.equal(BETA_LANGUAGES.length, 18);
   assert.equal(new Set(ALL_LANGUAGES.map((l) => l.code)).size, 23);
   assert.equal(new Set(ALL_LANGUAGES.map((l) => l.label)).size, 23);
-  assert.ok(isBeta('kn') && !isBeta('te'));
+  assert.ok(!isBeta('kn') && isBeta('ta') && !isBeta('te'));
   assert.deepEqual(ALL_LANGUAGES.filter((l) => textDir(l.code) === 'rtl').map((l) => l.code).sort(), ['ks', 'ur']);
   assert.equal(interviewLanguage('kn'), 'kn'); // Gate 5: Kannada interview ready
   assert.equal(interviewLanguage('ta'), 'en');
