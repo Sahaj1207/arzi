@@ -869,3 +869,10 @@ a.btn.disabled { pointer-events: none; opacity: 0.5; }
   .hdr-icon { display: block; }
   .nav-link, .lang-button, .back-btn { min-width: 44px; min-height: 44px; justify-content: center; padding-inline: 10px; }
 }
+
+/* "Can I get free legal aid?" (information only) */
+.legal-aid p { margin: 0 0 10px; }
+.aid-list { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 4px; }
+.aid-decide { color: var(--muted); }
+.aid-call { color: var(--ink); font-weight: 600; text-decoration: underline; }
+.sheet-aid .legal-aid { max-height: 60vh; overflow: auto; }

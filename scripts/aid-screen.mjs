@@ -1,0 +1,27 @@
+// Phone screenshot of the "Can I get free legal aid?" sheet (footer). Run: node scripts/aid-screen.mjs [lang] [outfile]
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+process.env.ARZI_IGNORE_DOTENV = '1';
+process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'arzi-aidshot-'));
+const { REPO_ROOT } = await import('../server/src/config.js');
+const { createApp } = await import('../server/src/app.js');
+const { findChromium } = await import('../server/src/pdf/render.js');
+const puppeteer = (await import('puppeteer-core')).default;
+const lang = process.argv[2] ?? 'hi';
+const out = path.resolve(process.argv[3] ?? path.join(REPO_ROOT, 'docs', 'screens', `08-free-legal-aid-${lang}.png`));
+const server = createApp().listen(0, '127.0.0.1');
+await new Promise((r) => server.once('listening', r));
+const base = `http://localhost:${server.address().port}`;
+const browser = await puppeteer.launch({ executablePath: findChromium(), headless: true, args: ['--no-sandbox'] });
+const page = await browser.newPage();
+await page.setViewport({ width: 375, height: 812, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+await page.goto(base, { waitUntil: 'networkidle0' });
+await page.evaluate((l) => { localStorage.setItem('arzi.language', l); localStorage.setItem('arzi.walkthroughSeen', '1'); localStorage.setItem('arzi.aiChoice', 'no'); }, lang);
+await page.reload({ waitUntil: 'networkidle0' });
+await (await page.waitForSelector('[data-aid-link]')).click();
+await new Promise((r) => setTimeout(r, 600));
+await page.screenshot({ path: out });
+console.log(out);
+await browser.close();
+server.close();

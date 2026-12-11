@@ -185,6 +185,10 @@ It appears as a normal document type, like the notices. Asking for a **notary** 
 
 Added for the finale ([`shared/src/families/ews-affidavit.js`](shared/src/families/ews-affidavit.js)). Any mention of EWS (EWS, ईडब्ल्यूएस, ఈడబ్ల్యూఎస్, ಇಡಬ್ಲ್ಯೂಎಸ್…) leads here; income and caste certificates still go to lane 2. A **generic self-declaration only**: name, father's or husband's name, age, address, state, the whole family's total income for the last financial year (in figures and words), a fixed declaration that the family does not own agricultural land, a residential flat or a residential plot above the limits that apply to them, purpose and place. It does **not** state any income or property limit, scheme rule or law. The screen and the PDF (page 2) say *"Formats differ by state and authority; check with the issuing office."* and *"Template not yet reviewed by a notary. Prototype only."* Reviewed by the notary on the desk. Questions and the affidavit text in English, Hindi, Marathi, Telugu and Kannada (Kannada written by AI, unchecked); other languages use English. Never asks for ID numbers. Sample: a student from Latur applying for an EWS certificate for college admission (₹3,60,000 family income). Tests: `server/test/ews-affidavit.test.js`, `client/test/sample.test.js`, `client/test/routing-reported.test.js`.
 
+## Free legal aid: "Can I get free legal aid?"
+
+Information only, no eligibility check. A card on the consultation (lawyer summary) screen and a footer link open the same text: who can get free legal aid under Section 12 of the Legal Services Authorities Act, 1987 (women, children, members of Scheduled Castes or Tribes, persons with disabilities, industrial workers, victims of a disaster or trafficking, people in custody, people with an income below their state's limit); that the Legal Services Authority decides, not Arzi; and a tap-to-call **15100** link plus the District Legal Services Authority (DLSA) at the district court. In English, Hindi, Marathi, Telugu and Kannada (Kannada AI-written, unchecked); other languages show English. Code: `client/src/components/LegalAidCard.jsx`; test `server/test/legal-aid-e2e.test.js`; screenshot `node scripts/aid-screen.mjs hi`.
+
 ## Adding a notice family
 
 Notice types after deposit and loan are **data files**, not code. The first one is
@@ -306,7 +310,7 @@ Checked by `server/test/privacy-e2e.test.js`: a full typed interview (English an
 | Page load | Time to interactive 5.4 s → 3.0 s; 738 KB → 294 KB | Lighthouse mobile, median of 3 |
 | Android 16 on-device speech | No Indian language available for Chrome's on-device recognition, so Arzi falls back to its own engine or typing | `/lab/ondevice` on a real Android 16 phone |
 | Local speech self-test | English, Hindi and Kannada notices drafted end to end by voice; 0 requests to any host other than localhost (English also run fully offline) | Puppeteer with a fake microphone → `docker compose --profile local up` (robotic local TTS clips, so numbers are rough) |
-| Tests | 238 automated tests, all passing (`npm test`) | Unit, API, Chromium end to end |
+| Tests | 240 automated tests, all passing (`npm test`) | Unit, API, Chromium end to end |
 
 ## Speed
 
@@ -340,7 +344,7 @@ You need Node.js 22 or newer.
 npm install
 npm run build        # build the React app into client/dist
 npm start            # API + app on http://localhost:3000
-npm test             # 238 tests: parsers, lanes, deposit + loan interviews, API, advocate, PDF, delete, Sarvam + Groq (fake servers)
+npm test             # 240 tests: parsers, lanes, deposit + loan interviews, API, advocate, PDF, delete, Sarvam + Groq (fake servers)
 npm run test:voice   # voice end to end with a fake microphone and real Sarvam (needs SARVAM_API_KEY + Chrome)
 ```
 

@@ -14,6 +14,7 @@ import { setRuntimeConfig } from './lib/ai.js';
 import { hasSpeechRecognition } from './voice/support.js';
 import { getAiChoice, setAiConsent, walkthroughSeen, markWalkthroughSeen } from './lib/prefs.js';
 import Home from './pages/Home.jsx';
+import { LegalAidSheet } from './components/LegalAidCard.jsx';
 import ErrorBoundary, { lazyWithReload } from './components/ErrorBoundary.jsx';
 // Other screens load only when opened, so the home screen starts faster.
 const DocumentStatus = lazy(lazyWithReload(() => import('./pages/DocumentStatus.jsx')));
@@ -164,6 +165,9 @@ export default function App() {
             <button type="button" className="footer-link" onClick={() => setPanel('consent')}>
               {t(lang, 'privacyLink')}
             </button>
+            <button type="button" className="footer-link" data-aid-link onClick={() => setPanel('aid')}>
+              {t(lang, 'aidLink')}
+            </button>
             <Link className="footer-link" to="/advocate">
               {t(lang, 'advocateDeskLink')}
             </Link>
@@ -183,6 +187,7 @@ export default function App() {
         />
       )}
       {panel === 'walk' && <Walkthrough lang={lang} onDone={walkDone} />}
+      {panel === 'aid' && <LegalAidSheet lang={lang} onClose={() => setPanel(null)} />}
       {panel === 'consent' &&
         (localSpeech ? (
           <ConsentSheet lang={lang} providers={outsideServices(config)} current={getAiChoice()} onChoose={choose} onClose={() => setPanel(null)} />
