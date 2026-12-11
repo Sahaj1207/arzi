@@ -185,7 +185,8 @@ aiRouter.post('/intent', async (req, res) => {
             '{"intent": "deposit"} — a landlord, PG or hostel owner is not returning a security deposit or advance;\n' +
             '{"intent": "loan"} — they lent money to a person (friend, relative, colleague…) who has not returned it;\n' +
             '{"intent": "nameAffidavit"} — their name is written differently on their documents (spelling, missing middle name or surname), or they ask for a notary or an affidavit in general;\n' +
-            '{"intent": "other", "category": "certificate"} — they want an EWS, income, caste, domicile or similar certificate, or an affidavit or notary FOR such a certificate;\n' +
+            '{"intent": "ewsAffidavit"} — anything about EWS (economically weaker section): an EWS certificate, EWS affidavit or income-and-assets declaration for EWS;\n' +
+            '{"intent": "other", "category": "certificate"} — they want an income, caste, domicile or similar certificate (NOT EWS), or an affidavit or notary FOR such a certificate;\n' +
             '{"intent": "owed"} — any other money a person or organisation owes them and has not paid: a fee refund from a college or coaching, unpaid salary or wages, a freelance or work payment, an advance or booking refund (NOT land or property, NOT family matters);\n' +
             '{"intent": "emergency"} — violence, threats to safety, or any emergency;\n' +
             '{"intent": "cyber"} — online or phone fraud, OTP/UPI scams, hacking;\n' +

@@ -25,6 +25,7 @@
 //   io.getLang() / io.setLang(code)
 import {
   fieldsFor,
+  isAffidavit,
   getField,
   t,
   detectIntent,
@@ -256,7 +257,8 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
       // "Draft a legal notice" was chosen: it is one of the notices. Deposit and loan
       // words pick those; anything else is money owed (the catch-all notice). Lane 3
       // and property / family disputes still go their own way.
-      const keepsOwnWay = ['emergency', 'cyber', 'deposit', 'loan', 'owed'].includes(intent) || ['property', 'family', 'certificate'].includes(category);
+      const keepsOwnWay =
+        ['emergency', 'cyber', 'deposit', 'loan', 'owed'].includes(intent) || isAffidavit(intent) || ['property', 'family', 'certificate'].includes(category);
       if (choice === 'notice' && !keepsOwnWay) {
         intent = 'owed';
         category = undefined;
@@ -267,7 +269,7 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
         await io.say(t(L(), intent === 'cyber' ? 'cyberStop' : 'emergency'));
         throw new Stop(result(intent));
       }
-      // A certificate (EWS, income, caste): explain, offer the name affidavit, else lane 2.
+      // A certificate (income, caste…; EWS has its own affidavit): explain, offer the name affidavit, else lane 2.
       if (category === 'certificate') {
         await io.say(t(L(), 'certificateInfo'));
         const { value: nameDiffers } = await q((lang) => t(lang, 'certificateNameAsk'), parseYesNo);

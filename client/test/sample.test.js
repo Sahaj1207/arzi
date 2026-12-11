@@ -134,3 +134,19 @@ test('story (AI) found nothing usable → the normal questions, nothing lost', a
   assert.equal(r.outcome, 'ready');
   assert.equal(io.rejected, 0);
 });
+
+// EWS income-and-assets affidavit (2026-12-12): the scripted sample in all five languages.
+import { familyFor } from '@arzi/shared';
+for (const lang of ['en', 'hi', 'mr', 'te', 'kn']) {
+  test(`EWS affidavit sample script completes the whole interview in ${lang}`, async () => {
+    const fam = familyFor('ewsAffidavit');
+    const io = scriptedIo(lang, fam.script[lang]);
+    const r = await runInterview(io, { today });
+    assert.equal(io.rejected, 0, `every scripted answer parses (${lang})`);
+    assert.equal(r.outcome, 'ready');
+    assert.equal(r.kind, 'ewsAffidavit');
+    assert.equal(r.fields.familyIncome.amount, 360000);
+    assert.equal(r.fields.state.text.length > 2, true);
+    if (lang !== 'en') assert.ok(io.asked.some((q) => q === fam.fields.find((f) => f.id === 'familyIncome').question[lang]), `income asked in ${lang}`);
+  });
+}

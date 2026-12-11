@@ -5,9 +5,10 @@
 // keep their own code (shared/src/fields.js, server/src/drafting/notice.js, loanNotice.js).
 import moneyOwed from './money-owed.js';
 import nameAffidavit from './name-affidavit.js';
+import ewsAffidavit from './ews-affidavit.js';
 
 // Order matters for routing only within a type; affidavits are checked first.
-export const FAMILIES = [moneyOwed, nameAffidavit];
+export const FAMILIES = [moneyOwed, nameAffidavit, ewsAffidavit];
 for (const f of FAMILIES) {
   f.type ??= 'notice';
   // Families that must never hold ID numbers mark every field (parsers strip them, the server refuses them).

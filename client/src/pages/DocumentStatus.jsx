@@ -253,6 +253,7 @@ export default function DocumentStatus({ lang, config }) {
         </span>
       </div>
       {affidavit && <p className="template-note">{t(dl, 'templateNote')}</p>}
+      {family?.formatNote && <p className="template-note">{family.formatNote[dl] ?? family.formatNote.en}</p>}
       {doc.status === 'pending_review' && (
         <p className="muted">
           {t(dl, demo.sample ? 'demoAdvocateChecking' : doc.waitingForReviewer ? 'waitingForReviewer' : 'waitingAdvocate')}

@@ -65,7 +65,7 @@ Please check:
 | Summary point 4 | The landlord gets 15 days from receiving the notice to pay you. | ನೋಟಿಸ್ ತಲುಪಿದ ನಂತರ ಹಣ ಹಿಂದಿರುಗಿಸಲು ಮನೆ ಮಾಲೀಕರಿಗೆ 15 ದಿನಗಳ ಸಮಯವಿದೆ. | |
 | Summary point 5 | If the landlord does not pay within 15 days, you can file a case to get your money back. An advocate checks this notice before it is final. | 15 ದಿನಗಳಲ್ಲಿ ಹಣ ಹಿಂದಿರುಗಿಸದಿದ್ದರೆ, ನಿಮ್ಮ ಹಣವನ್ನು ಮರಳಿ ಪಡೆಯಲು ನೀವು ಪ್ರಕರಣ ದಾಖಲಿಸಬಹುದು. ಈ ನೋಟಿಸ್ ಅಂತಿಮವಾಗುವ ಮೊದಲು ಒಬ್ಬ ವಕೀಲರು ಇದನ್ನು ಪರಿಶೀಲಿಸುತ್ತಾರೆ. | |
 
-## Part 2: every other line (382 rows)
+## Part 2: every other line (403 rows)
 
 | Where | English | Kannada | Correction |
 |---|---|---|---|
@@ -262,7 +262,7 @@ Please check:
 | choiceAffidavitSub | Name affidavit: your name is written differently on documents | ಹೆಸರಿನ ಅಫಿಡವಿಟ್: ದಾಖಲೆಗಳಲ್ಲಿ ನಿಮ್ಮ ಹೆಸರು ಬೇರೆ ಬೇರೆಯಾಗಿ ಬರೆದಿದೆ | |
 | choiceUnsure | Not sure? Just speak | ಖಚಿತವಿಲ್ಲವೇ? ಸುಮ್ಮನೆ ಮಾತನಾಡಿ | |
 | chosenAffidavit | Let us make your name affidavit. I will ask a few short questions, one at a time. | ನಿಮ್ಮ ಹೆಸರಿನ ಅಫಿಡವಿಟ್ ಮಾಡೋಣ. ಒಂದೊಂದಾಗಿ ಕೆಲವು ಚಿಕ್ಕ ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳಲಾಗುವುದು. | |
-| certificateInfo | Arzi cannot issue certificates. EWS, income and caste certificates are issued by your tehsil, taluka or local government office. An EWS affidavit is coming soon to Arzi. | ಅರ್ಜಿ ಪ್ರಮಾಣಪತ್ರಗಳನ್ನು ನೀಡಲು ಸಾಧ್ಯವಿಲ್ಲ. EWS, ಆದಾಯ ಮತ್ತು ಜಾತಿ ಪ್ರಮಾಣಪತ್ರಗಳನ್ನು ನಿಮ್ಮ ತಹಶೀಲ್ದಾರ್, ತಾಲೂಕು ಅಥವಾ ಸ್ಥಳೀಯ ಸರ್ಕಾರಿ ಕಚೇರಿ ನೀಡುತ್ತದೆ. EWS ಅಫಿಡವಿಟ್ ಶೀಘ್ರದಲ್ಲೇ ಅರ್ಜಿಯಲ್ಲಿ ಬರಲಿದೆ. | |
+| certificateInfo | Arzi cannot issue certificates. Income, caste and similar certificates are issued by your tehsil, taluka or local government office. | ಅರ್ಜಿ ಪ್ರಮಾಣಪತ್ರಗಳನ್ನು ನೀಡಲು ಸಾಧ್ಯವಿಲ್ಲ. EWS, ಆದಾಯ ಮತ್ತು ಜಾತಿ ಪ್ರಮಾಣಪತ್ರಗಳನ್ನು ನಿಮ್ಮ ತಹಶೀಲ್ದಾರ್, ತಾಲೂಕು ಅಥವಾ ಸ್ಥಳೀಯ ಸರ್ಕಾರಿ ಕಚೇರಿ ನೀಡುತ್ತದೆ. EWS ಅಫಿಡವಿಟ್ ಶೀಘ್ರದಲ್ಲೇ ಅರ್ಜಿಯಲ್ಲಿ ಬರಲಿದೆ. | |
 | certificateNameAsk | If your name is written differently on any of your documents, I can make a name affidavit for you now. Is your name written differently? Say yes or no. If you say no, I can save a short case summary for an advocate. | ನಿಮ್ಮ ಯಾವುದಾದರೂ ದಾಖಲೆಯಲ್ಲಿ ನಿಮ್ಮ ಹೆಸರು ಬೇರೆಯಾಗಿ ಬರೆದಿದ್ದರೆ, ಈಗಲೇ ನಿಮಗಾಗಿ ಹೆಸರಿನ ಅಫಿಡವಿಟ್ ಮಾಡಬಹುದು. ನಿಮ್ಮ ಹೆಸರು ಬೇರೆಯಾಗಿ ಬರೆದಿದೆಯೇ? ಹೌದು ಅಥವಾ ಇಲ್ಲ ಎಂದು ಹೇಳಿ. ಇಲ್ಲ ಎಂದರೆ, ವಕೀಲರಿಗಾಗಿ ಒಂದು ಚಿಕ್ಕ ಪ್ರಕರಣ ಸಾರಾಂಶವನ್ನು ಉಳಿಸಬಹುದು. | |
 | cat_certificate | Certificate (EWS, income, caste) | ಪ್ರಮಾಣಪತ್ರ (EWS, ಆದಾಯ, ಜಾತಿ) | |
 | templateNote | Template not yet reviewed by a notary. Prototype only. | ಈ ನಮೂನೆಯನ್ನು ಇನ್ನೂ ನೋಟರಿ ಪರಿಶೀಲಿಸಿಲ್ಲ. ಕೇವಲ ಮಾದರಿ. | |
@@ -395,6 +395,9 @@ Please check:
 | kind_nameAffidavit | Name affidavit | ಹೆಸರಿನ ಅಫಿಡವಿಟ್ | |
 | confirm_nameAffidavit | Your name is written differently on your documents. I will make a name affidavit saying that both names are of the same person, you. Is that right? Say yes or no. | ನಿಮ್ಮ ದಾಖಲೆಗಳಲ್ಲಿ ನಿಮ್ಮ ಹೆಸರು ಬೇರೆ ಬೇರೆಯಾಗಿ ಬರೆದಿದೆ. ಎರಡೂ ಹೆಸರುಗಳು ಒಬ್ಬರೇ ವ್ಯಕ್ತಿಯದು, ಅಂದರೆ ನಿಮ್ಮದು ಎಂದು ಹೇಳುವ ಹೆಸರಿನ ಅಫಿಡವಿಟ್ ಮಾಡಲಾಗುವುದು. ಇದು ಸರಿಯೇ? ಹೌದು ಅಥವಾ ಇಲ್ಲ ಎಂದು ಹೇಳಿ. | |
 | trySample_nameAffidavit | Try a name-affidavit sample | ಹೆಸರಿನ ಅಫಿಡವಿಟ್ ಮಾದರಿ ನೋಡಿ | |
+| kind_ewsAffidavit | EWS income and assets affidavit | EWS ಆದಾಯ ಮತ್ತು ಆಸ್ತಿ ಅಫಿಡವಿಟ್ | |
+| confirm_ewsAffidavit | You need an EWS affidavit. I will make a self-declaration of your family income and assets, for a notary. Arzi cannot issue the EWS certificate itself. Is that right? Say yes or no. | ನಿಮಗೆ EWS ಅಫಿಡವಿಟ್ ಬೇಕು. ನೋಟರಿಗಾಗಿ ನಿಮ್ಮ ಕುಟುಂಬದ ಆದಾಯ ಮತ್ತು ಆಸ್ತಿಯ ಸ್ವಯಂ ಘೋಷಣೆಯನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತದೆ. EWS ಪ್ರಮಾಣಪತ್ರವನ್ನು ಅರ್ಜಿ ನೀಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ಇದು ಸರಿಯೇ? ಹೌದು ಅಥವಾ ಇಲ್ಲ ಎಂದು ಹೇಳಿ. | |
+| trySample_ewsAffidavit | Try an EWS affidavit sample | EWS ಅಫಿಡವಿಟ್ ಮಾದರಿ ನೋಡಿ | |
 | Question (lenderName) | What is your full name? | ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರೇನು? | |
 | Label (lenderName) | Your full name | ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರು | |
 | Question (lenderAddress) | What is your full address? | ನಿಮ್ಮ ಪೂರ್ಣ ವಿಳಾಸ ಏನು? | |
@@ -448,6 +451,24 @@ Please check:
 | Question (address) | What is your full address, with the pincode? | ಪಿನ್‌ಕೋಡ್ ಸಹಿತ ನಿಮ್ಮ ಪೂರ್ಣ ವಿಳಾಸ ಏನು? | |
 | Label (address) | Your address | ನಿಮ್ಮ ವಿಳಾಸ | |
 | Question (purpose) | What do you need this affidavit for? For example: passport, college admission, bank account. | ಈ ಅಫಿಡವಿಟ್ ನಿಮಗೆ ಯಾವುದಕ್ಕಾಗಿ ಬೇಕು? ಉದಾಹರಣೆಗೆ: ಪಾಸ್‌ಪೋರ್ಟ್, ಕಾಲೇಜು ಪ್ರವೇಶ, ಬ್ಯಾಂಕ್ ಖಾತೆ. | |
+| Label (purpose) | What it is for | ಇದು ಯಾವುದಕ್ಕಾಗಿ | |
+| Question (place) | In which city or town will you sign it in front of the notary? | ನೋಟರಿಯ ಮುಂದೆ ಯಾವ ನಗರ ಅಥವಾ ಊರಿನಲ್ಲಿ ಸಹಿ ಮಾಡುತ್ತೀರಿ? | |
+| Label (place) | Place of signing | ಸಹಿ ಮಾಡುವ ಸ್ಥಳ | |
+| Question (affidavitLanguage) | In which language should the affidavit be written: English, Hindi, Marathi or Telugu? | ಅಫಿಡವಿಟ್ ಯಾವ ಭಾಷೆಯಲ್ಲಿ ಬರೆಯಬೇಕು: ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ, ಮರಾಠಿ ಅಥವಾ ತೆಲುಗು? | |
+| Label (affidavitLanguage) | Affidavit language | ಅಫಿಡವಿಟ್ ಭಾಷೆ | |
+| Question (fullName) | What is your full name? | ನೀವು ಬಳಸಲು ಬಯಸುವ ನಿಮ್ಮ ಸರಿಯಾದ ಪೂರ್ಣ ಹೆಸರೇನು? | |
+| Label (fullName) | Your full name | ನಿಮ್ಮ ಸರಿಯಾದ ಪೂರ್ಣ ಹೆಸರು | |
+| Question (relative) | What is your father's or husband's full name? Start with father or husband, for example: father, Suresh Kulkarni. | ನಿಮ್ಮ ತಂದೆಯ ಅಥವಾ ಗಂಡನ ಪೂರ್ಣ ಹೆಸರೇನು? ತಂದೆ ಅಥವಾ ಗಂಡ ಎಂದು ಮೊದಲು ಹೇಳಿ, ಉದಾಹರಣೆಗೆ: ತಂದೆ, ಸುರೇಶ್ ಕುಲಕರ್ಣಿ. | |
+| Label (relative) | Father's or husband's name | ತಂದೆಯ ಅಥವಾ ಗಂಡನ ಹೆಸರು | |
+| Question (age) | How old are you, in years? | ನಿಮ್ಮ ವಯಸ್ಸು ಎಷ್ಟು ವರ್ಷ? | |
+| Label (age) | Your age | ನಿಮ್ಮ ವಯಸ್ಸು | |
+| Question (address) | What is your full address, with the pincode? | ಪಿನ್‌ಕೋಡ್ ಸಹಿತ ನಿಮ್ಮ ಪೂರ್ಣ ವಿಳಾಸ ಏನು? | |
+| Label (address) | Your address | ನಿಮ್ಮ ವಿಳಾಸ | |
+| Question (state) | In which state do you live? | ನೀವು ಯಾವ ರಾಜ್ಯದಲ್ಲಿ ವಾಸಿಸುತ್ತೀರಿ? | |
+| Label (state) | Your state | ನಿಮ್ಮ ರಾಜ್ಯ | |
+| Question (familyIncome) | What was the total income of your whole family, from all sources, in the last financial year, April to March? Say the amount in rupees. | ಕಳೆದ ಆರ್ಥಿಕ ವರ್ಷದಲ್ಲಿ, ಅಂದರೆ ಏಪ್ರಿಲ್‌ನಿಂದ ಮಾರ್ಚ್‌ವರೆಗೆ, ನಿಮ್ಮ ಇಡೀ ಕುಟುಂಬಕ್ಕೆ ಎಲ್ಲಾ ಮೂಲಗಳಿಂದ ಬಂದ ಒಟ್ಟು ಆದಾಯ ಎಷ್ಟು? ಮೊತ್ತವನ್ನು ರೂಪಾಯಿಗಳಲ್ಲಿ ಹೇಳಿ. | |
+| Label (familyIncome) | Family income last year | ಕಳೆದ ವರ್ಷದ ಕುಟುಂಬ ಆದಾಯ | |
+| Question (purpose) | What do you need this affidavit for? For example: an EWS certificate application, college admission, a job application. | ಈ ಅಫಿಡವಿಟ್ ನಿಮಗೆ ಯಾವುದಕ್ಕಾಗಿ ಬೇಕು? ಉದಾಹರಣೆಗೆ: ಪಾಸ್‌ಪೋರ್ಟ್, ಕಾಲೇಜು ಪ್ರವೇಶ, ಬ್ಯಾಂಕ್ ಖಾತೆ. | |
 | Label (purpose) | What it is for | ಇದು ಯಾವುದಕ್ಕಾಗಿ | |
 | Question (place) | In which city or town will you sign it in front of the notary? | ನೋಟರಿಯ ಮುಂದೆ ಯಾವ ನಗರ ಅಥವಾ ಊರಿನಲ್ಲಿ ಸಹಿ ಮಾಡುತ್ತೀರಿ? | |
 | Label (place) | Place of signing | ಸಹಿ ಮಾಡುವ ಸ್ಥಳ | |

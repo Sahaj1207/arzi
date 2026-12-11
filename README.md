@@ -170,7 +170,7 @@ All settings are optional and listed in [`.env.example`](.env.example):
 
 ## Affidavit: name affidavit
 
-It appears as a normal document type, like the notices. Asking for a **notary** or an **affidavit** (नोटरी, शपथपत्र, प्रतिज्ञापत्र, నోటరీ, అఫిడవిట్…) also leads here. A request for an **EWS, income or caste certificate** is never refused outright: Arzi explains that it cannot issue certificates (the tehsil or local office does) and that an EWS affidavit is coming soon, offers the name affidavit if the name differs on documents, and otherwise saves a consultation summary for an advocate. A small note on the affidavit screen and on the PDF (page 2, never the stamp-paper page) says: *"Template not yet reviewed by a notary. Prototype only."* The site-wide "Prototype, not legal advice" note stays. A story like "my name is different on my documents" goes to the **name affidavit** ([`shared/src/families/name-affidavit.js`](shared/src/families/name-affidavit.js), a data file like money owed).
+It appears as a normal document type, like the notices. Asking for a **notary** or an **affidavit** (नोटरी, शपथपत्र, प्रतिज्ञापत्र, నోటరీ, అఫిడవిట్…) also leads here. Anything about **EWS** goes to the **EWS income-and-assets affidavit** (below). A request for an **income or caste certificate** is never refused outright: Arzi explains that it cannot issue certificates (the tehsil or local office does), offers the name affidavit if the name differs on documents, and otherwise saves a consultation summary for an advocate. A small note on the affidavit screen and on the PDF (page 2, never the stamp-paper page) says: *"Template not yet reviewed by a notary. Prototype only."* The site-wide "Prototype, not legal advice" note stays. A story like "my name is different on my documents" goes to the **name affidavit** ([`shared/src/families/name-affidavit.js`](shared/src/families/name-affidavit.js), a data file like money owed).
 
 - **Questions** (by voice, en/hi/mr/te): the affidavit's language (English, Hindi, Marathi or Telugu), the correct full name and the document it is written in, the other way it is written and in which document, any other differences (or "no"), father's or husband's name, age (18+), address, purpose (passport, college, bank…) and the place of signing. Story extraction works as for notices.
 - **No ID numbers.** Arzi never asks for Aadhaar, PAN, passport or other numbers; documents are named by type only. Numbers that look like IDs are removed from answers, the server refuses them, and the AI is told never to include them.
@@ -180,6 +180,10 @@ It appears as a normal document type, like the notices. Asking for a **notary** 
 - **Files** (after the spoken consent): a **PDF for stamp paper** (the top third left blank for the stamp paper's header, the deponent's signature line, a box for the notary's seal; page 2, "do not print on stamp paper", holds the read-back and the consent record) and a **Word file (.docx)** so a notary can edit it.
 - **Next steps** on the document page: general guidance (*"Buy non-judicial stamp paper or an e-stamp of the value your state requires; the notary or stamp vendor can tell you the amount."*, no fixed amounts), and two paths with steps: **Get it attested by a partner notary (demo)** (no booking is made; Arzi has no partner notaries yet) or **Take it to any notary yourself**.
 - **Sample case:** "Try a name-affidavit sample": Priya Ramesh Sharma (Aadhaar card) vs Priya Sharma (10th marksheet), for a passport application.
+
+## Affidavit: EWS income and assets self-declaration
+
+Added for the finale ([`shared/src/families/ews-affidavit.js`](shared/src/families/ews-affidavit.js)). Any mention of EWS (EWS, ईडब्ल्यूएस, ఈడబ్ల్యూఎస్, ಇಡಬ್ಲ್ಯೂಎಸ್…) leads here; income and caste certificates still go to lane 2. A **generic self-declaration only**: name, father's or husband's name, age, address, state, the whole family's total income for the last financial year (in figures and words), a fixed declaration that the family does not own agricultural land, a residential flat or a residential plot above the limits that apply to them, purpose and place. It does **not** state any income or property limit, scheme rule or law. The screen and the PDF (page 2) say *"Formats differ by state and authority; check with the issuing office."* and *"Template not yet reviewed by a notary. Prototype only."* Reviewed by the notary on the desk. Questions and the affidavit text in English, Hindi, Marathi, Telugu and Kannada (Kannada written by AI, unchecked); other languages use English. Never asks for ID numbers. Sample: a student from Latur applying for an EWS certificate for college admission (₹3,60,000 family income). Tests: `server/test/ews-affidavit.test.js`, `client/test/sample.test.js`, `client/test/routing-reported.test.js`.
 
 ## Adding a notice family
 
@@ -302,7 +306,7 @@ Checked by `server/test/privacy-e2e.test.js`: a full typed interview (English an
 | Page load | Time to interactive 5.4 s → 3.0 s; 738 KB → 294 KB | Lighthouse mobile, median of 3 |
 | Android 16 on-device speech | No Indian language available for Chrome's on-device recognition, so Arzi falls back to its own engine or typing | `/lab/ondevice` on a real Android 16 phone |
 | Local speech self-test | English, Hindi and Kannada notices drafted end to end by voice; 0 requests to any host other than localhost (English also run fully offline) | Puppeteer with a fake microphone → `docker compose --profile local up` (robotic local TTS clips, so numbers are rough) |
-| Tests | 225 automated tests, all passing (`npm test`) | Unit, API, Chromium end to end |
+| Tests | 238 automated tests, all passing (`npm test`) | Unit, API, Chromium end to end |
 
 ## Speed
 
@@ -336,7 +340,7 @@ You need Node.js 22 or newer.
 npm install
 npm run build        # build the React app into client/dist
 npm start            # API + app on http://localhost:3000
-npm test             # 225 tests: parsers, lanes, deposit + loan interviews, API, advocate, PDF, delete, Sarvam + Groq (fake servers)
+npm test             # 238 tests: parsers, lanes, deposit + loan interviews, API, advocate, PDF, delete, Sarvam + Groq (fake servers)
 npm run test:voice   # voice end to end with a fake microphone and real Sarvam (needs SARVAM_API_KEY + Chrome)
 ```
 
