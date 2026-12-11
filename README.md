@@ -44,7 +44,7 @@ This also starts `indic-asr`, Arzi's own speech-to-text running on your laptop. 
 
 The first visit shows a 3-step walkthrough (**Skip** works), then, when Arzi's own speech service is not running (e.g. the live link), a one-time **Before you start** sheet: **Accept & continue** or **Type instead**. Both can be opened again from the footer (**How it works**, **Privacy & AI**).
 
-With a microphone, first pick what to make: **Draft a legal notice** (deposit, money lent, fees or refund, other money owed), **Draft an affidavit (for notary)** (the name affidavit), or **Not sure? Just speak** (Arzi works it out from your words). Every yes/no question has big **Yes** / **No** buttons beside the mic (tap or speak). Names, amounts and dates are confirmed at once; the rest in one final summary. Every amount is read back in figures and words ("3,00,000, three lakh rupees"); large amounts are checked twice.
+With a microphone, first pick what to make: **Draft a legal notice** (deposit, money lent, fees or refund, other money owed), **Draft an affidavit (for notary)** (then **Name correction** or **EWS income declaration**), or **Not sure? Just speak** (Arzi works it out from your words). Every yes/no question has big **Yes** / **No** buttons beside the mic (tap or speak). Names, amounts and dates are confirmed at once; the rest in one final summary. Every amount is read back in figures and words ("3,00,000, three lakh rupees"); large amounts are checked twice.
 
 No microphone? These all work without one:
 
@@ -310,7 +310,7 @@ Checked by `server/test/privacy-e2e.test.js`: a full typed interview (English an
 | Page load | Time to interactive 5.4 s → 3.0 s; 738 KB → 294 KB | Lighthouse mobile, median of 3 |
 | Android 16 on-device speech | No Indian language available for Chrome's on-device recognition, so Arzi falls back to its own engine or typing | `/lab/ondevice` on a real Android 16 phone |
 | Local speech self-test | English, Hindi and Kannada notices drafted end to end by voice; 0 requests to any host other than localhost (English also run fully offline) | Puppeteer with a fake microphone → `docker compose --profile local up` (robotic local TTS clips, so numbers are rough) |
-| Tests | 240 automated tests, all passing (`npm test`) | Unit, API, Chromium end to end |
+| Tests | 243 automated tests, all passing (`npm test`) | Unit, API, Chromium end to end |
 
 ## Speed
 
@@ -344,7 +344,7 @@ You need Node.js 22 or newer.
 npm install
 npm run build        # build the React app into client/dist
 npm start            # API + app on http://localhost:3000
-npm test             # 240 tests: parsers, lanes, deposit + loan interviews, API, advocate, PDF, delete, Sarvam + Groq (fake servers)
+npm test             # 243 tests: parsers, lanes, deposit + loan interviews, API, advocate, PDF, delete, Sarvam + Groq (fake servers)
 npm run test:voice   # voice end to end with a fake microphone and real Sarvam (needs SARVAM_API_KEY + Chrome)
 ```
 

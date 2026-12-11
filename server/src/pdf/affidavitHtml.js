@@ -20,9 +20,12 @@ const SAVE = {
 };
 
 // The affidavit text (blank-line blocks, see drafting/family.js buildAffidavit) → HTML.
-function bodyHtml(text, a) {
+// The closing part (verification, place and date, the signature line and the notary's
+// seal box) is one unbreakable block, and the last declaration stays with the first
+// signature line, so no lone signature line or seal box lands on the next page.
+function bodyHtml(text, a, seal = '') {
   const blocks = text.split(/\n{2,}/);
-  return blocks
+  const html = blocks
     .map((b, i) => {
       const lines = b.split('\n');
       if (i === 0) return `<h1>${esc(lines[0])}</h1>${lines[1] ? `<p class="sub">${esc(lines[1])}</p>` : ''}`;
@@ -34,8 +37,14 @@ function bodyHtml(text, a) {
       }
       if (/^\d+\.\s/.test(b)) return `<p class="decl">${lines.map(esc).join('<br>')}</p>`;
       return `<p>${lines.map(esc).join('<br>')}</p>`;
-    })
-    .join('\n');
+    });
+  const tail = blocks.findIndex((b) => b.split('\n')[0] === a.verificationTitle);
+  if (tail < 0) return html.join('\n') + seal;
+  const lastDecl = blocks.findLastIndex((b) => /^\d+\.\s/.test(b));
+  const head = html.slice(0, lastDecl);
+  // The last declaration, signature lines, verification and the seal box: one piece.
+  const keep = html.slice(lastDecl, -1);
+  return [...head, `<div class="keep tail">${keep.join('\n')}<div class="sign-row">${seal}${html.at(-1)}</div></div>`].join('\n');
 }
 
 export function affidavitHtml(doc, { print = false, nonce = '' } = {}) {
@@ -69,21 +78,26 @@ export function affidavitHtml(doc, { print = false, nonce = '' } = {}) {
   @page { size: A4; margin: 18mm 20mm; }
   * { box-sizing: border-box; }
   body {
-    margin: 0; color: #111; font-size: 12pt; line-height: 1.6;
+    margin: 0; color: #111; font-size: 11.5pt; line-height: 1.45;
     font-family: 'Noto Serif', Georgia, 'Times New Roman', 'Noto Sans Devanagari', 'Noto Sans Telugu', serif;
   }
   .page { max-width: 170mm; margin: 0 auto; }
   /* About a third of the page left blank for the stamp paper's printed header. */
   .stamp-space { height: 82mm; }
   h1 { font-size: 16pt; letter-spacing: 0.06em; text-align: center; margin: 0; }
-  .sub { text-align: center; margin: 2pt 0 14pt; }
-  h2 { font-size: 12.5pt; text-align: center; margin: 16pt 0 6pt; letter-spacing: 0.04em; }
-  p { margin: 0 0 8pt; text-align: justify; }
+  .sub { text-align: center; margin: 2pt 0 10pt; }
+  h2 { font-size: 12.5pt; text-align: center; margin: 12pt 0 4pt; letter-spacing: 0.04em; }
+  p { margin: 0 0 6pt; text-align: justify; }
   .decl { padding-left: 4pt; }
-  .sign { display: flex; flex-direction: column; align-items: flex-end; gap: 2pt; margin: 22pt 0 6pt; }
-  .sign-line { display: block; width: 60mm; border-bottom: 1px solid #111; height: 14mm; }
+  /* Kept in one piece on paper: see bodyHtml. */
+  .keep { break-inside: avoid; page-break-inside: avoid; }
+  /* The notary's seal box beside the deponent's last signature line. */
+  .sign-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12pt; margin-top: 14pt; }
+  .sign-row .seal, .sign-row .sign { margin: 0; }
+  .sign { display: flex; flex-direction: column; align-items: flex-end; gap: 2pt; margin: 14pt 0 4pt; }
+  .sign-line { display: block; width: 60mm; border-bottom: 1px solid #111; height: 12mm; }
   .seal {
-    width: 62mm; height: 42mm; margin: 18pt 0 0; border: 1px dashed #888; border-radius: 4pt;
+    width: 58mm; height: 38mm; margin: 14pt 0 0; border: 1px dashed #888; border-radius: 4pt;
     display: flex; align-items: flex-end; justify-content: center; padding: 6pt; font-size: 9pt; color: #777; text-align: center;
   }
   .page2 { break-before: page; font-family: 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans', Arial, sans-serif; font-size: 10.5pt; }
@@ -111,8 +125,7 @@ export function affidavitHtml(doc, { print = false, nonce = '' } = {}) {
 ${toolbar}
 <div class="page" lang="${esc(docLang)}">
   <div class="stamp-space"><span class="stamp-hint no-print">${esc(p2.stampHint)}</span></div>
-  ${bodyHtml(doc.version.notice, a)}
-  <div class="seal">${esc(a.notarySpace)}</div>
+  ${bodyHtml(doc.version.notice, a, `<div class="seal">${esc(a.notarySpace)}</div>`)}
 </div>
 <div class="page2" lang="${esc(lang)}">
   <h2>${esc(p2.title)}</h2>

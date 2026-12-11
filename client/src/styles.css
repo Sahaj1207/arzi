@@ -876,3 +876,8 @@ a.btn.disabled { pointer-events: none; opacity: 0.5; }
 .aid-decide { color: var(--muted); }
 .aid-call { color: var(--ink); font-weight: 600; text-decoration: underline; }
 .sheet-aid .legal-aid { max-height: 60vh; overflow: auto; }
+
+/* "Draft an affidavit" → name correction or EWS income declaration */
+.doc-choice-sub-options { padding-left: 18px; background: var(--fill); }
+.doc-choice-option .doc-choice-title { font-size: 0.95em; }
+.doc-choice-chevron.open { transform: rotate(90deg); }

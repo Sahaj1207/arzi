@@ -230,11 +230,13 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
 
   // ---- 1. The problem ----
   async function askProblem() {
-    // "Draft an affidavit": no guessing, straight to the affidavit's questions.
-    if (choice === 'affidavit') {
-      ctx.kind = 'nameAffidavit';
+    // "Draft an affidavit" → name correction or EWS (picked on the home screen): no
+    // guessing, straight to that affidavit's questions. Plain 'affidavit' = name.
+    if (choice === 'affidavit' || choice === 'affidavit:name' || choice === 'affidavit:ews') {
+      const ews = choice === 'affidavit:ews';
+      ctx.kind = ews ? 'ewsAffidavit' : 'nameAffidavit';
       io.update({ kind: ctx.kind });
-      await io.say(t(L(), 'chosenAffidavit'));
+      await io.say(t(L(), ews ? 'chosenAffidavitEws' : 'chosenAffidavit'));
       return;
     }
     io.update({ current: 'describe' });
