@@ -2,7 +2,7 @@
 
 **Speak your legal problem. Get a document reviewed by an advocate.**
 
-A person speaks their problem in **Hindi, Marathi, English or Telugu** (or a mix, like Hinglish). Arzi sorts it into one of three lanes:
+A person speaks their problem in **Hindi, Marathi, English or Telugu** (or a mix, like Hinglish). 19 more Indian languages are in Beta, so 23 languages in total. Arzi sorts it into one of three lanes:
 
 1. **A notice Arzi can draft:** a **security deposit** a landlord or PG owner has not returned, **money lent** to someone who has not paid it back, or any other **money owed** by a person or an organisation (a college fee refund, unpaid salary, a freelance payment, an advance or booking refund). Arzi asks the follow-up questions by voice, drafts a formal English legal notice, and an advocate reviews it. Once it's approved, Arzi reads it back point by point in the person's own language and records their spoken consent. Also in this lane: an **affidavit**, starting with the **name affidavit** ("one and the same person") for a name written differently on a person's documents (for example the Aadhaar card and a marksheet). Its template has not yet been reviewed by a notary, and the affidavit screen and PDF say so.
 2. **A problem that needs a lawyer** (property, family, a job problem that is not unpaid money, cheque bounce, consumer, a certificate such as EWS, income or caste, anything else): Arzi drafts nothing. It writes a short case summary in the person's language and in English, saves it as a **consultation request** for the advocate, and points to **15100** (NALSA free legal aid).
@@ -12,7 +12,7 @@ The person never has to type. Arzi is a document tool: it does not give legal ad
 
 Review desk for advocates and notaries: /advocate/login, then tap **Use demo account** (live: https://arzi-2p1d.onrender.com/advocate/login). Demo accounts are listed under [Review desk and queue](#review-desk-and-queue).
 
-> Prototype for Scaler x Wispr Flow "India Runs on Voice", Round 2. Theme: public infrastructure and civic services. **Prototype, not legal advice.**
+> Prototype for Scaler x Wispr Flow "India Runs on Voice", Grand Finale, 13 Dec 2026. Theme: public infrastructure and civic services. **Prototype, not legal advice.**
 
 **Demo video (2:46):** https://youtu.be/8Nf_zM0pxQ0
 
@@ -31,6 +31,14 @@ Open **http://localhost:3000** in **Google Chrome** or **Microsoft Edge**. You d
 - Review desk: **http://localhost:3000/advocate/login**, then **Use demo account** (three demo accounts, see below).
 - Sample cases are added on every start, so the queue always has something to review.
 - Data (the SQLite database, consent recordings and PDFs) is kept in the `arzi-data` Docker volume.
+
+**Option 2: private speech with our own engine**
+
+```bash
+docker compose --profile local up
+```
+
+This also starts `indic-asr`, Arzi's own speech-to-text running on your laptop. No AI company receives your voice, and it works offline. The first run downloads the speech models, so it takes longer to start.
 
 ## 2-minute tour for judges
 
@@ -292,7 +300,9 @@ Checked by `server/test/privacy-e2e.test.js`: a full typed interview (English an
 | indic-asr memory | ~0.75 GB per Indian language; ~2.6 GB with 2 models loaded | `docker stats` |
 | English accuracy (Moonshine base) | 2% word errors clean, 13% with noise | Synthetic voices (Sarvam TTS), so optimistic |
 | Page load | Time to interactive 5.4 s → 3.0 s; 738 KB → 294 KB | Lighthouse mobile, median of 3 |
-| Tests | 221 automated tests, all passing (`npm test`) | Unit, API, Chromium end to end |
+| Android 16 on-device speech | No Indian language available for Chrome's on-device recognition, so Arzi falls back to its own engine or typing | `/lab/ondevice` on a real Android 16 phone |
+| Local speech self-test | English, Hindi and Kannada notices drafted end to end by voice; 0 requests to any host other than localhost (English also run fully offline) | Puppeteer with a fake microphone → `docker compose --profile local up` (robotic local TTS clips, so numbers are rough) |
+| Tests | 225 automated tests, all passing (`npm test`) | Unit, API, Chromium end to end |
 
 ## Speed
 
@@ -326,7 +336,7 @@ You need Node.js 22 or newer.
 npm install
 npm run build        # build the React app into client/dist
 npm start            # API + app on http://localhost:3000
-npm test             # 130+ tests: parsers, lanes, deposit + loan interviews, API, advocate, PDF, delete, Sarvam + Groq (fake servers)
+npm test             # 225 tests: parsers, lanes, deposit + loan interviews, API, advocate, PDF, delete, Sarvam + Groq (fake servers)
 npm run test:voice   # voice end to end with a fake microphone and real Sarvam (needs SARVAM_API_KEY + Chrome)
 ```
 
