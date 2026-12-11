@@ -96,3 +96,29 @@ test('sample case: "Try an EWS affidavit sample" works and is auto-approved', as
   assert.equal(status, 201);
   assert.equal(data.kind, 'affidavit_ews');
 });
+
+// PDF layout (2026-12-12): the last declaration, the signature lines, the verification and
+// the notary's seal box are one unbreakable block, so none of them lands alone on a page.
+test('affidavit PDF: closing block (last declaration → signature → verification → seal) kept together', async () => {
+  const { buildAffidavit } = await import('../../shared/src/drafting/family.js');
+  const { affidavitHtml } = await import('../src/pdf/affidavitHtml.js');
+  for (const kind of ['nameAffidavit', 'ewsAffidavit']) {
+    for (const lang of ['en', 'hi']) {
+      const fam = familyFor(kind);
+      const fields = fam.sample[lang].fields;
+      const html = affidavitHtml({
+        id: 'layout-check', kind: fam.docKind, language: lang, documentLanguage: fields.affidavitLanguage.code,
+        version: { no: 1, notice: buildAffidavit(fam, fields), summary: '' },
+      });
+      const a = fam.affidavit[fields.affidavitLanguage.code];
+      const blocks = html.match(/<div class="keep tail">[\s\S]*?<\/div><\/div>\n/g);
+      assert.equal(blocks?.length, 1, `${kind} ${lang}: one closing block`);
+      const block = blocks[0];
+      assert.match(block, /class="decl"/, 'starts with the last declaration');
+      assert.ok(block.includes(a.verificationTitle), 'has the verification');
+      assert.match(block, /class="sign-row"><div class="seal">/, 'seal box beside the last signature');
+      assert.equal((html.match(/class="seal"/g) ?? []).length, 1, 'one seal box');
+      assert.match(html, /\.keep \{ break-inside: avoid/);
+    }
+  }
+});

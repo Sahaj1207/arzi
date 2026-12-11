@@ -59,8 +59,10 @@ export default function Home({ lang, setLang, config }) {
 
   // Real interview. The AI helpers check the consent choice themselves: without
   // it they do nothing and the session stays on browser speech and demo drafting.
-  // choice: 'notice' | 'affidavit' | null (picked on the home screen; null = guess from the words).
+  // choice: 'notice' | 'affidavit:name' | 'affidavit:ews' | null (picked on the home screen; null = guess from the words).
   const [choice, setChoice] = useState(null);
+  // "Draft an affidavit" opens two options: name correction or EWS income declaration.
+  const [affOpen, setAffOpen] = useState(false);
   const startInterview = (picked = choice) => {
     setSample(false);
     setConsult(null);
@@ -213,13 +215,37 @@ export default function Home({ lang, setLang, config }) {
               ['notice', 'choiceNotice', 'choiceNoticeSub'],
               ['affidavit', 'choiceAffidavit', 'choiceAffidavitSub'],
             ].map(([id, title, sub]) => (
-              <button key={id} type="button" className="doc-choice-row" onClick={() => onMicTap(id)}>
-                <span className="doc-choice-text">
-                  <span className="doc-choice-title">{t(lang, title)}</span>
-                  <span className="doc-choice-sub">{t(lang, sub)}</span>
-                </span>
-                <span className="doc-choice-chevron" aria-hidden="true">›</span>
-              </button>
+              <div key={id} className="doc-choice-item">
+                <button
+                  type="button"
+                  className="doc-choice-row"
+                  data-choice={id}
+                  aria-expanded={id === 'affidavit' ? affOpen : undefined}
+                  onClick={() => (id === 'affidavit' ? setAffOpen((o) => !o) : onMicTap(id))}
+                >
+                  <span className="doc-choice-text">
+                    <span className="doc-choice-title">{t(lang, title)}</span>
+                    <span className="doc-choice-sub">{t(lang, sub)}</span>
+                  </span>
+                  <span className={`doc-choice-chevron${id === 'affidavit' && affOpen ? ' open' : ''}`} aria-hidden="true">›</span>
+                </button>
+                {id === 'affidavit' && affOpen && (
+                  <div className="doc-choice-sub-options" role="group" aria-label={t(lang, 'choiceAffWhich')}>
+                    {[
+                      ['affidavit:name', 'choiceAffName', 'choiceAffNameSub'],
+                      ['affidavit:ews', 'choiceAffEws', 'choiceAffEwsSub'],
+                    ].map(([sid, st, ss]) => (
+                      <button key={sid} type="button" className="doc-choice-row doc-choice-option" data-choice={sid} onClick={() => onMicTap(sid)}>
+                        <span className="doc-choice-text">
+                          <span className="doc-choice-title">{t(lang, st)}</span>
+                          <span className="doc-choice-sub">{t(lang, ss)}</span>
+                        </span>
+                        <span className="doc-choice-chevron" aria-hidden="true">›</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
             <button type="button" className="doc-choice-row doc-choice-unsure" onClick={() => onMicTap(null)}>
               <span className="doc-choice-title">{t(lang, 'choiceUnsure')}</span>

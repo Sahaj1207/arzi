@@ -3,7 +3,7 @@
 // only when the keywords find nothing). Plus the same in Hindi, Marathi, Telugu.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { detectIntent, familyFor } from '@arzi/shared';
+import { detectIntent, familyFor, t } from '@arzi/shared';
 import { runInterview } from '../src/conversation/interview.js';
 
 const today = new Date(2026, 10, 29);
@@ -184,4 +184,23 @@ test('yes/no questions carry Yes / No buttons (summaries also Change); only name
   assert.ok(confirms.length > 0 && confirms.every((s) => s.buttons?.join() === 'yes,no'));
   assert.ok(!confirms.some((s) => /Saraswati Nagar|refund of my fee|bank/.test(s.prompt)), 'addresses / reasons / payment wait for the summary');
   assert.deepEqual(seen.find((s) => /Is everything correct/.test(s.prompt)).buttons, ['yes', 'no', 'change']);
+});
+
+// "Draft an affidavit" → "Name correction" or "EWS income declaration" (2026-12-12).
+test('home affidavit choice: name correction or EWS income declaration, each straight to its questions', async () => {
+  const name = fakeIo(familyFor('nameAffidavit').script.en.slice(2));
+  const r1 = await runInterview(name, { today, choice: 'affidavit:name' });
+  assert.equal(r1.kind, 'nameAffidavit');
+  assert.equal(r1.outcome, 'ready');
+  const ews = fakeIo(familyFor('ewsAffidavit').script.en.slice(2));
+  const r2 = await runInterview(ews, { today, choice: 'affidavit:ews' });
+  assert.equal(r2.kind, 'ewsAffidavit');
+  assert.equal(r2.outcome, 'ready');
+  assert.ok(ews.said.some((x) => /EWS income and assets affidavit/.test(x)));
+  assert.equal(r2.fields.familyIncome.amount, 360000);
+  // The two options in 5 languages; others English.
+  for (const l of ['hi', 'mr', 'te', 'kn']) {
+    for (const k of ['choiceAffName', 'choiceAffEws', 'choiceAffWhich', 'chosenAffidavitEws']) assert.notEqual(t(l, k), t('en', k), `${l}.${k}`);
+  }
+  assert.equal(t('ta', 'choiceAffEws'), 'EWS income declaration');
 });

@@ -91,3 +91,42 @@ test('footer opens the card; the consultation screen shows it', { skip }, async 
     server.close();
   }
 });
+
+// Home "Draft an affidavit (for notary)" asks which one (2026-12-12).
+test('home: "Draft an affidavit" offers Name correction / EWS income declaration; EWS starts the EWS questions', { skip }, async () => {
+  const { familyFor } = await import('@arzi/shared');
+  const { createApp } = await import('../src/app.js');
+  const server = createApp().listen(0, '127.0.0.1');
+  await new Promise((r) => server.once('listening', r));
+  const base = `http://localhost:${server.address().port}`;
+  const browser = await puppeteer.launch({ executablePath: chromium, headless: true, args: ['--no-sandbox'] });
+  try {
+    for (const lang of ['en', 'hi']) {
+      const page = await browser.newPage();
+      await page.setViewport({ width: 375, height: 812 });
+      await page.evaluateOnNewDocument(() => {
+        const synth = window.speechSynthesis;
+        if (synth) synth.speak = (u) => setTimeout(() => { u.onstart?.(new Event('start')); u.onend?.(new Event('end')); }, 5);
+      });
+      await page.goto(base, { waitUntil: 'networkidle0' });
+      await page.evaluate((l) => {
+        localStorage.setItem('arzi.language', l);
+        localStorage.setItem('arzi.walkthroughSeen', '1');
+        localStorage.setItem('arzi.aiChoice', 'no');
+      }, lang);
+      await page.reload({ waitUntil: 'networkidle0' });
+      assert.equal(await page.$('[data-choice="affidavit:ews"]'), null, 'options hidden until the tap');
+      await (await page.waitForSelector('[data-choice="affidavit"]')).click();
+      const options = await page.$$eval('.doc-choice-sub-options [data-choice]', (b) => b.map((x) => x.textContent));
+      assert.equal(options.length, 2);
+      assert.ok(options[0].includes(t(lang, 'choiceAffName')) && options[1].includes(t(lang, 'choiceAffEws')), lang);
+      await (await page.waitForSelector('[data-choice="affidavit:ews"]')).click();
+      const want = familyFor('ewsAffidavit').fields.find((f) => f.id === 'fullName').question[lang];
+      await page.waitForFunction((q) => document.body.innerText.includes(q), { timeout: 20_000 }, want);
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
