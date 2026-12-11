@@ -1,9 +1,10 @@
-// Home: tagline (with English subtitle), language picker, one big mic button,
+// Home: tagline (at most 3 lines in every script), language picker, one big mic button,
 // "How it works", trust cues, and the sample case for visitors without a mic.
 // After the tap, the whole interview runs here (InterviewView), then the
 // result is saved and the citizen is taken to the document's status page.
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import FitHeadline from '../components/FitHeadline.jsx';
 import { LANGUAGES, t, familyFor, FAMILIES, isBeta, getLanguage, interviewLanguage } from '@arzi/shared';
 import { api } from '../lib/api.js';
 import { getUserId } from '../lib/userId.js';
@@ -176,14 +177,7 @@ export default function Home({ lang, setLang, config }) {
       <main className="home">
         <section className="hero">
           <div className="hero-copy">
-            <h1 className="tagline">
-              {t(lang, 'tagline')}
-            </h1>
-            {t(lang, 'tagline') !== t('en', 'tagline') && (
-              <p className="tagline-en" lang="en">
-                {t('en', 'tagline')}
-              </p>
-            )}
+            <FitHeadline text={t(lang, 'tagline')} lang={lang} dir={getLanguage(lang).dir} />
             {/* Language names stay in their own script, even under browser page-translation. */}
             <div
               className={`lang-switch count-${segment.length}`}
