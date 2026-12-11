@@ -103,11 +103,17 @@ test(`default mode (${run.lang}): a whole interview talks only to Arzi itself`, 
     }, run.lang);
     await page.reload({ waitUntil: 'networkidle0' });
 
-    // "Draft a legal notice" → the one-time speech choice → "Private".
+    // No Arzi speech service here (like the live link): the first visit asks once in
+    // "Before you start" (2026-12-11). "Use without AI" → typing, nothing sent anywhere.
+    const decline = await page.waitForSelector('.sheet-consent [data-consent="decline"]', { timeout: 15_000 });
+    assert.match(await page.$eval('.sheet-consent', (s) => s.textContent), /Google|Sarvam|Groq/, 'the sheet names the outside services');
+    await decline.click();
+    await page.waitForSelector('.sheet-consent', { hidden: true, timeout: 5_000 });
+
+    // "Draft a legal notice" → no second "type vs voice" sheet, straight into typing.
     await page.click('.doc-choice-row');
-    const privateBtn = await page.waitForSelector('[data-choice="private"], .speech-choice-private', { timeout: 15_000 }).catch(() => null);
-    if (privateBtn) await privateBtn.click();
-    else await page.$('.sheet-mic .btn-primary').then((b) => b?.click()); // mic note, when shown
+    assert.equal(await page.waitForSelector('[data-choice="private"]', { timeout: 3_000 }).then(() => true).catch(() => false), false, 'no separate speech-choice sheet');
+    await page.$('.sheet-mic .btn-primary').then((b) => b?.click()); // mic note, when shown
 
     // Answer every question by typing until the preview page opens.
     for (let i = 0; i < 40 && !page.url().includes('/draft/'); i++) {

@@ -69,7 +69,7 @@ Added on 28 Nov 2026 for the money-lent notice, the consultation summary, the he
 | N53 | `deleteFailed` | Could not delete. Check your internet and try again. | తొలగించలేకపోయాను. ఇంటర్నెట్ చూసి మళ్ళీ ప్రయత్నించండి. | |
 | N54 | `consentSheetTitle` | Before you start | మొదలుపెట్టే ముందు | |
 | N55 | `consentSheetBody` | Arzi can use AI speech services ({providers}) to understand you better. Your voice and the details you give are processed by them only to create your document. | మిమ్మల్ని బాగా అర్థం చేసుకోవడానికి అర్జీ AI స్పీచ్ సేవలను ({providers}) ఉపయోగించగలదు. మీ గొంతు, వివరాలను అవి మీ పత్రం తయారు చేయడానికి మాత్రమే ప్రాసెస్ చేస్తాయి. | |
-| N56 | `consentSheetNo` | Without AI, Arzi uses your browser’s free speech recognition and simple drafting. | AI లేకుండా, అర్జీ మీ బ్రౌజర్ ఉచిత వాయిస్ గుర్తింపు, సాధారణ డ్రాఫ్ట్‌ను వాడుతుంది. | |
+| N56 | `consentSheetNo` | Without AI, you type your answers, or speak if your phone can recognise speech by itself. Nothing is sent to an AI service. | AI లేకుండా, మీరు మీ సమాధానాలు టైప్ చేస్తారు, లేదా మీ ఫోన్ స్వయంగా మాటను గుర్తించగలిగితే మాట్లాడవచ్చు. ఏ AI సేవకూ ఏమీ పంపబడదు. | |
 | N57 | `consentSheetDpdp` | Your data is handled in line with India’s Digital Personal Data Protection Act, 2023. You can change this any time under “Privacy & AI”. | మీ డేటాను భారత డిజిటల్ వ్యక్తిగత డేటా రక్షణ చట్టం, 2023కి అనుగుణంగా నిర్వహిస్తాము. దీన్ని ఎప్పుడైనా “గోప్యత & AI”లో మార్చవచ్చు. | |
 | N58 | `consentAccept` | Accept & continue | అంగీకరించి కొనసాగండి | |
 | N59 | `consentDecline` | Use without AI | AI లేకుండా వాడండి | |

@@ -54,7 +54,8 @@ export function Walkthrough({ lang, onDone }) {
 export const joinNames = (names, and) =>
   names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} ${and} ${names.at(-1)}`;
 
-// "Privacy & AI": the "Better accuracy" switch. Off by default: speech stays on the
+// With Arzi's own speech service (docker compose --profile local): "Privacy & AI" is
+// the "Better accuracy" switch. Off by default: speech stays on the
 // phone (or is processed by Arzi and not stored) and nothing goes to Sarvam, Groq or
 // Google. Turning it on names every outside service that will hear the person.
 export function ConsentSheet({ lang, providers, current, onChoose, onClose }) {
@@ -83,6 +84,33 @@ export function ConsentSheet({ lang, providers, current, onChoose, onClose }) {
           ))}
         <button type="button" className="btn btn-link" data-autofocus={on ? undefined : ''} onClick={onClose}>
           {t(lang, 'back')}
+        </button>
+      </div>
+    </Sheet>
+  );
+}
+
+// No Arzi speech service (e.g. the live link): the one-time "Before you start" sheet
+// on the first visit, naming the outside services. "Accept & continue" = Sarvam → Groq →
+// browser speech; "Use without AI" = typing, or Chrome on-device speech where it has
+// the language. Opened again from "Privacy & AI" (then it can be closed).
+export function BeforeYouStart({ lang, providers, current, required, onChoose, onClose }) {
+  return (
+    <Sheet labelledBy="consent-title" onClose={required ? undefined : onClose} className="sheet-consent">
+      <h2 id="consent-title" className="sheet-title">
+        {t(lang, 'consentSheetTitle')}
+      </h2>
+      <p className="sheet-body">{t(lang, 'consentSheetBody', { providers: joinNames(providers, t(lang, 'and')) })}</p>
+      <p className="sheet-note">{t(lang, 'consentSheetNo')}</p>
+      <p className="sheet-note">{t(lang, 'consentSheetDpdp')}</p>
+      <div className="sheet-actions">
+        <button type="button" className="btn btn-primary btn-big" data-consent="accept" data-autofocus={current !== 'no' ? '' : undefined} onClick={() => onChoose(true)}>
+          {t(lang, 'consentAccept')}
+          {current === 'yes' && ' ✓'}
+        </button>
+        <button type="button" className="btn btn-big" data-consent="decline" data-autofocus={current === 'no' ? '' : undefined} onClick={() => onChoose(false)}>
+          {t(lang, 'consentDecline')}
+          {current === 'no' && ' ✓'}
         </button>
       </div>
     </Sheet>

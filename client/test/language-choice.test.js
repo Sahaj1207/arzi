@@ -49,3 +49,15 @@ test('the Gate 2 strings exist in the four full languages', () => {
     for (const k of ['langPickTitle', 'langPickFull', 'langPickBeta', 'langPickSearch', 'langPickSuggested', 'changeLanguage'])
       assert.ok(t(l.code, k) && t(l.code, k) !== k, `${l.code}.${k}`);
 });
+
+// 2026-12-11: without Arzi's own speech service (the live link) the first visit asks
+// once, in the original "Before you start" sheet; with it, nothing is asked.
+test('"Before you start" only when Arzi has no speech service of its own', async () => {
+  const { needsConsentSheet } = await import('../src/lib/onboarding.js');
+  const services = ['Sarvam AI', 'Groq', 'Google speech'];
+  assert.equal(needsConsentSheet({ localLanguages: [], services, choice: null }), true); // live link, first visit
+  assert.equal(needsConsentSheet({ localLanguages: [], services, choice: 'no' }), false); // already chose
+  assert.equal(needsConsentSheet({ localLanguages: [], services, choice: 'yes' }), false);
+  assert.equal(needsConsentSheet({ localLanguages: ['en', 'hi'], services, choice: null }), false); // --profile local
+  assert.equal(needsConsentSheet({ localLanguages: [], services: [], choice: null }), false); // nothing to name
+});

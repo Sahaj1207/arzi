@@ -1,12 +1,14 @@
 // The speech-to-text provider for this session: one "auto" provider that the rest of
 // the app talks to. Which engine it uses (decided per language by prepareSpeech()):
 //
-//   "Better accuracy" OFF (default) — nothing goes to an outside company:
+//   No consent (default; "Use without AI" / "Better accuracy" off) — nothing goes to an
+//   outside company:
 //     1. Chrome on-device recognition (processLocally), where the phone has the language
 //     2. Arzi's own speech service (indic-asr, `docker compose --profile local up`):
 //        audio processed in memory on our server, never stored
-//     3. none → typing (after the one-time choice "Private" vs "Voice with …")
-//   "Better accuracy" ON (the citizen switched it on):
+//     3. none → typing
+//   Consent ("Accept & continue" in "Before you start" when Arzi's speech service is
+//   not running, e.g. the live link; or "Better accuracy" on):
 //     Sarvam → Groq (on the server), else Chrome's normal speech (Google).
 //     If those fail, the private order above is used.
 //

@@ -242,18 +242,32 @@ What a real launch would still need:
 
 ## What goes where
 
-By default ("Better accuracy" off) nothing leaves the phone and Arzi's own server.
+Arzi behaves differently depending on whether its own speech service (`indic-asr`) is running.
 
-| What | Default (Better accuracy off) | Better accuracy on (only after you turn it on) |
+**Live link (Render, no `indic-asr`).** On the first visit, after the language and the walkthrough, the "Before you start" sheet names the outside services (Sarvam AI, Groq, Google speech) with the DPDP Act line, and asks once: **Accept & continue** or **Use without AI**. Changed any time under "Privacy & AI".
+
+| What | Accept & continue | Use without AI |
 |---|---|---|
-| Your voice | Chrome's on-device speech on the phone, else Arzi's own speech server (`indic-asr`, audio in memory, not stored), else you type | Sarvam AI → Groq → Chrome's cloud speech (Google). If Sarvam has no credits (or `SARVAM_OFF=1`), it is set aside for an hour and Groq is used alone |
-| Arzi's voice (read-back) | Voices that run on the phone only; else the points are highlighted on screen | Also Sarvam text-to-speech and Chrome's Google voices |
-| Your answers while you talk | On the phone (IndexedDB) until you tap "Send for review" on "What the advocate will see" | Same; names may be sent to Sarvam to write them in English letters |
-| After "Send for review" | Arzi's server (SQLite): details, story, notice, summary | Same |
-| Advocate / notary | Sees the case only after claiming it from the queue; every action is in the audit trail | Same |
-| Consent recording | Arzi's server, with your document; "Delete my documents" erases it | Same |
+| Your voice | Sarvam AI → Groq → Chrome's speech (Google). If Sarvam has no credits (or `SARVAM_OFF=1`), it is set aside for an hour and Groq is used alone | You type, or Chrome's on-device speech where the phone has the language. Nothing goes to an AI company |
+| Arzi's voice (read-back) | Also Sarvam text-to-speech and Chrome's Google voices | Voices that run on the phone only; else the points are highlighted on screen |
 
-The chip on the interview screen always says where the voice is going right now: "Voice stays on this phone", "Processed by Arzi, not stored", or "Sent to Sarvam AI / Groq (you turned this on)".
+**Laptop with local speech (`docker compose --profile local up`).** No question on the first visit: speech is private by default, and "Privacy & AI" is the **Better accuracy** switch (off by default).
+
+| What | Default (Better accuracy off) | Better accuracy on |
+|---|---|---|
+| Your voice | Chrome's on-device speech on the phone, else Arzi's own speech server (`indic-asr`, audio in memory, not stored), else you type | Sarvam AI → Groq → Chrome's speech (Google) |
+| Arzi's voice (read-back) | Voices that run on the phone only; else highlighted on screen | Also Sarvam and Google voices |
+
+**Both:**
+
+| What | Where |
+|---|---|
+| Your answers while you talk | On the phone (IndexedDB) until you tap "Send for review" on "What the advocate will see" (with consent, names may be sent to Sarvam to write them in English letters) |
+| After "Send for review" | Arzi's server (SQLite): details, story, notice, summary |
+| Advocate / notary | Sees the case only after claiming it from the queue; every action is in the audit trail |
+| Consent recording | Arzi's server, with your document; "Delete my documents" erases it |
+
+The chip on the interview screen always says where the voice is going right now: "Voice stays on this phone", "Processed by Arzi, not stored", "You type. Nothing leaves this phone.", or "Sent to Sarvam AI / Groq (you turned this on)".
 
 Checked by `server/test/privacy-e2e.test.js`: a full typed interview (English and Kannada) in a real Chromium fails on any request to another host, and a fake Sarvam/Groq must get 0 calls.
 

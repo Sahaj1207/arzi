@@ -92,7 +92,10 @@ export default function Home({ lang, setLang, config }) {
   const onMicTap = async (picked = null) => {
     setChoice(picked);
     const engine = await prepareSpeech(interviewLanguage(lang));
-    if (engine === 'keyboard' && getSpeechChoice() === null) return setSpeechAsk(true);
+    // Only with Arzi's speech service running (a language it lacks); without it the
+    // "Before you start" sheet already asked, and "Use without AI" means typing.
+    const localSpeech = (config?.localSpeech?.languages?.length ?? 0) > 0;
+    if (engine === 'keyboard' && localSpeech && getSpeechChoice() === null) return setSpeechAsk(true);
     return afterEngine(engine, picked);
   };
   const choosePrivate = () => {
