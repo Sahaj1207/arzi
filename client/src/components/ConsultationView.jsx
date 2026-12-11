@@ -2,6 +2,7 @@
 // summary (citizen's language, and English for the advocate), what happens next,
 // the documents to bring, and the free legal aid helpline 15100.
 import { t } from '@arzi/shared';
+import LegalAidCard from './LegalAidCard.jsx';
 import Helplines from './Helplines.jsx';
 
 function Section({ title, items, lang }) {
@@ -71,6 +72,7 @@ export default function ConsultationView({ lang, category = 'other', status, sum
           <li>{t(lang, 'consultNext3')}</li>
         </ol>
       </div>
+      <LegalAidCard lang={lang} />
       <Helplines lang={lang} first="15100" only={['15100']} title={false} />
     </section>
   );
