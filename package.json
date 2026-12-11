@@ -19,7 +19,8 @@
     "review:telugu": "node scripts/telugu-review.mjs && node scripts/telugu-review-short.mjs",
     "review:telugu-short": "node scripts/telugu-review-short.mjs",
     "review:kannada": "node scripts/kannada-review.mjs",
-    "translate:beta": "node scripts/translate-beta.mjs"
+    "translate:beta": "node scripts/translate-beta.mjs",
+    "check:headline": "node scripts/headline-check.mjs"
   },
   "engines": {
     "node": ">=22"
