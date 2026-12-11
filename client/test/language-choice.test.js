@@ -61,3 +61,18 @@ test('"Before you start" only when Arzi has no speech service of its own', async
   assert.equal(needsConsentSheet({ localLanguages: ['en', 'hi'], services, choice: null }), false); // --profile local
   assert.equal(needsConsentSheet({ localLanguages: [], services: [], choice: null }), false); // nothing to name
 });
+
+// Polish (2026-12-11): every language has the short headline, the two-line sheet with
+// {providers}, "Type instead" and one-word step labels.
+test('polish strings in all 23 languages', async () => {
+  const { POLISH } = await import('../../shared/src/i18n-polish.js');
+  for (const { code } of ALL_LANGUAGES) {
+    const p = POLISH[code];
+    assert.ok(p, `${code} has polish strings`);
+    assert.match(t(code, 'consentSheetBody'), /\{providers\}/, `${code} keeps {providers}`);
+    assert.equal(t(code, 'tagline'), p.tagline);
+    for (const k of ['step_drafted', 'step_reviewed', 'step_agreed', 'step_ready', 'step_autoApproved', 'step_reviewed_notary', 'step_ready_print']) assert.ok(t(code, k).length <= 16, `${code} ${k} is short`);
+  }
+  assert.equal(t('en', 'greeting'), 'What happened? Tell me in your own words.');
+  assert.equal(t('kn', 'greetingNotice'), t('kn', 'greeting'));
+});

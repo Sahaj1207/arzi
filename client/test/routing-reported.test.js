@@ -144,7 +144,7 @@ test('home choice "Draft a legal notice": unclear words become money owed, depos
   const io = fakeIo(['they are not giving my money back', 'yes', ...familyFor('owed').script.en.slice(2)]);
   const r = await runInterview(io, { today, choice: 'notice' });
   assert.equal(r.kind, 'owed');
-  assert.ok(/legal notice/.test(io.asked[0]));
+  assert.equal(io.asked[0], 'What happened? Tell me in your own words.'); // short first question (2026-12-11)
   const d = await runInterview(fakeIo(['landlord kept my deposit', 'no']), { today, choice: 'notice' });
   assert.notEqual(d.kind, 'owed');
 });
