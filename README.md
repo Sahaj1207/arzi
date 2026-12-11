@@ -34,7 +34,7 @@ Open **http://localhost:3000** in **Google Chrome** or **Microsoft Edge**. You d
 
 ## 2-minute tour for judges
 
-The first visit shows a 3-step walkthrough (**Skip** works), then, if AI keys are set, a one-time **Before you start** sheet: **Accept & continue** or **Use without AI**. Both can be opened again from the footer (**How it works**, **Privacy & AI**).
+The first visit shows a 3-step walkthrough (**Skip** works), then, when Arzi's own speech service is not running (e.g. the live link), a one-time **Before you start** sheet: **Accept & continue** or **Type instead**. Both can be opened again from the footer (**How it works**, **Privacy & AI**).
 
 With a microphone, first pick what to make: **Draft a legal notice** (deposit, money lent, fees or refund, other money owed), **Draft an affidavit (for notary)** (the name affidavit), or **Not sure? Just speak** (Arzi works it out from your words). Every yes/no question has big **Yes** / **No** buttons beside the mic (tap or speak). Names, amounts and dates are confirmed at once; the rest in one final summary. Every amount is read back in figures and words ("3,00,000, three lakh rupees"); large amounts are checked twice.
 
@@ -135,7 +135,7 @@ With a Sarvam key:
 | Consultation summary | The citizen's own words, dates and amounts found by the parsers, and a fixed list of documents to bring | The LLM writes the facts, dates, amounts and people in both languages; the documents list stays the fixed one |
 | Notice | Legal template | The same template, plus a numbered "I further state that…" paragraph with the extra facts from the story, and a matching point in the summary. Names and addresses spoken in Devanagari or Telugu script are transliterated into English letters for the English notice; the summary keeps the original script. |
 
-- **Consent first:** with any key set, the first visit shows a **Before you start** sheet (a bottom sheet on phones, a dialog on computers) naming the services, with **Accept & continue** or **Use without AI**. The choice is remembered on the device and can be changed any time under **Privacy & AI** in the footer. Without AI, nothing is sent to an AI service: speech stays in the browser and drafting stays in demo mode. The spoken "I understood and I agree" at the end of the read-back is still recorded.
+- **Consent first:** with any key set, the first visit shows a **Before you start** sheet (a bottom sheet on phones, a dialog on computers) naming the services in two short lines, with **Accept & continue** or **Type instead**. The choice is remembered on the device and can be changed any time under **Privacy & AI** in the footer (which also carries the DPDP Act line). Without AI, nothing is sent to an AI service: you type (or use the phone's own speech) and drafting stays in demo mode. The spoken "I understood and I agree" at the end of the read-back is still recorded.
 - **Never stuck:** when every service has failed, the session goes back to browser speech. The footer line shows the order (for example "Sarvam → Groq → browser") and which one is in use, including "Groq (backup; Sarvam unavailable)".
 - With only a Groq key, Groq does speech-to-text while the voice and drafting stay in demo mode.
 - **Keys stay on the server.** The browser only learns *which* services are on, never the key. Paid calls are capped per anonymous user and per IP per day (`PAID_CALLS_PER_USER_PER_DAY`, `PAID_CALLS_PER_IP_PER_DAY`), so a public link can't use up all the credits.
@@ -244,9 +244,9 @@ What a real launch would still need:
 
 Arzi behaves differently depending on whether its own speech service (`indic-asr`) is running.
 
-**Live link (Render, no `indic-asr`).** On the first visit, after the language and the walkthrough, the "Before you start" sheet names the outside services (Sarvam AI, Groq, Google speech) with the DPDP Act line, and asks once: **Accept & continue** or **Use without AI**. Changed any time under "Privacy & AI".
+**Live link (Render, no `indic-asr`).** On the first visit, after the language and the walkthrough, the "Before you start" sheet names the outside services (Sarvam AI, Groq, Google speech) in two short lines and asks once: **Accept & continue** or **Type instead**. Changed any time under "Privacy & AI", which also shows the DPDP Act line.
 
-| What | Accept & continue | Use without AI |
+| What | Accept & continue | Type instead |
 |---|---|---|
 | Your voice | Sarvam AI → Groq → Chrome's speech (Google). If Sarvam has no credits (or `SARVAM_OFF=1`), it is set aside for an hour and Groq is used alone | You type, or Chrome's on-device speech where the phone has the language. Nothing goes to an AI company |
 | Arzi's voice (read-back) | Also Sarvam text-to-speech and Chrome's Google voices | Voices that run on the phone only; else the points are highlighted on screen |

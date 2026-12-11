@@ -12,8 +12,8 @@ Please check:
 
 | Where | English | Kannada | Correction |
 |---|---|---|---|
-| greeting | Namaste, I am Arzi. I help you make a legal notice by speaking. Please tell me your problem in your own words. | ನಮಸ್ಕಾರ, ನಾನು ಅರ್ಜಿ. ಮಾತನಾಡುವ ಮೂಲಕ ಲೀಗಲ್ ನೋಟಿಸ್ ಮಾಡಲು ನಾನು ಸಹಾಯ ಮಾಡುತ್ತೇನೆ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸಮಸ್ಯೆಯನ್ನು ನಿಮ್ಮದೇ ಮಾತುಗಳಲ್ಲಿ ಹೇಳಿ. | |
-| greetingNotice | Let us make your legal notice. Tell me in your own words who owes you money and why: a deposit, money you lent, a fee or refund, or anything else. Tap the mic when you are done. | ನಿಮ್ಮ ಲೀಗಲ್ ನೋಟಿಸ್ ಮಾಡೋಣ. ಯಾರು ನಿಮಗೆ ಹಣ ಕೊಡಬೇಕು ಮತ್ತು ಏಕೆ ಎಂದು ನಿಮ್ಮದೇ ಮಾತುಗಳಲ್ಲಿ ಹೇಳಿ: ಡೆಪಾಸಿಟ್, ನೀವು ಸಾಲ ಕೊಟ್ಟ ಹಣ, ಶುಲ್ಕ ಅಥವಾ ಮರುಪಾವತಿ, ಅಥವಾ ಬೇರೆ ಏನಾದರೂ. ಮುಗಿದ ಮೇಲೆ ಮೈಕ್ ಒತ್ತಿ. | |
+| greeting | What happened? Tell me in your own words. | ನಮಸ್ಕಾರ, ನಾನು ಅರ್ಜಿ. ಮಾತನಾಡುವ ಮೂಲಕ ಲೀಗಲ್ ನೋಟಿಸ್ ಮಾಡಲು ನಾನು ಸಹಾಯ ಮಾಡುತ್ತೇನೆ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸಮಸ್ಯೆಯನ್ನು ನಿಮ್ಮದೇ ಮಾತುಗಳಲ್ಲಿ ಹೇಳಿ. | |
+| greetingNotice | What happened? Tell me in your own words. | ನಿಮ್ಮ ಲೀಗಲ್ ನೋಟಿಸ್ ಮಾಡೋಣ. ಯಾರು ನಿಮಗೆ ಹಣ ಕೊಡಬೇಕು ಮತ್ತು ಏಕೆ ಎಂದು ನಿಮ್ಮದೇ ಮಾತುಗಳಲ್ಲಿ ಹೇಳಿ: ಡೆಪಾಸಿಟ್, ನೀವು ಸಾಲ ಕೊಟ್ಟ ಹಣ, ಶುಲ್ಕ ಅಥವಾ ಮರುಪಾವತಿ, ಅಥವಾ ಬೇರೆ ಏನಾದರೂ. ಮುಗಿದ ಮೇಲೆ ಮೈಕ್ ಒತ್ತಿ. | |
 | listening | Listening… speak now | ಮೈಕ್ ಆನ್ ಆಗಿದೆ… ಈಗ ಮಾತನಾಡಿ | |
 | confirmDeposit | Your landlord has not returned your deposit. I will make a legal notice. Is that right? Say yes or no. | ನಿಮ್ಮ ಮನೆ ಮಾಲೀಕರು ನಿಮ್ಮ ಡೆಪಾಸಿಟ್ ಹಿಂದಿರುಗಿಸಿಲ್ಲ. ಇದಕ್ಕಾಗಿ ಒಂದು ಲೀಗಲ್ ನೋಟಿಸ್ ಮಾಡಲಾಗುವುದು. ಇದು ಸರಿಯೇ? ಹೌದು ಅಥವಾ ಇಲ್ಲ ಎಂದು ಹೇಳಿ. | |
 | confirmHeard | I heard: {value}. Is that right? Say yes or no. | ನನಗೆ ಕೇಳಿಸಿದ್ದು: {value}. ಇದು ಸರಿಯೇ? ಹೌದು ಅಥವಾ ಇಲ್ಲ ಎಂದು ಹೇಳಿ. | |
@@ -69,7 +69,7 @@ Please check:
 
 | Where | English | Kannada | Correction |
 |---|---|---|---|
-| tagline | Speak your problem. Get a notice reviewed by an advocate. | ನಿಮ್ಮ ಸಮಸ್ಯೆಯನ್ನು ಹೇಳಿ. ವಕೀಲರು ಪರಿಶೀಲಿಸಿದ ನೋಟಿಸ್ ಪಡೆಯಿರಿ. | |
+| tagline | Speak your problem. An advocate checks your notice. | ನಿಮ್ಮ ಸಮಸ್ಯೆಯನ್ನು ಹೇಳಿ. ವಕೀಲರು ಪರಿಶೀಲಿಸಿದ ನೋಟಿಸ್ ಪಡೆಯಿರಿ. | |
 | chooseLanguage | Choose your language | ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆರಿಸಿ | |
 | tapToSpeak | Tap to speak | ಮಾತನಾಡಲು ಒತ್ತಿ | |
 | notLegalAdvice | Prototype — not legal advice | ಮಾದರಿ ಆವೃತ್ತಿ — ಕಾನೂನು ಸಲಹೆ ಅಲ್ಲ | |
@@ -229,11 +229,11 @@ Please check:
 | deleted | Your documents have been deleted from Arzi. | ನಿಮ್ಮ ದಾಖಲೆಗಳನ್ನು ಅರ್ಜಿಯಿಂದ ಅಳಿಸಲಾಗಿದೆ. | |
 | deleteFailed | Could not delete. Check your internet and try again. | ಅಳಿಸಲು ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. | |
 | consentSheetTitle | Before you start | ನೀವು ಪ್ರಾರಂಭಿಸುವ ಮೊದಲು | |
-| consentSheetBody | Arzi can use AI speech services ({providers}) to understand you better. Your voice and the details you give are processed by them only to create your document. | ನಿಮ್ಮನ್ನು ಚೆನ್ನಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಅರ್ಝಿ AI ಭಾಷಣ ಸೇವೆಗಳನ್ನು ({providers}) ಬಳಸಬಹುದು. ನಿಮ್ಮ ಧ್ವನಿ ಮತ್ತು ನೀವು ನೀಡುವ ವಿವರಗಳನ್ನು ನಿಮ್ಮ ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ರಚಿಸಲು ಮಾತ್ರ ಅವಳು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸುತ್ತಾಳೆ. | |
+| consentSheetBody | To understand your voice, Arzi can send it to an AI service ({providers}). Your story and documents stay on your phone until you send them for review. | ನಿಮ್ಮನ್ನು ಚೆನ್ನಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಅರ್ಝಿ AI ಭಾಷಣ ಸೇವೆಗಳನ್ನು ({providers}) ಬಳಸಬಹುದು. ನಿಮ್ಮ ಧ್ವನಿ ಮತ್ತು ನೀವು ನೀಡುವ ವಿವರಗಳನ್ನು ನಿಮ್ಮ ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ರಚಿಸಲು ಮಾತ್ರ ಅವಳು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸುತ್ತಾಳೆ. | |
 | consentSheetNo | Without AI, you type your answers, or speak if your phone can recognise speech by itself. Nothing is sent to an AI service. | AI ಇಲ್ಲದೆ, ನೀವು ನಿಮ್ಮ ಉತ್ತರಗಳನ್ನು ಟೈಪ್ ಮಾಡುತ್ತೀರಿ, ಅಥವಾ ನಿಮ್ಮ ಫೋನ್ ತಾನೇ ಮಾತನ್ನು ಗುರುತಿಸಬಲ್ಲದಾದರೆ ಮಾತನಾಡಬಹುದು. ಯಾವುದೇ AI ಸೇವೆಗೆ ಏನನ್ನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ. | |
 | consentSheetDpdp | Your data is handled in line with India’s Digital Personal Data Protection Act, 2023. You can change this any time under “Privacy & AI”. | ನಿಮ್ಮ ಡೇಟಾವನ್ನು ಭಾರತದ ಡಿಜಿಟಲ್ ವೈಯಕ್ತಿಕ ಡೇಟಾ ಸಂರಕ್ಷಣಾ ಕಾಯಿದೆ, 2023 ರ ಪ್ರಕಾರ ನಿರ್ವಹಿಸಲಾಗುತ್ತದೆ. ನೀವು ಇದನ್ನು ಯಾವುದೇ ಸಮಯದಲ್ಲಿ "ಗೌಪ್ಯತೆ ಮತ್ತು AI" ಅಡಿಯಲ್ಲಿ ಬದಲಾಯಿಸಬಹುದು. | |
 | consentAccept | Accept & continue | ಸ್ವೀಕರಿಸಿ & ಮುಂದುವರಿಸಿ | |
-| consentDecline | Use without AI | AI ಇಲ್ಲದೆ ಬಳಸಿ | |
+| consentDecline | Type instead | AI ಇಲ್ಲದೆ ಬಳಸಿ | |
 | privacyLink | Privacy & AI | ಗೌಪ್ಯತೆ ಮತ್ತು AI | |
 | walk1Title | Speak your problem | ನಿಮ್ಮ ಸಮಸ್ಯೆಯನ್ನು ಹೇಳಿ. | |
 | walk1Body | Tell Arzi what happened, in your own words and language. No typing. | ಏನಾಯಿತು ಎಂದು ನಿಮ್ಮ ಸ್ವಂತ ಮಾತುಗಳಲ್ಲಿ ಮತ್ತು ಭಾಷೆಯಲ್ಲಿ ನಮಗೆ ತಿಳಿಸಿ. ಟೈಪ್ ಮಾಡುವ ಅಗತ್ಯವಿಲ್ಲ. | |
@@ -278,8 +278,8 @@ Please check:
 | sentSpokenNotary | Your affidavit has been sent to a notary for checking. This page will update by itself. | ನಿಮ್ಮ ಅಫಿಡವಿಟ್ ಪರಿಶೀಲನೆಗಾಗಿ ನೋಟರಿಗೆ ಕಳುಹಿಸಲಾಗಿದೆ. ಈ ಪುಟ ತಾನಾಗಿಯೇ ಬದಲಾಗುತ್ತದೆ. | |
 | approvedSpokenNotary | Good news. The notary has checked your affidavit. Tap the big button to hear it and give your consent. | ಒಳ್ಳೆಯ ಸುದ್ದಿ. ನೋಟರಿ ನಿಮ್ಮ ಅಫಿಡವಿಟ್ ಪರಿಶೀಲಿಸಿದ್ದಾರೆ. ಅದನ್ನು ಕೇಳಲು ಮತ್ತು ಒಪ್ಪಿಗೆ ನೀಡಲು ದೊಡ್ಡ ಬಟನ್ ಒತ್ತಿ. | |
 | changesSpokenNotary | The notary has asked for some changes. Please see the note on the screen. | ನೋಟರಿ ಕೆಲವು ಬದಲಾವಣೆಗಳನ್ನು ಕೇಳಿದ್ದಾರೆ. ದಯವಿಟ್ಟು ಪರದೆಯ ಮೇಲಿನ ಟಿಪ್ಪಣಿ ನೋಡಿ. | |
-| step_reviewed_notary | Checked by notary (demo) | ನೋಟರಿ (ಡೆಮೊ) ಪರಿಶೀಲಿಸಿದ್ದಾರೆ | |
-| step_ready_print | Ready to print | ಮುದ್ರಣಕ್ಕೆ ಸಿದ್ಧ | |
+| step_reviewed_notary | Notary | ನೋಟರಿ (ಡೆಮೊ) ಪರಿಶೀಲಿಸಿದ್ದಾರೆ | |
+| step_ready_print | Print | ಮುದ್ರಣಕ್ಕೆ ಸಿದ್ಧ | |
 | downloadWord | Word file (.docx) | Word ಫೈಲ್ (.docx) | |
 | reviewingNotary | Checking notary | ಪರಿಶೀಲಿಸುವ ನೋಟರಿ | |
 | notaryReg | Registration | ನೋಂದಣಿ | |
@@ -318,9 +318,9 @@ Please check:
 | back | Back | ಹಿಂತಿರುಗಿ | |
 | lockedHint | Listen and agree first to unlock your PDF | ನಿಮ್ಮ PDF ತೆರೆಯಲು ಮೊದಲು ಕೇಳಿ ಮತ್ತು ಒಪ್ಪಿ | |
 | step_drafted | Drafted | ಕರಡು ಸಿದ್ಧ | |
-| step_reviewed | Reviewed by advocate | ವಕೀಲರು ಪರಿಶೀಲಿಸಿದ್ದಾರೆ | |
-| step_agreed | You agreed | ನೀವು ಒಪ್ಪಿದ್ದೀರಿ | |
-| step_ready | Ready to send | ಕಳುಹಿಸಲು ಸಿದ್ಧ | |
+| step_reviewed | Reviewed | ವಕೀಲರು ಪರಿಶೀಲಿಸಿದ್ದಾರೆ | |
+| step_agreed | Agreed | ನೀವು ಒಪ್ಪಿದ್ದೀರಿ | |
+| step_ready | Ready | ಕಳುಹಿಸಲು ಸಿದ್ಧ | |
 | stepsLabel | Progress | ಪ್ರಗತಿ | |
 | stepDone | done | ಮುಗಿದಿದೆ | |
 | stepNow | current step | ಈಗಿನ ಹಂತ | |
@@ -328,7 +328,7 @@ Please check:
 | listenAgain | Listen again | ಮತ್ತೆ ಕೇಳಿ | |
 | waitingAdvocate | An advocate is checking your notice. This page updates by itself. | ವಕೀಲರು ನಿಮ್ಮ ನೋಟಿಸ್ ಪರಿಶೀಲಿಸುತ್ತಿದ್ದಾರೆ. ಈ ಪುಟ ತಾನಾಗಿಯೇ ಬದಲಾಗುತ್ತದೆ. | |
 | status_autoApproved | Sample: approved automatically | ಮಾದರಿ: ತಾನಾಗಿಯೇ ಅನುಮೋದಿಸಲಾಗಿದೆ | |
-| step_autoApproved | Auto-approved (sample) | ತಾನಾಗಿಯೇ ಅನುಮೋದಿತ (ಮಾದರಿ) | |
+| step_autoApproved | Sample | ತಾನಾಗಿಯೇ ಅನುಮೋದಿತ (ಮಾದರಿ) | |
 | approvedSpokenSample | This sample was approved automatically for the demo. It was not reviewed by an advocate. Tap the big button to hear it and give your consent. | ಈ ಮಾದರಿಯನ್ನು ಡೆಮೊಗಾಗಿ ತಾನಾಗಿಯೇ ಅನುಮೋದಿಸಲಾಗಿದೆ. ಇದನ್ನು ವಕೀಲರು ಪರಿಶೀಲಿಸಿಲ್ಲ. ಅದನ್ನು ಕೇಳಲು ಮತ್ತು ಒಪ್ಪಿಗೆ ನೀಡಲು ದೊಡ್ಡ ಬಟನ್ ಒತ್ತಿ. | |
 | waitingForReviewer | No reviewer for this language is available yet. Your document is saved and waits in the queue. | ಈ ಭಾಷೆಗೆ ಇನ್ನೂ ಯಾವುದೇ ಪರಿಶೀಲಕರು ಲಭ್ಯವಿಲ್ಲ. ನಿಮ್ಮ ದಾಖಲೆಯನ್ನು ಉಳಿಸಲಾಗಿದೆ ಮತ್ತು ಸರದಿಯಲ್ಲಿ ಕಾಯುತ್ತಿದೆ. | |
 | sampleAutoApproved | Sample document — auto-approved for the demo. Not reviewed by an advocate. | ಮಾದರಿ ದಾಖಲೆ — ಡೆಮೊಗಾಗಿ ತಾನಾಗಿಯೇ ಅನುಮೋದಿಸಲಾಗಿದೆ. ವಕೀಲರು ಪರಿಶೀಲಿಸಿಲ್ಲ. | |

@@ -126,12 +126,13 @@ export default function App() {
           {!wide && (
             <button type="button" className="lang-button" onClick={() => setPanel('lang')} aria-label={t(lang, 'changeLanguage')} title={t(lang, 'changeLanguage')} translate="no">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.9 8ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96ZM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26Zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A8 8 0 0 1 5.08 16Zm2.95-8H5.08a8 8 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.03 8ZM12 19.96A14.1 14.1 0 0 1 10.09 16h3.82A14.1 14.1 0 0 1 12 19.96ZM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4Zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56ZM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38Z"/></svg>
-              <span className="notranslate" lang={lang} dir={textDir(lang)}>{getLanguage(lang).label}</span>
+              <span className="notranslate hdr-text" lang={lang} dir={textDir(lang)}>{getLanguage(lang).label}</span>
             </button>
           )}
           {!wide && pathname !== '/history' && (
-            <Link to="/history" className="nav-link">
-              {t(lang, 'history')}
+            <Link to="/history" className="nav-link" aria-label={t(lang, 'history')}>
+              <svg className="hdr-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm4 18H6V4h7v5h5v11ZM8 13h8v2H8v-2Zm0 4h8v2H8v-2Z"/></svg>
+              <span className="hdr-text">{t(lang, 'history')}</span>
             </Link>
           )}
         </div>
@@ -210,12 +211,13 @@ function BackButton({ lang }) {
     <button
       type="button"
       className="back-btn"
+      aria-label={t(lang, 'back')}
       onClick={() => (window.history.state?.idx > 0 ? navigate(-1) : navigate(up))}
     >
       <svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true">
         <path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      {t(lang, 'back')}
+      <span className="hdr-text">{t(lang, 'back')}</span>
     </button>
   );
 }

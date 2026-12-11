@@ -101,8 +101,8 @@ export function BeforeYouStart({ lang, providers, current, required, onChoose, o
         {t(lang, 'consentSheetTitle')}
       </h2>
       <p className="sheet-body">{t(lang, 'consentSheetBody', { providers: joinNames(providers, t(lang, 'and')) })}</p>
-      <p className="sheet-note">{t(lang, 'consentSheetNo')}</p>
-      <p className="sheet-note">{t(lang, 'consentSheetDpdp')}</p>
+      {/* The DPDP line lives in "Privacy & AI" (this sheet opened from the footer). */}
+      {!required && <p className="sheet-note">{t(lang, 'consentSheetDpdp')}</p>}
       <div className="sheet-actions">
         <button type="button" className="btn btn-primary btn-big" data-consent="accept" data-autofocus={current !== 'no' ? '' : undefined} onClick={() => onChoose(true)}>
           {t(lang, 'consentAccept')}

@@ -339,11 +339,11 @@ Shown with the money-lent sample (Amit lent Suresh ₹50,000 by UPI).
 
 | # | Key | English | Telugu | OK? / correction |
 |---|---|---|---|---|
-| 1 | `tagline` | Speak your problem. Get a notice reviewed by an advocate. | మీ సమస్య చెప్పండి. లాయర్ పరిశీలించిన నోటీసు పొందండి. | |
+| 1 | `tagline` | Speak your problem. An advocate checks your notice. | మీ సమస్య చెప్పండి. లాయర్ పరిశీలించిన నోటీసు పొందండి. | |
 | 2 | `taglineAccent` | notice | నోటీసు | |
 | 3 | `chooseLanguage` | Choose your language | మీ భాషను ఎంచుకోండి | |
 | 4 | `tapToSpeak` | Tap to speak | ~~నొక్కి మాట్లాడండి~~ ⟳ replaced, see 0a | |
-| 5 | `greeting` | Namaste, I am Arzi. I help you make a legal notice by speaking. Please tell me your problem in your own words. | నమస్కారం, నేను అర్జీ. మాట్లాడి లీగల్ నోటీసు తయారు చేయడంలో నేను మీకు సహాయం చేస్తాను. దయచేసి మీ సమస్యను మీ మాటల్లో చెప్పండి. | |
+| 5 | `greeting` | What happened? Tell me in your own words. | నమస్కారం, నేను అర్జీ. మాట్లాడి లీగల్ నోటీసు తయారు చేయడంలో నేను మీకు సహాయం చేస్తాను. దయచేసి మీ సమస్యను మీ మాటల్లో చెప్పండి. | |
 | 6 | `notLegalAdvice` | Prototype — not legal advice | ప్రోటోటైప్ — ఇది న్యాయ సలహా కాదు | |
 | 7 | `unsupportedBrowser` | Voice input does not work in this browser. Please open Arzi in Google Chrome or Microsoft Edge. | ఈ బ్రౌజర్‌లో మాటలతో పని చేయదు. దయచేసి అర్జీని Google Chrome లేదా Microsoft Edgeలో తెరవండి. | |
 | 8 | `history` | My documents | నా పత్రాలు | |

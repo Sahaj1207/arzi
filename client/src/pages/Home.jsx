@@ -31,18 +31,6 @@ import { hasSpeechRecognition, isSecureForMic } from '../voice/support.js';
 const sampleSpeak = (text) =>
   new Promise((resolve) => setTimeout(() => resolve({ spoken: true }), Math.min(1300, Math.max(650, 300 + text.length * 7))));
 
-// The headline with its one accent word set in serif.
-function Accented({ text, accent }) {
-  const i = accent ? text.indexOf(accent) : -1;
-  if (i === -1) return text;
-  return (
-    <>
-      {text.slice(0, i)}
-      <em className="accent">{accent}</em>
-      {text.slice(i + accent.length)}
-    </>
-  );
-}
 
 // Is the microphone already allowed? (Then the "Arzi needs your microphone" note is skipped.)
 async function micAlreadyAllowed() {
@@ -189,7 +177,7 @@ export default function Home({ lang, setLang, config }) {
         <section className="hero">
           <div className="hero-copy">
             <h1 className="tagline">
-              <Accented text={t(lang, 'tagline')} accent={t(lang, 'taglineAccent')} />
+              {t(lang, 'tagline')}
             </h1>
             {t(lang, 'tagline') !== t('en', 'tagline') && (
               <p className="tagline-en" lang="en">
@@ -221,7 +209,6 @@ export default function Home({ lang, setLang, config }) {
             {isBeta(lang) && interviewLanguage(lang) === 'en' && (
               <p className="home-beta-note">
                 <span lang={lang} dir={getLanguage(lang).dir}>{t(lang, 'betaQuestionsEnglish')}</span>
-                {t(lang, 'betaQuestionsEnglish') !== t('en', 'betaQuestionsEnglish') && <span lang="en"> ({t('en', 'betaQuestionsEnglish')})</span>}
               </p>
             )}
           </div>

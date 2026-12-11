@@ -71,9 +71,12 @@ export default function KeyboardFallback({ lang, messageKey, onSubmit, error, mo
           {error}
         </p>
       )}
-      <button type="submit" className="btn btn-primary" disabled={!value.trim()}>
-        {t(lang, 'send')}
-      </button>
+      {/* Shown once there is something to send (no greyed-out button). */}
+      {value.trim() && (
+        <button type="submit" className="btn btn-primary">
+          {t(lang, 'send')}
+        </button>
+      )}
       {mode === 'promise' && (
         <button type="button" className="btn" onClick={() => onSubmit('no date')}>
           {t(lang, 'noDateFixed')}
