@@ -4,19 +4,22 @@
 import { useEffect, useState } from 'react';
 import { getAiConsent } from '../lib/prefs.js';
 import { aiServiceFailed } from '../lib/ai.js';
-import { lastSpeechService } from '../voice/speechProvider.js';
-
-const NAME = { sarvam: 'Sarvam', groq: 'Groq' };
+import { lastSpeechService, currentEngine } from '../voice/speechProvider.js';
+import { voiceStatus } from '../lib/voiceStatus.js';
 
 export default function ModeBadges({ config }) {
   const [, refresh] = useState(0);
+  const [picked, setPicked] = useState(false); // an interview has chosen its engine
   useEffect(() => {
     const bump = () => refresh((n) => n + 1);
+    const onEngine = () => { setPicked(true); bump(); };
+    window.addEventListener('arzi:speech-engine', onEngine);
     window.addEventListener('arzi:ai-fallback', bump);
     window.addEventListener('arzi:stt-provider', bump);
     window.addEventListener('arzi:ai-consent', bump);
     const timer = setInterval(bump, 3000);
     return () => {
+      window.removeEventListener('arzi:speech-engine', onEngine);
       window.removeEventListener('arzi:ai-fallback', bump);
       window.removeEventListener('arzi:stt-provider', bump);
       window.removeEventListener('arzi:ai-consent', bump);
@@ -25,19 +28,16 @@ export default function ModeBadges({ config }) {
   }, []);
   if (!config) return null;
 
-  // Speech order: Sarvam → Groq → browser (only the services with a key on the server).
+  const engine = currentEngine();
+  const voice = voiceStatus({
+    chain: config.speechChain ?? [],
+    consent: getAiConsent(),
+    engine: picked ? engine : null,
+    failed: aiServiceFailed('stt'),
+    current: lastSpeechService(),
+    local: (config.localSpeech?.languages?.length ?? 0) > 0,
+  });
   const chain = config.speechChain ?? [];
-  const names = chain.map((p) => NAME[p] ?? p);
-  const order = [...names, 'browser'].join(' → ');
-  let voice = 'browser speech';
-  if (chain.length) {
-    const consent = getAiConsent();
-    const current = lastSpeechService();
-    if (aiServiceFailed('stt')) voice = `browser speech (${names.join(' and ')} unavailable, switched automatically)`;
-    else if (consent !== 'yes') voice = `browser speech (AI not chosen: Privacy & AI to use ${names.join(' and ')})`;
-    else if (current && current !== chain[0]) voice = `${NAME[current]} (backup; ${names[0]} unavailable), then browser`;
-    else voice = order;
-  }
   const ticked = getAiConsent() === 'yes';
   const mode = config.mode === 'ai' ? (ticked ? 'AI' : 'demo (AI not chosen)') : chain.length ? 'demo drafting' : 'demo (no AI keys)';
 
