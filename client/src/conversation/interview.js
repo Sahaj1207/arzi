@@ -171,7 +171,8 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
     io.update({ current: field.id });
     let rejections = 0;
     for (;;) {
-      const picker = !io.scripted && isBeta(L()) && PICKER_TYPES.has(field.type) ? field.type : null;
+      // Kannada keeps its keypad and date picker after becoming fully supported (2026-12-12).
+      const picker = !io.scripted && (isBeta(L()) || L() === 'kn') && PICKER_TYPES.has(field.type) ? field.type : null;
       const typing = rejections >= REJECTIONS_BEFORE_TYPING || Boolean(picker);
       const lead = (lang) => (rejections === 0 ? '' : `${t(lang, typing && !picker ? 'pleaseType' : 'sayAgain')} `);
       const { value } = await q(

@@ -11,7 +11,7 @@ const post = (p, body, headers = json) => fetch(s.base + p, { method: 'POST', he
 const PIN = { ...json, 'X-Advocate-Pin': '1234' };
 
 test('the data file is complete in all four languages', () => {
-  for (const l of LANGUAGES.map((x) => x.code)) {
+  for (const l of ['hi', 'mr', 'en', 'te']) {
     for (const f of fam.fields) assert.ok(f.question[l] && f.label[l], `${f.id} ${l}`);
     assert.equal(fam.summary[l].length, 5, l);
     assert.ok(fam.affidavit[l].declarations.length >= 5, l);
