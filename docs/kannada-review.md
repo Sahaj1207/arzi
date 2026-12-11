@@ -230,7 +230,7 @@ Please check:
 | deleteFailed | Could not delete. Check your internet and try again. | ಅಳಿಸಲು ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. | |
 | consentSheetTitle | Before you start | ನೀವು ಪ್ರಾರಂಭಿಸುವ ಮೊದಲು | |
 | consentSheetBody | Arzi can use AI speech services ({providers}) to understand you better. Your voice and the details you give are processed by them only to create your document. | ನಿಮ್ಮನ್ನು ಚೆನ್ನಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಅರ್ಝಿ AI ಭಾಷಣ ಸೇವೆಗಳನ್ನು ({providers}) ಬಳಸಬಹುದು. ನಿಮ್ಮ ಧ್ವನಿ ಮತ್ತು ನೀವು ನೀಡುವ ವಿವರಗಳನ್ನು ನಿಮ್ಮ ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ರಚಿಸಲು ಮಾತ್ರ ಅವಳು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸುತ್ತಾಳೆ. | |
-| consentSheetNo | Without AI, Arzi uses your browser’s free speech recognition and simple drafting. | ಎ.ಐ. ಇಲ್ಲದೆ, ಅರ್ಜಿಯು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನ ಉಚಿತ ಭಾಷಣ ಗುರುತಿಸುವಿಕೆ ಮತ್ತು ಸರಳ ಕರಡು ರಚನೆಯನ್ನು ಬಳಸುತ್ತದೆ. | |
+| consentSheetNo | Without AI, you type your answers, or speak if your phone can recognise speech by itself. Nothing is sent to an AI service. | AI ಇಲ್ಲದೆ, ನೀವು ನಿಮ್ಮ ಉತ್ತರಗಳನ್ನು ಟೈಪ್ ಮಾಡುತ್ತೀರಿ, ಅಥವಾ ನಿಮ್ಮ ಫೋನ್ ತಾನೇ ಮಾತನ್ನು ಗುರುತಿಸಬಲ್ಲದಾದರೆ ಮಾತನಾಡಬಹುದು. ಯಾವುದೇ AI ಸೇವೆಗೆ ಏನನ್ನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ. | |
 | consentSheetDpdp | Your data is handled in line with India’s Digital Personal Data Protection Act, 2023. You can change this any time under “Privacy & AI”. | ನಿಮ್ಮ ಡೇಟಾವನ್ನು ಭಾರತದ ಡಿಜಿಟಲ್ ವೈಯಕ್ತಿಕ ಡೇಟಾ ಸಂರಕ್ಷಣಾ ಕಾಯಿದೆ, 2023 ರ ಪ್ರಕಾರ ನಿರ್ವಹಿಸಲಾಗುತ್ತದೆ. ನೀವು ಇದನ್ನು ಯಾವುದೇ ಸಮಯದಲ್ಲಿ "ಗೌಪ್ಯತೆ ಮತ್ತು AI" ಅಡಿಯಲ್ಲಿ ಬದಲಾಯಿಸಬಹುದು. | |
 | consentAccept | Accept & continue | ಸ್ವೀಕರಿಸಿ & ಮುಂದುವರಿಸಿ | |
 | consentDecline | Use without AI | AI ಇಲ್ಲದೆ ಬಳಸಿ | |
@@ -351,7 +351,7 @@ Please check:
 | pageNotFoundHome | Go to the home page | ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ | |
 | privacyOnDevice | Voice stays on this phone | ಧ್ವನಿ ಈ ಫೋನಿನಲ್ಲೇ ಇರುತ್ತದೆ | |
 | privacyArzi | Processed by Arzi, not stored | ಅರ್ಜಿಯಲ್ಲಿ ಪ್ರಕ್ರಿಯೆಗೊಳ್ಳುತ್ತದೆ, ಉಳಿಸುವುದಿಲ್ಲ | |
-| privacySarvam | Sent to Sarvam AI (you turned this on) | Sarvam AI ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ (ನೀವು ಇದನ್ನು ಆನ್ ಮಾಡಿದ್ದೀರಿ) | |
+| privacySarvam | Sent to {provider} (you turned this on) | {provider} ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ (ನೀವು ಇದನ್ನು ಆನ್ ಮಾಡಿದ್ದೀರಿ) | |
 | privacyGoogle | Sent to Google speech (you turned this on) | Google ಸ್ಪೀಚ್‌ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ (ನೀವು ಇದನ್ನು ಆನ್ ಮಾಡಿದ್ದೀರಿ) | |
 | privacyTyping | You type. Nothing leaves this phone. | ನೀವು ಟೈಪ್ ಮಾಡುತ್ತೀರಿ. ಏನೂ ಈ ಫೋನಿನಿಂದ ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ. | |
 | speechChoiceTitle | How would you like to answer? | ನೀವು ಹೇಗೆ ಉತ್ತರಿಸಲು ಬಯಸುತ್ತೀರಿ? | |

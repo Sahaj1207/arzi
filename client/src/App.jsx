@@ -6,10 +6,10 @@ import { ALL_LANGUAGES, getLanguage, t, textDir } from '@arzi/shared';
 import { api } from './lib/api.js';
 import { getUserId, getSavedLanguage, saveLanguage, suggestLanguage } from './lib/userId.js';
 import LanguagePicker from './components/LanguagePicker.jsx';
-import { firstPanel } from './lib/onboarding.js';
+import { firstPanel, needsConsentSheet } from './lib/onboarding.js';
 import ModeBadges from './components/ModeBadges.jsx';
 import { ToastProvider } from './components/Toast.jsx';
-import { Walkthrough, ConsentSheet } from './components/Onboarding.jsx';
+import { Walkthrough, ConsentSheet, BeforeYouStart } from './components/Onboarding.jsx';
 import { setRuntimeConfig } from './lib/ai.js';
 import { hasSpeechRecognition } from './voice/support.js';
 import { getAiChoice, setAiConsent, walkthroughSeen, markWalkthroughSeen } from './lib/prefs.js';
@@ -50,14 +50,22 @@ export default function App() {
     });
   }, []);
 
-  // First visit: language choice, then the walkthrough, then (only with AI keys) the
-  // consent choice — each in the chosen language.
+  // Arzi's own speech service running (docker compose --profile local)? Then speech is
+  // private by default and "Privacy & AI" is the "Better accuracy" switch. Without it
+  // (e.g. the live link) the first visit asks once, in the "Before you start" sheet.
+  const localSpeech = (config?.localSpeech?.languages?.length ?? 0) > 0;
+  const outsideServices = (cfg) => [...(cfg?.aiProviders ?? []), ...(hasSpeechRecognition() ? [t(lang, 'googleSpeech')] : [])];
+  const askConsent = (cfg) =>
+    Boolean(cfg) && needsConsentSheet({ localLanguages: cfg.localSpeech?.languages ?? [], services: outsideServices(cfg), choice: getAiChoice() });
+
+  // First visit: language choice, then the walkthrough, then (no Arzi speech service)
+  // the consent choice — each in the chosen language.
   const showFirst = useCallback(
-    (providers) => {
+    (cfg) => {
       const next = firstPanel({
         hasLanguage: Boolean(getSavedLanguage()),
         walkSeen: walkthroughSeen(),
-        needsConsent: false, // "Better accuracy" is off by default; changed under Privacy & AI
+        needsConsent: askConsent(cfg),
       });
       if (next === 'consent') setConsentRequired(true);
       setPanel(next);
@@ -67,7 +75,7 @@ export default function App() {
   useEffect(() => {
     if (wide) return;
     if (!getSavedLanguage()) setPanel('lang'); // before anything else, even before /config answers
-    else if (config) showFirst(config.aiProviders ?? []);
+    else if (config) showFirst(config);
   }, [config, wide, showFirst]);
 
   useEffect(() => {
@@ -84,13 +92,16 @@ export default function App() {
   const chooseLanguage = (code) => {
     const first = !getSavedLanguage();
     setLang(code);
-    if (first) showFirst(aiProviders);
+    if (first) showFirst(config);
     else setPanel(null);
   };
 
   const walkDone = () => {
     markWalkthroughSeen();
-    setPanel(null); // "Better accuracy" stays off until turned on under Privacy & AI
+    if (askConsent(config)) {
+      setConsentRequired(true);
+      setPanel('consent');
+    } else setPanel(null);
   };
   const choose = (yes) => {
     setAiConsent(yes);
@@ -171,15 +182,19 @@ export default function App() {
         />
       )}
       {panel === 'walk' && <Walkthrough lang={lang} onDone={walkDone} />}
-      {panel === 'consent' && (
-        <ConsentSheet
-          lang={lang}
-          providers={[...aiProviders, ...(hasSpeechRecognition() ? [t(lang, 'googleSpeech')] : [])]}
-          current={getAiChoice()}
-          onChoose={choose}
-          onClose={() => setPanel(null)}
-        />
-      )}
+      {panel === 'consent' &&
+        (localSpeech ? (
+          <ConsentSheet lang={lang} providers={outsideServices(config)} current={getAiChoice()} onChoose={choose} onClose={() => setPanel(null)} />
+        ) : (
+          <BeforeYouStart
+            lang={lang}
+            providers={outsideServices(config)}
+            current={getAiChoice()}
+            required={consentRequired}
+            onChoose={choose}
+            onClose={() => setPanel(null)}
+          />
+        ))}
     </div>
     </ToastProvider>
   );

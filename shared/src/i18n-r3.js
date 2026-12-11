@@ -72,7 +72,7 @@ export const R3 = {
     consentSheetTitle: 'Before you start',
     consentSheetBody:
       'Arzi can use AI speech services ({providers}) to understand you better. Your voice and the details you give are processed by them only to create your document.',
-    consentSheetNo: 'Without AI, Arzi uses your browser’s free speech recognition and simple drafting.',
+    consentSheetNo: "Without AI, you type your answers, or speak if your phone can recognise speech by itself. Nothing is sent to an AI service.",
     consentSheetDpdp:
       'Your data is handled in line with India’s Digital Personal Data Protection Act, 2023. You can change this any time under “Privacy & AI”.',
     consentAccept: 'Accept & continue',
@@ -153,7 +153,7 @@ export const R3 = {
     consentSheetTitle: 'शुरू करने से पहले',
     consentSheetBody:
       'आपको बेहतर समझने के लिए अर्ज़ी AI स्पीच सेवाओं ({providers}) का उपयोग कर सकती है। आपकी आवाज़ और जानकारी वे सिर्फ़ आपका दस्तावेज़ बनाने के लिए प्रोसेस करती हैं।',
-    consentSheetNo: 'AI के बिना अर्ज़ी आपके ब्राउज़र की मुफ़्त आवाज़ पहचान और साधारण ड्राफ़्टिंग इस्तेमाल करती है।',
+    consentSheetNo: "AI के बिना आप अपने जवाब टाइप करते हैं, या अगर आपका फ़ोन खुद आवाज़ पहचान सकता है तो बोल सकते हैं। किसी AI सेवा को कुछ नहीं भेजा जाता।",
     consentSheetDpdp: 'आपका डेटा भारत के डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम, 2023 के अनुसार संभाला जाता है। आप इसे कभी भी “गोपनीयता और AI” में बदल सकते हैं।',
     consentAccept: 'स्वीकार करें और आगे बढ़ें',
     consentDecline: 'AI के बिना इस्तेमाल करें',
@@ -232,7 +232,7 @@ export const R3 = {
     consentSheetTitle: 'सुरू करण्यापूर्वी',
     consentSheetBody:
       'तुम्हाला अधिक चांगले समजण्यासाठी अर्ज़ी AI स्पीच सेवा ({providers}) वापरू शकते. तुमचा आवाज आणि माहिती त्या फक्त तुमचे कागदपत्र तयार करण्यासाठी प्रोसेस करतात.',
-    consentSheetNo: 'AI शिवाय अर्ज़ी तुमच्या ब्राउझरची मोफत आवाज ओळख आणि साधे ड्राफ्टिंग वापरते.',
+    consentSheetNo: "AI शिवाय तुम्ही तुमची उत्तरे टाइप करता, किंवा तुमचा फोन स्वतः आवाज ओळखू शकत असेल तर बोलू शकता. कोणत्याही AI सेवेला काहीही पाठवले जात नाही.",
     consentSheetDpdp: 'तुमचा डेटा भारताच्या डिजिटल वैयक्तिक डेटा संरक्षण कायदा, 2023 नुसार हाताळला जातो. तुम्ही हे कधीही “गोपनीयता आणि AI” मध्ये बदलू शकता.',
     consentAccept: 'स्वीकारा आणि पुढे जा',
     consentDecline: 'AI शिवाय वापरा',
@@ -311,7 +311,7 @@ export const R3 = {
     consentSheetTitle: 'మొదలుపెట్టే ముందు',
     consentSheetBody:
       'మిమ్మల్ని బాగా అర్థం చేసుకోవడానికి అర్జీ AI స్పీచ్ సేవలను ({providers}) ఉపయోగించగలదు. మీ గొంతు, వివరాలను అవి మీ పత్రం తయారు చేయడానికి మాత్రమే ప్రాసెస్ చేస్తాయి.',
-    consentSheetNo: 'AI లేకుండా, అర్జీ మీ బ్రౌజర్ ఉచిత వాయిస్ గుర్తింపు, సాధారణ డ్రాఫ్ట్‌ను వాడుతుంది.',
+    consentSheetNo: "AI లేకుండా, మీరు మీ సమాధానాలు టైప్ చేస్తారు, లేదా మీ ఫోన్ స్వయంగా మాటను గుర్తించగలిగితే మాట్లాడవచ్చు. ఏ AI సేవకూ ఏమీ పంపబడదు.",
     consentSheetDpdp: 'మీ డేటాను భారత డిజిటల్ వ్యక్తిగత డేటా రక్షణ చట్టం, 2023కి అనుగుణంగా నిర్వహిస్తాము. దీన్ని ఎప్పుడైనా “గోప్యత & AI”లో మార్చవచ్చు.',
     consentAccept: 'అంగీకరించి కొనసాగండి',
     consentDecline: 'AI లేకుండా వాడండి',

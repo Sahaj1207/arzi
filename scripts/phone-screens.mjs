@@ -23,7 +23,7 @@ const shot = async (page, name) => {
   await page.screenshot({ path: path.join(out, `${name}.png`) });
   console.log(`${name}.png`);
 };
-async function newPage(lang) {
+async function newPage(lang, { consent = 'no' } = {}) {
   const page = await browser.newPage();
   await page.setViewport({ width: 375, height: 812, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await page.evaluateOnNewDocument(() => {
@@ -32,7 +32,7 @@ async function newPage(lang) {
   });
   await page.goto(base, { waitUntil: 'networkidle0' });
   if (lang) {
-    await page.evaluate((l) => { localStorage.setItem('arzi.language', l); localStorage.setItem('arzi.walkthroughSeen', '1'); }, lang);
+    await page.evaluate((l, c) => { localStorage.setItem('arzi.language', l); localStorage.setItem('arzi.walkthroughSeen', '1'); if (c) localStorage.setItem('arzi.aiChoice', c); }, lang, consent);
     await page.reload({ waitUntil: 'networkidle0' });
   }
   return page;
@@ -44,6 +44,12 @@ try {
   let page = await newPage(null);
   await page.waitForSelector('.lang-list');
   await shot(page, '01-language-picker');
+  await page.close();
+
+  // 1b. "Before you start" (no Arzi speech service, like the live link).
+  page = await newPage('en', { consent: null });
+  await page.waitForSelector('.sheet-consent [data-consent="decline"]');
+  await shot(page, '01b-before-you-start');
   await page.close();
 
   // 2. Home in a Beta language without its own interview (Tamil).
