@@ -313,7 +313,7 @@ Checked by `server/test/privacy-e2e.test.js`: a full typed interview (English an
 | Page load | Time to interactive 5.4 s → 3.0 s; 738 KB → 294 KB | Lighthouse mobile, median of 3 |
 | Android 16 on-device speech | No Indian language available for Chrome's on-device recognition, so Arzi falls back to its own engine or typing | `/lab/ondevice` on a real Android 16 phone |
 | Local speech self-test | English, Hindi and Kannada notices drafted end to end by voice; 0 requests to any host other than localhost (English also run fully offline) | Puppeteer with a fake microphone → `docker compose --profile local up` (robotic local TTS clips, so numbers are rough) |
-| Tests | 267 automated tests, all passing (`npm test`) | Unit, API, Chromium end to end |
+| Tests | 268 automated tests, all passing (`npm test`) | Unit, API, Chromium end to end |
 
 ## Speed
 
@@ -347,7 +347,7 @@ You need Node.js 22 or newer.
 npm install
 npm run build        # build the React app into client/dist
 npm start            # API + app on http://localhost:3000
-npm test             # 267 tests: parsers, lanes, deposit + loan interviews, API, advocate, PDF, delete, Sarvam + Groq (fake servers)
+npm test             # 268 tests: parsers, lanes, deposit + loan interviews, API, advocate, PDF, delete, Sarvam + Groq (fake servers)
 npm run test:voice   # voice end to end with a fake microphone and real Sarvam (needs SARVAM_API_KEY + Chrome)
 ```
 

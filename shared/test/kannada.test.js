@@ -1,7 +1,7 @@
 // Spoken Kannada amounts, dates and durations.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseAmount, parseDate, detectFieldToChange } from '../src/index.js';
+import { parseAmount, parseDate, detectFieldToChange, cleanIndicText, SAME_ADDRESS_WORDS } from '../src/index.js';
 import { parseDuration } from '../src/parse/date.js';
 import { wordValue } from '../src/parse/numberWords.js';
 
@@ -42,4 +42,10 @@ test('"change the amount" in Kannada', () => {
   for (const said of ['ಹೌದು', 'ಇಲ್ಲ', 'ಸರಿ', 'ಹೌದು ಎಲ್ಲ ಸರಿಯಿದೆ']) assert.equal(detectFieldToChange(said), null, said);
   assert.equal(detectFieldToChange('ಸಾಲ ಪಡೆದವರ ಹೆಸರು', 'loan'), 'borrowerName');
   assert.equal(detectFieldToChange('ಮೊತ್ತ ಬದಲಾಯಿಸಿ', 'owed'), 'owedAmount');
+});
+
+test('speech text: an impossible virama after an anusvara is removed, real spelling is kept', () => {
+  assert.equal(cleanIndicText('ಜಯ್ನಗರ್ ಬೆಂ\u0ccdಗಳೂರು'), 'ಜಯ್ನಗರ್ ಬೆಂಗಳೂರು');
+  for (const s of ['ರಾಹುಲ್ ವರ್ಮಾ', 'हिन्दी नोटिस', 'తెలుగు పత్రం', 'Shanti PG 12']) assert.equal(cleanIndicText(s), s);
+  assert.ok(SAME_ADDRESS_WORDS.includes('ಅದೆ'));
 });
