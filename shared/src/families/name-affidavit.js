@@ -284,12 +284,12 @@ export default {
   ],
 
   changeWords: {
-    variant: ['other name', 'wrong name', 'different name', 'दूसरा नाम', 'गलत नाम', 'दुसरे नाव', 'वेगळे नाव', 'మరో పేరు', 'తప్పు పేరు'],
-    relative: ['father', 'husband', 'पिता', 'पति', 'वडील', 'पती', 'తండ్రి', 'భర్త'],
-    age: ['age', 'umar', 'उम्र', 'वय', 'వయస్సు'],
-    purpose: ['purpose', 'for what', 'मकसद', 'किसलिए', 'कशासाठी', 'उद्देश', 'కోసం', 'ఉద్దేశం'],
-    place: ['place', 'city', 'town', 'जगह', 'शहर', 'ठिकाण', 'गाव', 'ఊరు', 'నగరం'],
-    language: ['language', 'bhasha', 'भाषा', 'భాష'],
+    variant: ['other name', 'wrong name', 'different name', 'दूसरा नाम', 'गलत नाम', 'दुसरे नाव', 'वेगळे नाव', 'మరో పేరు', 'తప్పు పేరు', 'ಬೇರೆ ಹೆಸರು', 'ತಪ್ಪು ಹೆಸರು'],
+    relative: ['father', 'husband', 'पिता', 'पति', 'वडील', 'पती', 'తండ్రి', 'భర్త', 'ತಂದೆ*', 'ಪತಿ*'],
+    age: ['age', 'umar', 'उम्र', 'वय', 'వయస్సు', 'ವಯಸ್ಸ*'],
+    purpose: ['purpose', 'for what', 'मकसद', 'किसलिए', 'कशासाठी', 'उद्देश', 'కోసం', 'ఉద్దేశం', 'ಉದ್ದೇಶ*'],
+    place: ['place', 'city', 'town', 'जगह', 'शहर', 'ठिकाण', 'गाव', 'ఊరు', 'నగరం', 'ಸ್ಥಳ*', 'ಊರು'],
+    language: ['language', 'bhasha', 'भाषा', 'భాష', 'ಭಾಷೆ*'],
     more: ['other differences', 'other difference', 'more differences', 'और कोई अंतर', 'और अंतर', 'आणखी फरक', 'ఇంకా తేడాలు'],
     document: ['document', 'card', 'दस्तावेज़', 'कागदपत्र', 'పత్రం'],
   },

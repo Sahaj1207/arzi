@@ -193,10 +193,10 @@ export default {
   // Words that pick a field in "change the …" (interview corrections). `other`
   // marks the other party ("their address").
   changeWords: {
-    other: ['their', 'his', 'her', 'college', 'company', 'employer', 'उनका', 'उनके', 'उसका', 'कॉलेज', 'कंपनी', 'त्यांचा', 'त्यांचे', 'వారి', 'కాలేజీ', 'కంపెనీ'],
-    owedReason: ['reason', 'why', 'kyon', 'क्यों', 'कारण', 'का', 'ఎందుకు', 'కారణం'],
-    owedDate: ['date', 'when', 'due', 'तारीख', 'कब', 'डेट', 'केव्हा', 'तारीख़', 'తేదీ', 'ఎప్పుడు'],
-    owedPromise: ['promise', 'policy', 'rule', 'wada', 'वादा', 'नियम', 'पॉलिसी', 'वचन', 'హామీ', 'నియమం', 'పాలసీ'],
+    other: ['their', 'his', 'her', 'college', 'company', 'employer', 'उनका', 'उनके', 'उसका', 'कॉलेज', 'कंपनी', 'त्यांचा', 'त्यांचे', 'వారి', 'కాలేజీ', 'కంపెనీ', 'ಅವರ', 'ಕಾಲೇಜ*', 'ಕಂಪನಿ*'],
+    owedReason: ['reason', 'why', 'kyon', 'क्यों', 'कारण', 'का', 'ఎందుకు', 'కారణం', 'ಕಾರಣ*', 'ಯಾಕೆ', 'ಏಕೆ'],
+    owedDate: ['date', 'when', 'due', 'तारीख', 'कब', 'डेट', 'केव्हा', 'तारीख़', 'తేదీ', 'ఎప్పుడు', 'ದಿನಾಂಕ*', 'ತಾರೀಖು', 'ಯಾವಾಗ'],
+    owedPromise: ['promise', 'policy', 'rule', 'wada', 'वादा', 'नियम', 'पॉलिसी', 'वचन', 'హామీ', 'నియమం', 'పాలసీ', 'ಭರವಸೆ*', 'ನಿಯಮ*', 'ಪಾಲಿಸಿ*'],
   },
 
   phrases: {

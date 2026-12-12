@@ -18,12 +18,12 @@ const MONTH_WORDS = [
   ['april', 'apr', 'अप्रैल', 'अप्रेल', 'एप्रिल', 'ఏప్రిల్', 'ఏప్రిల', 'ಏಪ್ರಿಲ್'],
   ['may', 'मई', 'मे', 'మే', 'ಮೇ'],
   ['june', 'jun', 'जून', 'జూన్', 'జూను', 'ಜೂನ್'],
-  ['july', 'jul', 'जुलाई', 'जुलै', 'జూలై', 'జులై', 'ಜುಲೈ'],
+  ['july', 'jul', 'जुलाई', 'जुलै', 'జూలై', 'జులై', 'ಜುಲೈ', 'ಜುಲಾಯಿ'],
   ['august', 'aug', 'अगस्त', 'ऑगस्ट', 'ఆగస్టు', 'ఆగస్ట్', 'ಆಗಸ್ಟ್'],
-  ['september', 'sep', 'sept', 'सितंबर', 'सितम्बर', 'सप्टेंबर', 'సెప్టెంబర్', 'సెప్టెంబరు', 'ಸೆಪ್ಟೆಂಬರ್'],
+  ['september', 'sep', 'sept', 'सितंबर', 'सितम्बर', 'सप्टेंबर', 'సెప్టెంబర్', 'సెప్టెంబరు', 'ಸೆಪ್ಟೆಂಬರ್', 'ಸೆಪ್ಟಂಬರ್'],
   ['october', 'oct', 'अक्टूबर', 'अक्तूबर', 'ऑक्टोबर', 'అక్టోబర్', 'అక్టోబరు', 'ಅಕ್ಟೋಬರ್'],
-  ['november', 'nov', 'नवंबर', 'नवम्बर', 'नोव्हेंबर', 'నవంబర్', 'నవంబరు', 'ನವೆಂಬರ್'],
-  ['december', 'dec', 'दिसंबर', 'दिसम्बर', 'डिसेंबर', 'డిసెంబర్', 'డిసెంబరు', 'ಡಿಸೆಂಬರ್'],
+  ['november', 'nov', 'नवंबर', 'नवम्बर', 'नोव्हेंबर', 'నవంబర్', 'నవంబరు', 'ನವೆಂಬರ್', 'ನವಂಬರ್'],
+  ['december', 'dec', 'दिसंबर', 'दिसम्बर', 'डिसेंबर', 'డిసెంబర్', 'డిసెంబరు', 'ಡಿಸೆಂಬರ್', 'ಡಿಸಂಬರ್'],
 ];
 const MONTHS = new Map();
 MONTH_WORDS.forEach((words, i) => words.forEach((w) => MONTHS.set(normalize(w), i + 1)));
@@ -37,18 +37,20 @@ const monthOf = (tok) => {
 
 const WEAK_MONTHS = new Set(['may', 'mar', 'मे', 'మే', 'ಮೇ'].map(normalize));
 
-const AGO_WORDS = ['ago', 'back', 'before', 'pehle', 'pahle', 'pehale', 'पहले', 'पूर्वी', 'आधी', 'agodar', 'अगोदर', 'క్రితం', 'ముందు'];
+const AGO_WORDS = ['ago', 'back', 'before', 'pehle', 'pahle', 'pehale', 'पहले', 'पूर्वी', 'आधी', 'agodar', 'अगोदर', 'క్రితం', 'ముందు', 'ಹಿಂದೆ', 'ಮುಂಚೆ', 'ಮೊದಲು'];
 const LAST_MONTH = [
   'last month', 'pichhle mahine', 'pichle mahine', 'पिछले महीने', 'पिछला महीना', 'मागच्या महिन्यात', 'गेल्या महिन्यात',
   'मागील महिन्यात', 'గత నెల', 'పోయిన నెల', 'పోయిన నెలలో', 'గత నెలలో',
+  'ಕಳೆದ ತಿಂಗಳ', 'ಹೋದ ತಿಂಗಳ',
 ];
 const LAST_WEEK = [
   'last week', 'pichhle hafte', 'pichle hafte', 'पिछले हफ्ते', 'पिछले सप्ताह', 'मागच्या आठवड्यात', 'गेल्या आठवड्यात',
   'గత వారం', 'పోయిన వారం',
+  'ಕಳೆದ ವಾರ', 'ಹೋದ ವಾರ',
 ];
-const TODAY = ['today', 'aaj', 'आज', 'ఈరోజు', 'ఇవాళ', 'ఈ రోజు'];
+const TODAY = ['today', 'aaj', 'आज', 'ఈరోజు', 'ఇవాళ', 'ఈ రోజు', 'ಇಂದು', 'ಇವತ್ತು'];
 // Hindi "kal" can mean yesterday OR tomorrow, so it is not trusted. Marathi काल and Telugu నిన్న are.
-const YESTERDAY = ['yesterday', 'काल', 'నిన్న'];
+const YESTERDAY = ['yesterday', 'काल', 'నిన్న', 'ನಿನ್ನೆ'];
 
 // ---- small date helpers (all in UTC to avoid timezone surprises) ----
 const pad = (n) => String(n).padStart(2, '0');
@@ -98,7 +100,7 @@ const dayValue = (tok) => {
 // "fifteenth" / "15th" before the month, also "the fifteenth of", "twenty first".
 function dayBefore(tokens, mi) {
   let i = mi - 1;
-  if (tokens[i] === 'of') i--;
+  if (tokens[i] === 'of' || tokens[i] === 'ನೇ') i--; // "15th of March", "15ನೇ ಮಾರ್ಚ್"
   if (i < 0) return null;
   const d = dayValue(tokens[i]);
   if (d !== null && d < 10 && ORDINALS.has(tokens[i]) && ['twenty', 'thirty'].includes(tokens[i - 1])) {
