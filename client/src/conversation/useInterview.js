@@ -112,30 +112,34 @@ export function useInterview({ lang, setLang }) {
         // (The sample case's quick "speak" just pauses long enough to read.)
         if (!signal.aborted) patch({ phase: 'idle' });
       },
+      // Typing, not speaking: "type it again" instead of "say it again".
+      isTyping: () => !providerFor().isSupported(),
       // long: the problem story; listen until a ~3 s pause or the "done" tap, up to 2 minutes.
       // input: 'amount' | 'date' | 'pending' | 'promise' → number keypad or date picker (Beta languages).
-      ask: async ({ prompt, parse, keyboard, long = false, buttons = null, input = null }) => {
-        // Tap answers (Yes / No / Change): a tap stops Arzi's voice or the listening
-        // and counts as that word, spoken.
+      // preface: said once, right before the prompt (the summary of all details); never repeated.
+      ask: async ({ prompt, preface = '', parse, keyboard, long = false, buttons = null, input = null }) => {
+        // Tap answers (Yes / No / Change): ONE tap stops Arzi's voice or the listening and
+        // is the answer at once. We do not wait for the voice engine to report that it
+        // stopped (some phones take seconds, or never do).
         const askCtl = new AbortController();
         const onOuterAbort = () => askCtl.abort();
         signal.addEventListener('abort', onOuterAbort, { once: true });
-        let tapped = null;
-        tapRef.current = (say) => {
-          tapped = say;
-          stopSpeaking();
-          askCtl.abort();
-          respond({ typed: say, tap: true }); // also ends a paused / keyboard wait
-        };
+        const tap = new Promise((resolve) => {
+          tapRef.current = (say) => {
+            tapRef.current = null; // a double tap must not answer the next question
+            resolve({ tapped: say });
+            stopSpeaking();
+            askCtl.abort();
+            respond({ aborted: true }); // also ends a paused / keyboard wait
+          };
+        });
         patch({ buttons, input });
         try {
-          const r = await askInner(askCtl.signal);
-          if (tapped !== null && !signal.aborted) {
-            patch({ phase: 'idle', interim: '' });
-            const value = await parse(tapped);
-            if (value !== null && value !== undefined) return { status: 'answer', text: tapped, value, via: 'tap' };
-          }
-          return r;
+          const r = await Promise.race([tap, askInner(askCtl.signal)]);
+          if (r.tapped === undefined) return r;
+          if (signal.aborted) return { status: 'aborted' };
+          patch({ phase: 'idle', interim: '' });
+          return { status: 'answer', text: r.tapped, value: await parse(r.tapped), via: 'tap' };
         } finally {
           tapRef.current = null;
           signal.removeEventListener('abort', onOuterAbort);
@@ -147,6 +151,11 @@ export function useInterview({ lang, setLang }) {
         // Private mode with no private speech for this language: typing, said plainly.
         let reason = input ? (input === 'amount' ? 'kbAmount' : 'kbDate') : keyboard ? null : providerFor().name === 'keyboard' ? 'privateTypingHelp' : 'unsupportedBrowser';
         let promptSpoken = false;
+        const once = () => {
+          const p = preface;
+          preface = '';
+          return p;
+        };
 
         for (;;) {
           if (signal.aborted) return { status: 'aborted' };
@@ -154,6 +163,7 @@ export function useInterview({ lang, setLang }) {
           if (!useKeyboard) {
             const r = await voiceAsk({
               prompt,
+              preface: once(),
               lang: langRef.current,
               parse,
               provider: providerFor(),
@@ -166,6 +176,7 @@ export function useInterview({ lang, setLang }) {
               oneTry: Boolean(buttons?.some((b) => b.key === 'yes')), // a yes/no question: one voice try, then the buttons
               onState: (s) => !signal.aborted && patch(s),
             });
+            if (signal.aborted) return { status: 'aborted' }; // answered by a tap meanwhile
             if (r.status === 'answer') {
               patch({ phase: 'idle', interim: '' });
               return { ...r, via: 'voice' };
@@ -184,8 +195,10 @@ export function useInterview({ lang, setLang }) {
 
           // Keyboard: show the question and a text box; the mic stays available.
           if (!promptSpoken) {
-            patch({ text: prompt, phase: 'speaking' });
-            await speakTracked(prompt, langRef.current);
+            const said = [once(), prompt].filter(Boolean).join(' ');
+            patch({ text: said, phase: 'speaking' });
+            await speakTracked(said, langRef.current);
+            if (signal.aborted) return { status: 'aborted' }; // tapped while Arzi was speaking
             promptSpoken = true;
           }
           patch({ phase: 'keyboard', messageKey: reason, kbError: null, text: prompt });
@@ -201,7 +214,7 @@ export function useInterview({ lang, setLang }) {
               patch({ phase: 'idle', kbError: null });
               return { status: 'answer', text: input.typed, value, via: 'keyboard' };
             }
-            patch({ kbError: t(langRef.current, 'notUnderstood') });
+            patch({ kbError: t(langRef.current, 'notUnderstoodTyped') });
           }
         }
         }

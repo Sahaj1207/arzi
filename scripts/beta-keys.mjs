@@ -9,6 +9,8 @@ export const BETA_KEYS = [
   'micNoteTitle', 'micNoteBody', 'micNoteOk',
   // Gate 3–5 screens (translated by Claude while Sarvam had no credits; reviewed: false)
   'previewTitle', 'previewIntro', 'previewDetails', 'previewStory', 'previewNotice', 'previewSummary', 'sendForReview', 'keepOnPhone', 'draftNotSent', 'draftKept', 'sendFailed', 'preparing', 'draftGone', 'betterTitle', 'betterBody', 'betterOff', 'betterOn', 'betterTurnOff', 'betterIsOn', 'betterIsOff', 'googleSpeech', 'speechChoiceTitle', 'speechChoiceBody', 'speechChoicePrivate', 'speechChoicePrivateSub', 'speechChoiceVoice', 'speechChoiceVoiceSub', 'privateTypingHelp',
+  // 2026-12-12 (Claude, unchecked): change a detail, footer voice line
+  'changeDetail', 'footVoice', 'footTyping', 'footOnDevice', 'footArzi',
 ];
 
 // English wording used only as the translation SOURCE, so that translations stay

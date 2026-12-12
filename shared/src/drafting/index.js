@@ -11,6 +11,7 @@ export { buildFamilyNotice, buildAffidavit, documentLanguage } from './family.js
 export { buildNotice, withReviewLine, withSampleLine, SAMPLE_LINE, DAYS_TO_PAY } from './notice.js';
 export { buildLoanNotice } from './loanNotice.js';
 export { buildSummary } from './summary.js';
+export { approvedSummary, CHECK_LINE } from './checked.js';
 
 // fields: the confirmed details (names and free answers may already be in English letters
 // when "Better accuracy" prepared them); facts: [{ en, local }] from the story (opt-in only).

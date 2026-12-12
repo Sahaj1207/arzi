@@ -12,7 +12,7 @@
 // from a neutral queue, citizens never choose a reviewer.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { fieldsFor, noticeParties, LANGUAGES, displayFieldValue, formatINR, FAMILIES } from '@arzi/shared';
+import { fieldsFor, noticeParties, LANGUAGES, displayFieldValue, formatINR, FAMILIES, indianScripts } from '@arzi/shared';
 import { advocateApi, authApi, ist, ago } from '../lib/advocateApi.js';
 import DictateButton from '../components/DictateButton.jsx';
 import { useToast } from '../components/Toast.jsx';
@@ -569,6 +569,16 @@ function Review({ doc, reviewer, act, navigate, toast }) {
   // The citizen's own words: the story, then every answer they gave (not Arzi's questions).
   const answers = doc.transcript.filter((e) => e.a && e.a.trim());
   const affidavit = doc.docType === 'affidavit';
+  // An English document with names still in another script (no AI: Arzi never transliterates
+  // by itself). Checked on the text being edited, so the banner goes away once it is fixed.
+  const scripts = doc.documentLanguage === 'en' && pending ? indianScripts(notice) : [];
+  const toFix = new Set(
+    scripts.length
+      ? fieldsFor(doc.noticeKind)
+          .filter((f) => ['name', 'address', 'relative', 'text', 'note'].includes(f.type) && indianScripts(doc.fields[f.id]?.text).length && notice.includes(doc.fields[f.id].text))
+          .map((f) => f.id)
+      : [],
+  );
 
   return (
     <>
@@ -595,6 +605,12 @@ function Review({ doc, reviewer, act, navigate, toast }) {
         )}
       </header>
 
+      {scripts.length > 0 && (
+        <p className="script-banner" role="alert">
+          Names or addresses are in {scripts.join(' and ')}. Write them in English letters before approving.
+        </p>
+      )}
+
       <div className="review-grid">
         {/* Left: what the citizen actually said, in their own words and language. */}
         <aside className="review-source" aria-labelledby="source-title">
@@ -611,8 +627,12 @@ function Review({ doc, reviewer, act, navigate, toast }) {
                   <li key={i}>
                     <span className="source-q">{e.q}</span>
                     <span className="source-a" lang={doc.language}>
-                      {e.a}
-                      {e.via === 'keyboard' && <span className="chip">typed</span>}
+                      {e.a}{' '}
+                      {e.via === 'keyboard' && (
+                        <span className="chip typed-badge" lang="en" role="note" aria-label="Typed by the citizen, not spoken">
+                          typed
+                        </span>
+                      )}
                     </span>
                   </li>
                 ))}
@@ -624,8 +644,11 @@ function Review({ doc, reviewer, act, navigate, toast }) {
           <h3>Details (confirmed by the citizen)</h3>
           <dl className="facts">
             {fieldsFor(doc.noticeKind).map((f) => (
-              <div key={f.id}>
-                <dt>{f.advocateLabel}</dt>
+              <div key={f.id} className={toFix.has(f.id) ? 'needs-english' : undefined}>
+                <dt>
+                  {f.advocateLabel}
+                  {toFix.has(f.id) && <span className="needs-english-tag"> · write in English letters</span>}
+                </dt>
                 <dd lang={doc.language}>{displayFieldValue(f, doc.fields[f.id], 'en') || '—'}</dd>
               </div>
             ))}

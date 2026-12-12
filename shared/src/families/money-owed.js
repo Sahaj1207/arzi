@@ -171,6 +171,9 @@ export default {
     {
       id: 'paymentMode',
       type: 'payment',
+      // The reason already says salary, wages or the citizen's own work → this is not asked
+      // ("for my work" is filled in; changeable in the summary).
+      workIf: 'owedReason',
       // "work": nothing was paid to them; they owe you for your work (salary, freelance).
       modes: ['cash', 'upi', 'bank', 'cheque', 'card', 'work'],
       advocateLabel: 'Paid by',
@@ -209,10 +212,10 @@ export default {
       te: { cash: 'మీరు నగదుగా చెల్లించారని', upi: 'మీరు యూపీఐ ద్వారా చెల్లించారని', bank: 'మీరు బ్యాంక్ ట్రాన్స్‌ఫర్ ద్వారా చెల్లించారని', cheque: 'మీరు చెక్ ద్వారా చెల్లించారని', card: 'మీరు కార్డ్ ద్వారా చెల్లించారని', work: 'ఈ డబ్బు మీ పని కోసం అని' },
     },
     promise: {
-      en: ', and they promised or stated: {x}',
-      hi: ', और उन्होंने यह वादा किया था या यह नियम है: {x}',
-      mr: ', आणि त्यांनी असे वचन दिले होते किंवा असा नियम आहे: {x}',
-      te: ', వారు ఇలా మాట ఇచ్చారని లేదా నియమం ఉందని: {x}',
+      en: ', that the following was promised or stated: “{x}”',
+      hi: ', यह वादा किया गया था या यह कहा गया था: “{x}”',
+      mr: ', असे वचन दिले होते किंवा असे सांगितले होते: “{x}”',
+      te: ', ఇలా మాట ఇచ్చారని లేదా చెప్పారని: “{x}”',
     },
   },
 
@@ -224,9 +227,9 @@ export default {
     subject: 'Legal notice for payment of {money} owed to me',
     signoffRole: '(Claimant)',
     paragraphs: [
-      { text: 'I, {claimantName}, residing at {claimantAddress}, state that you owe me a sum of {money} towards {owedReason}.' },
+      { text: 'I, {claimantName}, residing at {claimantAddress}, state that you owe me a sum of {money} towards “{owedReason}”.' },
       { text: 'The said amount became payable to me on {owedDate}. {payment}' },
-      { when: 'owedPromise', text: 'In this regard, you had promised or stated the following: {owedPromise}.' },
+      { when: 'owedPromise', text: 'In this regard, the following was promised or stated: “{owedPromise}”.' },
       { when: 'facts', text: 'The facts in brief are as follows: {facts}' },
       { text: 'Despite my requests, you have not paid the said amount to me till date.' },
       { text: 'I therefore call upon you to pay me the sum of {money} within {days} (fifteen) days from the date of receipt of this notice.' },
@@ -240,28 +243,28 @@ export default {
   summary: {
     en: [
       'This is a legal notice from you, {from}, to {to}, at {toAddress}.',
-      'It says that they owe you {amount} for {reason}, that it was due on {dueDate}, that {paid}{promise}, and that the money has not been paid.',
+      'It says that they owe you {amount} for “{reason}”, that it was due on {dueDate}, that {paid}{promise}, and that the money has not been paid.',
       'It asks them to pay {amount}. It does not ask for anything more now, but it keeps your right to ask for interest and legal costs later, if you go to court.',
       'They get {days} days from receiving the notice to pay you.',
       'If they do not pay within {days} days, you can file a case to get your money. An advocate checks this notice before it is final.',
     ],
     hi: [
       'यह आपकी, {from} की ओर से, {to} को, पता {toAddress} पर, भेजा जाने वाला लीगल नोटिस है।',
-      'इसमें लिखा है कि उन पर आपके {amount} बाकी हैं, {reason} के लिए, ये पैसे {dueDate} तक मिलने थे, {paid}{promise}, और पैसे अभी तक नहीं मिले।',
+      'इसमें लिखा है कि उन पर आपके {amount} बाकी हैं, “{reason}” के लिए, ये पैसे {dueDate} तक मिलने थे, {paid}{promise}, और पैसे अभी तक नहीं मिले।',
       'इसमें उनसे {amount} देने को कहा गया है। अभी इससे ज़्यादा कुछ नहीं माँगा गया है, लेकिन अगर आप कोर्ट जाते हैं तो बाद में ब्याज और कानूनी खर्च माँगने का आपका हक़ बना रहता है।',
       'नोटिस मिलने के बाद उनके पास पैसे देने के लिए {days} दिन हैं।',
       'अगर {days} दिनों में पैसे नहीं दिए गए, तो आप अपने पैसे पाने के लिए केस कर सकते हैं। यह नोटिस पक्का होने से पहले एक वकील इसे जाँचते हैं।',
     ],
     mr: [
       'ही तुमच्याकडून, {from} यांच्याकडून, {to} यांना, {toAddress} या पत्त्यावर पाठवायची कायदेशीर नोटीस आहे.',
-      'यात लिहिले आहे की त्यांच्याकडे तुमचे {amount} थकले आहेत, {reason} यासाठी, हे पैसे {dueDate} पर्यंत मिळायला हवे होते, {paid}{promise}, आणि पैसे अजून मिळालेले नाहीत.',
+      'यात लिहिले आहे की त्यांच्याकडे तुमचे {amount} थकले आहेत, “{reason}” यासाठी, हे पैसे {dueDate} पर्यंत मिळायला हवे होते, {paid}{promise}, आणि पैसे अजून मिळालेले नाहीत.',
       'यात त्यांच्याकडे {amount} देण्याची मागणी केली आहे. सध्या यापेक्षा जास्त काही मागितलेले नाही, पण तुम्ही कोर्टात गेलात तर नंतर व्याज आणि कायदेशीर खर्च मागण्याचा तुमचा हक्क राखून ठेवला आहे.',
       'नोटीस मिळाल्यापासून त्यांच्याकडे पैसे देण्यासाठी {days} दिवस आहेत.',
       '{days} दिवसांत पैसे न दिल्यास, तुम्ही तुमचे पैसे मिळवण्यासाठी केस दाखल करू शकता. ही नोटीस अंतिम होण्यापूर्वी एक वकील ती तपासतात.',
     ],
     te: [
       'ఇది మీ నుండి, {from} నుండి, {to}కు, {toAddress} చిరునామాకు పంపే లీగల్ నోటీసు.',
-      'వారు మీకు {reason} కోసం {amount} బాకీ ఉన్నారని, అది {dueDate}కల్లా రావాలని, {paid}{promise}, ఆ డబ్బు ఇంకా రాలేదని ఇందులో ఉంది.',
+      'వారు మీకు “{reason}” కోసం {amount} బాకీ ఉన్నారని, అది {dueDate}కల్లా రావాలని, {paid}{promise}, ఆ డబ్బు ఇంకా రాలేదని ఇందులో ఉంది.',
       'ఇందులో వారిని {amount} చెల్లించమని అడిగారు. ప్రస్తుతం ఇంతకంటే ఎక్కువ ఏమీ అడగలేదు, కానీ మీరు కోర్టుకు వెళ్తే తర్వాత వడ్డీ, న్యాయ ఖర్చులు అడిగే హక్కు మీకు ఉంటుంది.',
       'నోటీసు అందిన తర్వాత డబ్బు చెల్లించడానికి వారికి {days} రోజుల సమయం ఉంది.',
       '{days} రోజుల్లో డబ్బు చెల్లించకపోతే, మీ డబ్బు పొందడానికి మీరు కేసు వేయవచ్చు. ఈ నోటీసు ఖరారు కావడానికి ముందు ఒక లాయర్ దీన్ని పరిశీలిస్తారు.',

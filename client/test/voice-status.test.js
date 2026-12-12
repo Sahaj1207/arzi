@@ -1,19 +1,22 @@
-// Footer status line names the voice path really in use (2026-12-11: it used to say
-// "browser speech" even when, without AI, the person was typing).
+// The footer's one line: where the voice really goes, short and in the chosen language.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { voiceStatus } from '../src/lib/voiceStatus.js';
 
-test('footer "Voice:" matches what is really used', () => {
-  // Live link, Use without AI, before and during an interview.
-  assert.equal(voiceStatus({ chain: ['groq'] }), 'on-device speech where the phone has it, else typing (AI not chosen: Privacy & AI to use Groq)');
-  assert.equal(voiceStatus({ chain: ['groq'], engine: 'keyboard' }), 'typing (AI not chosen: Privacy & AI to use Groq)');
-  assert.equal(voiceStatus({ chain: ['groq'], engine: 'ondevice' }), 'on-device speech (this phone) (AI not chosen: Privacy & AI to use Groq)');
+test('footer voice line matches what is really used', () => {
+  // Live link, "Type instead", before and during an interview.
+  assert.equal(voiceStatus('en', { chain: ['groq'] }), 'Voice: typing, nothing sent');
+  assert.equal(voiceStatus('en', { chain: ['groq'], engine: 'keyboard' }), 'Voice: typing, nothing sent');
+  assert.equal(voiceStatus('en', { chain: ['groq'], onDevice: true }), 'Voice: on this phone, nothing sent');
   // Accept & continue.
-  assert.equal(voiceStatus({ chain: ['sarvam', 'groq'], consent: 'yes' }), 'Sarvam → Groq → browser');
-  assert.equal(voiceStatus({ chain: ['groq'], consent: 'yes', failed: true }), 'browser speech (Groq unavailable, switched automatically)');
+  assert.equal(voiceStatus('en', { chain: ['sarvam', 'groq'], consent: 'yes' }), 'Voice: Sarvam AI → Groq');
+  assert.equal(voiceStatus('en', { chain: ['sarvam', 'groq'], consent: 'yes', engine: 'server', current: 'groq' }), 'Voice: Groq');
+  assert.equal(voiceStatus('en', { chain: ['groq'], consent: 'yes', failed: true }), 'Voice: Google speech (in Chrome)');
+  assert.equal(voiceStatus('en', { consent: 'yes' }), 'Voice: Google speech (in Chrome)');
   // Local profile, no keys.
-  assert.equal(voiceStatus({ local: true }), "on-device speech, else Arzi's own speech, else typing");
-  assert.equal(voiceStatus({ local: true, engine: 'arzi' }), "Arzi's own speech (not stored)");
-  assert.doesNotMatch(voiceStatus({ chain: ['groq'] }), /browser speech/);
+  assert.equal(voiceStatus('en', { local: true }), 'Voice: Arzi’s server, not stored');
+  assert.equal(voiceStatus('en', { local: true, engine: 'keyboard' }), 'Voice: typing, nothing sent');
+  // In the chosen language.
+  assert.equal(voiceStatus('hi', {}), 'आवाज़: टाइपिंग, कुछ नहीं भेजा जाता');
+  assert.equal(voiceStatus('hi', { chain: ['groq'], consent: 'yes' }), 'आवाज़: Groq');
 });

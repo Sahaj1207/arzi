@@ -8,9 +8,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { t, stringKeys, KIND_IDS, fieldsFor } from '../shared/src/index.js';
 import { BETA_STRINGS } from '../shared/src/i18n-beta/index.js';
-import { draftFromTemplates } from '../shared/src/drafting/index.js';
+import { draftFromTemplates, CHECK_LINE } from '../shared/src/drafting/index.js';
 import { SAMPLE } from '../server/src/demo/sample.js';
 
+const knFile = (await import('../shared/src/i18n-beta/kn.js')).default;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const kn = BETA_STRINGS.kn;
 const cell = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, '<br>');
@@ -45,6 +46,12 @@ const part2 = [
   ...otherFields.flatMap((f) => [row(`Question (${f.id})`, f.question.en, kn[`q.${f.id}`]), row(`Label (${f.id})`, f.label.en, kn[`l.${f.id}`])]),
 ];
 
+// Lines added or reworded after the review (BETA_META.unchecked in kn.js).
+const unchecked = [
+  ...(knFile.unchecked ?? []).map((k) => row(k, t('en', k), kn[k])),
+  row('Summary, after approval', CHECK_LINE.en[1], CHECK_LINE.kn[1]),
+];
+
 const out = [
   '# Kannada review',
   '',
@@ -57,6 +64,13 @@ const out = [
   '- Arzi is not a woman or a man: lines where Arzi speaks about itself should not be gendered.',
   '- Words people actually say: ಡೆಪಾಸಿಟ್, ಲೀಗಲ್ ನೋಟಿಸ್, PG, ಅಡ್ವೊಕೇಟ್ / ವಕೀಲರು — keep the English loan word where that is what people use.',
   '- Write the fix in the Correction column (or just tell us the row). Placeholders like `{name}` must stay as they are.',
+  '',
+  `## NEW: added or reworded after that review, not checked yet (${unchecked.length} rows)`,
+  '',
+  'Written by AI on 12 Dec 2026 (website check).',
+  '',
+  ...head,
+  ...unchecked,
   '',
   `## Part 1: the deposit notice, in the order a citizen meets it (${part1.length} rows, check these first)`,
   '',

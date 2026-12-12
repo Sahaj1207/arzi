@@ -44,7 +44,7 @@ This also starts `indic-asr`, Arzi's own speech-to-text running on your laptop. 
 
 The first visit shows a 3-step walkthrough (**Skip** works), then, when Arzi's own speech service is not running (e.g. the live link), a one-time **Before you start** sheet: **Accept & continue** or **Type instead**. Both can be opened again from the footer (**How it works**, **Privacy & AI**).
 
-With a microphone, first pick what to make: **Draft a legal notice** (deposit, money lent, fees or refund, other money owed), **Draft an affidavit (for notary)** (then **Name correction** or **EWS income declaration**), or **Not sure? Just speak** (Arzi works it out from your words). Every yes/no question has big **Yes** / **No** buttons beside the mic (tap or speak). Names, amounts and dates are confirmed at once; the rest in one final summary. Every amount is read back in figures and words ("3,00,000, three lakh rupees"); large amounts are checked twice.
+With a microphone, first pick what to make: **Draft a legal notice** (deposit, money lent, fees or refund, other money owed), **Draft an affidavit (for notary)** (then **Name correction** or **EWS income declaration**), or **Not sure? Just speak** (Arzi works it out from your words). Every yes/no question has big **Yes** / **No** buttons beside the mic (tap or speak; one tap answers at once, even while Arzi is still talking). Names, amounts and dates are confirmed at once; the rest in one final summary, whose **Yes** / **No** / **Change** buttons work while it is being read. On the preview page (**What the advocate will see**), tap any detail or **Change a detail** to fix it; nothing is sent until **Send for review**. Every amount is read back in figures and words ("3,00,000, three lakh rupees"); large amounts are checked twice.
 
 No microphone? These all work without one:
 
@@ -115,9 +115,10 @@ flowchart LR
 | Noise or unclear speech | "I could not hear you clearly…", then asks again. After 2 failed tries, a keyboard appears. |
 | Misheard numbers or names | Every answer is read back and confirmed. Amounts and dates are shown large and read digit by digit. "Change the amount" fixes a single field. |
 | Amounts spoken as words | "bees hazaar", "saadhe atharah hazaar", "twenty thousand", "वीस हजार" and digits are all understood. If an amount can't be read, Arzi asks again instead of guessing. |
+| Dates in the wrong order | A "pending since" date before the move-out date (or a promised date before the money was given) is questioned once: "That date is before you moved out. Is it right?" |
 | Mixed languages | Hinglish and Marathi-English are accepted. Saying "Speak in Marathi" switches the language. |
 | Silence | After 8 seconds Arzi repeats the question once, then pauses with a **Tap to continue** button. |
-| A problem Arzi can't draft for (property, family, job, cheque bounce, consumer, other) | No dead end: Arzi explains that it needs a lawyer's advice, offers to save a case summary as a consultation request, says what happens next, and shows **15100** (free legal aid). |
+| A problem Arzi can't draft for (property, family, job, cheque bounce, consumer, other) | No dead end: Arzi explains that it needs a lawyer's advice, offers to save a case summary as a consultation request, says an advocate can read it (nothing is booked), and shows **15100** for free legal help now. |
 | Violence, threats, or online fraud | Arzi stops at once and shows **112**, **1930** (cyber crime) and **15100**, the most relevant first. |
 | "yes" said at a name or address question | Not accepted as a name or address; the question is asked again. |
 | Browser without speech recognition | Arzi says so clearly and shows the keyboard. |
@@ -143,8 +144,10 @@ With a Sarvam key:
 | Consultation summary | The citizen's own words, dates and amounts found by the parsers, and a fixed list of documents to bring | The LLM writes the facts, dates, amounts and people in both languages; the documents list stays the fixed one |
 | Notice | Legal template | The same template, plus a numbered "I further state that…" paragraph with the extra facts from the story, and a matching point in the summary. Names and addresses spoken in Devanagari or Telugu script are transliterated into English letters for the English notice; the summary keeps the original script. |
 
+- **Names in English letters:** without AI, Arzi does **not** transliterate. A name or address given in another script stays in that script in the English notice, and the advocate's review screen shows a banner ("Names or addresses are in Devanagari. Write them in English letters before approving.") with those details highlighted, until the advocate has written them in English letters.
+- **The citizen's own words are quoted:** a free answer (what the money is for, what was promised, the purpose of an affidavit) is placed in the document inside “ ”, exactly as given.
 - **Consent first:** with any key set, the first visit shows a **Before you start** sheet (a bottom sheet on phones, a dialog on computers) naming the services in two short lines, with **Accept & continue** or **Type instead**. The choice is remembered on the device and can be changed any time under **Privacy & AI** in the footer (which also carries the DPDP Act line). Without AI, nothing is sent to an AI service: you type (or use the phone's own speech) and drafting stays in demo mode. The spoken "I understood and I agree" at the end of the read-back is still recorded.
-- **Never stuck:** when every service has failed, the session goes back to browser speech. The footer line shows the order (for example "Sarvam → Groq → browser") and which one is in use, including "Groq (backup; Sarvam unavailable)".
+- **Never stuck:** when every service has failed, the session goes back to browser speech. One short footer line, in the chosen language, says where the voice goes now: "Voice: typing, nothing sent", "Voice: Sarvam AI → Groq", or "Voice: Groq" once Sarvam has failed.
 - With only a Groq key, Groq does speech-to-text while the voice and drafting stay in demo mode.
 - **Keys stay on the server.** The browser only learns *which* services are on, never the key. Paid calls are capped per anonymous user and per IP per day (`PAID_CALLS_PER_USER_PER_DAY`, `PAID_CALLS_PER_IP_PER_DAY`), so a public link can't use up all the credits.
 - Wispr Flow (access is by approval only) and Anthropic are planned but not built yet. Their keys are ignored.
@@ -291,7 +294,7 @@ Checked by `server/test/privacy-e2e.test.js`: a full typed interview (English an
 
 | Language | Status |
 |---|---|
-| Hindi, Marathi, English, Telugu, Kannada | Fully supported without keys: questions, number and date words, yes/no, summaries, PDF fonts. Telugu was checked by our Telugu-speaking teammate ([review sheet](docs/telugu-review.md)); the lines added in round 3 are marked "NEW" there and still need that check. Kannada was checked by a native speaker on 12 Dec 2026 with no corrections ([review sheet](docs/kannada-review.md)); it keeps the number keypad and date picker it had as a Beta language. The money-owed notice and the name affidavit have no Kannada text yet, so their questions show in English. |
+| Hindi, Marathi, English, Telugu, Kannada | Fully supported without keys: questions, number and date words, yes/no, summaries, PDF fonts. Telugu was checked by our Telugu-speaking teammate ([review sheet](docs/telugu-review.md)); the lines added in round 3 are marked "NEW" there and still need that check. Kannada was checked by a native speaker on 12 Dec 2026 with no corrections ([review sheet](docs/kannada-review.md)); lines added later that day (see NEW in the sheet) still need a check. It keeps the number keypad and date picker it had as a Beta language. The money-owed notice and the name affidavit have no Kannada text yet, so their questions show in English. |
 | 18 more Indian languages ("Beta"): Bengali, Tamil, Malayalam, Gujarati, Punjabi, Odia, Assamese, Urdu, Nepali, Konkani, Maithili, Dogri, Bodo, Sanskrit, Santali, Manipuri, Kashmiri, Sindhi | Selectable on the first screen ("Which language would you like to continue in?") and from the header, marked with a small "Beta" tag. Screen text is machine translated **at build time** (`npm run translate:beta`, Sarvam-Translate on a developer machine) and committed as static files marked "not yet checked by a native speaker"; nothing is translated while you use Arzi. Urdu and Kashmiri are shown right-to-left. **Kannada runs the whole interview in Kannada** (questions, yes/no, read-back, a Kannada summary of the deposit notice, PDF); it was written by AI and awaits a Kannada speaker's check ([review sheet](docs/kannada-review.md)). The other 18 still ask the questions in English ("Questions are in English for now"). In Beta languages amounts are typed on a number keypad and dates picked from a calendar; names and addresses are taken as spoken. The English notice is always the template. |
 
 **Local speech (optional):** `docker compose --profile local up` also starts `indic-asr`, our own speech-to-text on the laptop (AI4Bharat IndicConformer for the 22 Indian languages, Moonshine for English; MIT; audio kept in memory only). Models are downloaded on first use (~0.66 GB per Indian language, 0.25 GB English); at most 2 stay in memory (~2.6 GB RAM). Measured on an Intel Core Ultra 5 laptop: about 0.3 s (English) to 1 s (Indian languages) per 5-second answer. Used by the interview when the phone cannot recognise speech itself (chip "Processed by Arzi, not stored").
@@ -310,7 +313,7 @@ Checked by `server/test/privacy-e2e.test.js`: a full typed interview (English an
 | Page load | Time to interactive 5.4 s → 3.0 s; 738 KB → 294 KB | Lighthouse mobile, median of 3 |
 | Android 16 on-device speech | No Indian language available for Chrome's on-device recognition, so Arzi falls back to its own engine or typing | `/lab/ondevice` on a real Android 16 phone |
 | Local speech self-test | English, Hindi and Kannada notices drafted end to end by voice; 0 requests to any host other than localhost (English also run fully offline) | Puppeteer with a fake microphone → `docker compose --profile local up` (robotic local TTS clips, so numbers are rough) |
-| Tests | 243 automated tests, all passing (`npm test`) | Unit, API, Chromium end to end |
+| Tests | 260 automated tests, all passing (`npm test`) | Unit, API, Chromium end to end |
 
 ## Speed
 
@@ -344,7 +347,7 @@ You need Node.js 22 or newer.
 npm install
 npm run build        # build the React app into client/dist
 npm start            # API + app on http://localhost:3000
-npm test             # 243 tests: parsers, lanes, deposit + loan interviews, API, advocate, PDF, delete, Sarvam + Groq (fake servers)
+npm test             # 260 tests: parsers, lanes, deposit + loan interviews, API, advocate, PDF, delete, Sarvam + Groq (fake servers)
 npm run test:voice   # voice end to end with a fake microphone and real Sarvam (needs SARVAM_API_KEY + Chrome)
 ```
 

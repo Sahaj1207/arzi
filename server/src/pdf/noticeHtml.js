@@ -20,6 +20,9 @@ const HEADINGS = {
   te: { summary: 'సులభమైన మాటల్లో', consent: 'అంగీకారం' },
 };
 
+// "सहमति / Consent"; once only when both are the same (English).
+const bothLanguages = (local, en) => (local === en ? en : `${local} / ${en}`);
+
 // Toolbar on the printable page (screen only, never printed).
 const SAVE = {
   en: { button: 'Save as PDF', hint: 'In the print window, choose “Save as PDF” as the printer.' },
@@ -76,7 +79,7 @@ export function documentHtml(doc, { print = false, autoPrint = print, nonce = ''
     : '';
   const c = doc.consent;
   const consent = c
-    ? `<section class="consent"><h2>${esc(h.consent)} / Consent</h2><p>${esc(
+    ? `<section class="consent"><h2>${esc(bothLanguages(h.consent, HEADINGS.en.consent))}</h2><p>${esc(
         (CONSENT_TEXT[c.method] ?? CONSENT_TEXT.voice)(fmtDate(c.createdAt), c.hasAudio),
       )}${c.transcript ? ` Words heard: “${esc(c.transcript)}”.` : ''} (Version ${c.versionNo})</p></section>`
     : '';

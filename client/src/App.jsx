@@ -175,7 +175,7 @@ export default function App() {
         )}
         <p>{t(wide ? 'en' : lang, 'footerTool')}</p>
         <p>{t(wide ? 'en' : lang, 'notLegalAdvice')}</p>
-        <ModeBadges config={config} />
+        <ModeBadges config={config} lang={wide ? 'en' : lang} />
       </footer>
 
       {panel === 'lang' && (
