@@ -63,6 +63,8 @@ w('| # | Key | English | Telugu (NEW) | OK? / correction |');
 w('|---|---|---|---|---|');
 Object.keys(CHECK.te).forEach((key, i) => w(`| W${i + 1} | \`${key}\` | ${cell(CHECK.en[key])} | ${cell(CHECK.te[key])} | |`));
 w(`| W${Object.keys(CHECK.te).length + 1} | summary, after approval | ${cell(CHECK_LINE.en[1])} | ${cell(CHECK_LINE.te[1])} | |`);
+for (const key of ['betterOff', 'betterIsOff', 'betterIsOn', 'betterKeepOff', 'betterBodySpeech', 'consentSheetDpdp'])
+  w(`| W+ | \`${key}\` | ${cell(t('en', key))} | ${cell(t('te', key))} | |`);
 w();
 // Notice families defined as data files (shared/src/families/*.js).
 for (const fam of FAMILIES) {

@@ -10,7 +10,7 @@ Please check:
 - Words people actually say: ಡೆಪಾಸಿಟ್, ಲೀಗಲ್ ನೋಟಿಸ್, PG, ಅಡ್ವೊಕೇಟ್ / ವಕೀಲರು — keep the English loan word where that is what people use.
 - Write the fix in the Correction column (or just tell us the row). Placeholders like `{name}` must stay as they are.
 
-## NEW: added or reworded after that review, not checked yet (13 rows)
+## NEW: added or reworded after that review, not checked yet (19 rows)
 
 Written by AI on 12 Dec 2026 (website check).
 
@@ -28,6 +28,12 @@ Written by AI on 12 Dec 2026 (website check).
 | typeAgain | Okay, please type it again. | ಸರಿ, ದಯವಿಟ್ಟು ಮತ್ತೊಮ್ಮೆ ಟೈಪ್ ಮಾಡಿ. | |
 | dateBeforeMoved | That date is before you moved out. Is it right? | ಆ ದಿನಾಂಕ ನೀವು ಮನೆ ಖಾಲಿ ಮಾಡುವ ಮೊದಲಿನದು. ಅದು ಸರಿಯೇ? | |
 | dateBeforeGiven | That date is before you gave the money. Is it right? | ಆ ದಿನಾಂಕ ನೀವು ಹಣ ಕೊಡುವ ಮೊದಲಿನದು. ಅದು ಸರಿಯೇ? | |
+| betterOff | Off (default): your voice stays on this device, or is processed by Arzi and not stored. You may need to type. | ಆಫ್ (ಮೂಲ ಸೆಟ್ಟಿಂಗ್): ನಿಮ್ಮ ಧ್ವನಿ ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ, ಅಥವಾ ಅರ್ಜಿಯಲ್ಲಿ ಪ್ರಕ್ರಿಯೆಗೊಂಡು ಉಳಿಸಲ್ಪಡುವುದಿಲ್ಲ. ನೀವು ಟೈಪ್ ಮಾಡಬೇಕಾಗಬಹುದು. | |
+| betterIsOff | Off now. | ಈಗ ಆಫ್ ಆಗಿದೆ. | |
+| betterIsOn | On now. | ಈಗ ಆನ್ ಆಗಿದೆ. | |
+| betterKeepOff | Keep it off | ಆಫ್ ಆಗಿಯೇ ಇಡಿ | |
+| betterBodySpeech | Sends your voice to {providers} to hear you better. Used only to make your document. | ನಿಮ್ಮನ್ನು ಚೆನ್ನಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು {providers} ಗೆ ಕಳುಹಿಸುತ್ತದೆ. ನಿಮ್ಮ ದಾಖಲೆ ತಯಾರಿಸಲು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ. | |
+| consentSheetDpdp | Arzi asks before using AI, as India’s Digital Personal Data Protection Act, 2023 expects. You can change this any time under “Privacy & AI”. | ಭಾರತದ ಡಿಜಿಟಲ್ ವೈಯಕ್ತಿಕ ಡೇಟಾ ಸಂರಕ್ಷಣಾ ಕಾಯಿದೆ, 2023 ನಿರೀಕ್ಷಿಸುವಂತೆ, AI ಬಳಸುವ ಮೊದಲು Arzi ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತದೆ. ನೀವು ಇದನ್ನು ಯಾವುದೇ ಸಮಯದಲ್ಲಿ "ಗೌಪ್ಯತೆ ಮತ್ತು AI" ಅಡಿಯಲ್ಲಿ ಬದಲಾಯಿಸಬಹುದು. | |
 | Summary, after approval | An advocate has checked this notice. | ಒಬ್ಬ ವಕೀಲರು ಈ ನೋಟಿಸ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿದ್ದಾರೆ. | |
 
 ## Part 1: the deposit notice, in the order a citizen meets it (52 rows, check these first)
@@ -87,7 +93,7 @@ Written by AI on 12 Dec 2026 (website check).
 | Summary point 4 | The landlord gets 15 days from receiving the notice to pay you. | ನೋಟಿಸ್ ತಲುಪಿದ ನಂತರ ಹಣ ಹಿಂದಿರುಗಿಸಲು ಮನೆ ಮಾಲೀಕರಿಗೆ 15 ದಿನಗಳ ಸಮಯವಿದೆ. | |
 | Summary point 5 | If the landlord does not pay within 15 days, you can file a case to get your money back. An advocate checks this notice before it is final. | 15 ದಿನಗಳಲ್ಲಿ ಹಣ ಹಿಂದಿರುಗಿಸದಿದ್ದರೆ, ನಿಮ್ಮ ಹಣವನ್ನು ಮರಳಿ ಪಡೆಯಲು ನೀವು ಪ್ರಕರಣ ದಾಖಲಿಸಬಹುದು. ಈ ನೋಟಿಸ್ ಅಂತಿಮವಾಗುವ ಮೊದಲು ಒಬ್ಬ ವಕೀಲರು ಇದನ್ನು ಪರಿಶೀಲಿಸುತ್ತಾರೆ. | |
 
-## Part 2: every other line (432 rows)
+## Part 2: every other line (434 rows)
 
 | Where | English | Kannada | Correction |
 |---|---|---|---|
@@ -253,7 +259,7 @@ Written by AI on 12 Dec 2026 (website check).
 | consentSheetTitle | Before you start | ನೀವು ಪ್ರಾರಂಭಿಸುವ ಮೊದಲು | |
 | consentSheetBody | To understand your voice, Arzi can send it to an AI service ({providers}). Your story and documents stay on your phone until you send them for review. | ನಿಮ್ಮನ್ನು ಚೆನ್ನಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಅರ್ಝಿ AI ಭಾಷಣ ಸೇವೆಗಳನ್ನು ({providers}) ಬಳಸಬಹುದು. ನಿಮ್ಮ ಧ್ವನಿ ಮತ್ತು ನೀವು ನೀಡುವ ವಿವರಗಳನ್ನು ನಿಮ್ಮ ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ರಚಿಸಲು ಮಾತ್ರ ಅವಳು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸುತ್ತಾಳೆ. | |
 | consentSheetNo | Without AI, you type your answers, or speak if your phone can recognise speech by itself. Nothing is sent to an AI service. | AI ಇಲ್ಲದೆ, ನೀವು ನಿಮ್ಮ ಉತ್ತರಗಳನ್ನು ಟೈಪ್ ಮಾಡುತ್ತೀರಿ, ಅಥವಾ ನಿಮ್ಮ ಫೋನ್ ತಾನೇ ಮಾತನ್ನು ಗುರುತಿಸಬಲ್ಲದಾದರೆ ಮಾತನಾಡಬಹುದು. ಯಾವುದೇ AI ಸೇವೆಗೆ ಏನನ್ನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ. | |
-| consentSheetDpdp | Your data is handled in line with India’s Digital Personal Data Protection Act, 2023. You can change this any time under “Privacy & AI”. | ನಿಮ್ಮ ಡೇಟಾವನ್ನು ಭಾರತದ ಡಿಜಿಟಲ್ ವೈಯಕ್ತಿಕ ಡೇಟಾ ಸಂರಕ್ಷಣಾ ಕಾಯಿದೆ, 2023 ರ ಪ್ರಕಾರ ನಿರ್ವಹಿಸಲಾಗುತ್ತದೆ. ನೀವು ಇದನ್ನು ಯಾವುದೇ ಸಮಯದಲ್ಲಿ "ಗೌಪ್ಯತೆ ಮತ್ತು AI" ಅಡಿಯಲ್ಲಿ ಬದಲಾಯಿಸಬಹುದು. | |
+| consentSheetDpdp | Arzi asks before using AI, as India’s Digital Personal Data Protection Act, 2023 expects. You can change this any time under “Privacy & AI”. | ಭಾರತದ ಡಿಜಿಟಲ್ ವೈಯಕ್ತಿಕ ಡೇಟಾ ಸಂರಕ್ಷಣಾ ಕಾಯಿದೆ, 2023 ನಿರೀಕ್ಷಿಸುವಂತೆ, AI ಬಳಸುವ ಮೊದಲು Arzi ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತದೆ. ನೀವು ಇದನ್ನು ಯಾವುದೇ ಸಮಯದಲ್ಲಿ "ಗೌಪ್ಯತೆ ಮತ್ತು AI" ಅಡಿಯಲ್ಲಿ ಬದಲಾಯಿಸಬಹುದು. | |
 | consentAccept | Accept & continue | ಸ್ವೀಕರಿಸಿ & ಮುಂದುವರಿಸಿ | |
 | consentDecline | Type instead | AI ಇಲ್ಲದೆ ಬಳಸಿ | |
 | privacyLink | Privacy & AI | ಗೌಪ್ಯತೆ ಮತ್ತು AI | |
@@ -384,12 +390,14 @@ Written by AI on 12 Dec 2026 (website check).
 | speechChoiceVoiceSub | Sends your audio to {provider}. You can change this under Privacy & AI. | ನಿಮ್ಮ ಆಡಿಯೋವನ್ನು {provider} ಗೆ ಕಳುಹಿಸುತ್ತದೆ. ಇದನ್ನು ಗೌಪ್ಯತೆ ಮತ್ತು AI ಅಡಿಯಲ್ಲಿ ಬದಲಾಯಿಸಬಹುದು. | |
 | privateTypingHelp | Private mode: please type your answer. | ಖಾಸಗಿ ಮೋಡ್: ದಯವಿಟ್ಟು ನಿಮ್ಮ ಉತ್ತರವನ್ನು ಟೈಪ್ ಮಾಡಿ. | |
 | betterTitle | Better accuracy | ಹೆಚ್ಚಿನ ನಿಖರತೆ | |
+| betterBodySpeech | Sends your voice to {providers} to hear you better. Used only to make your document. | ನಿಮ್ಮನ್ನು ಚೆನ್ನಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು {providers} ಗೆ ಕಳುಹಿಸುತ್ತದೆ. ನಿಮ್ಮ ದಾಖಲೆ ತಯಾರಿಸಲು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ. | |
+| betterKeepOff | Keep it off | ಆಫ್ ಆಗಿಯೇ ಇಡಿ | |
 | betterBody | Sends your voice and answers to {providers} to hear you better and to write names in English letters. Used only to make your document. | ನಿಮ್ಮನ್ನು ಚೆನ್ನಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಮತ್ತು ಹೆಸರುಗಳನ್ನು ಇಂಗ್ಲಿಷ್ ಅಕ್ಷರಗಳಲ್ಲಿ ಬರೆಯಲು ನಿಮ್ಮ ಧ್ವನಿ ಮತ್ತು ಉತ್ತರಗಳನ್ನು {providers} ಗೆ ಕಳುಹಿಸುತ್ತದೆ. ನಿಮ್ಮ ದಾಖಲೆ ತಯಾರಿಸಲು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ. | |
-| betterOff | Off (default): your voice stays on this phone, or is processed by Arzi and not stored. You may need to type. | ಆಫ್ (ಮೂಲ ಸೆಟ್ಟಿಂಗ್): ನಿಮ್ಮ ಧ್ವನಿ ಈ ಫೋನಿನಲ್ಲೇ ಇರುತ್ತದೆ, ಅಥವಾ ಅರ್ಜಿಯಲ್ಲಿ ಪ್ರಕ್ರಿಯೆಗೊಂಡು ಉಳಿಸಲ್ಪಡುವುದಿಲ್ಲ. ನೀವು ಟೈಪ್ ಮಾಡಬೇಕಾಗಬಹುದು. | |
+| betterOff | Off (default): your voice stays on this device, or is processed by Arzi and not stored. You may need to type. | ಆಫ್ (ಮೂಲ ಸೆಟ್ಟಿಂಗ್): ನಿಮ್ಮ ಧ್ವನಿ ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ, ಅಥವಾ ಅರ್ಜಿಯಲ್ಲಿ ಪ್ರಕ್ರಿಯೆಗೊಂಡು ಉಳಿಸಲ್ಪಡುವುದಿಲ್ಲ. ನೀವು ಟೈಪ್ ಮಾಡಬೇಕಾಗಬಹುದು. | |
 | betterOn | Turn on better accuracy | ಹೆಚ್ಚಿನ ನಿಖರತೆ ಆನ್ ಮಾಡಿ | |
 | betterTurnOff | Turn off | ಆಫ್ ಮಾಡಿ | |
-| betterIsOn | Better accuracy is on. | ಹೆಚ್ಚಿನ ನಿಖರತೆ ಆನ್ ಆಗಿದೆ. | |
-| betterIsOff | Better accuracy is off. | ಹೆಚ್ಚಿನ ನಿಖರತೆ ಆಫ್ ಆಗಿದೆ. | |
+| betterIsOn | On now. | ಈಗ ಆನ್ ಆಗಿದೆ. | |
+| betterIsOff | Off now. | ಈಗ ಆಫ್ ಆಗಿದೆ. | |
 | googleSpeech | Google speech (in Chrome) | Google ಸ್ಪೀಚ್ (Chrome ನಲ್ಲಿ) | |
 | previewDetails | Your details | ನಿಮ್ಮ ವಿವರಗಳು | |
 | previewStory | Your story, in your words | ನಿಮ್ಮ ಕಥೆ, ನಿಮ್ಮ ಮಾತುಗಳಲ್ಲಿ | |

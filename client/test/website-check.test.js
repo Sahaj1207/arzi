@@ -216,3 +216,14 @@ test('new lines exist in all 23 languages; names in another script are recognise
   assert.deepEqual(indianScripts('I, रमेश, residing at హైదరాబాద్'), ['Devanagari', 'Telugu']);
   assert.deepEqual(indianScripts('₹1,00,000 “quoted” – Ramesh'), []);
 });
+
+test('"Better accuracy" box: without Sarvam only the voice goes out; no legal claim; every language', () => {
+  for (const { code } of ALL_LANGUAGES) {
+    assert.match(t(code, 'betterBodySpeech'), /\{providers\}/, code);
+    if (code !== 'en') for (const k of ['betterBodySpeech', 'betterKeepOff', 'betterIsOff', 'betterOff', 'consentSheetDpdp']) assert.notEqual(t(code, k), t('en', k), `${code}.${k}`);
+    assert.match(t(code, 'consentSheetDpdp'), /2023/, code);
+  }
+  assert.doesNotMatch(t('en', 'betterBodySpeech'), /answers|English letters/);
+  assert.match(t('en', 'betterOff'), /this device/);
+  assert.doesNotMatch(t('en', 'consentSheetDpdp'), /in line with/);
+});
