@@ -1,0 +1,50 @@
+// Website check (2026-12-12): "Change a detail", the footer's voice line, "type it again",
+// the date-order question. Telugu lines are marked NEW in docs/telugu-review.md until the
+// Telugu speaker checks them; Kannada and the Beta languages are in i18n-beta/<code>.js
+// (written by AI, not checked).
+export const CHECK = {
+  en: {
+    changeDetail: 'Change a detail',
+    footVoice: 'Voice: {how}',
+    footTyping: 'typing, nothing sent',
+    footOnDevice: 'on this phone, nothing sent',
+    footArzi: 'Arzi’s server, not stored',
+    notUnderstoodTyped: 'Sorry, I did not understand that. Please type it again.',
+    typeAgain: 'Okay, please type it again.',
+    dateBeforeMoved: 'That date is before you moved out. Is it right?',
+    dateBeforeGiven: 'That date is before you gave the money. Is it right?',
+  },
+  hi: {
+    changeDetail: 'जानकारी बदलें',
+    footVoice: 'आवाज़: {how}',
+    footTyping: 'टाइपिंग, कुछ नहीं भेजा जाता',
+    footOnDevice: 'इसी फ़ोन पर, कुछ नहीं भेजा जाता',
+    footArzi: 'Arzi का सर्वर, सेव नहीं होती',
+    notUnderstoodTyped: 'माफ़ कीजिए, यह समझ नहीं आया। कृपया फिर से टाइप कीजिए।',
+    typeAgain: 'ठीक है, कृपया फिर से टाइप कीजिए।',
+    dateBeforeMoved: 'वह तारीख आपके घर छोड़ने से पहले की है। क्या यह सही है?',
+    dateBeforeGiven: 'वह तारीख आपके पैसे देने से पहले की है। क्या यह सही है?',
+  },
+  mr: {
+    changeDetail: 'माहिती बदला',
+    footVoice: 'आवाज: {how}',
+    footTyping: 'टायपिंग, काहीही पाठवले जात नाही',
+    footOnDevice: 'याच फोनवर, काहीही पाठवले जात नाही',
+    footArzi: 'Arzi चा सर्व्हर, सेव्ह होत नाही',
+    notUnderstoodTyped: 'माफ करा, ते समजले नाही. कृपया पुन्हा टाइप करा.',
+    typeAgain: 'ठीक आहे, कृपया पुन्हा टाइप करा.',
+    dateBeforeMoved: 'ती तारीख तुम्ही घर सोडण्याच्या आधीची आहे. हे बरोबर आहे का?',
+    dateBeforeGiven: 'ती तारीख तुम्ही पैसे देण्याच्या आधीची आहे. हे बरोबर आहे का?',
+  },
+  te: {
+    changeDetail: 'వివరం మార్చండి',
+    footVoice: 'వాయిస్: {how}',
+    footTyping: 'టైపింగ్, ఏదీ పంపబడదు',
+    footOnDevice: 'ఈ ఫోన్‌లోనే, ఏదీ పంపబడదు',
+    footArzi: 'Arzi సర్వర్, సేవ్ కాదు',
+    notUnderstoodTyped: 'క్షమించండి, అది అర్థం కాలేదు. దయచేసి మళ్ళీ టైప్ చేయండి.',
+    typeAgain: 'సరే, దయచేసి మళ్ళీ టైప్ చేయండి.',
+    dateBeforeMoved: 'ఆ తేదీ మీరు ఇల్లు ఖాళీ చేయడానికి ముందుది. ఇది సరైనదేనా?',
+    dateBeforeGiven: 'ఆ తేదీ మీరు డబ్బు ఇవ్వడానికి ముందుది. ఇది సరైనదేనా?',
+  },
+};

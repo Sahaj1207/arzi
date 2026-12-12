@@ -20,13 +20,15 @@
 // It talks to the screen only through `io`, so tests can drive it with a fake:
 //   io.ask({ prompt, parse, keyboard }) → { status: 'answer', text, value, via } | { status: 'aborted' }
 //                                          (the UI handles retries, silence and typing)
+//                                          (`preface`: said once before the prompt, e.g. the summary;
+//                                          a tapped button answers at any moment, also while it is spoken)
 //   io.say(text)        speak without listening
+//   io.isTyping?.()     true when answers are typed (no speech): "type it again", not "say it again"
 //   io.update(patch)    update what the screen shows
 //   io.getLang() / io.setLang(code)
 import {
   fieldsFor,
   isAffidavit,
-  getField,
   t,
   detectIntent,
   isEmergency,
@@ -42,6 +44,8 @@ import {
   amountInWords,
   LARGE_AMOUNT,
   isBeta,
+  parseOwnWork,
+  dateProblem,
 } from '@arzi/shared';
 
 // Beta languages have no spoken-number or month parser yet: amounts get a number
@@ -79,7 +83,10 @@ export async function runInterview(io, opts = {}) {
     const fromStory = await s.fromStory();
     const missing = fieldsFor(s.ctx.kind).filter((f) => !s.ctx.fields[f.id]);
     if (fromStory && missing.length) await s.io.say(t(s.L(), 'storyRest'));
-    for (const field of missing) await s.askField(field);
+    for (const field of missing) {
+      if (s.skipField(field)) continue; // already clear from another answer (unpaid salary: "for my work")
+      await s.askField(field);
+    }
     // Everything came from the story → its summary was the full check already.
     if (!fromStory || missing.length) await s.confirmAll();
     s.io.update({ current: 'done' });
@@ -90,14 +97,17 @@ export async function runInterview(io, opts = {}) {
 
 // After the advocate asks for changes: read the advocate's note, then the
 // same "Is everything correct? / change the amount" loop as the summary.
-export async function runCorrection(io, { fields, kind = 'deposit', note = '', ...opts }) {
+// "Change a detail" on the preview page uses the same loop: `startWith` is the field to
+// ask first, or 'which' to ask which one.
+export async function runCorrection(io, { fields, kind = 'deposit', note = '', startWith = null, ...opts }) {
   const s = createSession(io, opts);
   s.ctx.kind = kind;
   s.ctx.fields = { ...fields };
-  io.update({ fields: { ...fields } });
+  io.update({ kind, fields: { ...fields } }); // kind: the screen counts this document's own fields
   return s.guard(async () => {
     const clean = note.trim().replace(/[.।!?\s]+$/u, ''); // the sentence template adds its own full stop
     if (clean) await s.io.say(t(s.L(), 'fixIntro', { note: clean }));
+    if (startWith) await s.changeField(startWith === 'which' ? null : startWith);
     await s.confirmAll();
     s.io.update({ current: 'done' });
     return s.result('ready');
@@ -114,6 +124,10 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
   // kind: which notice ('deposit' | 'loan'); category: lane-2 problem type.
   const ctx = { problem: '', kind: 'deposit', category: null, fields: {}, facts: [], transcript: [], outcome: null };
   const L = () => io.getLang();
+  // The field of THIS document: several kinds use the same id (paymentMode, purpose…).
+  const fieldOf = (id) => fieldsFor(ctx.kind).find((f) => f.id === id);
+  const keptDates = new Set(); // unusual date orders the citizen confirmed (asked once)
+  let autoMode = false; // the payment mode was filled in by skipField, not said
   const result = (outcome, extra = {}) => ({
     outcome,
     lang: L(),
@@ -132,12 +146,13 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
   // (the affidavit's language question).
   // buttons: tap answers shown next to the mic. Every yes/no question gets Yes / No;
   // the summaries also get Change. Tapping answers exactly as saying the word would.
-  async function q(promptFor, parse, { keyboard = false, long = false, switchLanguage = true, buttons, input = null } = {}) {
+  async function q(promptFor, parse, { keyboard = false, long = false, switchLanguage = true, buttons, input = null, prefaceFor = null } = {}) {
     if (!buttons && parse === parseYesNo) buttons = YES_NO;
     for (;;) {
       const prompt = promptFor(L());
       const r = await io.ask({
         prompt,
+        preface: prefaceFor ? prefaceFor(L()) : '',
         keyboard,
         long,
         buttons,
@@ -174,7 +189,7 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
       // Kannada keeps its keypad and date picker after becoming fully supported (2026-12-12).
       const picker = !io.scripted && (isBeta(L()) || L() === 'kn') && PICKER_TYPES.has(field.type) ? field.type : null;
       const typing = rejections >= REJECTIONS_BEFORE_TYPING || Boolean(picker);
-      const lead = (lang) => (rejections === 0 ? '' : `${t(lang, typing && !picker ? 'pleaseType' : 'sayAgain')} `);
+      const lead = (lang) => (rejections === 0 ? '' : `${t(lang, typing && !picker ? 'pleaseType' : io.isTyping?.() ? 'typeAgain' : 'sayAgain')} `);
       const { value } = await q(
         (lang) => lead(lang) + field.question[lang],
         // Built-in parser first; if it cannot read the answer and AI is allowed,
@@ -188,11 +203,7 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
 
       // Names, amounts and dates are checked right away (easy to mishear); the other
       // answers are checked together in the final summary.
-      if (!CONFIRM_NOW.has(field.type)) {
-        ctx.fields[field.id] = value;
-        io.update({ fields: { ...ctx.fields } });
-        return;
-      }
+      if (!CONFIRM_NOW.has(field.type)) return keepAnswer(field, value);
       // Show it big on screen and read it back (numbers and dates digit by digit).
       io.update({ pending: { fieldId: field.id, value } });
       const { value: yes } = await q(
@@ -208,13 +219,48 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
         ));
       }
       io.update({ pending: null });
-      if (sure === 'yes') {
-        ctx.fields[field.id] = value;
-        io.update({ fields: { ...ctx.fields } });
-        return;
-      }
+      if (sure === 'yes') return keepAnswer(field, value);
       rejections += 1;
     }
+  }
+
+  async function keepAnswer(field, value) {
+    const before = ctx.fields[field.id];
+    ctx.fields[field.id] = value;
+    if (field.type === 'payment') autoMode = false; // now said by the citizen
+    io.update({ fields: { ...ctx.fields } });
+    // The reason was changed and is no longer "my work": the filled-in mode must be asked.
+    if (autoMode && before) {
+      const mode = fieldsFor(ctx.kind).find((f) => f.workIf === field.id);
+      if (mode && !parseOwnWork(value.text)) {
+        delete ctx.fields[mode.id];
+        await askField(mode);
+      }
+    }
+    await checkDates();
+  }
+
+  // Money owed for salary or work: nobody "paid them", so the payment question is skipped
+  // and "for my work" filled in (shown, and changeable, in the summary).
+  function skipField(field) {
+    if (!field.workIf || !parseOwnWork(ctx.fields[field.workIf]?.text)) return false;
+    ctx.fields[field.id] = { mode: 'work' };
+    autoMode = true;
+    io.update({ fields: { ...ctx.fields } });
+    return true;
+  }
+
+  // A due date before the move-out date (deposit), or a promised date before the money was
+  // given (loan), is possible but unusual: ask once. "No" asks for that date again.
+  async function checkDates() {
+    const p = dateProblem(ctx.kind, ctx.fields);
+    if (!p || keptDates.has(p.key)) return;
+    const field = fieldOf(p.field);
+    io.update({ pending: { fieldId: field.id, value: ctx.fields[field.id] } });
+    const { value: ok } = await q((lang) => t(lang, p.ask), parseYesNo);
+    io.update({ pending: null });
+    if (ok === 'yes') keptDates.add(p.key);
+    else await askField(field); // checks the new date too
   }
 
   // Lane 2: a problem that needs a lawyer. Nothing is drafted; the story becomes a
@@ -315,14 +361,27 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
 
     for (;;) {
       io.update({ current: 'story' });
-      const lines = fieldsFor(ctx.kind).filter((f) => ctx.fields[f.id]).map((f) => `${f.label[L()]}: ${displayFieldValue(f, ctx.fields[f.id], L())}`);
-      const facts = ctx.facts.length ? ` ${t(L(), 'storyFacts', { facts: ctx.facts.map((x) => x.local.replace(/[.।\s]+$/u, '')).join('; ') })}.` : '';
-      await io.say(`${t(L(), 'storyNoted')} ${lines.join('. ')}.${facts}`);
-      const { value: answer } = await q((lang) => t(lang, 'storyAsk'), summaryAnswer, { buttons: YES_NO_CHANGE });
-      if (answer.done) return true;
-      const fieldId = answer.field ?? (await q((lang) => t(lang, 'whichField'), (x) => detectFieldToChange(x, ctx.kind))).value;
-      await askField(getField(fieldId));
+      const facts = (lang) => (ctx.facts.length ? ` ${t(lang, 'storyFacts', { facts: ctx.facts.map((x) => x.local.replace(/[.।\s]+$/u, '')).join('; ') })}.` : '');
+      const { value: answer } = await q((lang) => t(lang, 'storyAsk'), summaryAnswer, {
+        buttons: YES_NO_CHANGE,
+        prefaceFor: (lang) => `${t(lang, 'storyNoted')} ${readDetails(lang)}${facts(lang)}`,
+      });
+      if (answer.done) {
+        await checkDates();
+        return true;
+      }
+      await changeField(answer.field);
     }
+  }
+
+  // "Your full name: Priya Sharma. Your address: …" for the details known so far.
+  const readDetails = (lang) =>
+    `${fieldsFor(ctx.kind).filter((f) => ctx.fields[f.id]).map((f) => `${f.label[lang]}: ${displayFieldValue(f, ctx.fields[f.id], lang)}`).join('. ')}.`;
+
+  // Ask one field again; null → first ask which one.
+  async function changeField(fieldId) {
+    const id = fieldId ?? (await q((lang) => t(lang, 'whichField'), (x) => detectFieldToChange(x, ctx.kind))).value;
+    await askField(fieldOf(id));
   }
 
   // "Yes" → done; "change the amount" → that field; plain "no" → ask which one.
@@ -340,14 +399,14 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
   async function confirmAll() {
     for (;;) {
       io.update({ current: 'summary' });
-      const lines = fieldsFor(ctx.kind).map((f) => `${f.label[L()]}: ${displayFieldValue(f, ctx.fields[f.id], L())}`);
-      await io.say(`${t(L(), 'summaryIntro')} ${lines.join('. ')}.`);
-
-      const { value: answer } = await q((lang) => t(lang, 'summaryAsk'), summaryAnswer, { buttons: YES_NO_CHANGE });
+      // One question: the details are its preface, so Yes / No / Change are on screen while
+      // they are read and one tap answers and skips the rest.
+      const { value: answer } = await q((lang) => t(lang, 'summaryAsk'), summaryAnswer, {
+        buttons: YES_NO_CHANGE,
+        prefaceFor: (lang) => `${t(lang, 'summaryIntro')} ${readDetails(lang)}`,
+      });
       if (answer.done) break;
-
-      const fieldId = answer.field ?? (await q((lang) => t(lang, 'whichField'), (x) => detectFieldToChange(x, ctx.kind))).value;
-      await askField(getField(fieldId));
+      await changeField(answer.field);
     }
   }
 
@@ -361,5 +420,5 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
     }
   }
 
-  return { io, ctx, L, q, askField, askProblem, fromStory, confirmAll, result, guard };
+  return { io, ctx, L, q, askField, skipField, changeField, askProblem, fromStory, confirmAll, result, guard };
 }

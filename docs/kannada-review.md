@@ -10,6 +10,26 @@ Please check:
 - Words people actually say: ಡೆಪಾಸಿಟ್, ಲೀಗಲ್ ನೋಟಿಸ್, PG, ಅಡ್ವೊಕೇಟ್ / ವಕೀಲರು — keep the English loan word where that is what people use.
 - Write the fix in the Correction column (or just tell us the row). Placeholders like `{name}` must stay as they are.
 
+## NEW: added or reworded after that review, not checked yet (13 rows)
+
+Written by AI on 12 Dec 2026 (website check).
+
+| Where | English | Kannada | Correction |
+|---|---|---|---|
+| consultIntro | This problem needs a lawyer’s advice, so Arzi will not draft a document for it. I can write a short case summary that an advocate can read. For free legal help now, call 15100. | ಈ ಸಮಸ್ಯೆಗೆ ವಕೀಲರ ಸಲಹೆ ಬೇಕು, ಆದ್ದರಿಂದ ಅರ್ಜಿ ಇದಕ್ಕೆ ದಾಖಲೆ ತಯಾರಿಸುವುದಿಲ್ಲ. ವಕೀಲರು ಓದಬಹುದಾದ ಒಂದು ಚಿಕ್ಕ ಪ್ರಕರಣ ಸಾರಾಂಶವನ್ನು ಬರೆಯಬಹುದು. ಈಗಲೇ ಉಚಿತ ಕಾನೂನು ಸಹಾಯಕ್ಕಾಗಿ 15100 ಗೆ ಕರೆ ಮಾಡಿ. | |
+| consultSavedNote | Saved. An advocate can read this summary. For free legal help now, call 15100. | ಉಳಿಸಲಾಗಿದೆ. ವಕೀಲರು ಈ ಸಾರಾಂಶವನ್ನು ಓದಬಹುದು. ಈಗಲೇ ಉಚಿತ ಕಾನೂನು ಸಹಾಯಕ್ಕಾಗಿ 15100 ಗೆ ಕರೆ ಮಾಡಿ. | |
+| consultNext1 | An advocate can read your case summary. No appointment has been booked. | ವಕೀಲರು ನಿಮ್ಮ ಪ್ರಕರಣ ಸಾರಾಂಶವನ್ನು ಓದಬಹುದು. ಯಾವುದೇ ಭೇಟಿ ನಿಗದಿಯಾಗಿಲ್ಲ. | |
+| changeDetail | Change a detail | ವಿವರ ಬದಲಾಯಿಸಿ | |
+| footVoice | Voice: {how} | ಧ್ವನಿ: {how} | |
+| footTyping | typing, nothing sent | ಟೈಪಿಂಗ್, ಏನೂ ಕಳುಹಿಸುವುದಿಲ್ಲ | |
+| footOnDevice | on this phone, nothing sent | ಈ ಫೋನಿನಲ್ಲೇ, ಏನೂ ಕಳುಹಿಸುವುದಿಲ್ಲ | |
+| footArzi | Arzi’s server, not stored | Arzi ಸರ್ವರ್, ಉಳಿಸುವುದಿಲ್ಲ | |
+| notUnderstoodTyped | Sorry, I did not understand that. Please type it again. | ಕ್ಷಮಿಸಿ, ಅದು ಅರ್ಥವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೊಮ್ಮೆ ಟೈಪ್ ಮಾಡಿ. | |
+| typeAgain | Okay, please type it again. | ಸರಿ, ದಯವಿಟ್ಟು ಮತ್ತೊಮ್ಮೆ ಟೈಪ್ ಮಾಡಿ. | |
+| dateBeforeMoved | That date is before you moved out. Is it right? | ಆ ದಿನಾಂಕ ನೀವು ಮನೆ ಖಾಲಿ ಮಾಡುವ ಮೊದಲಿನದು. ಅದು ಸರಿಯೇ? | |
+| dateBeforeGiven | That date is before you gave the money. Is it right? | ಆ ದಿನಾಂಕ ನೀವು ಹಣ ಕೊಡುವ ಮೊದಲಿನದು. ಅದು ಸರಿಯೇ? | |
+| Summary, after approval | An advocate has checked this notice. | ಒಬ್ಬ ವಕೀಲರು ಈ ನೋಟಿಸ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿದ್ದಾರೆ. | |
+
 ## Part 1: the deposit notice, in the order a citizen meets it (52 rows, check these first)
 
 | Where | English | Kannada | Correction |
@@ -67,7 +87,7 @@ Please check:
 | Summary point 4 | The landlord gets 15 days from receiving the notice to pay you. | ನೋಟಿಸ್ ತಲುಪಿದ ನಂತರ ಹಣ ಹಿಂದಿರುಗಿಸಲು ಮನೆ ಮಾಲೀಕರಿಗೆ 15 ದಿನಗಳ ಸಮಯವಿದೆ. | |
 | Summary point 5 | If the landlord does not pay within 15 days, you can file a case to get your money back. An advocate checks this notice before it is final. | 15 ದಿನಗಳಲ್ಲಿ ಹಣ ಹಿಂದಿರುಗಿಸದಿದ್ದರೆ, ನಿಮ್ಮ ಹಣವನ್ನು ಮರಳಿ ಪಡೆಯಲು ನೀವು ಪ್ರಕರಣ ದಾಖಲಿಸಬಹುದು. ಈ ನೋಟಿಸ್ ಅಂತಿಮವಾಗುವ ಮೊದಲು ಒಬ್ಬ ವಕೀಲರು ಇದನ್ನು ಪರಿಶೀಲಿಸುತ್ತಾರೆ. | |
 
-## Part 2: every other line (423 rows)
+## Part 2: every other line (432 rows)
 
 | Where | English | Kannada | Correction |
 |---|---|---|---|
@@ -188,17 +208,17 @@ Please check:
 | storyRest | Now a few more questions. | ಈಗ ಇನ್ನೂ ಕೆಲವು ಪ್ರಶ್ನೆಗಳು. | |
 | trySampleLoan | Try a money-lent sample | ಸಾಲ ಕೊಟ್ಟ ಹಣದ ಮಾದರಿ ನೋಡಿ | |
 | confirmLoan | You lent money and it has not been returned. I will make a legal notice asking for it back. Is that right? Say yes or no. | ನೀವು ಹಣ ಸಾಲ ಕೊಟ್ಟಿದ್ದೀರಿ ಮತ್ತು ಅದು ಹಿಂದಿರುಗಿ ಬಂದಿಲ್ಲ. ಅದನ್ನು ಹಿಂದಿರುಗಿಸಲು ಕೇಳುವ ಲೀಗಲ್ ನೋಟಿಸ್ ಮಾಡಲಾಗುವುದು. ಇದು ಸರಿಯೇ? ಹೌದು ಅಥವಾ ಇಲ್ಲ ಎಂದು ಹೇಳಿ. | |
-| consultIntro | This problem needs a lawyer’s advice, so Arzi will not draft a document for it. I can write a short case summary that an advocate can read before a free consultation. | ಈ ಸಮಸ್ಯೆಗೆ ವಕೀಲರ ಸಲಹೆ ಬೇಕು, ಆದ್ದರಿಂದ ಅರ್ಜಿ ಇದಕ್ಕೆ ದಾಖಲೆ ತಯಾರಿಸುವುದಿಲ್ಲ. ಉಚಿತ ಸಲಹೆಯ ಮೊದಲು ವಕೀಲರು ಓದಬಹುದಾದ ಒಂದು ಚಿಕ್ಕ ಪ್ರಕರಣ ಸಾರಾಂಶವನ್ನು ಬರೆಯಬಹುದು. | |
+| consultIntro | This problem needs a lawyer’s advice, so Arzi will not draft a document for it. I can write a short case summary that an advocate can read. For free legal help now, call 15100. | ಈ ಸಮಸ್ಯೆಗೆ ವಕೀಲರ ಸಲಹೆ ಬೇಕು, ಆದ್ದರಿಂದ ಅರ್ಜಿ ಇದಕ್ಕೆ ದಾಖಲೆ ತಯಾರಿಸುವುದಿಲ್ಲ. ವಕೀಲರು ಓದಬಹುದಾದ ಒಂದು ಚಿಕ್ಕ ಪ್ರಕರಣ ಸಾರಾಂಶವನ್ನು ಬರೆಯಬಹುದು. ಈಗಲೇ ಉಚಿತ ಕಾನೂನು ಸಹಾಯಕ್ಕಾಗಿ 15100 ಗೆ ಕರೆ ಮಾಡಿ. | |
 | consultAsk | Shall I save this summary and send it to an advocate as a consultation request? Say yes or no. | ಈ ಸಾರಾಂಶವನ್ನು ಉಳಿಸಿ ಸಲಹೆ ವಿನಂತಿಯಾಗಿ ವಕೀಲರಿಗೆ ಕಳುಹಿಸಲೇ? ಹೌದು ಅಥವಾ ಇಲ್ಲ ಎಂದು ಹೇಳಿ. | |
 | consultSaved | Done. Your consultation request is saved. Here is what happens next. | ಆಯಿತು. ನಿಮ್ಮ ಸಲಹೆ ವಿನಂತಿಯನ್ನು ಉಳಿಸಲಾಗಿದೆ. ಮುಂದೆ ಏನಾಗುತ್ತದೆ ಎಂಬುದು ಇಲ್ಲಿದೆ. | |
 | consultNotSaved | Okay, nothing is saved. You can still get free legal help on 15100. | ಸರಿ, ಏನನ್ನೂ ಉಳಿಸಿಲ್ಲ. 15100 ನಲ್ಲಿ ನೀವು ಈಗಲೂ ಉಚಿತ ಕಾನೂನು ಸಹಾಯ ಪಡೆಯಬಹುದು. | |
 | cyberStop | This sounds like online fraud. Please call 1930, the cyber crime helpline, right away. I have stopped here. | ಇದು ಆನ್‌ಲೈನ್ ವಂಚನೆಯಂತೆ ಕಾಣುತ್ತಿದೆ. ದಯವಿಟ್ಟು ತಕ್ಷಣ 1930, ಸೈಬರ್ ಅಪರಾಧ ಸಹಾಯವಾಣಿಗೆ ಕರೆ ಮಾಡಿ. ಇಲ್ಲಿ ನೋಟಿಸ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ. | |
 | consultTitle | Your consultation requests | ನಿಮ್ಮ ಸಲಹೆ ವಿನಂತಿಗಳು | |
-| consultSavedNote | Saved. An advocate will read this summary before your consultation. | ಉಳಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಸಲಹೆಯ ಮೊದಲು ವಕೀಲರು ಈ ಸಾರಾಂಶವನ್ನು ಓದುತ್ತಾರೆ. | |
+| consultSavedNote | Saved. An advocate can read this summary. For free legal help now, call 15100. | ಉಳಿಸಲಾಗಿದೆ. ವಕೀಲರು ಈ ಸಾರಾಂಶವನ್ನು ಓದಬಹುದು. ಈಗಲೇ ಉಚಿತ ಕಾನೂನು ಸಹಾಯಕ್ಕಾಗಿ 15100 ಗೆ ಕರೆ ಮಾಡಿ. | |
 | consultNotSavedNote | Nothing was saved. You can still call for free legal help. | ಏನನ್ನೂ ಉಳಿಸಿಲ್ಲ. ಉಚಿತ ಕಾನೂನು ಸಹಾಯಕ್ಕಾಗಿ ನೀವು ಈಗಲೂ ಕರೆ ಮಾಡಬಹುದು. | |
 | consultMaking | Writing your case summary… | ನಿಮ್ಮ ಪ್ರಕರಣ ಸಾರಾಂಶ ಬರೆಯಲಾಗುತ್ತಿದೆ… | |
 | consultWhatNext | What happens next | ಮುಂದೆ ಏನಾಗುತ್ತದೆ | |
-| consultNext1 | An advocate reads your case summary. | ವಕೀಲರು ನಿಮ್ಮ ಪ್ರಕರಣ ಸಾರಾಂಶವನ್ನು ಓದುತ್ತಾರೆ. | |
+| consultNext1 | An advocate can read your case summary. No appointment has been booked. | ವಕೀಲರು ನಿಮ್ಮ ಪ್ರಕರಣ ಸಾರಾಂಶವನ್ನು ಓದಬಹುದು. ಯಾವುದೇ ಭೇಟಿ ನಿಗದಿಯಾಗಿಲ್ಲ. | |
 | consultNext2 | Keep the documents listed in your summary ready. | ನಿಮ್ಮ ಸಾರಾಂಶದಲ್ಲಿರುವ ದಾಖಲೆಗಳನ್ನು ಸಿದ್ಧವಾಗಿಟ್ಟುಕೊಳ್ಳಿ. | |
 | consultNext3 | For free legal help any time, call 15100 (NALSA, free legal aid). | ಯಾವಾಗ ಬೇಕಾದರೂ ಉಚಿತ ಕಾನೂನು ಸಹಾಯಕ್ಕಾಗಿ 15100 (NALSA, ಉಚಿತ ಕಾನೂನು ನೆರವು) ಗೆ ಕರೆ ಮಾಡಿ. | |
 | consultYours | Your case summary | ನಿಮ್ಮ ಪ್ರಕರಣ ಸಾರಾಂಶ | |
@@ -411,6 +431,15 @@ Please check:
 | aidDecide | Whether you can get it is decided by the Legal Services Authority, not by Arzi. | ನಿಮಗೆ ಈ ನೆರವು ಸಿಗುತ್ತದೆಯೇ ಎಂದು ಕಾನೂನು ಸೇವೆಗಳ ಪ್ರಾಧಿಕಾರ ನಿರ್ಧರಿಸುತ್ತದೆ, ಅರ್ಜಿ ಅಲ್ಲ. | |
 | aidCall | Call 15100 (free legal aid), or visit your District Legal Services Authority (DLSA) at the district court. | 15100 (ಉಚಿತ ಕಾನೂನು ನೆರವು)ಗೆ ಕರೆ ಮಾಡಿ, ಅಥವಾ ಜಿಲ್ಲಾ ನ್ಯಾಯಾಲಯದಲ್ಲಿರುವ ನಿಮ್ಮ ಜಿಲ್ಲಾ ಕಾನೂನು ಸೇವೆಗಳ ಪ್ರಾಧಿಕಾರಕ್ಕೆ (DLSA) ಭೇಟಿ ನೀಡಿ. | |
 | aidClose | Close | ಮುಚ್ಚಿ | |
+| changeDetail | Change a detail | ವಿವರ ಬದಲಾಯಿಸಿ | |
+| footVoice | Voice: {how} | ಧ್ವನಿ: {how} | |
+| footTyping | typing, nothing sent | ಟೈಪಿಂಗ್, ಏನೂ ಕಳುಹಿಸುವುದಿಲ್ಲ | |
+| footOnDevice | on this phone, nothing sent | ಈ ಫೋನಿನಲ್ಲೇ, ಏನೂ ಕಳುಹಿಸುವುದಿಲ್ಲ | |
+| footArzi | Arzi’s server, not stored | Arzi ಸರ್ವರ್, ಉಳಿಸುವುದಿಲ್ಲ | |
+| notUnderstoodTyped | Sorry, I did not understand that. Please type it again. | ಕ್ಷಮಿಸಿ, ಅದು ಅರ್ಥವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೊಮ್ಮೆ ಟೈಪ್ ಮಾಡಿ. | |
+| typeAgain | Okay, please type it again. | ಸರಿ, ದಯವಿಟ್ಟು ಮತ್ತೊಮ್ಮೆ ಟೈಪ್ ಮಾಡಿ. | |
+| dateBeforeMoved | That date is before you moved out. Is it right? | ಆ ದಿನಾಂಕ ನೀವು ಮನೆ ಖಾಲಿ ಮಾಡುವ ಮೊದಲಿನದು. ಅದು ಸರಿಯೇ? | |
+| dateBeforeGiven | That date is before you gave the money. Is it right? | ಆ ದಿನಾಂಕ ನೀವು ಹಣ ಕೊಡುವ ಮೊದಲಿನದು. ಅದು ಸರಿಯೇ? | |
 | kind_owed | Money owed notice | ಬಾಕಿ ಹಣದ ನೋಟಿಸ್ | |
 | confirm_owed | Someone owes you money and has not paid it. I will make a legal notice asking them to pay. Is that right? Say yes or no. | ಯಾರೋ ನಿಮಗೆ ಹಣ ಕೊಡಬೇಕು ಮತ್ತು ಇನ್ನೂ ಕೊಟ್ಟಿಲ್ಲ. ಹಣ ಕೊಡುವಂತೆ ಕೇಳುವ ಲೀಗಲ್ ನೋಟಿಸ್ ಮಾಡಲಾಗುವುದು. ಇದು ಸರಿಯೇ? ಹೌದು ಅಥವಾ ಇಲ್ಲ ಎಂದು ಹೇಳಿ. | |
 | trySample_owed | Try a fee-refund sample | ಶುಲ್ಕ ಮರುಪಾವತಿಯ ಮಾದರಿ ನೋಡಿ | |

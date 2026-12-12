@@ -13,13 +13,15 @@ function scriptedIo(lang, answers) {
   const io = {
     lang,
     said: [],
+    prefaces: [],
     asked: [],
     rejected: 0,
     getLang: () => io.lang,
     setLang: (l) => (io.lang = l),
     say: async (t) => io.said.push(t),
     update: () => {},
-    ask: async ({ prompt, parse }) => {
+    ask: async ({ prompt, preface = '', parse }) => {
+      io.prefaces.push(preface);
       io.asked.push(prompt);
       const heard = await provider.listen({});
       if (heard.status !== 'ok') return { status: 'aborted' };
@@ -101,7 +103,7 @@ test('story (AI): details from the story are confirmed in one summary; only miss
   assert.equal(io.rejected, 0);
   assert.equal(r.outcome, 'ready');
   assert.equal(storyText, problem);
-  assert.ok(io.said.some((x) => /From what you told me, I noted:.*Priya Sharma.*Rajesh Gupta.*₹25,000.*I also noted: The landlord says he will deduct ₹5,000 for painting/.test(x)));
+  assert.ok(io.prefaces.some((x) => /From what you told me, I noted:.*Priya Sharma.*Rajesh Gupta.*₹25,000.*I also noted: The landlord says he will deduct ₹5,000 for painting/.test(x)));
   assert.ok(io.asked.includes('Is that right? Say yes, or say what to change.'));
   // Never asked again for what the story already said:
   assert.ok(!io.asked.some((q) => /What is your full name|How much security deposit|full name of your landlord/.test(q)));

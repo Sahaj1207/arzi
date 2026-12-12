@@ -10,13 +10,10 @@ export const DAYS_TO_PAY = 15;
 const fill = (template, values) => template.replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
 const sentence = (s) => String(s).trim().replace(/[.।\s]*$/u, '');
 const sentenceEnd = (s) => `${sentence(s)}.`;
-// An answer placed mid-sentence ("towards {owedReason}") starts lower case, unless
-// it starts with a name ("Sunrise College refused…") or "I".
-function midSentence(s) {
-  const [first = '', second = ''] = s.split(/\s+/);
-  if (first === 'I' || first.startsWith("I'") || !/^[A-Z][a-z]/.test(first) || /^[A-Z]/.test(second)) return s;
-  return first[0].toLowerCase() + s.slice(1);
-}
+// A free answer is placed inside “…” in the notice and the summary, in the citizen's own
+// words, so it always reads as their words and never breaks the sentence around it.
+// (The quote marks are in the family's data file.)
+const said = (s) => sentence(s).replace(/[“”"]/g, '’');
 // Content words of a sentence (any script; no filler words, no numbers), for
 // spotting a story fact that only repeats an answer.
 const FILLER = new Set(
@@ -46,9 +43,9 @@ function englishValue(field, v) {
     case 'date':
       return formatDate(v.iso, 'en', v.precision);
     case 'text':
-      return midSentence(sentence(v.en ?? v.text));
+      return said(v.en ?? v.text);
     case 'note':
-      return v.kind === 'none' ? '' : midSentence(sentence(v.en ?? v.text));
+      return v.kind === 'none' ? '' : said(v.en ?? v.text);
     default:
       return v.text ?? '';
   }
@@ -125,7 +122,7 @@ export function familySummaryPoints(family, fields, lang) {
     const v = fields[id];
     if (!v) return '';
     if (v.iso) return formatDate(v.iso, l, v.precision);
-    return sentence(v.text ?? '');
+    return said(v.text ?? '');
   };
   const reasonField = family.fields.find((f) => f.type === 'text');
   const dateField = family.fields.find((f) => f.type === 'date');
@@ -140,7 +137,7 @@ export function familySummaryPoints(family, fields, lang) {
     reason: reasonField ? local(reasonField.id) : '',
     dueDate: dateField ? local(dateField.id) : '',
     paid: payField ? family.phrases.paid[l][fields[payField.id]?.mode] ?? '' : '',
-    promise: note && note.kind !== 'none' ? fill(family.phrases.promise[l], { x: sentence(note.text) }) : '',
+    promise: note && note.kind !== 'none' ? fill(family.phrases.promise[l], { x: said(note.text) }) : '',
     days: String(DAYS_TO_PAY),
   };
   return family.summary[l].map((t) => fill(t, values));
@@ -178,10 +175,10 @@ function affidavitValues(family, fields, l, { english = l === 'en' } = {}) {
       case 'language':
         break;
       case 'note':
-        values[f.id] = v.kind === 'none' ? '' : sentence(english ? v.en ?? v.text : v.text);
+        values[f.id] = v.kind === 'none' ? '' : said(english ? v.en ?? v.text : v.text);
         break;
       case 'text':
-        values[f.id] = sentence(english ? v.en ?? v.text : v.text);
+        values[f.id] = said(english ? v.en ?? v.text : v.text);
         break;
       default:
         values[f.id] = v.text ?? '';

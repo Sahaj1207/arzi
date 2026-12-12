@@ -18,18 +18,18 @@ Added on 28 Nov 2026 for the money-lent notice, the consultation summary, the he
 | N2 | `step1Body` ⟳ | Tell Arzi your problem in your own words. No typing. | మీ సమస్యను మీ మాటల్లో అర్జీకి చెప్పండి. టైప్ చేయాల్సిన అవసరం లేదు. | |
 | N3 | `trySampleLoan` | Try a money-lent sample | అప్పు నమూనా కేసు ప్రయత్నించండి | |
 | N4 | `confirmLoan` | You lent money and it has not been returned. I will make a legal notice asking for it back. Is that right? Say yes or no. | మీరు డబ్బు అప్పుగా ఇచ్చారు, అది తిరిగి రాలేదు. ఆ డబ్బు తిరిగి అడిగేందుకు నేను లీగల్ నోటీసు తయారు చేస్తాను. ఇది సరైనదేనా? అవును లేదా కాదు అని చెప్పండి. | |
-| N5 | `consultIntro` | This problem needs a lawyer’s advice, so Arzi will not draft a document for it. I can write a short case summary that an advocate can read before a free consultation. | ఈ సమస్యకు లాయర్ సలహా అవసరం, కాబట్టి అర్జీ దీనికి పత్రం తయారు చేయదు. ఉచిత సలహాకు ముందు ఒక లాయర్ చదవగలిగేలా నేను చిన్న కేసు సారాంశం రాయగలను. | |
+| N5 | `consultIntro` | This problem needs a lawyer’s advice, so Arzi will not draft a document for it. I can write a short case summary that an advocate can read. For free legal help now, call 15100. | ఈ సమస్యకు లాయర్ సలహా అవసరం, కాబట్టి అర్జీ దీనికి పత్రం తయారు చేయదు. ఒక లాయర్ చదవగలిగేలా నేను చిన్న కేసు సారాంశం రాయగలను. ఇప్పుడే ఉచిత న్యాయ సహాయం కోసం 15100కి కాల్ చేయండి. | |
 | N6 | `consultAsk` | Shall I save this summary and send it to an advocate as a consultation request? Say yes or no. | ఈ సారాంశాన్ని సేవ్ చేసి, సలహా కోసం అభ్యర్థనగా లాయర్‌కు పంపమంటారా? అవును లేదా కాదు అని చెప్పండి. | |
 | N7 | `consultSaved` | Done. Your consultation request is saved. Here is what happens next. | అయింది. మీ సలహా అభ్యర్థన సేవ్ అయింది. తర్వాత ఏమి జరుగుతుందో వినండి. | |
 | N8 | `consultNotSaved` | Okay, nothing is saved. You can still get free legal help on 15100. | సరే, ఏదీ సేవ్ చేయలేదు. ఉచిత న్యాయ సహాయం కోసం మీరు 15100కి కాల్ చేయవచ్చు. | |
 | N9 | `emergency` ⟳ | This sounds like an emergency or a threat. Please call 112 right now. I have stopped making the notice. | ఇది అత్యవసర పరిస్థితి లేదా బెదిరింపులా ఉంది. దయచేసి ఇప్పుడే 112కి కాల్ చేయండి. నేను నోటీసు తయారు చేయడం ఆపేశాను. | |
 | N10 | `cyberStop` | This sounds like online fraud. Please call 1930, the cyber crime helpline, right away. I have stopped here. | ఇది ఆన్‌లైన్ మోసంలా ఉంది. దయచేసి వెంటనే 1930, సైబర్ క్రైమ్ హెల్ప్‌లైన్‌కు కాల్ చేయండి. నేను ఇక్కడే ఆపుతున్నాను. | |
 | N11 | `consultTitle` | Consultation request | సలహా అభ్యర్థన | |
-| N12 | `consultSavedNote` | Saved. An advocate will read this summary before your consultation. | సేవ్ అయింది. సలహాకు ముందు ఒక లాయర్ ఈ సారాంశాన్ని చదువుతారు. | |
+| N12 | `consultSavedNote` | Saved. An advocate can read this summary. For free legal help now, call 15100. | సేవ్ అయింది. ఒక లాయర్ ఈ సారాంశాన్ని చదవవచ్చు. ఇప్పుడే ఉచిత న్యాయ సహాయం కోసం 15100కి కాల్ చేయండి. | |
 | N13 | `consultNotSavedNote` | Nothing was saved. You can still call for free legal help. | ఏదీ సేవ్ చేయలేదు. ఉచిత న్యాయ సహాయం కోసం మీరు ఇప్పటికీ కాల్ చేయవచ్చు. | |
 | N14 | `consultMaking` | Writing your case summary… | మీ కేసు సారాంశం రాస్తున్నాను… | |
 | N15 | `consultWhatNext` | What happens next | తర్వాత ఏమి జరుగుతుంది | |
-| N16 | `consultNext1` | An advocate reads your case summary. | ఒక లాయర్ మీ కేసు సారాంశాన్ని చదువుతారు. | |
+| N16 | `consultNext1` | An advocate can read your case summary. No appointment has been booked. | ఒక లాయర్ మీ కేసు సారాంశాన్ని చదవవచ్చు. అపాయింట్‌మెంట్ ఏదీ బుక్ కాలేదు. | |
 | N17 | `consultNext2` | Keep the documents listed in your summary ready. | మీ సారాంశంలో ఉన్న పత్రాలను సిద్ధంగా ఉంచుకోండి. | |
 | N18 | `consultNext3` | For free legal help any time, call 15100 (NALSA, free legal aid). | ఉచిత న్యాయ సహాయం కోసం ఎప్పుడైనా 15100 (నల్సా, ఉచిత న్యాయ సహాయం)కి కాల్ చేయండి. | |
 | N19 | `consultYours` | Your case summary | మీ కేసు సారాంశం | |
@@ -206,6 +206,23 @@ Added on 28 Nov 2026 for the money-lent notice, the consultation summary, the he
 | F22 | `pageNotFoundBody` | This page does not exist. | ఈ పేజీ లేదు. | |
 | F23 | `pageNotFoundHome` | Go to the home page | హోమ్ పేజీకి వెళ్ళండి | |
 
+### 0a+++. Website check (added or reworded 12 Dec 2026)
+
+Also reworded that day: `consultIntro`, `consultSavedNote`, `consultNext1` (in 0a), and in the money-owed summary (below) the reason and the promise are now inside quote marks.
+
+| # | Key | English | Telugu (NEW) | OK? / correction |
+|---|---|---|---|---|
+| W1 | `changeDetail` | Change a detail | వివరం మార్చండి | |
+| W2 | `footVoice` | Voice: {how} | వాయిస్: {how} | |
+| W3 | `footTyping` | typing, nothing sent | టైపింగ్, ఏదీ పంపబడదు | |
+| W4 | `footOnDevice` | on this phone, nothing sent | ఈ ఫోన్‌లోనే, ఏదీ పంపబడదు | |
+| W5 | `footArzi` | Arzi’s server, not stored | Arzi సర్వర్, సేవ్ కాదు | |
+| W6 | `notUnderstoodTyped` | Sorry, I did not understand that. Please type it again. | క్షమించండి, అది అర్థం కాలేదు. దయచేసి మళ్ళీ టైప్ చేయండి. | |
+| W7 | `typeAgain` | Okay, please type it again. | సరే, దయచేసి మళ్ళీ టైప్ చేయండి. | |
+| W8 | `dateBeforeMoved` | That date is before you moved out. Is it right? | ఆ తేదీ మీరు ఇల్లు ఖాళీ చేయడానికి ముందుది. ఇది సరైనదేనా? | |
+| W9 | `dateBeforeGiven` | That date is before you gave the money. Is it right? | ఆ తేదీ మీరు డబ్బు ఇవ్వడానికి ముందుది. ఇది సరైనదేనా? | |
+| W10 | summary, after approval | An advocate has checked this notice. | ఒక లాయర్ ఈ నోటీసును పరిశీలించారు. | |
+
 ### 0a++. Money owed notice: questions, labels and summary (data file `shared/src/families/`, added 29 Nov 2026)
 
 | Item | English | Telugu (NEW) | OK? / correction |
@@ -232,7 +249,7 @@ Added on 28 Nov 2026 for the money-lent notice, the consultation summary, the he
 | Label `paymentMode` | How it was paid | డబ్బు ఎలా చెల్లించారు | |
 | Question `paymentMode` | How did you pay them: cash, UPI, bank transfer, cheque or card? If they owe you for your work or salary, say: for my work. | మీరు వారికి డబ్బు ఎలా చెల్లించారు: నగదు, యూపీఐ, బ్యాంక్ ట్రాన్స్‌ఫర్, చెక్ లేదా కార్డ్? మీ పని లేదా జీతం కోసం బాకీ అయితే, నా పని కోసం అని చెప్పండి. | |
 | Summary point 1 | This is a legal notice from you, {from}, to {to}, at {toAddress}. | ఇది మీ నుండి, {from} నుండి, {to}కు, {toAddress} చిరునామాకు పంపే లీగల్ నోటీసు. | |
-| Summary point 2 | It says that they owe you {amount} for {reason}, that it was due on {dueDate}, that {paid}{promise}, and that the money has not been paid. | వారు మీకు {reason} కోసం {amount} బాకీ ఉన్నారని, అది {dueDate}కల్లా రావాలని, {paid}{promise}, ఆ డబ్బు ఇంకా రాలేదని ఇందులో ఉంది. | |
+| Summary point 2 | It says that they owe you {amount} for “{reason}”, that it was due on {dueDate}, that {paid}{promise}, and that the money has not been paid. | వారు మీకు “{reason}” కోసం {amount} బాకీ ఉన్నారని, అది {dueDate}కల్లా రావాలని, {paid}{promise}, ఆ డబ్బు ఇంకా రాలేదని ఇందులో ఉంది. | |
 | Summary point 3 | It asks them to pay {amount}. It does not ask for anything more now, but it keeps your right to ask for interest and legal costs later, if you go to court. | ఇందులో వారిని {amount} చెల్లించమని అడిగారు. ప్రస్తుతం ఇంతకంటే ఎక్కువ ఏమీ అడగలేదు, కానీ మీరు కోర్టుకు వెళ్తే తర్వాత వడ్డీ, న్యాయ ఖర్చులు అడిగే హక్కు మీకు ఉంటుంది. | |
 | Summary point 4 | They get {days} days from receiving the notice to pay you. | నోటీసు అందిన తర్వాత డబ్బు చెల్లించడానికి వారికి {days} రోజుల సమయం ఉంది. | |
 | Summary point 5 | If they do not pay within {days} days, you can file a case to get your money. An advocate checks this notice before it is final. | {days} రోజుల్లో డబ్బు చెల్లించకపోతే, మీ డబ్బు పొందడానికి మీరు కేసు వేయవచ్చు. ఈ నోటీసు ఖరారు కావడానికి ముందు ఒక లాయర్ దీన్ని పరిశీలిస్తారు. | |
@@ -270,9 +287,41 @@ Added on 28 Nov 2026 for the money-lent notice, the consultation summary, the he
 | Summary point 1 | This is a name affidavit in {docLanguage}. In it, you, {fullName}, aged {age}, declare these facts on oath. | ఇది {docLanguage}లో పేరు అఫిడవిట్. ఇందులో మీరు, {fullName}, వయస్సు {age}, ప్రమాణపూర్వకంగా ఈ విషయాలు చెబుతారు. | |
 | Summary point 2 | It says your correct name is {fullName}, as written in your {correctDocument}. | మీ సరైన పేరు {fullName} అని, మీ {correctDocument}లో రాసి ఉన్నట్లు ఇందులో ఉంది. | |
 | Summary point 3 | It says that in your {variantDocument} your name is written as {variantName}{more}, and that these names are of one and the same person: you. | మీ {variantDocument}లో మీ పేరు {variantName} అని రాసి ఉందని{more}, ఈ పేర్లన్నీ ఒకే వ్యక్తివి, అంటే మీవే అని ఇందులో ఉంది. | |
-| Summary point 4 | You need it for {purpose}. Everything in it must be true. | ఇది మీకు {purpose} కోసం కావాలి. ఇందులోని ప్రతి విషయం నిజమై ఉండాలి. | |
+| Summary point 4 | You need it for “{purpose}”. Everything in it must be true. | ఇది మీకు “{purpose}” కోసం కావాలి. ఇందులోని ప్రతి విషయం నిజమై ఉండాలి. | |
 | Summary point 5 | Next step: print this on stamp paper of the value your state requires, then sign it in front of a notary with your original documents. Arzi cannot notarise documents. | తదుపరి దశ: మీ రాష్ట్రంలో అవసరమైన విలువ గల స్టాంప్ పేపర్‌పై దీన్ని ప్రింట్ చేయించండి, తర్వాత మీ అసలు పత్రాలతో నోటరీ ముందు దీనిపై సంతకం చేయండి. అర్జీ పత్రాలను నోటరీ చేయలేదు. | |
 | Sample story | My name is different on my documents. On my Aadhaar card it is Priya Ramesh Sharma but on my 10th marksheet it is only Priya Sharma | నా పత్రాల్లో నా పేరు వేర్వేరుగా ఉంది. ఆధార్ కార్డ్‌లో ప్రియా రమేష్ శర్మ అని ఉంది కానీ పదో తరగతి మార్కుల జాబితాలో ప్రియా శర్మ అని మాత్రమే ఉంది | |
+
+### 0a++. EWS income and assets affidavit: questions, labels and summary (data file `shared/src/families/`, added 29 Nov 2026)
+
+| Item | English | Telugu (NEW) | OK? / correction |
+|---|---|---|---|
+| Notice name | EWS income and assets affidavit | EWS ఆదాయం, ఆస్తుల అఫిడవిట్ | |
+| Confirmation | You need an EWS affidavit. I will make a self-declaration of your family income and assets, for a notary. Arzi cannot issue the EWS certificate itself. Is that right? Say yes or no. | మీకు EWS అఫిడవిట్ కావాలి. నోటరీ కోసం మీ కుటుంబ ఆదాయం, ఆస్తుల స్వీయ ప్రకటన తయారు చేస్తాను. EWS ధృవీకరణ పత్రాన్ని అర్జీ ఇవ్వలేదు. ఇది సరైనదేనా? అవును లేదా కాదు అని చెప్పండి. | |
+| Sample button | Try an EWS affidavit sample | EWS అఫిడవిట్ నమూనా కేసు ప్రయత్నించండి | |
+| Label `affidavitLanguage` | Affidavit language | అఫిడవిట్ భాష | |
+| Question `affidavitLanguage` | In which language should the affidavit be written: English, Hindi, Marathi or Telugu? | అఫిడవిట్ ఏ భాషలో రాయాలి: ఇంగ్లీష్, హిందీ, మరాఠీ లేదా తెలుగు? | |
+| Label `fullName` | Your full name | మీ పూర్తి పేరు | |
+| Question `fullName` | What is your full name? | మీ పూర్తి పేరు ఏమిటి? | |
+| Label `relative` | Father's or husband's name | తండ్రి లేదా భర్త పేరు | |
+| Question `relative` | What is your father's or husband's full name? Start with father or husband, for example: father, Suresh Kulkarni. | మీ తండ్రి లేదా భర్త పూర్తి పేరు ఏమిటి? తండ్రి లేదా భర్త అని మొదలుపెట్టండి, ఉదాహరణకు: తండ్రి, సురేష్ కులకర్ణి. | |
+| Label `age` | Your age | మీ వయస్సు | |
+| Question `age` | How old are you, in years? | మీ వయస్సు ఎన్ని సంవత్సరాలు? | |
+| Label `address` | Your address | మీ చిరునామా | |
+| Question `address` | What is your full address, with the pincode? | పిన్‌కోడ్‌తో సహా మీ పూర్తి చిరునామా ఏమిటి? | |
+| Label `state` | Your state | మీ రాష్ట్రం | |
+| Question `state` | In which state do you live? | మీరు ఏ రాష్ట్రంలో నివసిస్తున్నారు? | |
+| Label `familyIncome` | Family income last year | గత ఏడాది కుటుంబ ఆదాయం | |
+| Question `familyIncome` | What was the total income of your whole family, from all sources, in the last financial year, April to March? Say the amount in rupees. | గత ఆర్థిక సంవత్సరంలో, అంటే ఏప్రిల్ నుండి మార్చి వరకు, మీ కుటుంబం మొత్తానికి అన్ని మార్గాల నుండి వచ్చిన మొత్తం ఆదాయం ఎంత? మొత్తాన్ని రూపాయల్లో చెప్పండి. | |
+| Label `purpose` | What it is for | దేని కోసం | |
+| Question `purpose` | What do you need this affidavit for? For example: an EWS certificate application, college admission, a job application. | ఈ అఫిడవిట్ మీకు దేని కోసం కావాలి? ఉదాహరణకు: EWS ధృవీకరణ పత్రం దరఖాస్తు, కాలేజీ అడ్మిషన్, ఉద్యోగ దరఖాస్తు. | |
+| Label `place` | Place of signing | సంతకం చేసే ఊరు | |
+| Question `place` | In which city or town will you sign it in front of the notary? | ఏ నగరం లేదా ఊరిలో నోటరీ ముందు దీనిపై సంతకం చేస్తారు? | |
+| Summary point 1 | This is an EWS income and assets affidavit in {docLanguage}. In it, you, {fullName}, aged {age}, declare these facts on oath. | ఇది {docLanguage}లో EWS ఆదాయం, ఆస్తుల అఫిడవిట్. ఇందులో మీరు, {fullName}, వయస్సు {age}, ప్రమాణపూర్వకంగా ఈ విషయాలు చెబుతారు. | |
+| Summary point 2 | It says you live in {state}, and your whole family’s total income last financial year was {familyIncome}. | మీరు {state}లో నివసిస్తున్నారని, గత ఆర్థిక సంవత్సరంలో మీ కుటుంబం మొత్తం ఆదాయం {familyIncome} అని ఇందులో ఉంది. | |
+| Summary point 3 | It says your family does not own agricultural land, a residential flat or a residential plot above the limits that apply to you. Everything in it must be true. | మీకు వర్తించే పరిమితికి మించి మీ కుటుంబానికి వ్యవసాయ భూమి, నివాస ఫ్లాట్ లేదా ప్లాట్ లేవని ఇందులో ఉంది. ఇందులోని ప్రతి విషయం నిజమై ఉండాలి. | |
+| Summary point 4 | You need it for “{purpose}”. Formats differ by state and authority; check with the issuing office. | ఇది మీకు “{purpose}” కోసం కావాలి. ఫార్మాట్‌లు రాష్ట్రాన్ని, కార్యాలయాన్ని బట్టి మారుతాయి; జారీ చేసే కార్యాలయంలో అడిగి తెలుసుకోండి. | |
+| Summary point 5 | Next step: print this on stamp paper of the value your state requires, then sign it in front of a notary. Arzi cannot notarise documents or issue the EWS certificate. | తదుపరి దశ: మీ రాష్ట్రంలో అవసరమైన విలువ గల స్టాంప్ పేపర్‌పై దీన్ని ప్రింట్ చేయించండి, తర్వాత నోటరీ ముందు సంతకం చేయండి. అర్జీ నోటరీ చేయలేదు, EWS ధృవీకరణ పత్రం ఇవ్వలేదు. | |
+| Sample story | I need an EWS affidavit for my college admission. My family income is low | కాలేజీ అడ్మిషన్ కోసం నాకు EWS అఫిడవిట్ కావాలి. మా కుటుంబ ఆదాయం తక్కువ | |
 
 ### 0b. Money-lent notice: the eight questions
 
@@ -515,7 +564,7 @@ Arzi understands Telugu answers by looking for these words. Please add words peo
 | Problem type, emergency, language switch, consent, corrections | `family` | విడాకులు, భర్త, భార్య, కట్నం, పెళ్లి, అత్తగారు | |
 | Problem type, emergency, language switch, consent, corrections | `employment` | జీతం, ఉద్యోగం, కంపెనీ, బాస్ | |
 | Problem type, emergency, language switch, consent, corrections | `consumer` | వినియోగదారు, వారంటీ, ఆర్డర్, డెలివరీ, షాప్, దుకాణం | |
-| Problem type, emergency, language switch, consent, corrections | `CERTIFICATE` | ఈడబ్ల్యూఎస్, ఆదాయ ధృవీకరణ, ఆదాయ సర్టిఫికెట్, కుల ధృవీకరణ, కుల సర్టిఫికెట్, నివాస ధృవీకరణ | |
+| Problem type, emergency, language switch, consent, corrections | `CERTIFICATE` | ఆదాయ ధృవీకరణ, ఆదాయ సర్టిఫికెట్, కుల ధృవీకరణ, కుల సర్టిఫికెట్, నివాస ధృవీకరణ | |
 | Problem type, emergency, language switch, consent, corrections | `DEPOSIT` | డిపాజిట్, డిపాజిట్టు, అడ్వాన్స్, అడ్వాన్సు, సెక్యూరిటీ, సెక్యూరిటీ డిపాజిట్ | |
 | Problem type, emergency, language switch, consent, corrections | `DEPOSIT_LIKE` | అడ్వాన్స్ | |
 | Problem type, emergency, language switch, consent, corrections | `LANDLORD` | యజమాని, ఇంటి యజమాని, ఓనర్, ఇంటి ఓనర్, అద్దె, పీజీ, హాస్టల్, రూమ్ | |

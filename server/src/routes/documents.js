@@ -16,7 +16,7 @@ import { LANGUAGES, INTERVIEW_READY_BETA, KIND_IDS, fieldsFor, docKindFor, kindF
 import { db } from '../db.js';
 import { config } from '../config.js';
 import { draftDocument } from '../drafting/index.js';
-import { withReviewLine, withSampleLine, draftFromTemplates } from '@arzi/shared/drafting/index';
+import { withReviewLine, withSampleLine, approvedSummary, draftFromTemplates } from '@arzi/shared/drafting/index';
 import { findById } from '../auth/accounts.js';
 import { anyReviewerFor } from '../queue.js';
 // Every notice docKind ('deposit_notice', 'loan_notice', 'owed_notice', …), from code, for SQL.
@@ -137,6 +137,11 @@ export function serializeDocument(row, { withVersion = true, raw = false, versio
     out.reviews = reviewsFor.all(row.id).map((r) => ({ action: r.action, note: r.note, createdAt: r.created_at }));
   }
   if (versions) out.versions = allVersions.all(row.id).map(shapeVersion);
+  // Approved: "An advocate has checked this notice." instead of "checks … before it is final".
+  if (APPROVED.has(row.status) && out.docType === 'notice') {
+    const approved = [out.version, out.versions?.at(-1)].filter(Boolean);
+    for (const v of approved) v.summary = approvedSummary(v.summary, { sample: out.autoApproved });
+  }
   const c = latestConsent.get(row.id);
   out.consent = c
     ? { method: c.method, transcript: c.transcript, hasAudio: Boolean(c.audio_path), versionNo: c.version_no, createdAt: c.created_at }

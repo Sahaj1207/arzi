@@ -20,6 +20,7 @@ const HARD_FAILURES = { denied: 'micDenied', network: 'speechNetwork', unsupport
 /**
  * @param {object} o
  * @param {string} o.prompt               what Arzi says (already in the user's language)
+ * @param {string} [o.preface]            said once before the prompt, never repeated (the summary)
  * @param {string} o.lang                 'hi' | 'mr' | 'en'
  * @param {object} o.provider             speech provider ({ listen })
  * @param {Function} o.speak              (text, lang) => Promise
@@ -32,6 +33,7 @@ const HARD_FAILURES = { denied: 'micDenied', network: 'speechNetwork', unsupport
  */
 export async function ask({
   prompt,
+  preface = '',
   lang,
   provider,
   speak,
@@ -45,7 +47,7 @@ export async function ask({
 }) {
   let failures = 0;
   let silences = 0;
-  let say = skipFirstPrompt ? null : prompt;
+  let say = skipFirstPrompt ? null : [preface, prompt].filter(Boolean).join(' ');
 
   const fail = (messageKey) => {
     failures += 1;

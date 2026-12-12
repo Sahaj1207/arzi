@@ -69,9 +69,9 @@ test('demo mode: the college fee refund notice from the fixed template, summary 
     assert.equal(data.noticeKind, 'owed');
     const n = data.version.notice;
     assert.match(n, /^LEGAL NOTICE\nDemand for payment of money owed/);
-    assert.match(n, /you owe me a sum of ₹1,00,000 \(Rupees One Lakh only\) towards the refund of my fee after I withdrew from the course in the first year\./);
+    assert.match(n, /you owe me a sum of ₹1,00,000 \(Rupees One Lakh only\) towards “the refund of my fee after I withdrew from the course in the first year”\./);
     assert.match(n, /became payable to me on 31 August 2026\. I paid the said amount to you by bank transfer\./);
-    assert.match(n, /you had promised or stated the following: the college wrote that it would refund the fee within 30 days/);
+    assert.match(n, /the following was promised or stated: “the college wrote that it would refund the fee within 30 days/);
     assert.match(n, /within 15 \(fifteen\) days/);
     assert.match(n, /\(Claimant\)$/);
     assert.doesNotMatch(n, /\{\w+\}/, 'no placeholder left');
@@ -157,11 +157,11 @@ test('AI mode: a reason spoken in Hindi without an English version is translated
   const fields = { ...owed.sample.hi.fields, owedReason: { text: 'कोर्स छोड़ने के बाद फीस का रिफंड' } };
   const prep = await post('/ai/prepare', { userId: 'owed-ai-user-2', lang: 'hi', kind: 'owed', fields, aiConsent: true });
   const { data } = await post('/documents', { userId: 'owed-ai-user-2', lang: 'hi', kind: 'owed', fields, noticeFields: prep.data.fields, aiConsent: true });
-  assert.match(data.version.notice, /towards refund of my fee after leaving the course\./);
+  assert.match(data.version.notice, /towards “[Rr]efund of my fee after leaving the course”\./);
   assert.match(data.version.summary, /कोर्स छोड़ने के बाद फीस का रिफंड/);
 });
 
-test('wording found in the live run: no capital mid-sentence, no promise said twice, names keep "of"', async () => {
+test('wording found in the live run: answers quoted as given, no promise said twice, names keep "of"', async () => {
   const { buildFamilyNotice } = await import('@arzi/shared/drafting/family');
   const fields = {
     ...owed.sample.en.fields,
@@ -173,11 +173,11 @@ test('wording found in the live run: no capital mid-sentence, no promise said tw
     { en: 'I asked the accounts office three times about the refund.', local: 'y' },
   ];
   const n = buildFamilyNotice(owed, fields, { today: new Date('2026-11-29'), facts });
-  assert.match(n, /towards refund of my college fee\./);
-  assert.match(n, /the following: they promised in writing/);
+  assert.match(n, /towards “Refund of my college fee”\./);
+  assert.match(n, /was promised or stated: “They promised in writing/);
   assert.match(n, /The facts in brief are as follows: I asked the accounts office three times about the refund\.\n/);
   assert.doesNotMatch(n, /written assurance/);
   // A reason that starts with a name keeps its capitals.
   const named = buildFamilyNotice(owed, { ...fields, owedReason: { text: 'x', en: 'Sunrise College fee refund' } }, { facts: [] });
-  assert.match(named, /towards Sunrise College fee refund\./);
+  assert.match(named, /towards “Sunrise College fee refund”\./);
 });

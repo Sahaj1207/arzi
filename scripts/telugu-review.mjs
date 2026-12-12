@@ -9,6 +9,8 @@ import { R3 } from '../shared/src/i18n-r3.js';
 import { UX } from '../shared/src/i18n-ux.js';
 import { FINALE } from '../shared/src/i18n-finale.js';
 import { FAMILIES } from '../shared/src/families/index.js';
+import { CHECK } from '../shared/src/i18n-check.js';
+import { CHECK_LINE } from '../shared/src/drafting/checked.js';
 import { TE } from '../shared/src/i18n-te.js';
 import { SAMPLE_SCRIPT } from '../client/src/demo/sampleScript.js';
 import { summaryPairs, cell } from './telugu-sample.mjs';
@@ -52,6 +54,15 @@ w();
 w('| # | Key | English | Telugu (NEW) | OK? / correction |');
 w('|---|---|---|---|---|');
 Object.keys(FINALE.te).forEach((key, i) => w(`| F${i + 1} | \`${key}\` | ${cell(FINALE.en[key])} | ${cell(FINALE.te[key])} | |`));
+w();
+w('### 0a+++. Website check (added or reworded 12 Dec 2026)');
+w();
+w('Also reworded that day: `consultIntro`, `consultSavedNote`, `consultNext1` (in 0a), and in the money-owed summary (below) the reason and the promise are now inside quote marks.');
+w();
+w('| # | Key | English | Telugu (NEW) | OK? / correction |');
+w('|---|---|---|---|---|');
+Object.keys(CHECK.te).forEach((key, i) => w(`| W${i + 1} | \`${key}\` | ${cell(CHECK.en[key])} | ${cell(CHECK.te[key])} | |`));
+w(`| W${Object.keys(CHECK.te).length + 1} | summary, after approval | ${cell(CHECK_LINE.en[1])} | ${cell(CHECK_LINE.te[1])} | |`);
 w();
 // Notice families defined as data files (shared/src/families/*.js).
 for (const fam of FAMILIES) {

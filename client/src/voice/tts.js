@@ -104,11 +104,12 @@ export async function prefetchSpeech(text, langCode) {
 // event: if the engine has been silent for 2 s, we move on; live speech is never cut.
 export async function speak(text, langCode, { rate = getRate() } = {}) {
   const { speechTag } = getLanguage(langCode);
+  const token = stopToken;
   const voice = hasSpeechSynthesis() ? pickVoice(await loadVoices(), speechTag) : null;
+  if (token !== stopToken) return { spoken: true }; // stopped while the voices were loading
   if (!voice) return sarvamVoiceAllowed() ? speakWithSarvam(text, langCode, rate) : { spoken: false };
 
   speechSynthesis.cancel();
-  const token = stopToken;
   const chunks = prepareForSpeech(text);
   return new Promise((resolve) => {
     let settled = false;

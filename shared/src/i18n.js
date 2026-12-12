@@ -7,6 +7,7 @@ import { VOICE } from './i18n-voice.js';
 import { BETA_STRINGS } from './i18n-beta/index.js';
 import { POLISH } from './i18n-polish.js';
 import { FINALE_SAT } from './i18n-finale-sat.js';
+import { CHECK } from './i18n-check.js';
 import { FAMILIES } from './families/index.js';
 export { DOCS_TO_BRING } from './i18n-r3.js';
 // Step 1 holds the home screen lines; later steps add the interview lines here.
@@ -534,6 +535,8 @@ for (const [lang, strings] of Object.entries(BETA_STRINGS)) STRINGS[lang] = { ..
 for (const [lang, strings] of Object.entries(POLISH)) Object.assign((STRINGS[lang] ??= {}), strings);
 // Finale Saturday (2026-12-12): EWS affidavit, free legal aid card.
 for (const [lang, strings] of Object.entries(FINALE_SAT)) Object.assign((STRINGS[lang] ??= {}), strings);
+// Website check (2026-12-12): change a detail, footer voice line, typed retries, date order.
+for (const [lang, strings] of Object.entries(CHECK)) Object.assign(STRINGS[lang], strings);
 // Notice families (data files): kind_<id>, confirm_<id>, trySample_<id>.
 for (const f of FAMILIES) {
   for (const lang of Object.keys(STRINGS)) {
