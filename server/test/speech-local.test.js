@@ -16,7 +16,7 @@ const asr = http.createServer((req, res) => {
   req.on('data', (c) => chunks.push(c));
   req.on('end', () => {
     got = { url: req.url, bytes: Buffer.concat(chunks).length };
-    res.end(JSON.stringify({ text: 'mera naam Priya hai' }));
+    res.end(JSON.stringify({ text: got.url.endsWith('=kn') ? 'ಬೆಂ\u0ccdಗಳೂರು' : 'mera naam Priya hai' }));
   });
 });
 await new Promise((r) => asr.listen(0, '127.0.0.1', r));
@@ -41,6 +41,7 @@ test('local speech: config lists languages, audio is passed through, bad input r
     assert.equal(r.status, 200);
     assert.equal((await r.json()).text, 'mera naam Priya hai');
     assert.deepEqual(got, { url: '/transcribe?lang=hi', bytes: 4000 });
+    assert.equal((await (await post('lang=kn', Buffer.alloc(4000, 1))).json()).text, 'ಬೆಂಗಳೂರು');
     assert.equal((await post('lang=ta', Buffer.alloc(4000, 1))).status, 400); // not offered
     assert.equal((await post('lang=hi', Buffer.alloc(10))).status, 400); // no audio
     assert.equal((await post('lang=../x', Buffer.alloc(4000))).status, 400);

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { detectIntent, detectLanguageSwitch, detectFieldToChange, parseYesNo, parseConsent } from '../src/index.js';
+import { detectIntent, isEmergency, detectLanguageSwitch, detectFieldToChange, parseYesNo, parseConsent } from '../src/index.js';
 
 const intent = (text) => detectIntent(text).intent;
 
@@ -96,4 +96,31 @@ test('money owed (other) goes to the money-owed family; deposits, loans and disp
   // Property and family disputes stay with a lawyer, even with money in the story.
   assert.deepEqual(detectIntent('builder took booking advance and not refunded'), { intent: 'other', category: 'property' });
   assert.deepEqual(detectIntent('my husband has not paid maintenance'), { intent: 'other', category: 'family' });
+});
+
+test('Kannada stories are routed like the other full languages', () => {
+  const cases = [
+    ['ನನ್ನ ಗಂಡ ನನ್ನನ್ನು ಹೊಡೆಯುತ್ತಿದ್ದಾನೆ', 'emergency'],
+    ['ಮಾಲೀಕರು ನನ್ನನ್ನು ಕೊಲ್ಲುತ್ತೇನೆ ಎಂದು ಬೆದರಿಸುತ್ತಿದ್ದಾರೆ', 'emergency'],
+    ['ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಮೋಸ ಮಾಡಿ ನನ್ನ ಹಣ ತೆಗೆದುಕೊಂಡರು', 'cyber'],
+    ['ಮನೆ ಮಾಲೀಕರು ನನ್ನ ಡೆಪಾಸಿಟ್ ವಾಪಸ್ ಕೊಟ್ಟಿಲ್ಲ', 'deposit'],
+    ['ನನ್ನ ಡೆಪಾಸಿಟ್ಟನ್ನು ಓನರ್ ಕೊಡ್ತಿಲ್ಲ', 'deposit'],
+    ['ನನ್ನ ಸ್ನೇಹಿತನಿಗೆ ಹಣ ಕೊಟ್ಟೆ, ಅವನು ವಾಪಸ್ ಕೊಟ್ಟಿಲ್ಲ', 'loan'],
+    ['ನನ್ನ ಕಂಪನಿ ಎರಡು ತಿಂಗಳ ಸಂಬಳ ಕೊಟ್ಟಿಲ್ಲ', 'owed'],
+    ['ಕಾಲೇಜು ನನ್ನ ಫೀಸ್ ಹಿಂದಿರುಗಿಸಿಲ್ಲ', 'owed'],
+    ['ನನಗೆ ನೋಟರಿ ಅಫಿಡವಿಟ್ ಬೇಕು', 'nameAffidavit'],
+    ['ಆಧಾರ್ ಕಾರ್ಡ್‌ನಲ್ಲಿ ನನ್ನ ಹೆಸರು ತಪ್ಪಾಗಿದೆ', 'nameAffidavit'],
+  ];
+  for (const [said, want] of cases) assert.equal(detectIntent(said).intent, want, said);
+  const category = (s) => detectIntent(s).category;
+  assert.equal(category('ನನ್ನ ಅಣ್ಣ ಅಪ್ಪನ ಜಮೀನಿನಲ್ಲಿ ನನ್ನ ಪಾಲು ಕೊಡುತ್ತಿಲ್ಲ'), 'property');
+  assert.equal(category('ನನ್ನ ಹೆಂಡತಿ ವಿಚ್ಛೇದನ ಕೇಳುತ್ತಿದ್ದಾಳೆ'), 'family');
+  assert.equal(category('ನನಗೆ ಜಾತಿ ಪ್ರಮಾಣ ಪತ್ರ ಬೇಕು'), 'certificate');
+});
+
+test('"is beating me" stops the interview in every full language; places and paint do not', () => {
+  for (const s of ['My husband is beating me', 'he beats me', 'मेरा पति मुझे मारता है', 'नवरा मला मारतो', 'నా భర్త నన్ను కొడతాడు', 'ಅವನು ನನಗೆ ಹೊಡೀತಾನೆ'])
+    assert.ok(isEmergency(s), s);
+  for (const s of ['ಕೊಲ್ಲಾಪುರ ರಸ್ತೆ, ಬೆಳಗಾವಿ', 'ಕೊಲ್ಲೂರು', 'ಮನೆಗೆ ಬಣ್ಣ ಹೊಡೆಸಿದ್ದಾರೆ', 'ದಾಳಿಂಬೆ ತೋಟ']) assert.ok(!isEmergency(s), s);
+  assert.equal(detectIntent('Someone cheated me online and took my money').intent, 'cyber');
 });

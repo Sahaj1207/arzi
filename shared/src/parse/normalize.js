@@ -41,11 +41,29 @@ export function tokenize(text) {
   return tokens;
 }
 
+// The local speech models sometimes write a vowel-killer (virama) straight after an
+// anusvara or visarga: ಬೆಂ್ಗಳೂರು. No Indic script spells that; it shows as a dotted circle.
+// Drops it in every script block (U+0900 to U+0D7F), so the notice prints ಬೆಂಗಳೂರು.
+export function cleanIndicText(text) {
+  return String(text ?? '').replace(/[\u0900-\u0d7f]/g, (c, i, all) => {
+    const code = c.charCodeAt(0);
+    const before = i > 0 ? all.charCodeAt(i - 1) : 0;
+    const sameBlock = before >> 7 === code >> 7;
+    return (code & 0x7f) === 0x4d && sameBlock && [1, 2, 3].includes(before & 0x7f) ? '' : c;
+  });
+}
+
 // Does any token equal one of the words, or the text contain one of the phrases?
 // Single words match whole tokens only, so "maar" never matches inside "maarch".
+// A word ending in * matches any token that starts with it (Kannada endings: ಸಂಬಳ* → ಸಂಬಳವನ್ನು).
 export function hasAny(tokens, normText, words) {
   for (const w of words) {
     const n = normalize(w);
+    if (n.endsWith('*')) {
+      const stem = n.slice(0, -1);
+      if (tokens.some((t) => t.startsWith(stem))) return true;
+      continue;
+    }
     if (n.includes(' ') ? normText.includes(n) : tokens.includes(n)) return true;
   }
   return false;

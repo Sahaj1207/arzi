@@ -39,6 +39,30 @@ const TELUGU = {
   1.5: ['ఒకటిన్నర'], 2.5: ['రెండున్నర'],
 };
 
+// Kannada: 1–20 and the tens are words of their own; 21–99 are one joined word
+// (ಇಪ್ಪತ್ತು + ಐದು = ಇಪ್ಪತ್ತೈದು), built here from the stem of the ten. Hundreds join too (ಐನೂರು = 500).
+// Written by AI (Claude), 2026-12-12.
+const KANNADA = {
+  0: ['ಸೊನ್ನೆ', 'ಶೂನ್ಯ'], 1: ['ಒಂದು'], 2: ['ಎರಡು'], 3: ['ಮೂರು'], 4: ['ನಾಲ್ಕು', 'ನಾಕು'], 5: ['ಐದು'],
+  6: ['ಆರು'], 7: ['ಏಳು'], 8: ['ಎಂಟು'], 9: ['ಒಂಬತ್ತು', 'ಒಂಭತ್ತು'], 10: ['ಹತ್ತು'],
+  11: ['ಹನ್ನೊಂದು'], 12: ['ಹನ್ನೆರಡು'], 13: ['ಹದಿಮೂರು'], 14: ['ಹದಿನಾಲ್ಕು'], 15: ['ಹದಿನೈದು'],
+  16: ['ಹದಿನಾರು'], 17: ['ಹದಿನೇಳು'], 18: ['ಹದಿನೆಂಟು'], 19: ['ಹತ್ತೊಂಬತ್ತು', 'ಹತ್ತೊಂಭತ್ತು'],
+  200: ['ಇನ್ನೂರು', 'ಇನ್ನೂರ'], 300: ['ಮುನ್ನೂರು', 'ಮುನ್ನೂರ'], 400: ['ನಾನೂರು', 'ನಾನೂರ', 'ನಾಲ್ಕುನೂರು'],
+  500: ['ಐನೂರು', 'ಐನೂರ', 'ಐದುನೂರು'], 600: ['ಆರುನೂರು', 'ಆರುನೂರ', 'ಆರ್ನೂರು'], 700: ['ಏಳುನೂರು', 'ಏಳುನೂರ', 'ಏಳ್ನೂರು'],
+  800: ['ಎಂಟುನೂರು', 'ಎಂಟುನೂರ', 'ಎಂಟ್ನೂರು'], 900: ['ಒಂಬೈನೂರು', 'ಒಂಬೈನೂರ', 'ಒಂಭೈನೂರು'],
+  1.5: ['ಒಂದೂವರೆ'], 2.5: ['ಎರಡೂವರೆ'], 3.5: ['ಮೂರೂವರೆ'], 4.5: ['ನಾಲ್ಕೂವರೆ'], 5.5: ['ಐದೂವರೆ'],
+};
+const KANNADA_TENS = {
+  20: ['ಇಪ್ಪತ್ತ'], 30: ['ಮೂವತ್ತ'], 40: ['ನಲವತ್ತ', 'ನಲ್ವತ್ತ'], 50: ['ಐವತ್ತ'], 60: ['ಅರವತ್ತ', 'ಅರುವತ್ತ'],
+  70: ['ಎಪ್ಪತ್ತ'], 80: ['ಎಂಬತ್ತ', 'ಎಂಭತ್ತ'], 90: ['ತೊಂಬತ್ತ', 'ತೊಂಭತ್ತ'],
+};
+const KANNADA_ENDS = ['ು', 'ೊಂದು', 'ೆರಡು', 'ಮೂರು', 'ನಾಲ್ಕು', 'ೈದು', 'ಾರು', 'ೇಳು', 'ೆಂಟು', 'ೊಂಬತ್ತು'];
+for (const [ten, stems] of Object.entries(KANNADA_TENS)) {
+  for (const stem of stems) KANNADA_ENDS.forEach((end, i) => (KANNADA[Number(ten) + i] ??= []).push(stem + end));
+}
+// Days of the month: ಹದಿನೈದು → ಹದಿನೈದನೇ ("15th").
+for (let d = 1; d <= 31; d++) KANNADA[d].push(...KANNADA[d].map((w) => w.replace(/ು$/, 'ನೇ')));
+
 // Extra spellings speech engines produce.
 const EXTRA_WORDS = {
   0: ['zero', 'शून्य', 'shunya', 'sifar'],
@@ -86,11 +110,11 @@ const EXTRA_WORDS = {
 
 // Words that multiply what came before ("bees hazaar" = 20 × 1000).
 const MULTIPLIER_WORDS = {
-  100: ['hundred', 'sau', 'सौ', 'शंभर', 'shambhar', 'వంద', 'వందలు', 'వందల', 'నూరు'],
-  1000: ['thousand', 'hazaar', 'hazar', 'hajar', 'hajaar', 'हजार', 'हज़ार', 'k', 'వెయ్యి', 'వేలు', 'వేల'],
-  100000: ['lakh', 'lakhs', 'lac', 'lacs', 'लाख', 'లక్ష', 'లక్షలు', 'లక్షల'],
+  100: ['hundred', 'sau', 'सौ', 'शंभर', 'shambhar', 'వంద', 'వందలు', 'వందల', 'నూరు', 'ನೂರು', 'ನೂರ', 'ನೂರಾ'],
+  1000: ['thousand', 'hazaar', 'hazar', 'hajar', 'hajaar', 'हजार', 'हज़ार', 'k', 'వెయ్యి', 'వేలు', 'వేల', 'ಸಾವಿರ', 'ಸಾವಿರದ'],
+  100000: ['lakh', 'lakhs', 'lac', 'lacs', 'लाख', 'లక్ష', 'లక్షలు', 'లక్షల', 'ಲಕ್ಷ', 'ಲಕ್ಷದ'],
   1000000: ['million'],
-  10000000: ['crore', 'crores', 'karod', 'करोड़', 'करोड', 'कोटी', 'కోటి', 'కోట్లు', 'కోట్ల'],
+  10000000: ['crore', 'crores', 'karod', 'करोड़', 'करोड', 'कोटी', 'కోటి', 'కోట్లు', 'కోట్ల', 'ಕೋಟಿ'],
 };
 
 // Fraction words that stand for a whole value: "dedh lakh" = 1.5 lakh.
@@ -120,6 +144,7 @@ export const UNIT_WORDS = buildMap([
   ...MARATHI_1_TO_99.split(/\s+/).map((w, i) => [i + 1, [w]]),
   ...Object.entries(EXTRA_WORDS),
   ...Object.entries(TELUGU),
+  ...Object.entries(KANNADA),
   ...Object.entries(FRACTION_VALUES),
 ]);
 

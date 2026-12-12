@@ -4,6 +4,7 @@
 // when the service is down) the route answers 503 and the phone uses on-device speech
 // or the keyboard.
 import express from 'express';
+import { cleanIndicText } from '@arzi/shared';
 
 const URL_BASE = (process.env.INDIC_ASR_URL ?? '').trim().replace(/\/+$/, '') || null;
 let status = null; // { languages: [...] } while indic-asr answers its health check
@@ -55,7 +56,7 @@ speechRouter.post('/local', express.raw({ type: () => true, limit: '6mb' }), asy
     });
     if (!r.ok) return res.status(502).json({ error: 'local_speech_failed' });
     const j = await r.json();
-    res.set('Cache-Control', 'no-store').json({ text: String(j.text ?? ''), provider: 'arzi' });
+    res.set('Cache-Control', 'no-store').json({ text: cleanIndicText(j.text), provider: 'arzi' });
   } catch {
     res.status(502).json({ error: 'local_speech_failed' });
   }

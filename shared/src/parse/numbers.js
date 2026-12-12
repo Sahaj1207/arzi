@@ -57,8 +57,8 @@ export function extractNumbers(text, tokens = tokenize(text)) {
       if (current === null && total === 0) {
         current = v;
       } else if (current === null) {
-        // After "hazaar"/"lakh": "bees hazaar paanch sau" joins, "20 hazaar 3 mahine" does not.
-        if (nextIsMultiplier || (fromWords && v < 100 && !isDurationUnit(next))) current = v;
+        // After "hazaar"/"lakh": "bees hazaar paanch sau" joins (also ಸಾವಿರದ ಐನೂರು, one word for 500), "20 hazaar 3 mahine" does not.
+        if (nextIsMultiplier || (fromWords && v < 1000 && !isDurationUnit(next))) current = v;
         else {
           flush();
           current = v;
