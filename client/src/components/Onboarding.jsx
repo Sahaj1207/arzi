@@ -68,7 +68,7 @@ export function ConsentSheet({ lang, providers, current, onChoose, onClose }) {
       <p className="sheet-status" role="status"><strong>{t(lang, on ? 'betterIsOn' : 'betterIsOff')}</strong></p>
       <p className="sheet-note">{t(lang, 'betterOff')}</p>
       {providers.length > 0 && (
-        <p className="sheet-body">{t(lang, 'betterBody', { providers: joinNames(providers, t(lang, 'and')) })}</p>
+        <p className="sheet-body">{t(lang, providers.includes('Sarvam AI') ? 'betterBody' : 'betterBodySpeech', { providers: joinNames(providers, t(lang, 'and')) })}</p>
       )}
       <p className="sheet-note">{t(lang, 'consentSheetDpdp')}</p>
       <div className="sheet-actions">
@@ -83,7 +83,7 @@ export function ConsentSheet({ lang, providers, current, onChoose, onClose }) {
             </button>
           ))}
         <button type="button" className="btn btn-link" data-autofocus={on ? undefined : ''} onClick={onClose}>
-          {t(lang, 'back')}
+          {t(lang, on || !providers.length ? 'back' : 'betterKeepOff')}
         </button>
       </div>
     </Sheet>

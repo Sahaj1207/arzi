@@ -5,7 +5,7 @@ export default {
   "reviewed": true,
   // Added or reworded after that review (2026-12-12, by AI): not checked yet.
   "unchecked": [
-    "consultIntro", "consultSavedNote", "consultNext1", "changeDetail", "footVoice", "footTyping", "footOnDevice", "footArzi", "notUnderstoodTyped", "typeAgain", "dateBeforeMoved", "dateBeforeGiven"
+    "consultIntro", "consultSavedNote", "consultNext1", "changeDetail", "footVoice", "footTyping", "footOnDevice", "footArzi", "notUnderstoodTyped", "typeAgain", "dateBeforeMoved", "dateBeforeGiven", "betterOff", "betterIsOff", "betterIsOn", "betterKeepOff", "betterBodySpeech", "consentSheetDpdp"
   ],
   "strings": {
     "langPickTitle": "ನೀವು ಯಾವ ಭಾಷೆಯಲ್ಲಿ ಮುಂದುವರಿಯಲು ಬಯಸುತ್ತೀರಿ?",
@@ -29,7 +29,7 @@ export default {
     "consentSheetTitle": "ನೀವು ಪ್ರಾರಂಭಿಸುವ ಮೊದಲು",
     "consentSheetBody": "ನಿಮ್ಮನ್ನು ಚೆನ್ನಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಅರ್ಝಿ AI ಭಾಷಣ ಸೇವೆಗಳನ್ನು ({providers}) ಬಳಸಬಹುದು. ನಿಮ್ಮ ಧ್ವನಿ ಮತ್ತು ನೀವು ನೀಡುವ ವಿವರಗಳನ್ನು ನಿಮ್ಮ ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ರಚಿಸಲು ಮಾತ್ರ ಅವಳು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸುತ್ತಾಳೆ.",
     "consentSheetNo": "AI ಇಲ್ಲದೆ, ನೀವು ನಿಮ್ಮ ಉತ್ತರಗಳನ್ನು ಟೈಪ್ ಮಾಡುತ್ತೀರಿ, ಅಥವಾ ನಿಮ್ಮ ಫೋನ್ ತಾನೇ ಮಾತನ್ನು ಗುರುತಿಸಬಲ್ಲದಾದರೆ ಮಾತನಾಡಬಹುದು. ಯಾವುದೇ AI ಸೇವೆಗೆ ಏನನ್ನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.",
-    "consentSheetDpdp": "ನಿಮ್ಮ ಡೇಟಾವನ್ನು ಭಾರತದ ಡಿಜಿಟಲ್ ವೈಯಕ್ತಿಕ ಡೇಟಾ ಸಂರಕ್ಷಣಾ ಕಾಯಿದೆ, 2023 ರ ಪ್ರಕಾರ ನಿರ್ವಹಿಸಲಾಗುತ್ತದೆ. ನೀವು ಇದನ್ನು ಯಾವುದೇ ಸಮಯದಲ್ಲಿ \"ಗೌಪ್ಯತೆ ಮತ್ತು AI\" ಅಡಿಯಲ್ಲಿ ಬದಲಾಯಿಸಬಹುದು.",
+    "consentSheetDpdp": "ಭಾರತದ ಡಿಜಿಟಲ್ ವೈಯಕ್ತಿಕ ಡೇಟಾ ಸಂರಕ್ಷಣಾ ಕಾಯಿದೆ, 2023 ನಿರೀಕ್ಷಿಸುವಂತೆ, AI ಬಳಸುವ ಮೊದಲು Arzi ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತದೆ. ನೀವು ಇದನ್ನು ಯಾವುದೇ ಸಮಯದಲ್ಲಿ \"ಗೌಪ್ಯತೆ ಮತ್ತು AI\" ಅಡಿಯಲ್ಲಿ ಬದಲಾಯಿಸಬಹುದು.",
     "consentAccept": "ಸ್ವೀಕರಿಸಿ & ಮುಂದುವರಿಸಿ",
     "consentDecline": "AI ಇಲ್ಲದೆ ಬಳಸಿ",
     "and": "ಮತ್ತು",
@@ -337,12 +337,14 @@ export default {
     "speechChoiceVoiceSub": "ನಿಮ್ಮ ಆಡಿಯೋವನ್ನು {provider} ಗೆ ಕಳುಹಿಸುತ್ತದೆ. ಇದನ್ನು ಗೌಪ್ಯತೆ ಮತ್ತು AI ಅಡಿಯಲ್ಲಿ ಬದಲಾಯಿಸಬಹುದು.",
     "privateTypingHelp": "ಖಾಸಗಿ ಮೋಡ್: ದಯವಿಟ್ಟು ನಿಮ್ಮ ಉತ್ತರವನ್ನು ಟೈಪ್ ಮಾಡಿ.",
     "betterTitle": "ಹೆಚ್ಚಿನ ನಿಖರತೆ",
+    "betterBodySpeech": "ನಿಮ್ಮನ್ನು ಚೆನ್ನಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು {providers} ಗೆ ಕಳುಹಿಸುತ್ತದೆ. ನಿಮ್ಮ ದಾಖಲೆ ತಯಾರಿಸಲು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ.",
+    "betterKeepOff": "ಆಫ್ ಆಗಿಯೇ ಇಡಿ",
     "betterBody": "ನಿಮ್ಮನ್ನು ಚೆನ್ನಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಮತ್ತು ಹೆಸರುಗಳನ್ನು ಇಂಗ್ಲಿಷ್ ಅಕ್ಷರಗಳಲ್ಲಿ ಬರೆಯಲು ನಿಮ್ಮ ಧ್ವನಿ ಮತ್ತು ಉತ್ತರಗಳನ್ನು {providers} ಗೆ ಕಳುಹಿಸುತ್ತದೆ. ನಿಮ್ಮ ದಾಖಲೆ ತಯಾರಿಸಲು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ.",
-    "betterOff": "ಆಫ್ (ಮೂಲ ಸೆಟ್ಟಿಂಗ್): ನಿಮ್ಮ ಧ್ವನಿ ಈ ಫೋನಿನಲ್ಲೇ ಇರುತ್ತದೆ, ಅಥವಾ ಅರ್ಜಿಯಲ್ಲಿ ಪ್ರಕ್ರಿಯೆಗೊಂಡು ಉಳಿಸಲ್ಪಡುವುದಿಲ್ಲ. ನೀವು ಟೈಪ್ ಮಾಡಬೇಕಾಗಬಹುದು.",
+    "betterOff": "ಆಫ್ (ಮೂಲ ಸೆಟ್ಟಿಂಗ್): ನಿಮ್ಮ ಧ್ವನಿ ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ, ಅಥವಾ ಅರ್ಜಿಯಲ್ಲಿ ಪ್ರಕ್ರಿಯೆಗೊಂಡು ಉಳಿಸಲ್ಪಡುವುದಿಲ್ಲ. ನೀವು ಟೈಪ್ ಮಾಡಬೇಕಾಗಬಹುದು.",
     "betterOn": "ಹೆಚ್ಚಿನ ನಿಖರತೆ ಆನ್ ಮಾಡಿ",
     "betterTurnOff": "ಆಫ್ ಮಾಡಿ",
-    "betterIsOn": "ಹೆಚ್ಚಿನ ನಿಖರತೆ ಆನ್ ಆಗಿದೆ.",
-    "betterIsOff": "ಹೆಚ್ಚಿನ ನಿಖರತೆ ಆಫ್ ಆಗಿದೆ.",
+    "betterIsOn": "ಈಗ ಆನ್ ಆಗಿದೆ.",
+    "betterIsOff": "ಈಗ ಆಫ್ ಆಗಿದೆ.",
     "googleSpeech": "Google ಸ್ಪೀಚ್ (Chrome ನಲ್ಲಿ)",
     "previewTitle": "ವಕೀಲರು ಏನು ನೋಡುತ್ತಾರೆ",
     "previewIntro": "ಇನ್ನೂ ಏನನ್ನೂ ಕಳುಹಿಸಿಲ್ಲ. ಪರಿಶೀಲಿಸಿ, ನಂತರ ಪರಿಶೀಲನೆಗೆ ಕಳುಹಿಸಿ.",

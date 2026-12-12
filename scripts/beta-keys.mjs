@@ -11,6 +11,8 @@ export const BETA_KEYS = [
   'previewTitle', 'previewIntro', 'previewDetails', 'previewStory', 'previewNotice', 'previewSummary', 'sendForReview', 'keepOnPhone', 'draftNotSent', 'draftKept', 'sendFailed', 'preparing', 'draftGone', 'betterTitle', 'betterBody', 'betterOff', 'betterOn', 'betterTurnOff', 'betterIsOn', 'betterIsOff', 'googleSpeech', 'speechChoiceTitle', 'speechChoiceBody', 'speechChoicePrivate', 'speechChoicePrivateSub', 'speechChoiceVoice', 'speechChoiceVoiceSub', 'privateTypingHelp',
   // 2026-12-12 (Claude, unchecked): change a detail, footer voice line
   'changeDetail', 'footVoice', 'footTyping', 'footOnDevice', 'footArzi',
+  // the "Better accuracy" box (Claude, unchecked)
+  'betterBodySpeech', 'betterKeepOff',
 ];
 
 // English wording used only as the translation SOURCE, so that translations stay

@@ -70,7 +70,7 @@ Added on 28 Nov 2026 for the money-lent notice, the consultation summary, the he
 | N54 | `consentSheetTitle` | Before you start | మొదలుపెట్టే ముందు | |
 | N55 | `consentSheetBody` | Arzi can use AI speech services ({providers}) to understand you better. Your voice and the details you give are processed by them only to create your document. | మిమ్మల్ని బాగా అర్థం చేసుకోవడానికి అర్జీ AI స్పీచ్ సేవలను ({providers}) ఉపయోగించగలదు. మీ గొంతు, వివరాలను అవి మీ పత్రం తయారు చేయడానికి మాత్రమే ప్రాసెస్ చేస్తాయి. | |
 | N56 | `consentSheetNo` | Without AI, you type your answers, or speak if your phone can recognise speech by itself. Nothing is sent to an AI service. | AI లేకుండా, మీరు మీ సమాధానాలు టైప్ చేస్తారు, లేదా మీ ఫోన్ స్వయంగా మాటను గుర్తించగలిగితే మాట్లాడవచ్చు. ఏ AI సేవకూ ఏమీ పంపబడదు. | |
-| N57 | `consentSheetDpdp` | Your data is handled in line with India’s Digital Personal Data Protection Act, 2023. You can change this any time under “Privacy & AI”. | మీ డేటాను భారత డిజిటల్ వ్యక్తిగత డేటా రక్షణ చట్టం, 2023కి అనుగుణంగా నిర్వహిస్తాము. దీన్ని ఎప్పుడైనా “గోప్యత & AI”లో మార్చవచ్చు. | |
+| N57 | `consentSheetDpdp` | Arzi asks before using AI, as India’s Digital Personal Data Protection Act, 2023 expects. You can change this any time under “Privacy & AI”. | భారత డిజిటల్ వ్యక్తిగత డేటా రక్షణ చట్టం, 2023 ఆశించినట్లు, AI వాడే ముందు Arzi మిమ్మల్ని అడుగుతుంది. దీన్ని ఎప్పుడైనా “గోప్యత & AI”లో మార్చవచ్చు. | |
 | N58 | `consentAccept` | Accept & continue | అంగీకరించి కొనసాగండి | |
 | N59 | `consentDecline` | Use without AI | AI లేకుండా వాడండి | |
 | N60 | `privacyLink` | Privacy & AI | గోప్యత & AI | |
@@ -222,6 +222,12 @@ Also reworded that day: `consultIntro`, `consultSavedNote`, `consultNext1` (in 0
 | W8 | `dateBeforeMoved` | That date is before you moved out. Is it right? | ఆ తేదీ మీరు ఇల్లు ఖాళీ చేయడానికి ముందుది. ఇది సరైనదేనా? | |
 | W9 | `dateBeforeGiven` | That date is before you gave the money. Is it right? | ఆ తేదీ మీరు డబ్బు ఇవ్వడానికి ముందుది. ఇది సరైనదేనా? | |
 | W10 | summary, after approval | An advocate has checked this notice. | ఒక లాయర్ ఈ నోటీసును పరిశీలించారు. | |
+| W+ | `betterOff` | Off (default): your voice stays on this device, or is processed by Arzi and not stored. You may need to type. | ఆఫ్ (మొదటి నుంచి): మీ గొంతు ఈ పరికరంలోనే ఉంటుంది, లేదా Arzi లో ప్రాసెస్ అయి సేవ్ అవ్వదు. టైప్ చేయాల్సి రావచ్చు. | |
+| W+ | `betterIsOff` | Off now. | ఇప్పుడు ఆఫ్‌లో ఉంది. | |
+| W+ | `betterIsOn` | On now. | ఇప్పుడు ఆన్‌లో ఉంది. | |
+| W+ | `betterKeepOff` | Keep it off | ఆఫ్‌లోనే ఉంచండి | |
+| W+ | `betterBodySpeech` | Sends your voice to {providers} to hear you better. Used only to make your document. | మిమ్మల్ని బాగా అర్థం చేసుకోవడానికి మీ గొంతు {providers} కి పంపబడుతుంది. మీ పత్రం తయారు చేయడానికి మాత్రమే. | |
+| W+ | `consentSheetDpdp` | Arzi asks before using AI, as India’s Digital Personal Data Protection Act, 2023 expects. You can change this any time under “Privacy & AI”. | భారత డిజిటల్ వ్యక్తిగత డేటా రక్షణ చట్టం, 2023 ఆశించినట్లు, AI వాడే ముందు Arzi మిమ్మల్ని అడుగుతుంది. దీన్ని ఎప్పుడైనా “గోప్యత & AI”లో మార్చవచ్చు. | |
 
 ### 0a++. Money owed notice: questions, labels and summary (data file `shared/src/families/`, added 29 Nov 2026)
 
