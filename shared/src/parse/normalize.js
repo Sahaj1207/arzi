@@ -43,9 +43,15 @@ export function tokenize(text) {
 
 // Does any token equal one of the words, or the text contain one of the phrases?
 // Single words match whole tokens only, so "maar" never matches inside "maarch".
+// A word ending in * matches any token that starts with it (Kannada endings: ಸಂಬಳ* → ಸಂಬಳವನ್ನು).
 export function hasAny(tokens, normText, words) {
   for (const w of words) {
     const n = normalize(w);
+    if (n.endsWith('*')) {
+      const stem = n.slice(0, -1);
+      if (tokens.some((t) => t.startsWith(stem))) return true;
+      continue;
+    }
     if (n.includes(' ') ? normText.includes(n) : tokens.includes(n)) return true;
   }
   return false;
