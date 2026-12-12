@@ -30,7 +30,7 @@ export const DEMO_ACCOUNTS = [
     name: 'S. Deshpande (demo)',
     role: 'notary',
     practice: 'Notary, Pune district',
-    languages: ['hi', 'mr', 'en', 'te'],
+    languages: ['hi', 'mr', 'en', 'te', 'kn'],
   },
 ];
 

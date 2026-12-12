@@ -73,7 +73,7 @@ Advocates and notaries sign in with their **enrolment / registration number and 
 |---|---|---|---|
 | `DEMO/0001/2026` R. Mehta (demo) | `arzi-demo-0001` | Advocate | Hindi, English |
 | `DEMO/0002/2026` A. Kulkarni (demo) | `arzi-demo-0002` | Advocate | Marathi, Telugu, Kannada |
-| `DEMO/0003/2026` S. Deshpande (demo) | `arzi-demo-0003` | Notary | all four languages |
+| `DEMO/0003/2026` S. Deshpande (demo) | `arzi-demo-0003` | Notary | all five languages |
 
 On the login page, **Use demo account** fills one of them (shown only while `DEMO_MODE` is on, the default).
 
