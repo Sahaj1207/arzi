@@ -221,7 +221,11 @@ Also reworded that day: `consultIntro`, `consultSavedNote`, `consultNext1` (in 0
 | W7 | `typeAgain` | Okay, please type it again. | సరే, దయచేసి మళ్ళీ టైప్ చేయండి. | |
 | W8 | `dateBeforeMoved` | That date is before you moved out. Is it right? | ఆ తేదీ మీరు ఇల్లు ఖాళీ చేయడానికి ముందుది. ఇది సరైనదేనా? | |
 | W9 | `dateBeforeGiven` | That date is before you gave the money. Is it right? | ఆ తేదీ మీరు డబ్బు ఇవ్వడానికి ముందుది. ఇది సరైనదేనా? | |
-| W10 | summary, after approval | An advocate has checked this notice. | ఒక లాయర్ ఈ నోటీసును పరిశీలించారు. | |
+| W10 | `pincodeAgain` | The pincode should have 6 digits. I heard {value}. Please say the pincode again. | పిన్‌కోడ్‌లో 6 అంకెలు ఉండాలి. నేను విన్నది: {value}. దయచేసి పిన్‌కోడ్ మళ్ళీ చెప్పండి. | |
+| W11 | `pincodeZero` | A pincode cannot start with 0. I heard {value}. Please say the pincode again. | పిన్‌కోడ్ 0తో మొదలవదు. నేను విన్నది: {value}. దయచేసి పిన్‌కోడ్ మళ్ళీ చెప్పండి. | |
+| W12 | `pincodeAsk` | Please say the 6-digit pincode again. | దయచేసి 6 అంకెల పిన్‌కోడ్ మళ్ళీ చెప్పండి. | |
+| W13 | `storyDiffers` | Your story says {story}, but you said {said}. Which is right? | మీ కథనంలో {story} ఉంది, కానీ మీరు {said} అని చెప్పారు. ఏది సరైనది? | |
+| W14 | summary, after approval | An advocate has checked this notice. | ఒక లాయర్ ఈ నోటీసును పరిశీలించారు. | |
 | W+ | `betterOff` | Off (default): your voice stays on this device, or is processed by Arzi and not stored. You may need to type. | ఆఫ్ (మొదటి నుంచి): మీ గొంతు ఈ పరికరంలోనే ఉంటుంది, లేదా Arzi లో ప్రాసెస్ అయి సేవ్ అవ్వదు. టైప్ చేయాల్సి రావచ్చు. | |
 | W+ | `betterIsOff` | Off now. | ఇప్పుడు ఆఫ్‌లో ఉంది. | |
 | W+ | `betterIsOn` | On now. | ఇప్పుడు ఆన్‌లో ఉంది. | |
@@ -560,7 +564,7 @@ Arzi understands Telugu answers by looking for these words. Please add words peo
 |---|---|---|---|
 | Yes / no | `YES` | అవును, ఔను, అవునండి, సరే, సరి, సరైనది, సరిగ్గా, కరెక్ట్, ఓకే, హా | |
 | Yes / no | `NO` | కాదు, కాదండి, లేదు, లేదండి, వద్దు, తప్పు, సరికాదు, సరి కాదు | |
-| Problem type, emergency, language switch, consent, corrections | `EMERGENCY` | కాపాడండి, కొట్టాడు, కొట్టారు, కొట్టింది, కొడుతున్నాడు, దాడి, చంపుతా, చంపేస్తా, చంపుతాను, కత్తి, రక్తం, గాయం, హింస, ప్రమాదంలో, బెదిరింపు, బెదిరిస్తున్నాడు, బెదిరించాడు | |
+| Problem type, emergency, language switch, consent, corrections | `EMERGENCY` | కాపాడండి, కొట్టాడు, కొట్టారు, కొట్టింది, కొడుతున్నాడు, దాడి, చంపుతా, చంపేస్తా, చంపుతాను, కత్తి, రక్తం, గాయం, హింస, ప్రమాదంలో, బెదిరింపు, బెదిరిస్తున్నాడు, బెదిరించాడు, కొడతాడు, కొడతారు, కొడుతున్నారు, కొడుతోంది | |
 | Problem type, emergency, language switch, consent, corrections | `CYBER` | సైబర్, ఓటీపీ, ఆన్‌లైన్ మోసం, హ్యాక్ | |
 | Problem type, emergency, language switch, consent, corrections | `LOAN` | అప్పు, అప్పుగా, లోన్, చేబదులు | |
 | Problem type, emergency, language switch, consent, corrections | `PERSON` | స్నేహితుడు, స్నేహితుడికి, ఫ్రెండ్, బంధువు, అన్న, తమ్ముడు, పక్కింటి | |

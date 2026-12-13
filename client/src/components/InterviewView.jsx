@@ -92,7 +92,7 @@ export default function InterviewView({ lang, view, respond, interrupt, finishLi
                 className={`answer-btn answer-${b.key}`}
                 onClick={() => tapAnswer(b.say)}
               >
-                {t(lang, `btn_${b.key}`)}
+                {b.label ?? t(lang, `btn_${b.key}`)}
               </button>
             ))}
           </div>

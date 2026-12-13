@@ -14,6 +14,10 @@
 //   3. Read a summary → "Is everything correct?" → fix any single field by
 //      voice ("change the amount") → repeat until yes.
 //
+//   4. The story and the confirmed details disagree on the amount or the name? Ask once
+//      which is right (buttons for both).
+//
+//   An address with a wrong pincode (not 6 digits, or starting with 0): the pincode alone is asked again.
 //   On EVERY answer: violence/threat words stop everything and show the helplines;
 //   "Speak in Marathi" switches language and repeats the question.
 //
@@ -46,6 +50,11 @@ import {
   isBeta,
   parseOwnWork,
   dateProblem,
+  findPincode,
+  withPincode,
+  parsePincodeAnswer,
+  storyConflicts,
+  pickStoryValue,
 } from '@arzi/shared';
 
 // Beta languages have no spoken-number or month parser yet: amounts get a number
@@ -89,6 +98,7 @@ export async function runInterview(io, opts = {}) {
     }
     // Everything came from the story → its summary was the full check already.
     if (!fromStory || missing.length) await s.confirmAll();
+    await s.checkStory();
     s.io.update({ current: 'done' });
     await s.io.say(t(s.L(), 'allSet'));
     return s.result('ready');
@@ -190,7 +200,7 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
       const picker = !io.scripted && (isBeta(L()) || L() === 'kn') && PICKER_TYPES.has(field.type) ? field.type : null;
       const typing = rejections >= REJECTIONS_BEFORE_TYPING || Boolean(picker);
       const lead = (lang) => (rejections === 0 ? '' : `${t(lang, typing && !picker ? 'pleaseType' : io.isTyping?.() ? 'typeAgain' : 'sayAgain')} `);
-      const { value } = await q(
+      const { value: heard, text: raw } = await q(
         (lang) => lead(lang) + field.question[lang],
         // Built-in parser first; if it cannot read the answer and AI is allowed,
         // ask the AI. Either way the value is read back and must be confirmed.
@@ -201,6 +211,7 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
         { keyboard: typing, input: picker, switchLanguage: field.type !== 'language', buttons: OPTIONAL.has(field.type) && !picker ? SKIP_NO : undefined },
       );
 
+      const value = await checkPincode(field, heard, raw);
       // Names, amounts and dates are checked right away (easy to mishear); the other
       // answers are checked together in the final summary.
       if (!CONFIRM_NOW.has(field.type)) return keepAnswer(field, value);
@@ -221,6 +232,50 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
       io.update({ pending: null });
       if (sure === 'yes') return keepAnswer(field, value);
       rejections += 1;
+    }
+  }
+
+  // A pincode must have 6 digits and not start with 0. A wrong one is asked again on its own,
+  // then read back digit by digit. "No" / "Skip" leaves the address without a pincode; an
+  // address that never had one is not questioned.
+  async function checkPincode(field, value, raw = '') {
+    if (field.type !== 'address' || value.same) return value;
+    const inText = findPincode(value.text);
+    const found = inText ?? findPincode(raw); // e.g. 8 digits, already taken out as an ID number
+    if (!found) return value;
+    if (found.ok) return { ...value, text: withPincode(value.text, inText, found.digits) };
+    const done = (pin) => ({ ...value, text: withPincode(value.text, inText, pin) });
+    const wrongPin = (lang, bad) => t(lang, /^\D*0/.test(bad) ? 'pincodeZero' : 'pincodeAgain', { value: bad });
+    let bad = found.raw;
+    for (let tries = 0; ; tries++) {
+      const { value: a } = await q((lang) => (bad ? wrongPin(lang, bad) : t(lang, 'pincodeAsk')), parsePincodeAnswer, {
+        keyboard: tries >= REJECTIONS_BEFORE_TYPING,
+        buttons: [{ key: 'skip', say: 'no' }],
+      });
+      if (a.none) return done('');
+      bad = a.bad ?? null;
+      if (bad) continue;
+      io.update({ pending: { fieldId: field.id, value: { text: a.pin } } });
+      const { value: yes } = await q((lang) => t(lang, 'confirmHeard', { value: a.pin }), parseYesNo);
+      io.update({ pending: null });
+      if (yes === 'yes') return done(a.pin);
+    }
+  }
+
+  // After the final summary: the story said another amount or name than the confirmed one.
+  // Asked once for each; the two values are the buttons.
+  async function checkStory() {
+    for (const c of storyConflicts(ctx.kind, ctx.fields, ctx.problem)) {
+      const field = fieldOf(c.field);
+      const shown = [c.story, c.said].map((v) => displayFieldValue(field, v, L()));
+      io.update({ current: 'summary' });
+      const { value: right } = await q(
+        (lang) => t(lang, 'storyDiffers', { story: shown[0], said: shown[1] }),
+        (text) => pickStoryValue(field, text, c),
+        { buttons: shown.map((label, i) => ({ key: `value${i + 1}`, label, say: label })), switchLanguage: false },
+      );
+      ctx.fields[c.field] = right;
+      io.update({ fields: { ...ctx.fields } });
     }
   }
 
@@ -356,7 +411,7 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
     const found = fieldsFor(ctx.kind).filter((f) => story?.fields?.[f.id] && isValidFieldValue(f, story.fields[f.id]));
     ctx.facts = (story?.facts ?? []).filter((x) => x?.en && x?.local).slice(0, 4);
     if (!found.length) return false;
-    for (const f of found) ctx.fields[f.id] = story.fields[f.id];
+    for (const f of found) ctx.fields[f.id] = await checkPincode(f, story.fields[f.id]);
     io.update({ fields: { ...ctx.fields } });
 
     for (;;) {
@@ -420,5 +475,5 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
     }
   }
 
-  return { io, ctx, L, q, askField, skipField, changeField, askProblem, fromStory, confirmAll, result, guard };
+  return { io, ctx, L, q, askField, skipField, changeField, askProblem, fromStory, confirmAll, checkStory, result, guard };
 }

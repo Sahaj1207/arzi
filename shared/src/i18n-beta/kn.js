@@ -5,7 +5,7 @@ export default {
   "reviewed": true,
   // Added or reworded after that review (2026-12-12, by AI): not checked yet.
   "unchecked": [
-    "consultIntro", "consultSavedNote", "consultNext1", "changeDetail", "footVoice", "footTyping", "footOnDevice", "footArzi", "notUnderstoodTyped", "typeAgain", "dateBeforeMoved", "dateBeforeGiven", "betterOff", "betterIsOff", "betterIsOn", "betterKeepOff", "betterBodySpeech", "consentSheetDpdp"
+    "consultIntro", "consultSavedNote", "consultNext1", "changeDetail", "footVoice", "footTyping", "footOnDevice", "footArzi", "notUnderstoodTyped", "typeAgain", "dateBeforeMoved", "dateBeforeGiven", "betterOff", "betterIsOff", "betterIsOn", "betterKeepOff", "betterBodySpeech", "consentSheetDpdp", "pincodeAgain", "pincodeZero", "pincodeAsk", "storyDiffers"
   ],
   "strings": {
     "langPickTitle": "ನೀವು ಯಾವ ಭಾಷೆಯಲ್ಲಿ ಮುಂದುವರಿಯಲು ಬಯಸುತ್ತೀರಿ?",
@@ -472,6 +472,10 @@ export default {
     "notUnderstoodTyped": "ಕ್ಷಮಿಸಿ, ಅದು ಅರ್ಥವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೊಮ್ಮೆ ಟೈಪ್ ಮಾಡಿ.",
     "typeAgain": "ಸರಿ, ದಯವಿಟ್ಟು ಮತ್ತೊಮ್ಮೆ ಟೈಪ್ ಮಾಡಿ.",
     "dateBeforeMoved": "ಆ ದಿನಾಂಕ ನೀವು ಮನೆ ಖಾಲಿ ಮಾಡುವ ಮೊದಲಿನದು. ಅದು ಸರಿಯೇ?",
-    "dateBeforeGiven": "ಆ ದಿನಾಂಕ ನೀವು ಹಣ ಕೊಡುವ ಮೊದಲಿನದು. ಅದು ಸರಿಯೇ?"
+    "dateBeforeGiven": "ಆ ದಿನಾಂಕ ನೀವು ಹಣ ಕೊಡುವ ಮೊದಲಿನದು. ಅದು ಸರಿಯೇ?",
+    "pincodeAgain": "ಪಿನ್‌ಕೋಡ್‌ನಲ್ಲಿ 6 ಅಂಕಿಗಳು ಇರಬೇಕು. ನನಗೆ ಕೇಳಿಸಿದ್ದು: {value}. ದಯವಿಟ್ಟು ಪಿನ್‌ಕೋಡ್ ಮತ್ತೊಮ್ಮೆ ಹೇಳಿ.",
+    "pincodeZero": "ಪಿನ್‌ಕೋಡ್ 0 ಯಿಂದ ಆರಂಭವಾಗುವುದಿಲ್ಲ. ನನಗೆ ಕೇಳಿಸಿದ್ದು: {value}. ದಯವಿಟ್ಟು ಪಿನ್‌ಕೋಡ್ ಮತ್ತೊಮ್ಮೆ ಹೇಳಿ.",
+    "pincodeAsk": "ದಯವಿಟ್ಟು 6 ಅಂಕಿಗಳ ಪಿನ್‌ಕೋಡ್ ಮತ್ತೊಮ್ಮೆ ಹೇಳಿ.",
+    "storyDiffers": "ನಿಮ್ಮ ಕಥೆಯಲ್ಲಿ {story} ಇದೆ, ಆದರೆ ನೀವು {said} ಎಂದು ಹೇಳಿದ್ದೀರಿ. ಯಾವುದು ಸರಿ?"
   }
 };

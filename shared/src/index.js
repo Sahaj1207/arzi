@@ -12,5 +12,7 @@ export { extractName, extractAddress } from './parse/name.js';
 export * from './fieldValues.js';
 export * from './families/index.js';
 export * from './checks.js';
+export * from './storyCheck.js';
+export { findPincode, withPincode, parsePincodeAnswer, isPincode } from './parse/pincode.js';
 export * from './scripts.js';
 import './beta-fields.js'; // Beta languages: field labels and questions (with English fallback)
