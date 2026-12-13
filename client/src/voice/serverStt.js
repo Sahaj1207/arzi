@@ -19,10 +19,16 @@ import { createBrowserStt } from './browserStt.js';
 import { hasSpeechRecognition } from './support.js';
 
 const TYPES = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'];
-const END_OF_SPEECH_MS = 1300; // quiet after speaking → short answer finished
+const END_OF_SPEECH_MS = 1800; // quiet after speaking → short answer finished
 const SEGMENT_MS = 25000; // under Sarvam's 30 s limit per clip
 const MAX_SHORT_MS = 25000;
 const MAX_LONG_MS = 120000;
+
+// How loud counts as speech. In a quiet room a soft voice or a distant phone counts too
+// (the speech service hears it well); in a noisy room the bar rises with the noise.
+export const QUIET_ROOM = 0.004;
+export const NOISE_CAP = 0.012;
+export const speechLevel = (noiseFloor) => Math.max(0.012, noiseFloor * 2.5);
 
 const isAndroid = () => typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
 const previewStt = createBrowserStt();
@@ -45,7 +51,7 @@ const live = (stream) => stream?.getAudioTracks().some((t) => t.readyState === '
 export function prepareMic() {
   if (!warm) {
     warm = navigator.mediaDevices
-      .getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })
+      .getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } })
       .catch((err) => {
         warm = null;
         throw err;
@@ -145,7 +151,7 @@ async function listen({ lang, onInterim = () => {}, signal, finishSignal, silenc
 
   const started = performance.now();
   let pieceStarted = started;
-  let noiseFloor = 0.01;
+  let noiseFloor = QUIET_ROOM;
   let heard = false;
   let lastVoice = started;
   const endAfter = long ? endPauseMs : END_OF_SPEECH_MS;
@@ -164,8 +170,8 @@ async function listen({ lang, onInterim = () => {}, signal, finishSignal, silenc
       const now = performance.now();
       // Learn the room's noise in the first 300 ms, but never above a quiet-room level:
       // with tap-to-answer people may already be talking, and their voice is not noise.
-      if (now - started < 300) noiseFloor = Math.min(0.012, Math.max(noiseFloor, rms));
-      const loud = rms > Math.max(0.02, noiseFloor * 2.5);
+      if (now - started < 300) noiseFloor = Math.min(NOISE_CAP, Math.max(noiseFloor, rms));
+      const loud = rms > speechLevel(noiseFloor);
       if (loud) {
         if (!heard && !previewText) onInterim('…');
         heard = true;

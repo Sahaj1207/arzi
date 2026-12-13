@@ -25,6 +25,32 @@ const EMERGENCY = [
   'ಕಾಪಾಡಿ', 'ಹೊಡೆದ', 'ಹೊಡೆದರು', 'ಹೊಡೆಯುತ್ತಾನೆ', 'ಹಲ್ಲೆ', 'ದಾಳಿ', 'ಕೊಲ್ಲುತ್ತೇನೆ', 'ಕೊಲ್ಲುವುದಾಗಿ', 'ಚಾಕು', 'ರಕ್ತ', 'ಗಾಯ', 'ಹಿಂಸೆ', 'ಬೆದರಿಕೆ', 'ಬೆದರಿಸಿದ',
 ];
 
+// "help me", "emergency" and "heart attack" are also everyday words in a money story ("I
+// lent money to my friend for a medical emergency, please help me get it back"). There
+// they do not stop the notice; any violence or threat word still does, and so does
+// "this is an emergency". Without a money story they stop everything, as always.
+const MONEY_STORY = [
+  'lent', 'lend', 'loan', 'borrowed', 'borrow', 'udhaar', 'udhar', 'deposit', 'refund', 'refunding', 'fees', 'salary', 'wages', 'owes', 'dues',
+  'gave money', 'given money', 'my money back', 'उधार', 'कर्ज', 'डिपॉजिट', 'रिफंड', 'फीस', 'सैलरी', 'वेतन', 'उसने पैसे', 'पगार', 'अनामत',
+  'అప్పు', 'అప్పుగా', 'డిపాజిట్', 'రీఫండ్', 'ఫీజు', 'జీతం', 'ಸಾಲ', 'ಸಾಲವಾಗಿ', 'ಡೆಪಾಸಿಟ್*', 'ಠೇವಣಿ*', 'ಸಂಬಳ*',
+];
+const EMERGENCY_NOW = [
+  'this is an emergency', 'this is emergency', 'it is an emergency', "it's an emergency", 'in danger', 'having a heart attack',
+  'kidnap', 'kidnapped', 'stabbed', 'robbing',
+];
+const SOFT_WORDS = /\b(help me|emergency|heart attack)\b/g;
+// The reason for a payment, in an answer of its own: "for a medical emergency".
+const REASON = /\bfor (?:(?:a|an|the|his|her|my|their) )?(?:[a-z']+ )?(?:medical |family |hospital )?emergency\b/g;
+
+function soundsUrgent(text) {
+  const tokens = tokenize(text);
+  const norm = normalize(text);
+  if (hasAny(tokens, norm, EMERGENCY_NOW)) return true;
+  if (!hasAny(tokens, norm, EMERGENCY)) return false;
+  const calm = norm.replace(hasAny(tokens, norm, MONEY_STORY) ? SOFT_WORDS : REASON, ' ');
+  return hasAny(tokenize(calm), normalize(calm), EMERGENCY);
+}
+
 // Online / cyber fraud: lane 3 with the cyber-crime helpline 1930.
 const CYBER = [
   'cyber', 'otp', 'hacked', 'hack', 'phishing', 'scam', 'scammer', 'online fraud', 'upi fraud', 'fraud call', 'fake call',
@@ -130,7 +156,7 @@ export function detectIntent(text) {
   const tokens = tokenize(text);
   if (tokens.length === 0) return { intent: 'empty' };
   const has = (list) => hasAny(tokens, norm, list);
-  if (has(EMERGENCY)) return { intent: 'emergency' };
+  if (soundsUrgent(text)) return { intent: 'emergency' };
   if (has(CYBER)) return { intent: 'cyber' };
   // EWS: Arzi drafts the EWS income-and-assets self-declaration (an affidavit family).
   // Checked before certificates; income, caste and other certificates stay in lane 2.
@@ -170,8 +196,7 @@ export const laneOf = (intent) => LANE[intent] ?? 2;
 
 // Violence or threats in any answer: stop and show the helplines.
 export function isEmergency(text) {
-  const tokens = tokenize(text);
-  return tokens.length > 0 && hasAny(tokens, normalize(text), EMERGENCY);
+  return soundsUrgent(text);
 }
 
 // "Speak in Marathi", "हिंदी में बोलो", "मराठीत बोला", "English please" → 'mr' | 'hi' | 'en' | null.

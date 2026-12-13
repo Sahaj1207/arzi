@@ -13,7 +13,7 @@ import { ProviderError } from './errors.js';
 // GROQ_BASE_URL exists only so tests can point at a fake Groq server.
 const BASE = process.env.GROQ_BASE_URL || 'https://api.groq.com';
 export const GROQ_STT_MODEL = 'whisper-large-v3';
-const LANG = { hi: 'hi', mr: 'mr', en: 'en', te: 'te' };
+const LANG = { hi: 'hi', mr: 'mr', en: 'en', te: 'te', kn: 'kn' }; // without it Whisper guesses the language
 
 export const groqConfigured = () => Boolean(config.keys.groq);
 

@@ -28,6 +28,31 @@ test('violence or emergency always wins, even mid-deposit story', () => {
   assert.equal(intent('mere pita ne deposit diya tha'), 'deposit'); // "pita" = father, not "beaten"
 });
 
+test('"help me" or an emergency as the reason for a loan does not stop the notice', () => {
+  for (const s of [
+    'I lent money to my friend',
+    'I lent money to my friend please help me',
+    'I lent money to my friend for a medical emergency and he has not returned it',
+    'I lent money to my friend for his heart attack treatment',
+  ])
+    assert.equal(intent(s), 'loan', s);
+  assert.equal(intent('please help me my college is not refunding my fees'), 'owed');
+  assert.equal(intent('help me get my deposit back from my landlord'), 'deposit');
+  assert.equal(isEmergency('it was for a medical emergency'), false);
+});
+
+test('real emergencies still stop everything, also inside a money story', () => {
+  for (const s of [
+    'help me', 'please help me', 'this is an emergency', 'medical emergency', 'my father is having a heart attack',
+    'I lent money to my friend and he hit me', 'I lent money to my friend and he threatened to kill me, help me',
+    'this is an emergency, my landlord has my deposit', 'help me my landlord slapped me and kept my deposit', 'I am in danger',
+    'he attacked me for the loan',
+  ]) {
+    assert.ok(isEmergency(s), s);
+    assert.equal(intent(s), 'emergency', s);
+  }
+});
+
 test('yes / no', () => {
   for (const y of ['yes', 'Yes, that is right', 'haan', 'हाँ', 'हां जी', 'ji haan sahi hai', 'होय', 'हो बरोबर', 'ठीक है']) {
     assert.equal(parseYesNo(y), 'yes', y);
