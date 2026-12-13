@@ -84,7 +84,7 @@ export default function InterviewView({ lang, view, respond, interrupt, finishLi
         )}
         {/* Yes / No / Change: tap instead of speaking (both work). */}
         {view.running && view.buttons?.length > 0 && tapAnswer && !sample && (
-          <div className="answer-buttons" role="group">
+          <div className={`answer-buttons${view.buttons.length > 3 ? ' is-grid' : ''}`} role="group">
             {view.buttons.map((b) => (
               <button
                 key={b.key}

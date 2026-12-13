@@ -82,7 +82,10 @@ export function parseFieldAnswer(field, text, { today = new Date(), fields = {} 
       const norm = normalize(text);
       const tokens = tokenize(text);
       const found = Object.keys(field.options).filter((k) => hasAny(tokens, norm, field.options[k].words));
-      return found.length === 1 ? { doc: found[0] } : null; // two documents named: ask again
+      if (found.length) return found.length === 1 ? { doc: found[0] } : null; // two documents named: ask again
+      // Probably misheard ("odd hard card" for Aadhaar card): a guess the interview must read back.
+      const maybe = Object.keys(field.options).filter((k) => hasAny(tokens, norm, field.options[k].maybe ?? []));
+      return maybe.length === 1 ? { doc: maybe[0], guess: true } : null;
     }
     case 'relative': {
       const norm = normalize(text);

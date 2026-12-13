@@ -119,3 +119,17 @@ test('an address that is not one is asked again; a doubtful one is read back; a 
   const wrong = await run({ address: ['blue sky green trees', 'no', '12 MG Road, Pune'] });
   assert.equal(wrong.r.fields.tenantAddress.text, '12 MG Road, Pune');
 });
+
+test('the document question has tap buttons; a misheard Aadhaar is read back, a clear one is not', async () => {
+  for (const [lang, label] of [['en', 'Aadhaar card'], ['hi', 'आधार कार्ड']]) {
+    const io = fakeIo([label, 'yes'], lang);
+    const r = await runCorrection(io, { fields: {}, kind: 'nameAffidavit', startWith: 'correctDocument', today });
+    assert.deepEqual(io.asked[0].buttons.map((b) => b.key), ['aadhaar', 'pan', 'passport', 'marksheet']);
+    assert.equal(io.asked[0].buttons[0].label, label);
+    assert.deepEqual(r.fields.correctDocument, { doc: 'aadhaar' });
+  }
+  const io = fakeIo(['odd hard card', 'no', 'other card', 'yes', 'yes']);
+  const r = await runCorrection(io, { fields: {}, kind: 'nameAffidavit', startWith: 'correctDocument', today });
+  assert.equal(io.asked[1].prompt, 'I heard: Aadhaar card. Is that right? Say yes or no.');
+  assert.deepEqual(r.fields.correctDocument, { doc: 'aadhaar' }); // the guess mark is not stored
+});

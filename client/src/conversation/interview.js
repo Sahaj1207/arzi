@@ -71,6 +71,13 @@ const YES_NO_CHANGE = [...YES_NO, { key: 'change', say: 'no' }];
 const OPTIONAL = new Set(['note', 'promise']);
 const SKIP_NO = [{ key: 'no', say: 'no' }, { key: 'skip', say: 'no' }];
 
+// The usual answers as buttons (Aadhaar card, PAN card…), in the user's language.
+const quickButtons = (field) => (lang) =>
+  field.quick.map((key) => {
+    const label = field.options[key].label[lang] ?? field.options[key].label.en;
+    return { key, label, say: label };
+  });
+
 class Stop extends Error {
   constructor(result) {
     super(result.outcome);
@@ -159,6 +166,7 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
   // the summaries also get Change. Tapping answers exactly as saying the word would.
   async function q(promptFor, parse, { keyboard = false, long = false, switchLanguage = true, buttons, input = null, prefaceFor = null } = {}) {
     if (!buttons && parse === parseYesNo) buttons = YES_NO;
+    const buttonsFor = typeof buttons === 'function' ? buttons : () => buttons; // labels follow the language
     for (;;) {
       const prompt = promptFor(L());
       const r = await io.ask({
@@ -166,7 +174,7 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
         preface: prefaceFor ? prefaceFor(L()) : '',
         keyboard,
         long,
-        buttons,
+        buttons: buttonsFor(L()),
         input,
         parse: async (text) => {
           if (isEmergency(text)) return { emergency: true };
@@ -209,14 +217,17 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
           parseFieldAnswer(field, text, { today, fields: ctx.fields }) ??
           (aiExtract ? await aiExtract(field, text, L()) : null),
         // Optional questions (a promise, a rule, other spellings): "No" and "Skip" buttons.
-        { keyboard: typing, input: picker, switchLanguage: field.type !== 'language', buttons: OPTIONAL.has(field.type) && !picker ? SKIP_NO : undefined },
+        { keyboard: typing, input: picker, switchLanguage: field.type !== 'language', buttons: OPTIONAL.has(field.type) && !picker ? SKIP_NO : field.quick ? quickButtons(field) : undefined },
       );
 
+      // A guess from a misheard word ("odd hard card") is read back; the mark is not stored.
+      const guess = Boolean(heard.guess);
+      if (guess) delete heard.guess;
       const value = await checkPincode(field, heard, raw);
       // Names, amounts and dates are checked right away (easy to mishear); the other
       // answers are checked together in the final summary. An address that may not be one
       // (no road, area, city or pincode in it, or a whole sentence) is read back at once too.
-      const doubtful = field.type === 'address' && !value.same && addressCheck(value.text) !== 'ok';
+      const doubtful = guess || (field.type === 'address' && !value.same && addressCheck(value.text) !== 'ok');
       if (!CONFIRM_NOW.has(field.type) && !doubtful) return keepAnswer(field, value);
       // Show it big on screen and read it back (numbers and dates digit by digit).
       io.update({ pending: { fieldId: field.id, value } });

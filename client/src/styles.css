@@ -294,6 +294,10 @@ a.btn { display: grid; place-items: center; text-decoration: none; text-align: c
   font: inherit; font-size: 19px; font-weight: 600; cursor: pointer;
   background: var(--fill); color: var(--ink);
 }
+/* Four quick answers (Aadhaar card, PAN card…): two by two. */
+.answer-buttons.is-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.answer-buttons.is-grid .answer-btn { min-height: 52px; padding: 4px 10px; font-size: 16px; line-height: 1.2; }
+.answer-buttons.is-grid .answer-btn::first-letter { text-transform: uppercase; }
 /* The final summary is long: Yes / No / Change stay in view while it is read. */
 .interview-status:has(.answer-buttons) { position: sticky; bottom: 0; z-index: 3; padding: 8px 0; background: var(--paper, #f8f4ec); }
 .answer-btn:active { transform: scale(0.98); }

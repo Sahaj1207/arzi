@@ -13,23 +13,30 @@
 // Documents are referred to by TYPE only ("my Aadhaar card"). `noIdNumbers`
 // makes the parsers strip ID-like numbers and the server refuse them.
 
-// Document types a name can appear in. `words` are what people say.
+// Document types a name can appear in. `words` are what people say, with the spellings speech
+// engines write ("*" = starts with). `maybe`: what they write when they mishear it; read back, never assumed.
 const DOCUMENTS = {
   aadhaar: {
     label: { en: 'Aadhaar card', hi: 'आधार कार्ड', mr: 'आधार कार्ड', te: 'ఆధార్ కార్డ్' },
-    words: ['aadhaar', 'aadhar', 'adhar', 'aadhaar card', 'आधार', 'आधार कार्ड', 'ఆధార్', 'ఆధార్ కార్డ్'],
+    words: [
+      'aadhaar*', 'aadhar*', 'adhar*', 'adhaar*', 'addhar*', 'aadar', 'adar', 'aadaar', 'a dhar', 'adharcard',
+      'आधार*', 'अधार*', 'आदार', 'आद्हार', 'आधर', 'ఆధార్*', 'ఆదార్*', 'ಆಧಾರ್*', 'ಆಧಾರ', 'ಆದಾರ್*',
+    ],
+    maybe: ['odd hard', 'odd her', 'odd to hard', 'at heart card', 'other card', 'hard card', 'heart card', 'ardhar', 'audhar', 'udhar card', 'आज हार', 'आज़ार कार्ड', 'उधार कार्ड'],
   },
   pan: {
     label: { en: 'PAN card', hi: 'पैन कार्ड', mr: 'पॅन कार्ड', te: 'పాన్ కార్డ్' },
-    words: ['pan', 'pan card', 'पैन', 'पैन कार्ड', 'पॅन', 'पॅन कार्ड', 'పాన్', 'పాన్ కార్డ్'],
+    words: ['pan', 'pancard', 'पैन', 'पैनकार्ड', 'पॅन', 'पॅनकार्ड', 'पान कार्ड', 'पानकार्ड', 'పాన్', 'పాన్‌కార్డ్*', 'ಪ್ಯಾನ್*', 'ಪಾನ್*'],
+    maybe: ['pen card', 'ban card', 'fan card', 'pain card'],
   },
   passport: {
     label: { en: 'passport', hi: 'पासपोर्ट', mr: 'पासपोर्ट', te: 'పాస్‌పోర్ట్' },
-    words: ['passport', 'पासपोर्ट', 'పాస్‌పోర్ట్', 'పాస్పోర్ట్'],
+    words: ['passport', 'pass port', 'पासपोर्ट*', 'పాస్‌పోర్ట్*', 'పాస్పోర్ట్*', 'ಪಾಸ್‌ಪೋರ್ಟ್*', 'ಪಾಸ್ಪೋರ್ಟ್*'],
   },
   marksheet: {
     label: { en: 'marksheet', hi: 'मार्कशीट', mr: 'गुणपत्रिका', te: 'మార్కుల జాబితా' },
     words: [
+      'ಅಂಕಪಟ್ಟಿ*', 'ಮಾರ್ಕ್ಸ್*', 'ಮಾರ್ಕ್*',
       'marksheet', 'mark sheet', 'marks sheet', 'marks card', 'marks memo', '10th', '12th', 'ssc', 'hsc', 'board certificate',
       'मार्कशीट', 'मार्क शीट', 'अंकपत्र', 'अंकतालिका', 'गुणपत्रिका', 'मार्कशीटमध्ये', 'मार्कशीटवर', 'दसवीं', 'बारहवीं', 'दहावी', 'बारावी',
       'మార్కుల జాబితా', 'మార్క్స్ మెమో', 'మార్క్ షీట్', 'మార్కుల మెమో', 'పదో తరగతి',
@@ -41,29 +48,32 @@ const DOCUMENTS = {
   },
   birth: {
     label: { en: 'birth certificate', hi: 'जन्म प्रमाणपत्र', mr: 'जन्म दाखला', te: 'జనన ధృవీకరణ పత్రం' },
-    words: ['birth certificate', 'birth', 'जन्म प्रमाणपत्र', 'जन्म', 'जन्म दाखला', 'జనన', 'బర్త్ సర్టిఫికెట్'],
+    words: ['ಜನನ*', 'ಜನ್ಮ*', 'birth certificate', 'birth', 'जन्म प्रमाणपत्र', 'जन्म', 'जन्म दाखला', 'జనన', 'బర్త్ సర్టిఫికెట్'],
   },
   voter: {
     label: { en: 'voter ID card', hi: 'वोटर आईडी कार्ड', mr: 'मतदार ओळखपत्र', te: 'ఓటర్ ఐడీ కార్డ్' },
-    words: ['voter', 'voter id', 'voter card', 'election card', 'वोटर', 'वोटर कार्ड', 'मतदाता', 'मतदार', 'मतदार ओळखपत्र', 'ఓటర్', 'ఓటర్ ఐడీ'],
+    words: ['ವೋಟರ್*', 'ಮತದಾರ*', 'voter', 'voter id', 'voter card', 'election card', 'वोटर', 'वोटर कार्ड', 'मतदाता', 'मतदार', 'मतदार ओळखपत्र', 'ఓటర్', 'ఓటర్ ఐడీ'],
   },
   licence: {
     label: { en: 'driving licence', hi: 'ड्राइविंग लाइसेंस', mr: 'वाहन चालक परवाना', te: 'డ్రైవింగ్ లైసెన్స్' },
-    words: ['driving licence', 'driving license', 'licence', 'license', 'ड्राइविंग', 'लाइसेंस', 'लायसन्स', 'परवाना', 'డ్రైవింగ్', 'లైసెన్స్'],
+    words: ['ಲೈಸೆನ್ಸ್*', 'ಚಾಲನಾ*', 'driving licence', 'driving license', 'licence', 'license', 'ड्राइविंग', 'लाइसेंस', 'लायसन्स', 'परवाना', 'డ్రైవింగ్', 'లైసెన్స్'],
   },
   ration: {
     label: { en: 'ration card', hi: 'राशन कार्ड', mr: 'रेशन कार्ड', te: 'రేషన్ కార్డ్' },
-    words: ['ration', 'ration card', 'राशन', 'राशन कार्ड', 'रेशन', 'रेशन कार्ड', 'రేషన్', 'రేషన్ కార్డ్'],
+    words: ['ರೇಷನ್*', 'ಪಡಿತರ*', 'ration', 'ration card', 'राशन', 'राशन कार्ड', 'रेशन', 'रेशन कार्ड', 'రేషన్', 'రేషన్ కార్డ్'],
   },
   bank: {
     label: { en: 'bank passbook', hi: 'बैंक पासबुक', mr: 'बँक पासबुक', te: 'బ్యాంక్ పాస్‌బుక్' },
-    words: ['bank', 'passbook', 'bank passbook', 'bank account', 'बैंक', 'पासबुक', 'बँक', 'బ్యాంక్', 'పాస్‌బుక్'],
+    words: ['ಬ್ಯಾಂಕ್*', 'ಪಾಸ್‌ಬುಕ್*', 'bank', 'passbook', 'bank passbook', 'bank account', 'बैंक', 'पासबुक', 'बँक', 'బ్యాంక్', 'పాస్‌బుక్'],
   },
   degree: {
     label: { en: 'degree certificate', hi: 'डिग्री प्रमाणपत्र', mr: 'पदवी प्रमाणपत्र', te: 'డిగ్రీ సర్టిఫికెట్' },
-    words: ['degree', 'degree certificate', 'diploma', 'डिग्री', 'पदवी', 'डिप्लोमा', 'డిగ్రీ', 'డిప్లొమా'],
+    words: ['ಪದವಿ*', 'ಡಿಗ್ರಿ*', 'degree', 'degree certificate', 'diploma', 'डिग्री', 'पदवी', 'डिप्लोमा', 'డిగ్రీ', 'డిప్లొమా'],
   },
 };
+
+// Shown as tap buttons, so this answer never depends on speech. Others are spoken or typed.
+const QUICK_DOCUMENTS = ['aadhaar', 'pan', 'passport', 'marksheet'];
 
 // Father's or husband's name, as written in the deponent line.
 const RELATIONS = {
@@ -169,6 +179,7 @@ export default {
       id: 'correctDocument',
       type: 'document',
       options: DOCUMENTS,
+      quick: QUICK_DOCUMENTS,
       advocateLabel: 'Correct name appears in',
       label: { en: 'Correct name is in', hi: 'सही नाम किसमें है', mr: 'बरोबर नाव कशात आहे', te: 'సరైన పేరు ఏ పత్రంలో ఉంది' },
       question: {
@@ -194,6 +205,7 @@ export default {
       id: 'variantDocument',
       type: 'document',
       options: DOCUMENTS,
+      quick: QUICK_DOCUMENTS,
       advocateLabel: 'Different name appears in',
       label: { en: 'Written that way in', hi: 'उस तरह कहाँ लिखा है', mr: 'तसे कशात लिहिले आहे', te: 'అలా ఏ పత్రంలో ఉంది' },
       question: {
