@@ -302,3 +302,45 @@ textarea.editor:not(#note) { font-family: var(--serif); font-size: 18px; border-
   .hero-action { align-content: center; border-radius: 0; border-start-end-radius: 32px; border-end-end-radius: 32px; border-inline-start: 0; border-inline-end: 1px solid #ffffffa6; }
   .doc-choice { border-radius: 0; border-start-start-radius: 32px; border-end-start-radius: 32px; border-inline-end: 0; border-inline-start: 1px solid #ffffffa6; }
 }
+
+/* Wide screens: round, overlapping glows. Percentage sizes turn into flat ovals there. */
+@media (min-width: 760px) {
+  :root {
+    --field:
+      radial-gradient(circle 46vw at 6% 108%, #ff7a59, #ff7a5999 38%, transparent 72%),
+      radial-gradient(circle 46vw at 98% 112%, #1fb5a8, #1fb5a899 38%, transparent 72%),
+      radial-gradient(circle 38vw at 56% 104%, #ffc83d, #ffc83d99 38%, transparent 74%);
+  }
+  .hero::after { height: 82vh; -webkit-mask-image: linear-gradient(transparent, #000 75%); mask-image: linear-gradient(transparent, #000 75%); }
+  body::before { height: 62vh; opacity: 0.5; -webkit-mask-image: linear-gradient(transparent, #000 85%); mask-image: linear-gradient(transparent, #000 85%); }
+}
+
+/* Phones: a compact interview, so the question, the mic and the answers fit one screen. */
+@media (max-width: 759px) {
+  .home.is-talking { gap: 12px; padding-top: 4px; }
+  .interview { gap: 14px; }
+  .question, .question.is-voiceless, .question.is-speaking { padding: 6px 0 0; }
+  .question p { font-size: 24px; line-height: 1.22; letter-spacing: -0.025em; }
+  .question p:is(:lang(hi), :lang(mr), :lang(te), :lang(kn)) { font-size: 22px; line-height: 1.4; }
+  .question.is-long p { font-size: 17px; line-height: 1.5; }
+  .confirm { padding: 12px 18px; border-radius: 20px; }
+  .confirm-value { font-size: 21px; }
+  .confirm-amount, .confirm-date { font-size: 27px; }
+  .interview-status { gap: 12px; }
+  .interview-status .mic-wrap { min-height: 54px; }
+  .interview-status .mic-wrap .mic { padding-inline: 22px 0; }
+  .interview-status .mic-wrap .mic svg { width: 22px; height: 22px; }
+  .interview-status .mic-wrap .mic-caption { padding-inline: 54px 20px; font-size: 16px; }
+  .interview-status:has(.answer-buttons) { gap: 8px; padding: 8px; border-radius: 28px; }
+  .answer-buttons { gap: 8px; }
+  .answer-btn { min-height: 48px; font-size: 16px; }
+  .answer-buttons.is-grid .answer-btn { min-height: 48px; font-size: 15px; }
+  .transcript { padding: 12px 18px; border-radius: 20px; }
+  .transcript-text { font-size: 17px; }
+  .keyboard textarea { font-size: 17px; }
+  .keyboard :is(textarea, .kb-amount, .kb-date) { padding: 13px 18px; border-radius: 20px; }
+  .keyboard .kb-amount, .keyboard .kb-date { font-size: 24px; }
+  .is-talking .btn-big.btn-primary { min-height: 54px; }
+  .sample-banner { padding: 8px 8px 8px 16px; border-radius: 22px; font-size: 14px; }
+  .answers .answer { padding: 10px 0; }
+}
