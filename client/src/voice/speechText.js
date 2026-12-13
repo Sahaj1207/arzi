@@ -15,6 +15,7 @@ const STANDALONE = (n) => new RegExp(String.raw`(?<![\d₹]|\d[,.])(\d{${n}})(?!
 
 export function groupNumbersForSpeech(text) {
   return String(text)
+    .replace(/(?<![\d₹-])(\d{3})-(\d{3,4})(?![\d-])/g, (_, a, b) => `${digits(a)}, ${digits(b)}`) // a pincode as heard: 411-0380
     .replace(STANDALONE(6), (_, n) => `${digits(n.slice(0, 3))}, ${digits(n.slice(3))}`)
     .replace(STANDALONE(10), (_, n) => `${digits(n.slice(0, 5))}, ${digits(n.slice(5))}`);
 }

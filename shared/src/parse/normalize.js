@@ -13,6 +13,7 @@ export function normalize(text) {
       .replace(/[​-‍﻿]/g, '') // zero-width joiners
       .replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - DEVANAGARI_DIGIT_ZERO)) // ३ → 3
       .replace(/[౦-౯]/g, (d) => String(d.charCodeAt(0) - 0x0c66)) // Telugu ౩ → 3
+      .replace(/[\u0ce6-\u0cef]/g, (d) => String(d.charCodeAt(0) - 0x0ce6)) // Kannada ೩ → 3
       .replace(/[।॥]/g, ' ')
       .toLowerCase()
       .replace(/\s+/g, ' ')

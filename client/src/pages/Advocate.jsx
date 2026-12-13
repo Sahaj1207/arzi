@@ -12,7 +12,7 @@
 // from a neutral queue, citizens never choose a reviewer.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { fieldsFor, noticeParties, LANGUAGES, displayFieldValue, formatINR, FAMILIES, indianScripts } from '@arzi/shared';
+import { fieldsFor, noticeParties, LANGUAGES, displayFieldValue, formatINR, FAMILIES, indianScripts, storyConflicts } from '@arzi/shared';
 import { advocateApi, authApi, ist, ago } from '../lib/advocateApi.js';
 import DictateButton from '../components/DictateButton.jsx';
 import { useToast } from '../components/Toast.jsx';
@@ -580,6 +580,10 @@ function Review({ doc, reviewer, act, navigate, toast }) {
       : [],
   );
 
+  // The amount or name in the story is not the one the citizen confirmed (shown even after
+  // they were asked which is right: the advocate reads both).
+  const differs = new Map(storyConflicts(doc.noticeKind, doc.fields, doc.problem).map((c) => [c.field, c.story]));
+
   return (
     <>
       <header>
@@ -644,10 +648,16 @@ function Review({ doc, reviewer, act, navigate, toast }) {
           <h3>Details (confirmed by the citizen)</h3>
           <dl className="facts">
             {fieldsFor(doc.noticeKind).map((f) => (
-              <div key={f.id} className={toFix.has(f.id) ? 'needs-english' : undefined}>
+              <div key={f.id} className={toFix.has(f.id) || differs.has(f.id) ? 'needs-english' : undefined}>
                 <dt>
                   {f.advocateLabel}
                   {toFix.has(f.id) && <span className="needs-english-tag"> · write in English letters</span>}
+                  {differs.has(f.id) && (
+                    <span className="needs-english-tag" role="note">
+                      {' '}
+                      · Story and details differ (story: {displayFieldValue(f, differs.get(f.id), 'en')})
+                    </span>
+                  )}
                 </dt>
                 <dd lang={doc.language}>{displayFieldValue(f, doc.fields[f.id], 'en') || '—'}</dd>
               </div>

@@ -1,5 +1,6 @@
 // Website check (2026-12-12): "Change a detail", the footer's voice line, "type it again",
-// the date-order question. Telugu lines are marked NEW in docs/telugu-review.md until the
+// the date-order question,
+// the pincode check, story and details that differ. Telugu lines are marked NEW in docs/telugu-review.md until the
 // Telugu speaker checks them; Kannada and the Beta languages are in i18n-beta/<code>.js
 // (written by AI, not checked).
 export const CHECK = {
@@ -13,6 +14,10 @@ export const CHECK = {
     typeAgain: 'Okay, please type it again.',
     dateBeforeMoved: 'That date is before you moved out. Is it right?',
     dateBeforeGiven: 'That date is before you gave the money. Is it right?',
+    pincodeAgain: 'The pincode should have 6 digits. I heard {value}. Please say the pincode again.',
+    pincodeZero: 'A pincode cannot start with 0. I heard {value}. Please say the pincode again.',
+    pincodeAsk: 'Please say the 6-digit pincode again.',
+    storyDiffers: 'Your story says {story}, but you said {said}. Which is right?',
   },
   hi: {
     changeDetail: 'जानकारी बदलें',
@@ -24,6 +29,10 @@ export const CHECK = {
     typeAgain: 'ठीक है, कृपया फिर से टाइप कीजिए।',
     dateBeforeMoved: 'वह तारीख आपके घर छोड़ने से पहले की है। क्या यह सही है?',
     dateBeforeGiven: 'वह तारीख आपके पैसे देने से पहले की है। क्या यह सही है?',
+    pincodeAgain: 'पिनकोड में 6 अंक होने चाहिए। मैंने सुना: {value}। कृपया पिनकोड फिर से बोलिए।',
+    pincodeZero: 'पिनकोड 0 से शुरू नहीं होता। मैंने सुना: {value}। कृपया पिनकोड फिर से बोलिए।',
+    pincodeAsk: 'कृपया 6 अंकों का पिनकोड फिर से बोलिए।',
+    storyDiffers: 'आपकी कहानी में {story} है, लेकिन आपने {said} बताया। कौन सा सही है?',
   },
   mr: {
     changeDetail: 'माहिती बदला',
@@ -35,6 +44,10 @@ export const CHECK = {
     typeAgain: 'ठीक आहे, कृपया पुन्हा टाइप करा.',
     dateBeforeMoved: 'ती तारीख तुम्ही घर सोडण्याच्या आधीची आहे. हे बरोबर आहे का?',
     dateBeforeGiven: 'ती तारीख तुम्ही पैसे देण्याच्या आधीची आहे. हे बरोबर आहे का?',
+    pincodeAgain: 'पिनकोडमध्ये 6 अंक असायला हवेत. मी ऐकले: {value}. कृपया पिनकोड पुन्हा सांगा.',
+    pincodeZero: 'पिनकोड 0 ने सुरू होत नाही. मी ऐकले: {value}. कृपया पिनकोड पुन्हा सांगा.',
+    pincodeAsk: 'कृपया 6 अंकी पिनकोड पुन्हा सांगा.',
+    storyDiffers: 'तुमच्या हकीकतीत {story} आहे, पण तुम्ही {said} सांगितले. कोणते बरोबर आहे?',
   },
   te: {
     changeDetail: 'వివరం మార్చండి',
@@ -46,5 +59,9 @@ export const CHECK = {
     typeAgain: 'సరే, దయచేసి మళ్ళీ టైప్ చేయండి.',
     dateBeforeMoved: 'ఆ తేదీ మీరు ఇల్లు ఖాళీ చేయడానికి ముందుది. ఇది సరైనదేనా?',
     dateBeforeGiven: 'ఆ తేదీ మీరు డబ్బు ఇవ్వడానికి ముందుది. ఇది సరైనదేనా?',
+    pincodeAgain: 'పిన్‌కోడ్‌లో 6 అంకెలు ఉండాలి. నేను విన్నది: {value}. దయచేసి పిన్‌కోడ్ మళ్ళీ చెప్పండి.',
+    pincodeZero: 'పిన్‌కోడ్ 0తో మొదలవదు. నేను విన్నది: {value}. దయచేసి పిన్‌కోడ్ మళ్ళీ చెప్పండి.',
+    pincodeAsk: 'దయచేసి 6 అంకెల పిన్‌కోడ్ మళ్ళీ చెప్పండి.',
+    storyDiffers: 'మీ కథనంలో {story} ఉంది, కానీ మీరు {said} అని చెప్పారు. ఏది సరైనది?',
   },
 };

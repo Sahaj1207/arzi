@@ -10,7 +10,7 @@ Please check:
 - Words people actually say: ಡೆಪಾಸಿಟ್, ಲೀಗಲ್ ನೋಟಿಸ್, PG, ಅಡ್ವೊಕೇಟ್ / ವಕೀಲರು — keep the English loan word where that is what people use.
 - Write the fix in the Correction column (or just tell us the row). Placeholders like `{name}` must stay as they are.
 
-## NEW: added or reworded after that review, not checked yet (19 rows)
+## NEW: added or reworded after that review, not checked yet (23 rows)
 
 Written by AI on 12 Dec 2026 (website check).
 
@@ -34,6 +34,10 @@ Written by AI on 12 Dec 2026 (website check).
 | betterKeepOff | Keep it off | ಆಫ್ ಆಗಿಯೇ ಇಡಿ | |
 | betterBodySpeech | Sends your voice to {providers} to hear you better. Used only to make your document. | ನಿಮ್ಮನ್ನು ಚೆನ್ನಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು {providers} ಗೆ ಕಳುಹಿಸುತ್ತದೆ. ನಿಮ್ಮ ದಾಖಲೆ ತಯಾರಿಸಲು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ. | |
 | consentSheetDpdp | Arzi asks before using AI, as India’s Digital Personal Data Protection Act, 2023 expects. You can change this any time under “Privacy & AI”. | ಭಾರತದ ಡಿಜಿಟಲ್ ವೈಯಕ್ತಿಕ ಡೇಟಾ ಸಂರಕ್ಷಣಾ ಕಾಯಿದೆ, 2023 ನಿರೀಕ್ಷಿಸುವಂತೆ, AI ಬಳಸುವ ಮೊದಲು Arzi ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತದೆ. ನೀವು ಇದನ್ನು ಯಾವುದೇ ಸಮಯದಲ್ಲಿ "ಗೌಪ್ಯತೆ ಮತ್ತು AI" ಅಡಿಯಲ್ಲಿ ಬದಲಾಯಿಸಬಹುದು. | |
+| pincodeAgain | The pincode should have 6 digits. I heard {value}. Please say the pincode again. | ಪಿನ್‌ಕೋಡ್‌ನಲ್ಲಿ 6 ಅಂಕಿಗಳು ಇರಬೇಕು. ನನಗೆ ಕೇಳಿಸಿದ್ದು: {value}. ದಯವಿಟ್ಟು ಪಿನ್‌ಕೋಡ್ ಮತ್ತೊಮ್ಮೆ ಹೇಳಿ. | |
+| pincodeZero | A pincode cannot start with 0. I heard {value}. Please say the pincode again. | ಪಿನ್‌ಕೋಡ್ 0 ಯಿಂದ ಆರಂಭವಾಗುವುದಿಲ್ಲ. ನನಗೆ ಕೇಳಿಸಿದ್ದು: {value}. ದಯವಿಟ್ಟು ಪಿನ್‌ಕೋಡ್ ಮತ್ತೊಮ್ಮೆ ಹೇಳಿ. | |
+| pincodeAsk | Please say the 6-digit pincode again. | ದಯವಿಟ್ಟು 6 ಅಂಕಿಗಳ ಪಿನ್‌ಕೋಡ್ ಮತ್ತೊಮ್ಮೆ ಹೇಳಿ. | |
+| storyDiffers | Your story says {story}, but you said {said}. Which is right? | ನಿಮ್ಮ ಕಥೆಯಲ್ಲಿ {story} ಇದೆ, ಆದರೆ ನೀವು {said} ಎಂದು ಹೇಳಿದ್ದೀರಿ. ಯಾವುದು ಸರಿ? | |
 | Summary, after approval | An advocate has checked this notice. | ಒಬ್ಬ ವಕೀಲರು ಈ ನೋಟಿಸ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿದ್ದಾರೆ. | |
 
 ## Part 1: the deposit notice, in the order a citizen meets it (52 rows, check these first)
@@ -93,7 +97,7 @@ Written by AI on 12 Dec 2026 (website check).
 | Summary point 4 | The landlord gets 15 days from receiving the notice to pay you. | ನೋಟಿಸ್ ತಲುಪಿದ ನಂತರ ಹಣ ಹಿಂದಿರುಗಿಸಲು ಮನೆ ಮಾಲೀಕರಿಗೆ 15 ದಿನಗಳ ಸಮಯವಿದೆ. | |
 | Summary point 5 | If the landlord does not pay within 15 days, you can file a case to get your money back. An advocate checks this notice before it is final. | 15 ದಿನಗಳಲ್ಲಿ ಹಣ ಹಿಂದಿರುಗಿಸದಿದ್ದರೆ, ನಿಮ್ಮ ಹಣವನ್ನು ಮರಳಿ ಪಡೆಯಲು ನೀವು ಪ್ರಕರಣ ದಾಖಲಿಸಬಹುದು. ಈ ನೋಟಿಸ್ ಅಂತಿಮವಾಗುವ ಮೊದಲು ಒಬ್ಬ ವಕೀಲರು ಇದನ್ನು ಪರಿಶೀಲಿಸುತ್ತಾರೆ. | |
 
-## Part 2: every other line (434 rows)
+## Part 2: every other line (438 rows)
 
 | Where | English | Kannada | Correction |
 |---|---|---|---|
@@ -448,6 +452,10 @@ Written by AI on 12 Dec 2026 (website check).
 | typeAgain | Okay, please type it again. | ಸರಿ, ದಯವಿಟ್ಟು ಮತ್ತೊಮ್ಮೆ ಟೈಪ್ ಮಾಡಿ. | |
 | dateBeforeMoved | That date is before you moved out. Is it right? | ಆ ದಿನಾಂಕ ನೀವು ಮನೆ ಖಾಲಿ ಮಾಡುವ ಮೊದಲಿನದು. ಅದು ಸರಿಯೇ? | |
 | dateBeforeGiven | That date is before you gave the money. Is it right? | ಆ ದಿನಾಂಕ ನೀವು ಹಣ ಕೊಡುವ ಮೊದಲಿನದು. ಅದು ಸರಿಯೇ? | |
+| pincodeAgain | The pincode should have 6 digits. I heard {value}. Please say the pincode again. | ಪಿನ್‌ಕೋಡ್‌ನಲ್ಲಿ 6 ಅಂಕಿಗಳು ಇರಬೇಕು. ನನಗೆ ಕೇಳಿಸಿದ್ದು: {value}. ದಯವಿಟ್ಟು ಪಿನ್‌ಕೋಡ್ ಮತ್ತೊಮ್ಮೆ ಹೇಳಿ. | |
+| pincodeZero | A pincode cannot start with 0. I heard {value}. Please say the pincode again. | ಪಿನ್‌ಕೋಡ್ 0 ಯಿಂದ ಆರಂಭವಾಗುವುದಿಲ್ಲ. ನನಗೆ ಕೇಳಿಸಿದ್ದು: {value}. ದಯವಿಟ್ಟು ಪಿನ್‌ಕೋಡ್ ಮತ್ತೊಮ್ಮೆ ಹೇಳಿ. | |
+| pincodeAsk | Please say the 6-digit pincode again. | ದಯವಿಟ್ಟು 6 ಅಂಕಿಗಳ ಪಿನ್‌ಕೋಡ್ ಮತ್ತೊಮ್ಮೆ ಹೇಳಿ. | |
+| storyDiffers | Your story says {story}, but you said {said}. Which is right? | ನಿಮ್ಮ ಕಥೆಯಲ್ಲಿ {story} ಇದೆ, ಆದರೆ ನೀವು {said} ಎಂದು ಹೇಳಿದ್ದೀರಿ. ಯಾವುದು ಸರಿ? | |
 | kind_owed | Money owed notice | ಬಾಕಿ ಹಣದ ನೋಟಿಸ್ | |
 | confirm_owed | Someone owes you money and has not paid it. I will make a legal notice asking them to pay. Is that right? Say yes or no. | ಯಾರೋ ನಿಮಗೆ ಹಣ ಕೊಡಬೇಕು ಮತ್ತು ಇನ್ನೂ ಕೊಟ್ಟಿಲ್ಲ. ಹಣ ಕೊಡುವಂತೆ ಕೇಳುವ ಲೀಗಲ್ ನೋಟಿಸ್ ಮಾಡಲಾಗುವುದು. ಇದು ಸರಿಯೇ? ಹೌದು ಅಥವಾ ಇಲ್ಲ ಎಂದು ಹೇಳಿ. | |
 | trySample_owed | Try a fee-refund sample | ಶುಲ್ಕ ಮರುಪಾವತಿಯ ಮಾದರಿ ನೋಡಿ | |
