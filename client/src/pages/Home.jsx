@@ -169,6 +169,16 @@ export default function Home({ lang, setLang, config }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view.outcome]);
 
+  // "Back" and "Start again": stop the voice and the mic, return to the home options.
+  const leaveInterview = () => {
+    setSave(null);
+    setSkip(null);
+    setSample(false);
+    setConsult(null);
+    reset();
+    window.scrollTo(0, 0);
+  };
+
   if (view.emergency) return <EmergencyPanel lang={lang} kind={view.emergency === 'cyber' ? 'cyber' : 'emergency'} onClose={reset} />;
 
   if (!started) {
@@ -311,6 +321,12 @@ export default function Home({ lang, setLang, config }) {
 
   return (
     <main className="home is-talking">
+      <button type="button" className="back-btn" data-interview-back onClick={leaveInterview}>
+        <svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true">
+          <path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        {t(lang, 'back')}
+      </button>
       {sample && view.running && (
         <div className="sample-banner" role="status">
           <span>{t(lang, 'sampleBanner')}</span>
@@ -354,13 +370,7 @@ export default function Home({ lang, setLang, config }) {
       <button
         type="button"
         className="btn btn-link"
-        onClick={() => {
-          setSave(null);
-          setSkip(null);
-          setSample(false);
-          setConsult(null);
-          reset();
-        }}
+        onClick={leaveInterview}
       >
         {t(lang, 'startOver')}
       </button>
