@@ -30,9 +30,10 @@ export default function FitHeadline({ text, lang, dir, lines = 3, min = 18 }) {
     ro.observe(el.parentElement);
     return () => ro.disconnect();
   }, [text, lines, min]);
+  const first = /^(.+?[.।!?؟۔])\s+(.+)$/u.exec(text); // the second sentence is grey
   return (
     <h1 ref={ref} className="tagline" lang={lang} dir={dir}>
-      {text}
+      {first ? <>{first[1]} <span className="tagline-2">{first[2]}</span></> : text}
     </h1>
   );
 }

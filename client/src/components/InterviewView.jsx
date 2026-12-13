@@ -63,7 +63,7 @@ export default function InterviewView({ lang, view, respond, interrupt, finishLi
 
       {view.text && (
         <div
-          className={`question ${view.phase === 'speaking' ? 'is-speaking' : ''} ${view.voiceless ? 'is-voiceless' : ''}`}
+          className={`question ${view.phase === 'speaking' ? 'is-speaking' : ''} ${view.voiceless ? 'is-voiceless' : ''} ${view.text.length > 130 ? 'is-long' : ''}`}
           aria-live="polite"
         >
           <p>{view.text}</p>

@@ -10,9 +10,13 @@ import '@fontsource/mukta/600.css';
 // Telugu script (Mukta has no Telugu glyphs; the browser falls back per character).
 import '@fontsource/noto-sans-telugu/400.css';
 import '@fontsource/noto-sans-telugu/700.css';
-// One serif accent word in the home headline (Latin + Devanagari).
-import '@fontsource/noto-serif-devanagari/500.css';
+// The "Ink" look: Instrument Sans for English, Instrument Serif for the notice text.
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/instrument-serif/400.css';
 import './styles.css';
+import './ink.css';
 import App from './App.jsx';
 
 createRoot(document.getElementById('root')).render(
