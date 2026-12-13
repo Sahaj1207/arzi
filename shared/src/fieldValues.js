@@ -5,6 +5,7 @@
 // Used by the interview (client) and by drafting (server).
 import { normalize, tokenize, hasAny } from './parse/normalize.js';
 import { extractName, extractAddress } from './parse/name.js';
+import { addressCheck } from './parse/addressCheck.js';
 import { parseAmount } from './parse/amount.js';
 import { extractNumbers } from './parse/numbers.js';
 import { parseDate, parsePending } from './parse/date.js';
@@ -40,6 +41,7 @@ export function parseFieldAnswer(field, text, { today = new Date(), fields = {} 
         }
       }
       if (isJustYesNo(text)) return null; // nor an address
+      if (addressCheck(text) === 'no') return null; // "I don't know", "I lent money…": ask again
       const address = extractAddress(text);
       return address ? { text: address } : null;
     }

@@ -23,7 +23,7 @@ const NAME_PREFIXES = [
 
 const ADDRESS_PREFIXES = [
   /^(my|the|his|her|their|landlord's|owner's)?\s*(full\s+)?address\s+(is\s+)?/i,
-  /^(it is|it's|i lived at|i stayed at|he lives at|she lives at)\s+/i,
+  /^(it is|it's|(?:i|we|he|she|they) (?:live|lives|lived|stay|stays|stayed|am staying|was staying|is staying) (?:at|in))\s+/i,
   /^(mera|unka|uska|malik ka)\s+(pura\s+)?(pata|address)\s+/i,
   /^(pata|address)\s+/i,
   /^(मेरा|उनका|उसका|मालिक का|मकान मालिक का)\s+(पूरा\s+)?(पता|एड्रेस)\s+/,

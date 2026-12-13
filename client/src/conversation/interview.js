@@ -33,6 +33,7 @@
 import {
   fieldsFor,
   isAffidavit,
+  addressCheck,
   t,
   detectIntent,
   isEmergency,
@@ -213,8 +214,10 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
 
       const value = await checkPincode(field, heard, raw);
       // Names, amounts and dates are checked right away (easy to mishear); the other
-      // answers are checked together in the final summary.
-      if (!CONFIRM_NOW.has(field.type)) return keepAnswer(field, value);
+      // answers are checked together in the final summary. An address that may not be one
+      // (no road, area, city or pincode in it, or a whole sentence) is read back at once too.
+      const doubtful = field.type === 'address' && !value.same && addressCheck(value.text) !== 'ok';
+      if (!CONFIRM_NOW.has(field.type) && !doubtful) return keepAnswer(field, value);
       // Show it big on screen and read it back (numbers and dates digit by digit).
       io.update({ pending: { fieldId: field.id, value } });
       const { value: yes } = await q(

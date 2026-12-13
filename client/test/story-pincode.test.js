@@ -107,3 +107,15 @@ test('story and details agree: nothing extra is asked', async () => {
   const { prompts } = await run({ story: 'My name is Ramesh Kumar, my landlord has not returned my deposit of 25,000' });
   assert.ok(!prompts.some((p) => /Which is right/.test(p)));
 });
+
+test('an address that is not one is asked again; a doubtful one is read back; a good one is not', async () => {
+  const good = await run({});
+  assert.ok(!good.prompts.some((p) => p.startsWith('I heard: 12 MG Road')));
+  const junk = await run({ address: ["I don't know", 'I lent money to my friend', '12 MG Road, Pune'] });
+  assert.equal(junk.r.fields.tenantAddress.text, '12 MG Road, Pune');
+  const village = await run({ address: ['Rampur Khurd', 'yes'] });
+  assert.ok(village.prompts.includes('I heard: Rampur Khurd. Is that right? Say yes or no.'));
+  assert.equal(village.r.fields.tenantAddress.text, 'Rampur Khurd');
+  const wrong = await run({ address: ['blue sky green trees', 'no', '12 MG Road, Pune'] });
+  assert.equal(wrong.r.fields.tenantAddress.text, '12 MG Road, Pune');
+});
