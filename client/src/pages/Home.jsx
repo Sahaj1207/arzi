@@ -18,6 +18,7 @@ import TrustCues from '../components/TrustCues.jsx';
 import { useInterview } from '../conversation/useInterview.js';
 import { runInterview } from '../conversation/interview.js';
 import { createScriptedProvider } from '../demo/scriptedProvider.js';
+import { createSampleSpeak, SAMPLE_PACE } from '../demo/sampleSpeak.js';
 import { SAMPLE_SCRIPT, LOAN_SCRIPT } from '../demo/sampleScript.js';
 import { getAiConsent, micNoteSeen, markMicNoteSeen, getSpeechChoice, setSpeechChoice, setAiConsent } from '../lib/prefs.js';
 import { prepareSpeech } from '../voice/speechProvider.js';
@@ -27,11 +28,7 @@ import PrivacyChip from '../components/PrivacyChip.jsx';
 import { aiExtract, aiIntent, aiStory } from '../lib/ai.js';
 import { hasSpeechRecognition, isSecureForMic } from '../voice/support.js';
 
-// Sample case pacing: Arzi's lines are shown (not spoken) just long enough to
-// read, and answers "type" quickly, so each question takes about 3 seconds.
-const sampleSpeak = (text) =>
-  new Promise((resolve) => setTimeout(() => resolve({ spoken: true }), Math.min(1300, Math.max(650, 300 + text.length * 7))));
-
+const sampleSpeak = createSampleSpeak();
 
 // Is the microphone already allowed? (Then the "Arzi needs your microphone" note is skipped.)
 async function micAlreadyAllowed() {
@@ -108,7 +105,7 @@ export default function Home({ lang, setLang, config }) {
     // Families (data files) carry their own sample script.
     const script = familyFor(kind)?.script ?? (kind === 'loan' ? LOAN_SCRIPT : SAMPLE_SCRIPT);
     start(runInterview, {
-      provider: createScriptedProvider(script[lang] ?? script.en, { wordMs: 55, thinkMs: 250 }),
+      provider: createScriptedProvider(script[lang] ?? script.en, SAMPLE_PACE),
       speakWith: sampleSpeak,
     });
   };

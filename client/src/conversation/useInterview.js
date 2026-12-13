@@ -70,8 +70,8 @@ export function useInterview({ lang, setLang }) {
 
   // runner: which flow to run (the full interview, or runCorrection for fixes).
   // provider: speech provider for this run (the sample case passes a scripted one).
-  // speakWith: replaces the voice for this run (the sample case shows text briefly
-  // instead of speaking, so a question takes ~3 s, not ~10 s).
+  // speakWith: replaces the voice for this run (the sample case speaks too, but
+  // without a voice it waits long enough to read the line).
   const start = useCallback(async (runner = runInterview, { provider: fixedProvider, speakWith } = {}) => {
     stop();
     if (!fixedProvider) warmUpMic(); // ask for the mic now (we are inside the tap)
@@ -109,7 +109,6 @@ export function useInterview({ lang, setLang }) {
         if (signal.aborted) return;
         patch({ text, phase: 'speaking', interim: '' });
         await speakTracked(text, langRef.current);
-        // (The sample case's quick "speak" just pauses long enough to read.)
         if (!signal.aborted) patch({ phase: 'idle' });
       },
       // Typing, not speaking: "type it again" instead of "say it again".
