@@ -41,6 +41,39 @@ test('"help me" or an emergency as the reason for a loan does not stop the notic
   assert.equal(isEmergency('it was for a medical emergency'), false);
 });
 
+test('"lent" misheard as learnt, land or rent still goes to the loan notice', () => {
+  for (const s of [
+    'on 10th June 2026 I learnt 50,000 rupees to my friend Suresh Patil through UPI. He lives at Green Park. But he has not returned it.',
+    'My name is Amit and I live at Flat 7. I learnt 50,000 rupees to my friend and he has not returned it',
+    'I learnt money to my friend',
+    'I land money to my friend',
+    'I rent money to my friend',
+    'I have learned Rs. 50,000 to Suresh and he is not returning it',
+    'I land fifty thousand rupees to my cousin',
+    'I learnt my friend 20000 rupees',
+    'I learnt money to my friend please help me',
+  ])
+    assert.equal(intent(s), 'loan', s);
+});
+
+test('real land, rent and learning stories are not turned into loans', () => {
+  for (const [s, want, category] of [
+    ['My brother took my land and will not give it back', 'other', 'property'],
+    ['I sold land worth 50,000 rupees to my friend', 'other', 'property'],
+    ['I rent a flat and the owner has not returned my deposit', 'deposit'],
+    ['I rented a room for 5000 rupees and paid a deposit to my landlord', 'deposit'],
+    ['I rent 5000 rupees to my landlord and he did not return my deposit', 'deposit'],
+    ['I learnt that my college will not refund my fees', 'owed'],
+    ['I learnt money to my friend and he hit me', 'emergency'],
+  ]) {
+    const r = detectIntent(s);
+    assert.equal(r.intent, want, s);
+    if (category) assert.equal(r.category, category, s);
+  }
+  assert.notEqual(intent('I rent 5000 rupees to the landlord every month'), 'loan');
+  assert.notEqual(intent('I learned driving from my friend'), 'loan');
+});
+
 test('real emergencies still stop everything, also inside a money story', () => {
   for (const s of [
     'help me', 'please help me', 'this is an emergency', 'medical emergency', 'my father is having a heart attack',

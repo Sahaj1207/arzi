@@ -42,7 +42,18 @@ const SOFT_WORDS = /\b(help me|emergency|heart attack)\b/g;
 // The reason for a payment, in an answer of its own: "for a medical emergency".
 const REASON = /\bfor (?:(?:a|an|the|his|her|my|their) )?(?:[a-z']+ )?(?:medical |family |hospital )?emergency\b/g;
 
-function soundsUrgent(text) {
+// Speech engines write "I lent 50,000 rupees to my friend" as "I learnt / land / rent …".
+// Only "I <that word> <money> to …" or "I <that word> my friend <money>" is read as "lent",
+// and never when it goes to a landlord or owner. Used for routing only: the citizen's own words are kept as heard.
+const MISHEARD = '(?:learnt|learned|learn|leant|lant|lint|land|landed|rent|rented)';
+const MONEY = '(?:(?:about|around|some|rs\\.?|₹) ?)*(?:money|cash|(?:[\\d,]+|(?:[a-z]+ ){1,4}?)(?: ?(?:thousand|lakhs?|hundred|k))* ?(?:rupees|rupee|rs\\b)|(?:rs\\.? ?|₹ ?)?\\d[\\d,]{2,}(?:/-)?)';
+const WHO = '(?:him|her|them|(?:my|a) (?:[a-z]+ )?(?:friend|relative|cousin|brother|sister|colleague|neighbou?r|uncle|aunt))';
+const LENT_TO = new RegExp(`\\b(i (?:have |had )?)${MISHEARD}(?= ${MONEY} to (?!(?:(?:my|the|a|our) )?(?:pg |house |flat |room )?(?:landlord|landlady|owner)))`, 'g');
+const LENT_WHO = new RegExp(`\\b(i (?:have |had )?)${MISHEARD}(?= ${WHO} ${MONEY}(?![\\p{L}\\p{N}]))`, 'gu');
+const unmishear = (text) => normalize(text).replace(LENT_TO, '$1lent').replace(LENT_WHO, '$1lent');
+
+function soundsUrgent(heard) {
+  const text = unmishear(heard);
   const tokens = tokenize(text);
   const norm = normalize(text);
   if (hasAny(tokens, norm, EMERGENCY_NOW)) return true;
@@ -151,7 +162,8 @@ const MONEY_BACK = [
 //   lane 2 (needs a lawyer):  'other' + category property | family | employment | cheque | consumer | other
 //   lane 3 (stop, helplines): 'emergency' (violence, threats) | 'cyber' (online fraud)
 // Returns { intent, category? }; 'empty' when nothing was said.
-export function detectIntent(text) {
+export function detectIntent(heard) {
+  const text = unmishear(heard);
   const norm = normalize(text);
   const tokens = tokenize(text);
   if (tokens.length === 0) return { intent: 'empty' };
