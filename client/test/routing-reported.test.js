@@ -204,3 +204,18 @@ test('home affidavit choice: name correction or EWS income declaration, each str
   }
   assert.equal(t('ta', 'choiceAffEws'), 'EWS income declaration');
 });
+
+// Finale day: silence became "someone owes you money", and "So, what should I do now?" the
+// lawyer / 15100 screen. Both are asked again now, in every mode and from both start buttons.
+for (const [mode, make] of MODES)
+  for (const choice of ['notice', null])
+    test(`no story (${mode}, ${choice ?? 'not sure'}): asked again, then the real story is used`, async () => {
+      const { opts, calls } = make();
+      const io = fakeIo(['you', 'Thank you.', 'So, what should I do now?', 'So what should I do now, please help me', 'my college is not refunding my fees']);
+      const r = await runInterview(io, { today, choice, ...opts });
+      assert.equal(r.outcome, 'aborted'); // the answers ran out at the next question
+      assert.ok(io.asked.includes(t('en', 'confirm_owed')), io.asked.join(' | '));
+      assert.equal(io.asked.filter((p) => p === t('en', 'confirm_owed')).length, 1);
+      assert.ok(!io.said.includes(t('en', 'emergency')) && !io.said.includes(t('en', 'consultIntro')));
+      if (calls) assert.equal(calls.length, 0);
+    });

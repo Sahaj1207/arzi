@@ -36,6 +36,7 @@ import {
   addressCheck,
   t,
   detectIntent,
+  isNoStory,
   isEmergency,
   detectLanguageSwitch,
   detectFieldToChange,
@@ -360,7 +361,8 @@ function createSession(io, { today = new Date(), aiExtract = null, aiIntent = nu
     for (;;) {
       const { text } = await q(
         (lang) => t(lang, tries === 0 ? (choice === 'notice' ? 'greetingNotice' : 'greeting') : 'describeAgain'),
-        (s) => (s.trim() ? s.trim() : null),
+        // No problem in the words (noise, "so what should I do now?"): ask again, then the text box.
+        (s) => (s.trim() && !isNoStory(s) ? s.trim() : null),
         { long: true }, // the whole story: until a ~3 s pause or the "done" tap
       );
       ctx.problem = ctx.problem ? `${ctx.problem} ${text}` : text;

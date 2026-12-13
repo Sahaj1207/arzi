@@ -2,11 +2,12 @@
 // checked 2026-11-27). Plain fetch, no SDK.
 //   transcribe()  POST /openai/v1/audio/transcriptions  model whisper-large-v3
 //                 multipart: file (webm/ogg/wav/m4a ok, 25 MB on the free plan), model, language (ISO-639-1)
-//                 response_format=json → { text }
+//                 response_format=verbose_json → { text, segments: [{ text, no_speech_prob }] }
 // Free-plan limits for whisper-large-v3: 20 requests/minute and 2,000/day (plus audio-seconds caps).
 // We count our own requests and stop BEFORE Groq says no, and on a 429 we also
 // respect its retry-after. Either way the caller gets ProviderError('quota') and
 // the browser falls back to its own speech.
+import { parseYesNo } from '@arzi/shared';
 import { config } from '../config.js';
 import { ProviderError } from './errors.js';
 
@@ -45,6 +46,18 @@ export function resetGroqLimiter() {
   blockedUntil = 0;
 }
 
+// Whisper invents words for silence and noise ("you", "Thank you", a made-up Hindi
+// sentence). Measured 2026-12-13: silence, hiss, hum and a click score 0.20 to 0.70 as "no
+// speech"; spoken answers, also quiet one-word ones, 0.15 at most. A yes / no is always kept.
+const NO_SPEECH = 0.18;
+export function spokenText(r) {
+  const whole = String(r?.text ?? '').trim();
+  const pieces = Array.isArray(r?.segments) ? r.segments : [];
+  const yesNo = whole.split(/\s+/).length <= 3 && parseYesNo(whole);
+  const text = pieces.length && !yesNo ? pieces.filter((s) => !(s.no_speech_prob >= NO_SPEECH)).map((s) => s.text).join('').trim() : whole;
+  return /[\p{L}\p{N}]/u.test(text) ? text : ''; // " ." is not an answer
+}
+
 // audio: Buffer, mime: e.g. 'audio/webm'. Returns { text }.
 export async function transcribe(audio, mime, lang) {
   if (!config.keys.groq) throw new ProviderError('not_configured', 'GROQ_API_KEY not set');
@@ -54,7 +67,7 @@ export async function transcribe(audio, mime, lang) {
   const ext = mime.includes('ogg') ? 'ogg' : mime.includes('wav') ? 'wav' : mime.includes('mp4') ? 'm4a' : 'webm';
   form.append('file', new Blob([audio], { type: mime }), `answer.${ext}`);
   form.append('model', GROQ_STT_MODEL);
-  form.append('response_format', 'json');
+  form.append('response_format', 'verbose_json'); // the text in pieces, each with a "no speech" score
   form.append('temperature', '0');
   if (LANG[lang]) form.append('language', LANG[lang]);
 
@@ -71,7 +84,7 @@ export async function transcribe(audio, mime, lang) {
   }
   if (res.ok) {
     const r = await res.json().catch(() => null);
-    return { text: String(r?.text ?? '').trim() };
+    return { text: spokenText(r) };
   }
 
   const body = await res.json().catch(() => null);

@@ -52,8 +52,18 @@ const LENT_TO = new RegExp(`\\b(i (?:have |had )?)${MISHEARD}(?= ${MONEY} to (?!
 const LENT_WHO = new RegExp(`\\b(i (?:have |had )?)${MISHEARD}(?= ${WHO} ${MONEY}(?![\\p{L}\\p{N}]))`, 'gu');
 const unmishear = (text) => normalize(text).replace(LENT_TO, '$1lent').replace(LENT_WHO, '$1lent');
 
+// "So what should I do now, please help me": a question to Arzi, not a call for rescue.
+// Only "help me" is set aside, and only beside such a question or "help me with / write …";
+// "help me!" alone, and any violence or threat word, still stop everything.
+const ASKS_ARZI = /\b(?:what (?:should|shall|can|do|must) (?:i|we) (?:do|say)|what to do|how (?:do|can|should) (?:i|we)|what (?:is|happens) next)\b/;
+const HELP_WITH = /\bhelp me (?=(?:with|to (?:make|write|draft|file|fill)|make|write|draft|file|fill)\b)/g;
+const askingArzi = (text) => {
+  const n = normalize(text).replace(HELP_WITH, ' ');
+  return ASKS_ARZI.test(n) ? n.replace(/\bhelp me\b/g, ' ') : n;
+};
+
 function soundsUrgent(heard) {
-  const text = unmishear(heard);
+  const text = askingArzi(unmishear(heard));
   const tokens = tokenize(text);
   const norm = normalize(text);
   if (hasAny(tokens, norm, EMERGENCY_NOW)) return true;
@@ -156,6 +166,9 @@ const MONEY_BACK = [
   'ಕೊಡುತ್ತಿಲ್ಲ', 'ಕೊಡ್ತಿಲ್ಲ', 'ಹಣವನ್ನು', 'ವಾಪಾಸ್',
   'ಹಿಂದಿರುಗಿಸಿಲ್ಲ', 'ವಾಪಸ್', 'ಕೊಟ್ಟಿಲ್ಲ', 'ಹಣ', 'ದುಡ್ಡು', // Kannada (Beta)
 ];
+
+// Any word about money or getting it back (see noStory.js).
+export const MONEY_WORDS = [...MONEY_STORY, ...MONEY_BACK, 'money', 'paisa', 'rupees', 'rupee', 'payment', 'पैसा', 'पैसों', 'रुपये', 'रुपए', 'रुपया', 'రూపాయలు', 'ರೂಪಾಯಿ*', 'ಹಣ*'];
 
 // Sorts what the citizen said into one of three lanes:
 //   lane 1 (Arzi drafts):     'deposit' | 'loan' | a family id from shared/src/families/ ('owed': money owed)

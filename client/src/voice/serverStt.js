@@ -30,6 +30,8 @@ export const QUIET_ROOM = 0.004;
 export const NOISE_CAP = 0.012;
 export const speechLevel = (noiseFloor) => Math.max(0.012, noiseFloor * 2.5);
 
+const VOICE_TICKS = 3; // checks of about 60 ms each
+
 const isAndroid = () => typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
 const previewStt = createBrowserStt();
 
@@ -153,6 +155,7 @@ async function listen({ lang, onInterim = () => {}, signal, finishSignal, silenc
   let pieceStarted = started;
   let noiseFloor = QUIET_ROOM;
   let heard = false;
+  let loudTimes = [];
   let lastVoice = started;
   const endAfter = long ? endPauseMs : END_OF_SPEECH_MS;
   const maxMs = long ? MAX_LONG_MS : MAX_SHORT_MS;
@@ -173,6 +176,10 @@ async function listen({ lang, onInterim = () => {}, signal, finishSignal, silenc
       if (now - started < 300) noiseFloor = Math.min(NOISE_CAP, Math.max(noiseFloor, rms));
       const loud = rms > speechLevel(noiseFloor);
       if (loud) {
+        loudTimes = [...loudTimes.filter((x) => now - x < 1000), now];
+      }
+      // One click, tap or chair is not speech: it takes about 0.2 s of sound within a second.
+      if (loud && loudTimes.length >= VOICE_TICKS) {
         if (!heard && !previewText) onInterim('…');
         heard = true;
         pieceHasVoice = true;
