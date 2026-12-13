@@ -33,7 +33,8 @@ export function buildNotice(fields, { today = new Date(), facts = [] } = {}) {
     `I vacated the premises ${on(fields.movedOutDate)}.`,
     `${dueSentence(fields.dueDate)} Despite this, you have not refunded the security deposit to me till date.`,
     ...(facts.length ? [`I further state that: ${facts.map((x) => sentence(x.en)).join(' ')}`] : []),
-    'You have no lawful reason to keep my security deposit. Withholding it is wrongful, and the full amount is payable to me.',
+    // Never claims "no lawful reason": Arzi does not ask about dues, damage or deductions.
+    `If you claim that any amount may be deducted from the security deposit, I call upon you to state the reason and the amount in writing, with supporting documents, within ${DAYS_TO_PAY} (fifteen) days from the date of receipt of this notice. Failing this, the full amount is payable to me.`,
     `I therefore call upon you to pay me the sum of ${money} within ${DAYS_TO_PAY} (fifteen) days from the date of receipt of this notice.`,
     `Please take notice that if you fail to pay the said amount within ${DAYS_TO_PAY} days, I shall be constrained to initiate appropriate legal proceedings against you for its recovery, entirely at your risk as to costs and consequences. I reserve my right to claim interest and the costs of legal proceedings in such proceedings.`,
   ];

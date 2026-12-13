@@ -133,6 +133,23 @@ function NextSteps({ lang, family }) {
   );
 }
 
+// After a notice is agreed: how to send it, what to keep, and what to do if it is ignored.
+function NoticeNextSteps({ lang }) {
+  return (
+    <section className="next-steps" aria-labelledby="next-title">
+      <h2 id="next-title">{t(lang, 'next_title')}</h2>
+      <div className="next-path">
+        <ol>
+          {[1, 2, 3, 4, 5].map((n) => (
+            <li key={n}>{t(lang, `next_${n}`)}</li>
+          ))}
+        </ol>
+      </div>
+      <p className="muted next-demo">{t(lang, 'next_note')}</p>
+    </section>
+  );
+}
+
 // A read-back point "हिंदी ‖ English": the main line and, below it, the other language.
 export function BilingualLine({ line, altLang }) {
   const [main, alt] = line.split(' ‖ ');
@@ -343,6 +360,7 @@ export default function DocumentStatus({ lang, config }) {
       )}
 
       {affidavit && (doc.status === 'approved' || ready) && !reading && !fixing && <NextSteps lang={dl} family={family} />}
+      {!affidavit && ready && !reading && !fixing && <NoticeNextSteps lang={dl} />}
       {(doc.status === 'approved' || ready) && !reading &&
         doc.reviewer &&
         (affidavit ? (

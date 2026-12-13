@@ -28,7 +28,8 @@ export function buildLoanNotice(fields, { today = new Date(), facts = [] } = {})
       : 'No date was fixed for repayment, and the said amount is therefore repayable to me on demand. I have asked you to return it.',
     'Despite my requests, you have not returned the said amount to me till date.',
     ...(facts.length ? [`I further state that: ${facts.map((x) => sentence(x.en)).join(' ')}`] : []),
-    'You have no lawful reason to keep my money. Withholding it is wrongful, and the full amount is payable to me.',
+    // Never claims "no lawful reason": Arzi does not ask about part payments or disputes.
+    `If you dispute the said amount or any part of it, I call upon you to state your reasons in writing, with supporting documents, within ${DAYS_TO_PAY} (fifteen) days from the date of receipt of this notice. Failing this, the full amount is payable to me.`,
     `I therefore call upon you to pay me the sum of ${money} within ${DAYS_TO_PAY} (fifteen) days from the date of receipt of this notice.`,
     `Please take notice that if you fail to pay the said amount within ${DAYS_TO_PAY} days, I shall be constrained to initiate appropriate legal proceedings against you for its recovery, entirely at your risk as to costs and consequences. I reserve my right to claim interest and the costs of legal proceedings in such proceedings.`,
   ];

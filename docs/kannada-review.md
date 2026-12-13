@@ -10,12 +10,20 @@ Please check:
 - Words people actually say: ಡೆಪಾಸಿಟ್, ಲೀಗಲ್ ನೋಟಿಸ್, PG, ಅಡ್ವೊಕೇಟ್ / ವಕೀಲರು — keep the English loan word where that is what people use.
 - Write the fix in the Correction column (or just tell us the row). Placeholders like `{name}` must stay as they are.
 
-## NEW: added or reworded after that review, not checked yet (23 rows)
+## NEW: added or reworded after that review, not checked yet (31 rows)
 
 Written by AI on 12 Dec 2026 (website check).
 
 | Where | English | Kannada | Correction |
 |---|---|---|---|
+| readbackIntroPlain | Here is what your document says, in simple words. | ನಿಮ್ಮ ದಾಖಲೆಯಲ್ಲಿ ಏನಿದೆ ಎಂಬುದು ಸರಳ ಮಾತುಗಳಲ್ಲಿ ಇಲ್ಲಿದೆ. | |
+| next_title | What to do next | ಮುಂದೆ ಏನು ಮಾಡಬೇಕು | |
+| next_1 | Print the notice and sign it. Keep a copy for yourself. | ನೋಟಿಸ್ ಅನ್ನು ಪ್ರಿಂಟ್ ಮಾಡಿ ಸಹಿ ಮಾಡಿ. ಒಂದು ಪ್ರತಿಯನ್ನು ನಿಮ್ಮ ಬಳಿ ಇಟ್ಟುಕೊಳ್ಳಿ. | |
+| next_2 | Send it by Speed Post to the address on the notice. Ask the post office for proof of delivery. | ನೋಟಿಸ್‌ನಲ್ಲಿರುವ ವಿಳಾಸಕ್ಕೆ ಸ್ಪೀಡ್ ಪೋಸ್ಟ್ ಮೂಲಕ ಕಳುಹಿಸಿ. ತಲುಪಿದ್ದಕ್ಕೆ ಪುರಾವೆಯನ್ನು ಅಂಚೆ ಕಚೇರಿಯಲ್ಲಿ ಕೇಳಿ. | |
+| next_3 | Keep the receipt and the delivery record. They help show that you sent the notice. | ರಸೀದಿ ಮತ್ತು ತಲುಪಿದ ದಾಖಲೆಯನ್ನು ಜೋಪಾನವಾಗಿ ಇಟ್ಟುಕೊಳ್ಳಿ. ನೀವು ನೋಟಿಸ್ ಕಳುಹಿಸಿದ್ದೀರಿ ಎಂದು ತೋರಿಸಲು ಅವು ಸಹಾಯ ಮಾಡುತ್ತವೆ. | |
+| next_4 | Count 15 days from the day the notice is delivered. | ನೋಟಿಸ್ ತಲುಪಿದ ದಿನದಿಂದ 15 ದಿನಗಳನ್ನು ಎಣಿಸಿ. | |
+| next_5 | If you are not paid by then, speak to an advocate or call 15100 for free legal aid. Courts have time limits, so do not wait too long. | ಅಷ್ಟರಲ್ಲಿ ಹಣ ಸಿಗದಿದ್ದರೆ, ವಕೀಲರೊಂದಿಗೆ ಮಾತನಾಡಿ ಅಥವಾ ಉಚಿತ ಕಾನೂನು ನೆರವಿಗಾಗಿ 15100 ಗೆ ಕರೆ ಮಾಡಿ. ನ್ಯಾಯಾಲಯಕ್ಕೆ ಹೋಗಲು ಸಮಯದ ಮಿತಿ ಇರುತ್ತದೆ, ಆದ್ದರಿಂದ ಹೆಚ್ಚು ತಡ ಮಾಡಬೇಡಿ. | |
+| next_note | Arzi does not send the notice for you. | Arzi ನಿಮ್ಮ ಪರವಾಗಿ ನೋಟಿಸ್ ಕಳುಹಿಸುವುದಿಲ್ಲ. | |
 | consultIntro | This problem needs a lawyer’s advice, so Arzi will not draft a document for it. I can write a short case summary that an advocate can read. For free legal help now, call 15100. | ಈ ಸಮಸ್ಯೆಗೆ ವಕೀಲರ ಸಲಹೆ ಬೇಕು, ಆದ್ದರಿಂದ ಅರ್ಜಿ ಇದಕ್ಕೆ ದಾಖಲೆ ತಯಾರಿಸುವುದಿಲ್ಲ. ವಕೀಲರು ಓದಬಹುದಾದ ಒಂದು ಚಿಕ್ಕ ಪ್ರಕರಣ ಸಾರಾಂಶವನ್ನು ಬರೆಯಬಹುದು. ಈಗಲೇ ಉಚಿತ ಕಾನೂನು ಸಹಾಯಕ್ಕಾಗಿ 15100 ಗೆ ಕರೆ ಮಾಡಿ. | |
 | consultSavedNote | Saved. An advocate can read this summary. For free legal help now, call 15100. | ಉಳಿಸಲಾಗಿದೆ. ವಕೀಲರು ಈ ಸಾರಾಂಶವನ್ನು ಓದಬಹುದು. ಈಗಲೇ ಉಚಿತ ಕಾನೂನು ಸಹಾಯಕ್ಕಾಗಿ 15100 ಗೆ ಕರೆ ಮಾಡಿ. | |
 | consultNext1 | An advocate can read your case summary. No appointment has been booked. | ವಕೀಲರು ನಿಮ್ಮ ಪ್ರಕರಣ ಸಾರಾಂಶವನ್ನು ಓದಬಹುದು. ಯಾವುದೇ ಭೇಟಿ ನಿಗದಿಯಾಗಿಲ್ಲ. | |
@@ -97,7 +105,7 @@ Written by AI on 12 Dec 2026 (website check).
 | Summary point 4 | The landlord gets 15 days from receiving the notice to pay you. | ನೋಟಿಸ್ ತಲುಪಿದ ನಂತರ ಹಣ ಹಿಂದಿರುಗಿಸಲು ಮನೆ ಮಾಲೀಕರಿಗೆ 15 ದಿನಗಳ ಸಮಯವಿದೆ. | |
 | Summary point 5 | If the landlord does not pay within 15 days, you can file a case to get your money back. An advocate checks this notice before it is final. | 15 ದಿನಗಳಲ್ಲಿ ಹಣ ಹಿಂದಿರುಗಿಸದಿದ್ದರೆ, ನಿಮ್ಮ ಹಣವನ್ನು ಮರಳಿ ಪಡೆಯಲು ನೀವು ಪ್ರಕರಣ ದಾಖಲಿಸಬಹುದು. ಈ ನೋಟಿಸ್ ಅಂತಿಮವಾಗುವ ಮೊದಲು ಒಬ್ಬ ವಕೀಲರು ಇದನ್ನು ಪರಿಶೀಲಿಸುತ್ತಾರೆ. | |
 
-## Part 2: every other line (438 rows)
+## Part 2: every other line (446 rows)
 
 | Where | English | Kannada | Correction |
 |---|---|---|---|
@@ -456,6 +464,14 @@ Written by AI on 12 Dec 2026 (website check).
 | pincodeZero | A pincode cannot start with 0. I heard {value}. Please say the pincode again. | ಪಿನ್‌ಕೋಡ್ 0 ಯಿಂದ ಆರಂಭವಾಗುವುದಿಲ್ಲ. ನನಗೆ ಕೇಳಿಸಿದ್ದು: {value}. ದಯವಿಟ್ಟು ಪಿನ್‌ಕೋಡ್ ಮತ್ತೊಮ್ಮೆ ಹೇಳಿ. | |
 | pincodeAsk | Please say the 6-digit pincode again. | ದಯವಿಟ್ಟು 6 ಅಂಕಿಗಳ ಪಿನ್‌ಕೋಡ್ ಮತ್ತೊಮ್ಮೆ ಹೇಳಿ. | |
 | storyDiffers | Your story says {story}, but you said {said}. Which is right? | ನಿಮ್ಮ ಕಥೆಯಲ್ಲಿ {story} ಇದೆ, ಆದರೆ ನೀವು {said} ಎಂದು ಹೇಳಿದ್ದೀರಿ. ಯಾವುದು ಸರಿ? | |
+| readbackIntroPlain | Here is what your document says, in simple words. | ನಿಮ್ಮ ದಾಖಲೆಯಲ್ಲಿ ಏನಿದೆ ಎಂಬುದು ಸರಳ ಮಾತುಗಳಲ್ಲಿ ಇಲ್ಲಿದೆ. | |
+| next_title | What to do next | ಮುಂದೆ ಏನು ಮಾಡಬೇಕು | |
+| next_1 | Print the notice and sign it. Keep a copy for yourself. | ನೋಟಿಸ್ ಅನ್ನು ಪ್ರಿಂಟ್ ಮಾಡಿ ಸಹಿ ಮಾಡಿ. ಒಂದು ಪ್ರತಿಯನ್ನು ನಿಮ್ಮ ಬಳಿ ಇಟ್ಟುಕೊಳ್ಳಿ. | |
+| next_2 | Send it by Speed Post to the address on the notice. Ask the post office for proof of delivery. | ನೋಟಿಸ್‌ನಲ್ಲಿರುವ ವಿಳಾಸಕ್ಕೆ ಸ್ಪೀಡ್ ಪೋಸ್ಟ್ ಮೂಲಕ ಕಳುಹಿಸಿ. ತಲುಪಿದ್ದಕ್ಕೆ ಪುರಾವೆಯನ್ನು ಅಂಚೆ ಕಚೇರಿಯಲ್ಲಿ ಕೇಳಿ. | |
+| next_3 | Keep the receipt and the delivery record. They help show that you sent the notice. | ರಸೀದಿ ಮತ್ತು ತಲುಪಿದ ದಾಖಲೆಯನ್ನು ಜೋಪಾನವಾಗಿ ಇಟ್ಟುಕೊಳ್ಳಿ. ನೀವು ನೋಟಿಸ್ ಕಳುಹಿಸಿದ್ದೀರಿ ಎಂದು ತೋರಿಸಲು ಅವು ಸಹಾಯ ಮಾಡುತ್ತವೆ. | |
+| next_4 | Count 15 days from the day the notice is delivered. | ನೋಟಿಸ್ ತಲುಪಿದ ದಿನದಿಂದ 15 ದಿನಗಳನ್ನು ಎಣಿಸಿ. | |
+| next_5 | If you are not paid by then, speak to an advocate or call 15100 for free legal aid. Courts have time limits, so do not wait too long. | ಅಷ್ಟರಲ್ಲಿ ಹಣ ಸಿಗದಿದ್ದರೆ, ವಕೀಲರೊಂದಿಗೆ ಮಾತನಾಡಿ ಅಥವಾ ಉಚಿತ ಕಾನೂನು ನೆರವಿಗಾಗಿ 15100 ಗೆ ಕರೆ ಮಾಡಿ. ನ್ಯಾಯಾಲಯಕ್ಕೆ ಹೋಗಲು ಸಮಯದ ಮಿತಿ ಇರುತ್ತದೆ, ಆದ್ದರಿಂದ ಹೆಚ್ಚು ತಡ ಮಾಡಬೇಡಿ. | |
+| next_note | Arzi does not send the notice for you. | Arzi ನಿಮ್ಮ ಪರವಾಗಿ ನೋಟಿಸ್ ಕಳುಹಿಸುವುದಿಲ್ಲ. | |
 | kind_owed | Money owed notice | ಬಾಕಿ ಹಣದ ನೋಟಿಸ್ | |
 | confirm_owed | Someone owes you money and has not paid it. I will make a legal notice asking them to pay. Is that right? Say yes or no. | ಯಾರೋ ನಿಮಗೆ ಹಣ ಕೊಡಬೇಕು ಮತ್ತು ಇನ್ನೂ ಕೊಟ್ಟಿಲ್ಲ. ಹಣ ಕೊಡುವಂತೆ ಕೇಳುವ ಲೀಗಲ್ ನೋಟಿಸ್ ಮಾಡಲಾಗುವುದು. ಇದು ಸರಿಯೇ? ಹೌದು ಅಥವಾ ಇಲ್ಲ ಎಂದು ಹೇಳಿ. | |
 | trySample_owed | Try a fee-refund sample | ಶುಲ್ಕ ಮರುಪಾವತಿಯ ಮಾದರಿ ನೋಡಿ | |

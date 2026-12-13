@@ -67,7 +67,8 @@ test('story facts (AI mode): own numbered paragraph in the notice, own point in 
   ];
   const n = buildNotice(FIELDS_OK, { today, facts });
   assert.match(n, /\n4\. I further state that: You said you would deduct ₹5,000 for painting\. I asked for the deposit on 1 October 2026\.\n/);
-  assert.match(n, /\n5\. You have no lawful reason/);
+  assert.match(n, /\n5\. If you claim that any amount may be deducted/);
+  assert.doesNotMatch(n, /no lawful reason/);
   assert.match(n, /\n7\. Please take notice/);
   assert.doesNotMatch(buildNotice(FIELDS_OK, { today }), /further state/); // demo mode: unchanged, 6 paragraphs
   assert.match(buildNotice(FIELDS_OK, { today }), /\n6\. Please take notice/);

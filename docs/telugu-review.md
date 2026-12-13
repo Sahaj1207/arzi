@@ -225,7 +225,15 @@ Also reworded that day: `consultIntro`, `consultSavedNote`, `consultNext1` (in 0
 | W11 | `pincodeZero` | A pincode cannot start with 0. I heard {value}. Please say the pincode again. | పిన్‌కోడ్ 0తో మొదలవదు. నేను విన్నది: {value}. దయచేసి పిన్‌కోడ్ మళ్ళీ చెప్పండి. | |
 | W12 | `pincodeAsk` | Please say the 6-digit pincode again. | దయచేసి 6 అంకెల పిన్‌కోడ్ మళ్ళీ చెప్పండి. | |
 | W13 | `storyDiffers` | Your story says {story}, but you said {said}. Which is right? | మీ కథనంలో {story} ఉంది, కానీ మీరు {said} అని చెప్పారు. ఏది సరైనది? | |
-| W14 | summary, after approval | An advocate has checked this notice. | ఒక లాయర్ ఈ నోటీసును పరిశీలించారు. | |
+| W14 | `readbackIntroPlain` | Here is what your document says, in simple words. | మీ పత్రంలో ఏముందో సులభమైన మాటల్లో ఇదిగో. | |
+| W15 | `next_title` | What to do next | తర్వాత ఏం చేయాలి | |
+| W16 | `next_1` | Print the notice and sign it. Keep a copy for yourself. | నోటీసును ప్రింట్ చేసి, దానిపై సంతకం చేయండి. ఒక కాపీ మీ దగ్గర ఉంచుకోండి. | |
+| W17 | `next_2` | Send it by Speed Post to the address on the notice. Ask the post office for proof of delivery. | నోటీసులో ఉన్న చిరునామాకు స్పీడ్ పోస్ట్ ద్వారా పంపండి. డెలివరీ రుజువు కోసం పోస్టాఫీసులో అడగండి. | |
+| W18 | `next_3` | Keep the receipt and the delivery record. They help show that you sent the notice. | రసీదును, డెలివరీ రికార్డును జాగ్రత్తగా ఉంచండి. మీరు నోటీసు పంపారని చూపించడానికి అవి సహాయపడతాయి. | |
+| W19 | `next_4` | Count 15 days from the day the notice is delivered. | నోటీసు చేరిన రోజు నుండి 15 రోజులు లెక్కించండి. | |
+| W20 | `next_5` | If you are not paid by then, speak to an advocate or call 15100 for free legal aid. Courts have time limits, so do not wait too long. | అప్పటికీ డబ్బు రాకపోతే, న్యాయవాదితో మాట్లాడండి లేదా ఉచిత న్యాయ సహాయం కోసం 15100కు కాల్ చేయండి. కోర్టుకు వెళ్లడానికి గడువు ఉంటుంది, కాబట్టి ఎక్కువ ఆలస్యం చేయకండి. | |
+| W21 | `next_note` | Arzi does not send the notice for you. | Arzi మీ తరఫున నోటీసు పంపదు. | |
+| W22 | summary, after approval | An advocate has checked this notice. | ఒక లాయర్ ఈ నోటీసును పరిశీలించారు. | |
 | W+ | `betterOff` | Off (default): your voice stays on this device, or is processed by Arzi and not stored. You may need to type. | ఆఫ్ (మొదటి నుంచి): మీ గొంతు ఈ పరికరంలోనే ఉంటుంది, లేదా Arzi లో ప్రాసెస్ అయి సేవ్ అవ్వదు. టైప్ చేయాల్సి రావచ్చు. | |
 | W+ | `betterIsOff` | Off now. | ఇప్పుడు ఆఫ్‌లో ఉంది. | |
 | W+ | `betterIsOn` | On now. | ఇప్పుడు ఆన్‌లో ఉంది. | |

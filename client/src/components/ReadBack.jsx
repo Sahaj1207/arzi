@@ -89,7 +89,9 @@ export default function ReadBack({ doc, onDone, onClose }) {
     setPhase('reading');
     const points = spoken.map((line, i) => ({ text: `${t(lang, 'point', { n: i + 1 })} ${line}` }));
     prefetchSpeech(points[0]?.text, lang);
-    await say(t(lang, 'readbackIntro'));
+    // Samples were not reviewed, and affidavits are checked by a notary: only a notice an
+    // advocate really approved is introduced as approved.
+    await say(t(lang, doc.autoApproved || doc.docType === 'affidavit' ? 'readbackIntroPlain' : 'readbackIntro'));
     // After the last point comes the consent question: load it too, so it follows without a gap.
     await readList([...points.slice(0, -1), { ...points.at(-1), next: `${t(lang, 'consentAsk')} ${t(lang, helpKey)}` }], { highlight: true });
   }

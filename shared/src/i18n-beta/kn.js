@@ -5,6 +5,14 @@ export default {
   "reviewed": true,
   // Added or reworded after that review (2026-12-12, by AI): not checked yet.
   "unchecked": [
+    "readbackIntroPlain",
+    "next_title",
+    "next_1",
+    "next_2",
+    "next_3",
+    "next_4",
+    "next_5",
+    "next_note",
     "consultIntro", "consultSavedNote", "consultNext1", "changeDetail", "footVoice", "footTyping", "footOnDevice", "footArzi", "notUnderstoodTyped", "typeAgain", "dateBeforeMoved", "dateBeforeGiven", "betterOff", "betterIsOff", "betterIsOn", "betterKeepOff", "betterBodySpeech", "consentSheetDpdp", "pincodeAgain", "pincodeZero", "pincodeAsk", "storyDiffers"
   ],
   "strings": {
@@ -476,6 +484,14 @@ export default {
     "pincodeAgain": "ಪಿನ್‌ಕೋಡ್‌ನಲ್ಲಿ 6 ಅಂಕಿಗಳು ಇರಬೇಕು. ನನಗೆ ಕೇಳಿಸಿದ್ದು: {value}. ದಯವಿಟ್ಟು ಪಿನ್‌ಕೋಡ್ ಮತ್ತೊಮ್ಮೆ ಹೇಳಿ.",
     "pincodeZero": "ಪಿನ್‌ಕೋಡ್ 0 ಯಿಂದ ಆರಂಭವಾಗುವುದಿಲ್ಲ. ನನಗೆ ಕೇಳಿಸಿದ್ದು: {value}. ದಯವಿಟ್ಟು ಪಿನ್‌ಕೋಡ್ ಮತ್ತೊಮ್ಮೆ ಹೇಳಿ.",
     "pincodeAsk": "ದಯವಿಟ್ಟು 6 ಅಂಕಿಗಳ ಪಿನ್‌ಕೋಡ್ ಮತ್ತೊಮ್ಮೆ ಹೇಳಿ.",
-    "storyDiffers": "ನಿಮ್ಮ ಕಥೆಯಲ್ಲಿ {story} ಇದೆ, ಆದರೆ ನೀವು {said} ಎಂದು ಹೇಳಿದ್ದೀರಿ. ಯಾವುದು ಸರಿ?"
+    "storyDiffers": "ನಿಮ್ಮ ಕಥೆಯಲ್ಲಿ {story} ಇದೆ, ಆದರೆ ನೀವು {said} ಎಂದು ಹೇಳಿದ್ದೀರಿ. ಯಾವುದು ಸರಿ?",
+    "readbackIntroPlain": "ನಿಮ್ಮ ದಾಖಲೆಯಲ್ಲಿ ಏನಿದೆ ಎಂಬುದು ಸರಳ ಮಾತುಗಳಲ್ಲಿ ಇಲ್ಲಿದೆ.",
+    "next_title": "ಮುಂದೆ ಏನು ಮಾಡಬೇಕು",
+    "next_1": "ನೋಟಿಸ್ ಅನ್ನು ಪ್ರಿಂಟ್ ಮಾಡಿ ಸಹಿ ಮಾಡಿ. ಒಂದು ಪ್ರತಿಯನ್ನು ನಿಮ್ಮ ಬಳಿ ಇಟ್ಟುಕೊಳ್ಳಿ.",
+    "next_2": "ನೋಟಿಸ್‌ನಲ್ಲಿರುವ ವಿಳಾಸಕ್ಕೆ ಸ್ಪೀಡ್ ಪೋಸ್ಟ್ ಮೂಲಕ ಕಳುಹಿಸಿ. ತಲುಪಿದ್ದಕ್ಕೆ ಪುರಾವೆಯನ್ನು ಅಂಚೆ ಕಚೇರಿಯಲ್ಲಿ ಕೇಳಿ.",
+    "next_3": "ರಸೀದಿ ಮತ್ತು ತಲುಪಿದ ದಾಖಲೆಯನ್ನು ಜೋಪಾನವಾಗಿ ಇಟ್ಟುಕೊಳ್ಳಿ. ನೀವು ನೋಟಿಸ್ ಕಳುಹಿಸಿದ್ದೀರಿ ಎಂದು ತೋರಿಸಲು ಅವು ಸಹಾಯ ಮಾಡುತ್ತವೆ.",
+    "next_4": "ನೋಟಿಸ್ ತಲುಪಿದ ದಿನದಿಂದ 15 ದಿನಗಳನ್ನು ಎಣಿಸಿ.",
+    "next_5": "ಅಷ್ಟರಲ್ಲಿ ಹಣ ಸಿಗದಿದ್ದರೆ, ವಕೀಲರೊಂದಿಗೆ ಮಾತನಾಡಿ ಅಥವಾ ಉಚಿತ ಕಾನೂನು ನೆರವಿಗಾಗಿ 15100 ಗೆ ಕರೆ ಮಾಡಿ. ನ್ಯಾಯಾಲಯಕ್ಕೆ ಹೋಗಲು ಸಮಯದ ಮಿತಿ ಇರುತ್ತದೆ, ಆದ್ದರಿಂದ ಹೆಚ್ಚು ತಡ ಮಾಡಬೇಡಿ.",
+    "next_note": "Arzi ನಿಮ್ಮ ಪರವಾಗಿ ನೋಟಿಸ್ ಕಳುಹಿಸುವುದಿಲ್ಲ."
   }
 };

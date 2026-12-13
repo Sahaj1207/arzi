@@ -51,6 +51,29 @@ const AUDIT_LABEL = {
   auto_approved: 'Auto-approved (sample)',
   handled: 'Handled',
 };
+// What the interview does not ask, by notice type, so the advocate does not assume it was checked.
+const NOT_ASKED = {
+  deposit: [
+    'Rent, electricity or other bills still unpaid',
+    'Damage or deductions the landlord has claimed',
+    'Written agreement, and whether the notice period was served',
+    'Proof that the deposit was paid',
+    'Time limit for going to court',
+  ],
+  loan: [
+    'Any part already repaid',
+    'Written record: messages, receipt or transfer details',
+    'Whether the borrower disputes the loan',
+    'Time limit for going to court',
+  ],
+  owed: [
+    'Any part already paid',
+    'Proof: contract, offer letter, receipt or messages',
+    'Whether the other side disputes the amount',
+    'Exact legal name of the organisation',
+    'Time limit for going to court',
+  ],
+};
 const TAKEN = 'Someone else just took this case.';
 
 const langName = (code) => LANGUAGES.find((l) => l.code === code)?.englishLabel ?? code;
@@ -663,6 +686,20 @@ function Review({ doc, reviewer, act, navigate, toast }) {
               </div>
             ))}
           </dl>
+
+          {pending && NOT_ASKED[doc.noticeKind] && (
+            <>
+              <h3>Not asked by Arzi: consider before approving</h3>
+              <div className="source-card">
+                <ul>
+                  {NOT_ASKED[doc.noticeKind].map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+                <p className="muted">If one matters here, ask the citizen with “Request changes”.</p>
+              </div>
+            </>
+          )}
         </aside>
 
         {/* Right: the draft, editable by typing, Dictate, or Wispr Flow. */}
