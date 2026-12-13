@@ -9,6 +9,10 @@ const OPENER = '(?:hello|hi|hey|namaste|namaskar|good (?:morning|afternoon|eveni
 const INTRO = "(?:my |myself |i am |i'm |this is |name |mera |meraa |maza |majha |maze |majhe |naa |nanna |मेरा |माझे |माझं |मैं |नाम |नाव |నా |ನನ್ನ |ಹೆಸರು )";
 const OPENING = new RegExp(`^(?:${OPENER}[\\s,.!।]+)+(?=${INTRO})|^(?:${OPENER}\\s*[,.!।]+\\s*)+`, 'iu');
 
+// "I am Sunita Patil" without a verb for "am" (Marathi, Telugu, Kannada): up to three words, and not
+// a sentence about money, wanting or not knowing ("I gave money"), which is asked again.
+const I_AM = /^(?:मी|నేను|ನಾನು)\s+(?!.*(?:पैसे|दिले|दिला|दिली|पाहिजे|हवे|हवी|नाही|माहीत|माहित|डिपॉझिट|డబ్బు|ఇచ్చ|కావాలి|తెలియ|లేదు|డిపాజిట్|ಹಣ|ದುಡ್ಡು|ಕೊಟ್ಟ|ಬೇಕು|ಗೊತ್ತಿಲ್ಲ|ಇಲ್ಲ|ಡೆಪಾಸಿಟ್))(?=\S+(?:\s+\S+){0,2}(?:\s+आहे)?$)/u;
+
 const NAME_PREFIXES = [
   OPENING,
   /^my\s+(full\s+|good\s+|correct\s+|complete\s+)*name('s|\s+is|\s+was)?\s+/i,
@@ -17,6 +21,7 @@ const NAME_PREFIXES = [
   /^(naa|na)\s+(purthi\s+)?peru\s+/i,
   /^nanna\s+hesaru\s+/i,
   /^मैं\s+(?=.*\s(?:हूं|हूँ)$)/,
+  I_AM,
   /^(ನನ್ನ|ನಮ್ಮ|ಅವರ|ಮಾಲೀಕರ|ಮನೆ\s+ಮಾಲೀಕರ)\s+((ಪೂರ್ತಿ|ಪೂರ್ಣ|ಸರಿಯಾದ)\s+)*ಹೆಸರು\s+/,
   /^ಹೆಸರು\s+/,
   /^(my|the|his|her|their)?\s*(full\s+)?name\s+(is|was)\s+/i,

@@ -59,3 +59,11 @@ test('names: an answer that is clearly not a name is asked again', () => {
   ])
     assert.equal(extractName(s), null, s);
 });
+
+test('names: "I am Sunita Patil" in Marathi, Telugu and Kannada; sentences are still asked again', () => {
+  for (const [said, name] of [
+    ['मी सुनीता पाटील', 'सुनीता पाटील'], ['मी प्रिया शर्मा आहे', 'प्रिया शर्मा'], ['నేను రవి కుమార్', 'రవి కుమార్'], ['ನಾನು ರಾಜು ಗೌಡ', 'ರಾಜು ಗೌಡ'], ['ನಮಸ್ಕಾರ, ನಾನು ರಾಜು ಗೌಡ', 'ರಾಜು ಗೌಡ'],
+  ])
+    assert.equal(extractName(said), name, said);
+  for (const s of ['मी पैसे दिले', 'मी मित्राला पैसे दिले', 'నేను డబ్బు ఇచ్చాను', 'ನಾನು ಹಣ ಕೊಟ್ಟೆ', 'ನಾನು ಸ್ನೇಹಿತನಿಗೆ ಹಣ ಕೊಟ್ಟಿದ್ದೇನೆ']) assert.equal(extractName(s), null, s);
+});
